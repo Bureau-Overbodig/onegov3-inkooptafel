@@ -8,7 +8,7 @@
 > **Content expert classificatietoets:** Suzanne Kaufmann (Data Governance Lead, Gemeente Amsterdam)
 > **Contact:** [hack@govtechnl.nl](mailto:hack@govtechnl.nl)
 
-This is an English working translation of the Dutch challenge brief. The authoritative version is the Dutch brief on Alkemio.
+This is an English working translation of the Dutch challenge brief. The authoritative version is the Dutch brief, on Alkemio and in [`resources/`](resources/OneGov3_Challenge_Brief_Van_beleid_naar_inkooptafel.pdf).
 
 ---
 
@@ -66,7 +66,7 @@ Developers, UX designers, procurement and contract specialists, information secu
 
 ## Starting point: open source and open rules
 
-**Toets, demo and cases.** This repository holds the classificatietoets, an overview of relevant law and regulation, procurement cases of different scope in [`cases/`](cases/), and a starter format for a requirement library and a scope. A demo of the DACC procurement-requirements tool, without its requirements, follows. What is already here is listed in the [README](README.md#whats-in-here).
+**Toets, demo and cases.** This repository holds the classificatietoets, an overview of relevant law and regulation, procurement cases of different scope in [`cases/`](cases/), and a starter format for a requirement library and a scope. A demo of the DACC procurement-requirements tool, without its requirements, is shared on Alkemio. What is already here is listed in the [README](README.md#whats-in-here).
 
 **SVB measures library.** The SVB contributes its measures library (113 measures per profile and dimension, each with a source label and the evidence to ask for), the checklists that make those measures testable, and ATLAS. All in [`resources/svb/`](resources/svb/); the measures are machine-readable in [`data/svb-maatregelen.yaml`](data/svb-maatregelen.yaml). These are concept documents, not adopted policy: treat them as working material, and check source references against the original where you rely on them. The library selects by profile only, not by procurement scope: on SEAL-3 it gives 72 measures for every procurement. That is the gap this challenge is about.
 

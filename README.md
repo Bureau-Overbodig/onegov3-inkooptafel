@@ -40,7 +40,7 @@ The full brief is in [CHALLENGE.md](CHALLENGE.md). New teams start with [START_H
 | [tooling/](tooling/) | Optional Python starter: the toets as code, a rules engine, a scope-based requirement selection, examples, tests | Available |
 | [submissions/](submissions/) | Where your team's work goes if you build in a fork of this repository | Empty |
 | [resources/svb/](resources/svb/) | SVB material: ATLAS, Handreiking Soevereiniteitsprofielen, measures library, checklists A/B/C (concept) | Available |
-| [resources/](resources/) | Other source material from the challenge owners, including a demo of the DACC procurement-requirements tool | Being prepared |
+| [resources/](resources/) | The definitive Dutch challenge brief (PDF) and other source material from the challenge owners. The demo of the DACC procurement-requirements tool is shared on Alkemio | Available |
 
 ## Quick start
 
