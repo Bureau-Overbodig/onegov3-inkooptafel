@@ -32,13 +32,15 @@ The full brief is in [CHALLENGE.md](CHALLENGE.md). New teams start with [START_H
 | [START_HERE.md](START_HERE.md) | Step-by-step start for teams | Available |
 | [docs/](docs/) | Requirement libraries and scope, classificatietoets, sovereignty levels, sources, rules-as-code guidance, procurement context, personas, scenarios, judging criteria, glossary | Available |
 | [data/toets.yaml](data/toets.yaml) | The classificatietoets (beta, still being developed): steps 0-4, process criticality, all BIV questions, scores and decision rules | Available |
+| [data/svb-maatregelen.yaml](data/svb-maatregelen.yaml) | SVB measures library (concept): 113 measures per profile A/B/C and dimension, with SEAL levels, evidence and source label. `applies_when` left empty for you | Available |
 | [data/sources.yaml](data/sources.yaml) | Laws, frameworks and guidance with possible minimum requirements | Available (links for most sources; the rest follow) |
 | [data/schemas/](data/schemas/) | JSON Schemas for the catalogues, answers to the toets, your rules, a requirement library and a procurement scope | Available |
 | [data/ibd/](data/ibd/) | IBD list of critical processes for municipalities | Being prepared |
 | [cases/](cases/) | Four procurement cases of different scope to demonstrate your tool on | Available |
 | [tooling/](tooling/) | Optional Python starter: the toets as code, a rules engine, a scope-based requirement selection, examples, tests | Available |
 | [submissions/](submissions/) | Where your team's work goes if you build in a fork of this repository | Empty |
-| [resources/](resources/) | Source material as delivered by the challenge owners, including a demo of the DACC procurement-requirements tool | Being prepared |
+| [resources/svb/](resources/svb/) | SVB material: ATLAS, Handreiking Soevereiniteitsprofielen, measures library, checklists A/B/C (concept) | Available |
+| [resources/](resources/) | Other source material from the challenge owners, including a demo of the DACC procurement-requirements tool | Being prepared |
 
 ## Quick start
 

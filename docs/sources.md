@@ -62,7 +62,11 @@ This is a **first pass** compiled by the challenge owners from the VNG *Uitvoeri
 | `quickscan-soevereiniteit` | [Quick scan soevereiniteit (Gemeente Venlo / VNG)](https://vng.nl/artikelen/digitale-autonomie-wat-kunnen-gemeenten-nu-al-doen) |
 | `bzk-referentiekader` | Referentiekader digitale autonomie (BZK) |
 | `ams-inkooptool-lijst` | Requirement library of the DACC procurement-requirements tool. Not shared with teams; used as a checklist for the jury. See [requirements.md](requirements.md) |
-| `atlas-svb` | ATLAS, functional mock-up by the SVB for classifying a workload. On Alkemio, for use during the hackathon only |
+| `atlas-svb` | [ATLAS](../resources/svb/ATLAS_v0.7.html), functional mock-up by the SVB: stelknoppen to profile A/B/C, then measures |
+| `svb-handreiking-profielen` | [Handreiking Soevereiniteitsprofielen (SVB, concept)](../resources/svb/Handreiking_Soevereiniteitsprofielen.pdf) |
+| `svb-maatregelenbibliotheek` | [Handreiking Maatregelen- en bewijsvoering (SVB, concept)](../resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf); machine-readable in [`data/svb-maatregelen.yaml`](../data/svb-maatregelen.yaml) |
+| `svb-checklists` | [Checklists soevereiniteit Profiel A, B en C (SVB, concept)](../resources/svb/) |
+| `svb-kadernota` | Kadernota bestuurlijke bandbreedtes (SVB, concept). On Alkemio only |
 | `pianoo` | [PIANOo Expertisecentrum Aanbesteden](https://www.pianoo.nl/) |
 | `dictu-toetsingsinstrument` | [Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU)](https://www.dictu.nl/sites/default/files/bestanden/website/DICTU%20Toetsingsinstrument%20Soevereiniteit%20Clouddiensten%20v1.0.1.pdf) |
 

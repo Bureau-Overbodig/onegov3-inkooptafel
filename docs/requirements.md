@@ -18,6 +18,7 @@ So you build your own library, from public sources. That is part of the challeng
 
 Good starting points, all in [`data/sources.yaml`](../data/sources.yaml):
 
+- `svb-maatregelenbibliotheek`: the SVB measures library (concept), already in the starter format in [`data/svb-maatregelen.yaml`](../data/svb-maatregelen.yaml): 113 measures per profile A/B/C and dimension, each with SEAL levels, evidence and its original source label (BIO2, Cbw/Cbb, ABRO, EU/SEAL and others). It lacks `applies_when`; adding the scope conditions is the work. The SVB checklists in [`resources/svb/`](../resources/svb/) show how to make the measures testable. See [`resources/svb/README.md`](../resources/svb/README.md).
 - `ecsf`: the EU Cloud Sovereignty Framework, with its eight sovereignty objectives and SEAL levels.
 - `vng-bestek-cloud`: the VNG guidance for municipal cloud procurement, with a programme of requirements and award criteria.
 - `gibit`: the municipal IT purchasing terms.
@@ -32,7 +33,7 @@ You may use a language model to find, extract and group candidate requirements f
 
 The repository ships a starter format. You may extend it or use your own, as long as the selection is explicit and testable.
 
-- **Library:** [`data/schemas/requirements.schema.json`](../data/schemas/requirements.schema.json). Each requirement has the SEAL levels it belongs to, the sovereignty objectives it serves, a type (requirement or award criterion), a text, a source and `applies_when`: the scope conditions under which it applies.
+- **Library:** [`data/schemas/requirements.schema.json`](../data/schemas/requirements.schema.json). Each requirement has the SEAL levels it belongs to, the sovereignty objectives it serves, a type (requirement or award criterion), a text, a source and `applies_when`: the scope conditions under which it applies. Optional fields carry the SVB profile, dimension, evidence, original source label and normative status.
 - **Scope:** [`data/schemas/scope.schema.json`](../data/schemas/scope.schema.json). The chosen SEAL level plus yes/no facts about what is being procured, such as `persoonsgegevens`, `hooggerubriceerd`, `leverancier_beheert_dienst`, `cloud` and `ai`. These flag names are a starting vocabulary, not a standard. Finding the right facts to ask is part of the design.
 - **Examples:** [`tooling/examples/example-requirements.yaml`](../tooling/examples/example-requirements.yaml) and [`tooling/examples/scope-example.yaml`](../tooling/examples/scope-example.yaml). Illustrative only, marked `VOORBEELD`.
 

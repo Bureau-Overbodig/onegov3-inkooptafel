@@ -195,10 +195,39 @@ sources:
     name: ATLAS (Assessment Tool voor Leveranciers, Autonomie en Soevereiniteit), SVB
     category: practice
     origin: challenge-brief
+    url: https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/ATLAS_v0.7.html
+    notes: "Functional mock-up by the SVB for determining the minimum sovereignty profile\
+  \ (A/B/C) of a workload via six stelknoppen, and showing the matching measures. Used\
+  \ in internal pilots; not a production product. See resources/svb/."
+  - id: svb-handreiking-profielen
+    name: Handreiking Soevereiniteitsprofielen (SVB, hackathonversie)
+    category: guidance
+    origin: challenge-brief
+    url: https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Soevereiniteitsprofielen.pdf
+    notes: "Concept, not adopted policy. How to get from the six stelknoppen to a profile\
+  \ A, B or C. The logic behind the questions in ATLAS."
+  - id: svb-maatregelenbibliotheek
+    name: Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)
+    category: dataset
+    origin: challenge-brief
+    url: https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf
+    notes: "Concept, not adopted policy. Measures per profile and dimension, each with a\
+  \ source label (BIO2, Cbw/Cbb, ABRO, EU/SEAL, Rijksbrede Handreiking IT-sourcing and\
+  \ others). Machine-readable in data/svb-maatregelen.yaml. SEAL anchors not yet verified."
+  - id: svb-checklists
+    name: Checklists soevereiniteit Profiel A, B en C (SVB, concept)
+    category: guidance
+    origin: challenge-brief
+    url: https://github.com/govtechnl/onegov3-inkooptafel/tree/main/resources/svb
+    notes: "Concept. The measures made testable: per criterion the checkpoints (kern,\
+  \ verdieping, signaal) with the evidence you want to see and the source."
+  - id: svb-kadernota
+    name: Kadernota bestuurlijke bandbreedtes digitale voorzieningenplaatsing (SVB, concept)
+    category: policy
+    origin: challenge-brief
     url: null
-    notes: "Functional mock-up by the SVB for classifying a workload (stelknoppen, profiles,\
-  \ measures), used in internal pilots. Not a production product. Shared on Alkemio\
-  \ for use during the hackathon only; do not put it in your repository."
+    notes: "The governance frame behind the profiles. Shared on Alkemio only, for\
+  \ participants; do not put it in your repository."
   - id: pianoo
     name: PIANOo Expertisecentrum Aanbesteden
     category: guidance

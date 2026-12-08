@@ -4,7 +4,9 @@
   "title": "Requirement library",
   "description": "A library of procurement requirements, each with the SEAL levels it belongs to and the scope conditions under which it applies. Starter format: teams may extend it.",
   "type": "object",
-  "required": ["requirements"],
+  "required": [
+    "requirements"
+  ],
   "additionalProperties": false,
   "properties": {
     "requirements": {
@@ -12,31 +14,109 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["id", "levels", "type", "text", "source"],
+        "required": [
+          "id",
+          "levels",
+          "type",
+          "text",
+          "source"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": {"type": "string", "minLength": 1},
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
           "levels": {
             "type": "array",
             "minItems": 1,
             "uniqueItems": true,
-            "items": {"enum": ["SEAL-1", "SEAL-2", "SEAL-3", "SEAL-4"]}
+            "items": {
+              "enum": [
+                "SEAL-1",
+                "SEAL-2",
+                "SEAL-3",
+                "SEAL-4"
+              ]
+            }
           },
           "sov": {
             "type": "array",
             "uniqueItems": true,
-            "items": {"enum": ["SOV-1", "SOV-2", "SOV-3", "SOV-4", "SOV-5", "SOV-6", "SOV-7", "SOV-8"]}
+            "items": {
+              "enum": [
+                "SOV-1",
+                "SOV-2",
+                "SOV-3",
+                "SOV-4",
+                "SOV-5",
+                "SOV-6",
+                "SOV-7",
+                "SOV-8"
+              ]
+            }
           },
-          "type": {"enum": ["eis", "gunningscriterium"]},
-          "title": {"type": "string"},
-          "text": {"type": "string", "minLength": 1},
+          "type": {
+            "enum": [
+              "eis",
+              "gunningscriterium"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
           "applies_when": {
             "description": "Scope conditions. The requirement applies only if every listed flag has the given value in the scope. Empty or absent: always applies at its levels.",
             "type": "object",
-            "additionalProperties": {"type": "boolean"}
+            "additionalProperties": {
+              "type": "boolean"
+            }
           },
-          "rationale": {"type": "string"},
-          "source": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"}
+          "rationale": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "profile": {
+            "description": "SVB sovereignty profile the requirement belongs to (A Basis, B Versterkt, C Maximaal/selectief gescheiden). Profiles stack: B includes the relevant A measures, C the relevant A and B measures.",
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          "dimension": {
+            "description": "Sovereignty dimension.",
+            "enum": [
+              "data",
+              "operationeel",
+              "technologisch"
+            ]
+          },
+          "source_label": {
+            "description": "The original source reference as given in the source document, e.g. 'BIO2 | 8.15.01 t/m 8.15.04 | basis'.",
+            "type": "string"
+          },
+          "evidence": {
+            "description": "Evidence a buyer or assessor would want to see.",
+            "type": "string"
+          },
+          "normative_status": {
+            "description": "Normative status of the source line as labelled by the source document.",
+            "enum": [
+              "wettelijk",
+              "baseline",
+              "referentie",
+              "anticiperend",
+              "organisatiespecifiek"
+            ]
+          }
         }
       }
     }

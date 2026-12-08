@@ -13,10 +13,10 @@ If you are starting the challenge now, follow this order.
 
 Steps 01 (classify) and 02 (SEAL level) exist already; keep them short. The core is step 03: a requirement set that fits the SEAL level and the scope. Choose where you go deepest:
 
-- **Library first:** build a requirement library from public sources, each requirement with its source and the scope conditions under which it applies. Start with [docs/requirements.md](docs/requirements.md) and [docs/sources.md](docs/sources.md).
+- **Library first:** build a requirement library from public sources, each requirement with its source and the scope conditions under which it applies. Start with [docs/requirements.md](docs/requirements.md) and [docs/sources.md](docs/sources.md). The SVB measures library in [`data/svb-maatregelen.yaml`](data/svb-maatregelen.yaml) gives you 113 sourced measures to start from; it only lacks the scope conditions.
 - **Selection first:** find the facts about a procurement that decide which requirements apply, and explain every requirement left out. Start with the cases in [cases/](cases/).
 - **User first:** a question flow a buyer completes in five minutes, and output they can paste into a tender. Start with [docs/personas.md](docs/personas.md) and [docs/scenarios.md](docs/scenarios.md).
-- **Bonus:** open-source viability, or linking to the DACC maturity model. See the Could criteria.
+- **Bonus:** open-source viability, linking to the DACC maturity model, or the two SVB stretch goals (landing zones; record once, account many times). See the Could criteria and [resources/svb/](resources/svb/).
 
 Make sure your team has at least one person who knows procurement or information security. Mentors can help.
 

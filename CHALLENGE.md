@@ -41,8 +41,8 @@ You build the step after the SEAL level: a tool that, from the level and the sco
 
 | Step | What happens |
 |---|---|
-| **01 Classify** | Short. Use the classificatietoets ([`docs/classification-model.md`](docs/classification-model.md)) or the two axes of the DACC matrix: criticality and data classification. ATLAS, a functional mock-up by the SVB shared on Alkemio, shows a worked-out way to classify a workload. Outcome: a profile. |
-| **02 SEAL level** | The indicative SEAL level comes from the DACC matrix. You do not have to invent this step. |
+| **01 Classify** | Short. Use the classificatietoets ([`docs/classification-model.md`](docs/classification-model.md)) or the two axes of the DACC matrix: criticality and data classification. Or ATLAS, a functional mock-up by the SVB in [`resources/svb/`](resources/svb/), which determines a minimum profile A, B or C via six stelknoppen. Outcome: a profile. |
+| **02 SEAL level** | The indicative SEAL level comes from the DACC matrix. With ATLAS, the SVB links profiles indicatively to SEAL: A ~ SEAL-2, B ~ SEAL-3, C selectively towards SEAL-4. You do not have to invent this step. |
 | **03 Focused requirement set (the core)** | From the SEAL level **and** the scope of the procurement, the tool assembles the requirements and award criteria that fit, from public sources, each traceable to its source. For every requirement it leaves out, it says why. Exportable (e.g. `.docx` or `.md`) and demonstrated on several cases. See [`docs/requirements.md`](docs/requirements.md). |
 
 ## Guiding questions
@@ -68,7 +68,9 @@ Developers, UX designers, procurement and contract specialists, information secu
 
 **Toets, demo and cases.** This repository holds the classificatietoets, an overview of relevant law and regulation, procurement cases of different scope in [`cases/`](cases/), and a starter format for a requirement library and a scope. A demo of the DACC procurement-requirements tool, without its requirements, follows. What is already here is listed in the [README](README.md#whats-in-here).
 
-**Not shared.** The DACC's own requirement library is not shared with teams: it contains strategically sensitive material. The challenge owners use it as a checklist for the jury. Some other material is shared with registered teams on Alkemio only. Do not put material that is shared on Alkemio only into your repository, your prompts or your pitch deck.
+**SVB measures library.** The SVB contributes its measures library (113 measures per profile and dimension, each with a source label and the evidence to ask for), the checklists that make those measures testable, and ATLAS. All in [`resources/svb/`](resources/svb/); the measures are machine-readable in [`data/svb-maatregelen.yaml`](data/svb-maatregelen.yaml). These are concept documents, not adopted policy: treat them as working material, and check source references against the original where you rely on them. The library selects by profile only, not by procurement scope: on SEAL-3 it gives 72 measures for every procurement. That is the gap this challenge is about.
+
+**Not shared.** The DACC's own requirement library is not shared with teams: it contains strategically sensitive material. The challenge owners use it as a checklist for the jury. The SVB *Kadernota bestuurlijke bandbreedtes*, the governance frame behind the profiles, is shared with registered teams on Alkemio only. Do not put material that is shared on Alkemio only into your repository, your prompts or your pitch deck.
 
 **Software.** You are free in your technical approach: a decision-rule engine, a declarative rule format (YAML or JSON) or an existing rules-as-code framework. A language model may help you find and extract candidate requirements from public sources, as long as every requirement keeps its source. The SEAL level, the classification and the selection must be explicit and testable. All code and rules are released open source after the hackathon. See [`docs/rules-as-code.md`](docs/rules-as-code.md).
 
@@ -114,6 +116,8 @@ Teams are judged by an expert jury with expertise in digital autonomy, procureme
 - A translation from the classificatietoets (process criticality, BIV) to the axes of the DACC matrix (criticality K1-K4, data classification D1-D4). They do not map one to one.
 - The tool links to the DACC *Volwassenheidsmodel Digitale Autonomie*, so process level and system level connect.
 - The output can be used by several organisations at once, for example for joint procurement.
+- **Link to landing zones** (suggested by the SVB): connect the profile to an overview of landing zones and the profile each one can demonstrably support (*Toestaan, Landen, Leveren*). The SVB contact can explain the frame.
+- **Record once, account many times** (suggested by the SVB): profile decisions, measures, exceptions and accepted residual risks as one register that feeds board reporting and obligations under the Cbw/NIS2, the Wwke, the cloud policy of central government and the AVG.
 
 ## Deliverables
 

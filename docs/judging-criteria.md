@@ -42,6 +42,8 @@ A submission that fails any Must criterion is not a valid submission, regardless
 | C2 | Link to the DACC maturity model | Process-level outcome connected to system-level classification |
 | C3 | Usable by several organisations at once | For example a shared classification of common application families, supporting joint procurement |
 | C4 | Translation from the classificatietoets to the DACC matrix | Process criticality and BIV mapped to criticality K1-K4 and data classification D1-D4, with the choices made explicit (they do not map one to one) |
+| C5 | Link to landing zones | SVB profile connected to landing zones and the profile each can demonstrably support |
+| C6 | Record once, account many times | One register of profile decisions, measures, exceptions and residual risks that feeds several reporting obligations |
 
 ## How judging works
 

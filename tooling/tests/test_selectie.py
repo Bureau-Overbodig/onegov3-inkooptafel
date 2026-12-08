@@ -49,3 +49,23 @@ def test_unknown_flag_is_left_out_with_reason():
     _, left_out = selectie.select(doc, lib())
     reasons = dict((r["id"], why) for r, why in left_out)
     assert "does not say" in reasons["VB-SLEUTELS"]
+
+
+SVB = catalog.DATA_DIR / "svb-maatregelen.yaml"
+
+
+def test_svb_library_is_valid_and_sourced():
+    svb = catalog.load_file("requirements", SVB)
+    assert len(svb["requirements"]) >= 100
+    assert selectie.unknown_sources(svb) == []
+    assert len(ids(svb["requirements"])) == len(svb["requirements"])
+
+
+def test_svb_profiles_stack():
+    svb = catalog.load_file("requirements", SVB)
+    counts = {}
+    for seal in ("SEAL-2", "SEAL-3", "SEAL-4"):
+        selected, _ = selectie.select({"seal": seal, "scope": {}}, svb)
+        counts[seal] = len(selected)
+        assert {r["profile"] for r in selected} <= {"A", "B", "C"}
+    assert counts["SEAL-2"] < counts["SEAL-3"] < counts["SEAL-4"] == len(svb["requirements"])
