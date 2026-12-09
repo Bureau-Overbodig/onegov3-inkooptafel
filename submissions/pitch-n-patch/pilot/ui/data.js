@@ -9718,11 +9718,23 @@ window.PILOT_DATA = {
    "rol": "niet",
    "toelichting": "Lijst van tools; geen eisen."
   },
+  "arbit": {
+   "name": "ARBIT-2022 (Algemene Rijksvoorwaarden bij IT-overeenkomsten)",
+   "url": "https://wetten.overheid.nl/BWBR0047124/2022-09-10",
+   "rol": "achtergrond",
+   "toelichting": "Rijksvoorwaarden bij IT; pilot 1 werkt met de GIBIT (gemeenten)."
+  },
   "archiefwet": {
    "name": "Archiefwet",
    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-149.html",
    "rol": "wet",
    "toelichting": "Art. 3: archiefbescheiden goed, geordend en toegankelijk bewaren."
+  },
+  "arvodi": {
+   "name": "ARVODI-2025 (Algemene Rijksvoorwaarden voor het verstrekken van opdrachten tot het verrichten van diensten)",
+   "url": "https://wetten.overheid.nl/BWBR0050901/2025-03-29",
+   "rol": "achtergrond",
+   "toelichting": "Rijksvoorwaarden voor diensten; pilot 1 werkt met de GIBIT (gemeenten)."
   },
   "atlas-svb": {
    "name": "ATLAS (Assessment Tool voor Leveranciers, Autonomie en Soevereiniteit), SVB",
@@ -9741,6 +9753,12 @@ window.PILOT_DATA = {
    "url": "https://www.bio-overheid.nl",
    "rol": "onderliggend",
    "toelichting": "Onderliggend bij SVB- en IBD-eisen (o.a. 5.14, 5.17, 8.08, 8.13, 8.15), en direct bron van BIO-EXIT (5.20.06) en AUDIT-01 (5.20.04). Het document zelf moet handmatig worden gedownload."
+  },
+  "boamp": {
+   "name": "BOAMP (Bulletin officiel des annonces des marchés publics), France",
+   "url": "https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/records",
+   "rol": "niet",
+   "toelichting": "Zoekdienst voor aankondigingen; geen eisen."
   },
   "bzk-referentiekader": {
    "name": "Referentiekader digitale autonomie (BZK)",
@@ -9880,6 +9898,12 @@ window.PILOT_DATA = {
    "rol": "niet",
    "toelichting": "Architectuurkader; geen eisen voor deze tool."
   },
+  "oeffentlichevergabe": {
+   "name": "Bekanntmachungsservice (oeffentlichevergabe.de), Germany",
+   "url": "https://oeffentlichevergabe.de/api/notice-exports",
+   "rol": "niet",
+   "toelichting": "Zoekdienst voor aankondigingen; geen eisen."
+  },
   "pianoo": {
    "name": "PIANOo Expertisecentrum Aanbesteden",
    "url": "https://www.pianoo.nl/",
@@ -9903,6 +9927,12 @@ window.PILOT_DATA = {
    "url": "https://www.tweedekamer.nl/downloads/document?id=2026D35295",
    "rol": "achtergrond",
    "toelichting": "Rijksbeleid; geen eisen voor gemeenten."
+  },
+  "service-bund": {
+   "name": "service.bund.de, tenders of German federal bodies",
+   "url": "https://service.bund.de/ausschreibungen",
+   "rol": "niet",
+   "toelichting": "Zoekdienst voor aankondigingen; geen eisen."
   },
   "svb-checklists": {
    "name": "Checklists soevereiniteit Profiel A, B en C (SVB, concept)",
@@ -9928,6 +9958,84 @@ window.PILOT_DATA = {
    "rol": "eisen",
    "toelichting": "113 maatregelen per profiel A/B/C, via data/svb-maatregelen.yaml; 4 organisatiespecifieke overgeslagen."
   },
+  "ted": {
+   "name": "TED (Tenders Electronic Daily), EU procurement notices",
+   "url": "https://api.ted.europa.eu/v3/notices/search",
+   "rol": "niet",
+   "toelichting": "Zoekdienst voor aankondigingen; geen eisen."
+  },
+  "tenderned": {
+   "name": "TenderNed (announcements and tender documents)",
+   "url": "https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties",
+   "rol": "niet",
+   "toelichting": "Zoekdienst voor aankondigingen; geen eisen."
+  },
+  "tn-339749": {
+   "name": "Datacenter, Koning Willem I College (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/339749",
+   "rol": "achtergrond",
+   "toelichting": "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  },
+  "tn-342423": {
+   "name": "Control- en Procesmodelleringsapplicatie, Gemeente Hoeksche Waard (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/342423",
+   "rol": "achtergrond",
+   "toelichting": "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  },
+  "tn-343710": {
+   "name": "Hosting, storage en kantoorinfrastructuur voor Belastingsamenwerking Gemeenten en Waterschappen (BsGW), Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW) (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/343710",
+   "rol": "achtergrond",
+   "toelichting": "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  },
+  "tn-372209": {
+   "name": "Zaak- en VTH applicatie op basis van open source software, Omgevingsdienst Noord-Holland Noord (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/372209",
+   "rol": "achtergrond",
+   "toelichting": "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  },
+  "tn-410389": {
+   "name": "SaaS BAG applicatie gemeente Purmerend, Gemeente Purmerend (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/410389",
+   "rol": "achtergrond",
+   "toelichting": "Casus (TenderNed); gebruikt als testcasus."
+  },
+  "tn-412980": {
+   "name": "Applicatie Schuldhulpverlening  , Gemeente Zevenaar (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/412980",
+   "rol": "achtergrond",
+   "toelichting": "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  },
+  "tn-415883": {
+   "name": "Raads en Bestuursinformatiesysteem (RIS/BIS), Gemeente Noordwijk (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/415883",
+   "rol": "achtergrond",
+   "toelichting": "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  },
+  "tn-426720": {
+   "name": "Levering Standaardprogrammatuur t.b.v. GGD HN, Gemeenschappelijke Gezondheidsdienst Hollands Noorden (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/426720",
+   "rol": "achtergrond",
+   "toelichting": "Casus (TenderNed); gebruikt als testcasus."
+  },
+  "tn-427069": {
+   "name": "Beeldmateriaal  Sabewa Zeeland en deelnemende gemeenten, Gemeenschappelijke Regeling Belastingsamenwerking SaBeWa Zeeland (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/427069",
+   "rol": "achtergrond",
+   "toelichting": "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  },
+  "tn-440652": {
+   "name": "Datafundament gemeente Den Helder, Gemeente Den Helder (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/440652",
+   "rol": "achtergrond",
+   "toelichting": "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  },
+  "tn-451800": {
+   "name": "Gemeente Montfoort - Financieel Systeem, Gemeente Montfoort (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/451800",
+   "rol": "achtergrond",
+   "toelichting": "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  },
   "toezichthouders-digitale-autonomie": {
    "name": "De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI)",
    "url": "https://www.acm.nl/system/files/documents/de-route-naar-digitale-autonomie.pdf",
@@ -9939,6 +10047,12 @@ window.PILOT_DATA = {
    "url": "https://wetten.overheid.nl/BWBR0040940",
    "rol": "achtergrond",
    "toelichting": "Geen aanvullende eis voor de inkoop gevonden boven op de AVG."
+  },
+  "vergabeblog": {
+   "name": "Vergabeblog (German procurement law blog)",
+   "url": "https://www.vergabeblog.de/",
+   "rol": "niet",
+   "toelichting": "Duits aanbestedingsrecht; niet van toepassing."
   },
   "vng-bestek-cloud": {
    "name": "VNG handreiking Eisen aan gemeentelijke cloudvoorzieningen (with PvE and award criteria, incl. PaaS / IaaS)",

@@ -35,6 +35,10 @@
   .foot { position: absolute; left: 80px; right: 80px; bottom: 22px; display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex: 1; }
   .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .grid4 { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .grid4 .card { padding: 20px; }
+  .grid4 .card p { font-size: 17px; }
+  .grid4 .big { font-size: 54px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
   .card h3 { margin: 0 0 10px; font-size: 22px; color: var(--accent); }
   .card p, .card li { font-size: 19px; }
@@ -110,7 +114,7 @@
     <div class="quote">Wat moet een inkoper op het gebied van soevereiniteit opnemen in zijn aanbesteding, <b>puur op basis van de antwoorden op een aantal vragen</b>? Een bestaand document mag alleen antwoorden <b>voorstellen</b>; de inkoper beslist.</div>
     <div class="grid3" style="margin-top:28px">
       <div class="card"><h3>Alleen soevereiniteit</h3><p>Vijf vragen: wie kan erbij, onder welk recht, waar staan de gegevens, kun je weg, kun je doordraaien. Gewone beveiliging en privacy vallen erbuiten.</p></div>
-      <div class="card"><h3>Proportioneel</h3><p>Het SEAL-niveau ligt vooraf vast. De zwaardere variant komt alleen als een antwoord daar aanleiding toe geeft.</p></div>
+      <div class="card"><h3>Proportioneel</h3><p>Het SEAL-niveau ligt vooraf vast. De zwaardere variant komt alleen als een antwoord daar aanleiding toe geeft. Rijkskaders zijn verplicht voor het Rijk, referentie voor de rest.</p></div>
       <div class="card"><h3>Navolgbaar</h3><p>Bij elke tekst: waarom, welke antwoorden het bepaalden, de beslistabel en de bronnen met vindplaats.</p></div>
     </div>
     <div class="foot"><span>Pitch-n-Patch</span><span>3</span></div>
@@ -121,7 +125,7 @@
     <div class="kicker">Hoe werkt het · 1</div>
     <h2>We begonnen bij wat erin kan staan, niet bij een vragenlijst</h2>
     <figure>
-      <img src="../pilot2/ui/diagrammen/vragen.svg" alt="Van 47 bronnen via 361 bronpassages, de toets of ze soevereiniteit raken, naar 38 bouwstenen met 44 teksten, en daaruit 16 vragen.">
+      <img src="../pilot2/ui/diagrammen/vragen.svg" alt="Van 66 bronnen via 370 bronpassages, de toets of ze soevereiniteit raken, naar 39 bouwstenen met 47 teksten, en daaruit 18 vragen.">
       <figcaption>Alle passages kregen een label: raakt het soevereiniteit of niet. Dezelfde eis uit vier bronnen wordt één bouwsteen. Per bouwsteen: wat moet je weten om te kiezen? Dat zijn de vragen.</figcaption>
     </figure>
     <div class="foot"><span>Pitch-n-Patch</span><span>4</span></div>
@@ -157,7 +161,7 @@
       <tr><th style="width:24%">Doel</th><th>Wat de test afdwingt</th></tr>
       <tr><td><b>Alleen de vragen</b></td><td>Het advies krijgt alleen antwoorden; een casus bevat niets anders.</td></tr>
       <tr><td><b>Volledig</b></td><td>Elke bronpassage die soevereiniteit raakt, valt onder een bouwsteen; de rest staat er met reden buiten.</td></tr>
-      <tr><td><b>Alle bronnen</b></td><td>Elke bron uit <code>data/sources.yaml</code> (47) staat in het register, met wat ermee is gedaan.</td></tr>
+      <tr><td><b>Alle bronnen</b></td><td>Elke bron uit <code>data/sources.yaml</code> (66) staat in het register, met wat ermee is gedaan.</td></tr>
       <tr><td><b>Beslist en nodig</b></td><td>Elke combinatie van antwoorden beslist elke bouwsteen; elke vraag verandert ergens de uitkomst.</td></tr>
       <tr><td><b>Juist</b></td><td>De gouden adviezen voor vijf casussen komen exact uit.</td></tr>
       <tr><td><b>Netjes</b></td><td>Herkomst van de leverancier is nooit een eis; elke regel heeft een reden.</td></tr>
@@ -170,7 +174,7 @@
     <div class="kicker">Zo gebruik je het</div>
     <h2>Drie stappen</h2>
     <div class="steps">
-      <div class="card step"><div class="n">1</div><h3>Uitgangspunt</h3><p>Kies het SEAL-niveau (ligt vooraf vast). Optioneel: laat een casus of aankondiging antwoorden voorstellen.</p></div>
+      <div class="card step"><div class="n">1</div><h3>Uitgangspunt</h3><p>Kies het SEAL-niveau (ligt vooraf vast). Optioneel: laat een casus of aankondiging antwoorden voorstellen. De eerste vraag: rijksdienst of decentrale overheid.</p></div>
       <div class="card step"><div class="n">2</div><h3>Vragen</h3><p>Eén vraag tegelijk: ja, nee, een keuze of <b>weet ik niet</b>. Je ziet meteen wat een antwoord doet. Alleen vragen die nog iets beslissen.</p><p class="muted small">Sneltoetsen: <kbd>1</kbd>–<kbd>9</kbd>, <kbd>?</kbd>, <kbd>Enter</kbd></p></div>
       <div class="card step"><div class="n">3</div><h3>Advies</h3><p>Teksten per stuk: <span class="tag">Vóór publicatie</span><span class="tag">Programma van Eisen</span><span class="tag">Gunningscriteria</span><span class="tag">Overeenkomst</span>. Plus wat niet nodig is, met de reden.</p></div>
     </div>
@@ -181,11 +185,12 @@
   <!-- 9 -->
   <section class="slide" aria-label="Demo">
     <div class="kicker">Demo</div>
-    <h2>Drie inkopen, drie adviezen</h2>
-    <div class="grid3">
-      <div class="card stat"><div class="big">21</div><div class="lbl">teksten na 15 vragen</div><h3 style="margin-top:14px">BAG-software, SaaS</h3><p>SEAL-2, vier gemeenten, openbare gegevens: sober. Locatie in de EER, keten, exit; geen sleutels bij de gemeente, geen escrow.</p></div>
-      <div class="card stat"><div class="big">27</div><div class="lbl">teksten na 14 vragen</div><h3 style="margin-top:14px">GGD forensische zorg</h3><p>SEAL-3, bijzondere persoonsgegevens, nichemarkt: beheer vanuit de EER als eis, getest exitplan, escrow, SBOM.</p></div>
-      <div class="card stat"><div class="big">8</div><div class="lbl">teksten na 10 vragen</div><h3 style="margin-top:14px">Licenties via een reseller</h3><p>De software draait bij de GGD: geen datalocatie, wel eisen bij de maker, ondersteuningstermijn en geen uitschakeling op afstand.</p></div>
+    <h2>Vier inkopen, vier adviezen</h2>
+    <div class="grid3 grid4">
+      <div class="card stat"><div class="big">21</div><div class="lbl">adviespunten na 16 vragen</div><h3 style="margin-top:14px">BAG-software, SaaS</h3><p>SEAL-2, vier gemeenten, openbare gegevens: sober. Locatie in de EER, keten, exit; geen sleutels bij de gemeente, geen escrow.</p></div>
+      <div class="card stat"><div class="big">27</div><div class="lbl">adviespunten na 15 vragen</div><h3 style="margin-top:14px">GGD forensische zorg</h3><p>SEAL-3, bijzondere persoonsgegevens, nichemarkt: beheer vanuit de EER als eis, getest exitplan, escrow, SBOM.</p></div>
+      <div class="card stat"><div class="big">8</div><div class="lbl">adviespunten na 11 vragen</div><h3 style="margin-top:14px">Licenties via een reseller</h3><p>De software draait bij de GGD: geen datalocatie, wel eisen bij de maker, ondersteuningstermijn en geen uitschakeling op afstand.</p></div>
+      <div class="card stat"><div class="big">29</div><div class="lbl">adviespunten na 17 vragen</div><h3 style="margin-top:14px">Kantoorsuite voor een ministerie</h3><p>Rijksdienst: e-mail en documenten alleen onder drie voorwaarden in de publieke cloud, afwijken melden aan CIO Rijk.</p></div>
     </div>
     <p class="small" style="margin-top:24px">Open de tool: <a href="../pilot2/ui/index.html">pilot2/ui/index.html</a> (werkt offline).</p>
     <div class="foot"><span>Pitch-n-Patch</span><span>9</span></div>
@@ -203,7 +208,7 @@
       </ul>
       <div class="card" style="align-self:start">
         <h3>Wat al staat</h3>
-        <p><span class="tag ok">38 bouwstenen</span><span class="tag ok">44 teksten</span><span class="tag ok">16 vragen</span><span class="tag ok">47 bronnen in het register</span><span class="tag ok">219 tests</span></p>
+        <p><span class="tag ok">39 bouwstenen</span><span class="tag ok">47 teksten</span><span class="tag ok">18 vragen</span><span class="tag ok">66 bronnen in het register</span><span class="tag ok">249 tests</span></p>
         <p class="small muted">Alles staat in de repo onder <code>submissions/pitch-n-patch/</code>: model in YAML, motor in Python en JavaScript (getest op gelijkheid), UI zonder server.</p>
       </div>
     </div>

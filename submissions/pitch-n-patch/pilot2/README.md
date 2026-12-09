@@ -57,12 +57,14 @@ Pilot 2 begint bij het advies:
 
 ## Alle bronnen verwerkt ([`bronnen.yaml`](bronnen.yaml))
 
-Elke bron uit `data/sources.yaml` (47) staat in het register, met hoe hij is verwerkt:
+Elke bron uit `data/sources.yaml` (66) staat in het register, met hoe hij is verwerkt:
 
 - **passages**: de bron levert passages aan de bibliotheek. Bronnen die pilot 1 nog niet had, staan in [`aanvullingen/`](aanvullingen/) (115 passages: ECSF, CADA, CRA, Woo, AI Act, GEMMA S1-S4, VNG EMVI1-5, BIO2, NORA, DORA, rijksbeleid, Model DPIA, EuroStack, toezichthouders, VNG position paper). Elke passage krijgt een label in [`soevereiniteit.yaml`](soevereiniteit.yaml) en valt onder een bouwsteen, of staat met reden buiten soevereiniteit (bijvoorbeeld economische criteria, duurzaamheid, certificering).
 - **regels**: de bron bepaalt hoe het model beslist, met een verwijzing naar de plek (SEAL, een vraag, een toets).
 - **via**: de inhoud komt via een andere bron binnen (NIS2 via de Cbw, het VNG-bestek is hetzelfde document als de handreiking).
 - **casus** en **niet** (met de reden: niet openbaar, achter een login, of niet van toepassing).
+
+De 19 bronnen die met de voorwaardendatabank (`tooling/`) zijn toegevoegd, zijn vooral zoekdiensten en echte aanbestedingen: voorbeelden van wat inkopers nu vragen, geen norm. Twee daarvan zijn onze casussen (BAG Purmerend, GGD Hollands Noorden). De ARBIT en ARVODI noemt het advies bij de rijksdienst in plaats van de GIBIT.
 
 De verwerking leverde drie nieuwe bouwstenen op: **softwarestuklijst (SBOM)** (ECSF SOV-5, CRA, CADA), **ondersteuningstermijn voor beveiligingsupdates** (CRA art. 13 lid 8, VNG EMVI4) en **geen uitschakeling op afstand** (ECSF SOV-1, CADA bijlage II). Bestaande teksten zijn aangevuld, bijvoorbeeld melding vooraf van een wijziging van locatie (DORA art. 30) en uitsluiting van de algemene voorwaarden van de leverancier (BIO2 5.20.02). De UI toont het register onder "Hoe werkt het?".
 
@@ -82,11 +84,12 @@ De verwerking leverde drie nieuwe bouwstenen op: **softwarestuklijst (SBOM)** (E
 
 | Casus | Vragen gesteld | Opnemen | Niet nodig |
 |---|---|---|---|
-| BAG Purmerend (SEAL-2) | 15 | 21 | 17 |
-| GGD forensisch (SEAL-3) | 14 | 27 | 11 |
-| HenT Amsterdam (SEAL-3) | 14 | 32 | 6 |
-| Reseller, licenties (SEAL-2) | 10 | 8 | 30 |
-| Reseller, maar een kantoorsuite als SaaS (SEAL-2) | 15 | 26 | 12 |
+| BAG Purmerend (SEAL-2) | 16 | 21 | 18 |
+| GGD forensisch (SEAL-3) | 15 | 27 | 12 |
+| HenT Amsterdam (SEAL-3) | 15 | 32 | 7 |
+| Reseller, licenties (SEAL-2) | 11 | 8 | 31 |
+| Reseller, maar een kantoorsuite als SaaS (SEAL-2) | 16 | 26 | 13 |
+| Dezelfde kantoorsuite, maar voor een ministerie (SEAL-2) | 17 | 29 | 10 |
 
 Het aantal vragen hangt af van de antwoorden: bij licenties zonder toegang tot gegevens vervallen de meeste. De volledige adviezen staan in [`voorbeelden/`](voorbeelden/).
 
@@ -100,8 +103,13 @@ Het aantal vragen hangt af van de antwoorden: bij licenties zonder toegang tot g
   - AVG art. 28 bij persoonsgegevens bij de leverancier;
   - Data Act art. 25 en 32 bij clouddiensten;
   - Data Act art. 3 bij apparaten.
-- **Een rijkskader is referentie voor gemeenten.** Rijksbeleid en ABRO leiden tot een afweging of een gunningscriterium, niet automatisch tot een eis.
-- **GIBIT:** waar een artikel de bouwsteen deels regelt, noemt het advies dat artikel ("verklaar van toepassing en vul aan"). Of je de GIBIT gebruikt, verandert niet *wat* erin hoort, dus is het geen vraag.
+- **Het soort organisatie is een vraag.** Het rijksbrede cloudbeleid en de ABRO zijn verplicht voor de rijksdienst ("geldt alleen voor organisaties die tot de rijksdienst behoren") en referentie voor decentrale overheden. Voor de rijksdienst geeft dat een ander advies op drie plekken:
+  - basisregistratie: de brongegevens niet in een publieke cloud, als eis (§5.4) in plaats van een afweging;
+  - e-mail en documenten: alleen onder drie voorwaarden in de publieke cloud (§4.5, bouwsteen B-WERKPLEK, met de vervolgvraag "e-mail of documenten?" die alleen de rijksdienst krijgt);
+  - kritiek proces met aanbieders onder niet-EU-recht: afwijken van het beleid, vooraf melden aan CIO Rijk (§2.1, §4.3).
+
+  De grootte van een organisatie is bewust geen vraag: hoe zwaar de eisen zijn, hangt af van gegevens, proces en SEAL, niet van de omvang. Capaciteit vangt het model op met gunningscriteria in plaats van eisen voor de zware varianten, en met de vraag naar samen inkopen.
+- **GIBIT:** waar een artikel de bouwsteen deels regelt, noemt het advies dat artikel ("verklaar van toepassing en vul aan"). De GIBIT is van de VNG, voor gemeenten; bij de rijksdienst staat het artikel er alleen ter vergelijking, en neem je de tekst op in de eigen inkoopvoorwaarden.
 - **Vraagvolgorde:** de wizard vraagt de eerste vraag in [`vragen.yaml`](vragen.yaml) die nog een onbesliste bouwsteen verandert. Inrichting staat vóór vervangbaarheid: zo vervalt de vraag naar vervangbaarheid vaker (gevonden met de test "vraag voor vraag").
 
 ## Beperkingen (eerlijk)
@@ -110,6 +118,7 @@ Het aantal vragen hangt af van de antwoorden: bij licenties zonder toegang tot g
 - **De bouwsteenteksten zijn concepten**, gebaseerd op de nagelezen kern van pilot 1. De passages die als "nog niet nagelezen" in het advies staan, komen uit de kandidaten.
 - **De BIV-classificatie en het SEAL-niveau zitten er niet in.** Die zijn invoer.
 - **Niet uitgewerkt:** de lijst open standaarden van het Forum Standaardisatie (alleen genoemd). Zeven bronnen zijn niet te verwerken (niet openbaar, achter een login, of geen eisen); zie het register.
+- **Rijksdienst: niet alles uit het cloudbeleid zit erin.** De melding van materieel cloudgebruik aan CISO Rijk (§3.3) en de uitsluiting via de C2000-criteria (§4.2) zijn geen bouwsteen: het eerste is een interne stap na de gunning, het tweede is een herkomsteis, en die neemt dit model niet op. De rijksvoorwaarden (ARBIT-2022, ARVODI-2025) worden genoemd, maar hun artikelen zijn nog niet per bouwsteen gekoppeld zoals bij de GIBIT.
 - **De aanvullingen zijn samenvattingen door het team**, nog niet nagelezen door een inkoper. Waar we bewust van een bron afwijken (EuroStack en CADA willen herkomst als knock-out; GEMMA S3 wil spreiding verplicht), staat dat met reden in [`bronnen.yaml`](bronnen.yaml).
 
 ## De UI: alles navolgbaar

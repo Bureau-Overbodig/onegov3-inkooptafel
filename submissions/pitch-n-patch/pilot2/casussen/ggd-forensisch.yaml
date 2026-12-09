@@ -2,10 +2,12 @@
 naam: "Forensische applicatie, GGD (vervanging eigenbouw)"
 seal: SEAL-3   # aanname van het team: bijzondere persoonsgegevens, arrestantenzorg
 antwoorden:
+  organisatie: decentraal
   persoonsgegevens: true
   bijzondere_persoonsgegevens: true
   apparaten: false
 herkomst:
+  organisatie: "\"a Dutch GGD (municipal public health service)\""
   persoonsgegevens: "\"medical data ... data on people in custody\""
   bijzondere_persoonsgegevens: "\"Special categories of personal data are involved\""
   apparaten: "een applicatie, geen apparaten"

@@ -1,10 +1,18 @@
 # Soevereiniteit in de aanbesteding: Standaardprogrammatuur via een reseller, GGD Hollands Noorden (met de aannames uit gouden/)
 
-**SEAL-2** · 5 bouwstenen opnemen, 0 nog uit te zoeken, 30 niet nodig. Alleen soevereiniteit: gewone beveiliging en privacy staan hier bewust niet in.
+**SEAL-2** · 8 bouwstenen opnemen, 0 nog uit te zoeken, 31 niet nodig. Alleen soevereiniteit: gewone beveiliging en privacy staan hier bewust niet in.
 
 ## Programma van Eisen
 
 _Eisen waaraan de oplossing moet voldoen (knock-out)._
+
+### Softwarestuklijst (SBOM) en afhankelijkheden  `B-SBOM` · V1 Wie kan erbij? V4 Kun je weg?
+
+> Opdrachtnemer stelt een actuele softwarestuklijst (SBOM, in SPDX- of CycloneDX-formaat) beschikbaar van de software die hij levert of voor de dienst gebruikt, met de belangrijkste afhankelijkheden en hun leveranciers, en werkt die bij elke ingrijpende wijziging bij.
+
+**Waarom:** De software draait bij jou: je moet zelf kunnen zien uit welke componenten hij bestaat en van wie die komen. De CRA verplicht de fabrikant een SBOM op te stellen, maar niet om hem aan jou te geven (bijlage II): vraag hem dus.
+
+**Bronnen:** GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), GIBIT 2025, art. 25; Cloud and AI Development Act (CADA, EU proposal): 1 passage(s), nog niet nagelezen; Cyber Resilience Act (EU): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 2 passage(s), nog niet nagelezen
 
 ### Volledige export in een open formaat, op elk moment  `B-EXPORT` · V4 Kun je weg?
 
@@ -12,7 +20,7 @@ _Eisen waaraan de oplossing moet voldoen (knock-out)._
 
 **Waarom:** Zonder export kun je niet weg, ook niet bij software die bij jou draait (VNG G07; DICTU 5.3.1). De gegevens zijn van de gemeente.
 
-**Bronnen:** Handreiking Cloud, bijlage 10, G07; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; Handreiking Cloud: 5 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 2 passage(s), nog niet nagelezen
+**Bronnen:** Handreiking Cloud, bijlage 10, G07; Archiefwet: 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; Digital Operational Resilience Act (DORA): 1 passage(s), nog niet nagelezen; Handreiking Cloud: 5 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 2 passage(s), nog niet nagelezen; Wet open overheid (Woo): 1 passage(s), nog niet nagelezen
 
 ### Open standaarden en interoperabiliteit  `B-STANDAARDEN` · V4 Kun je weg?
 
@@ -20,7 +28,23 @@ _Eisen waaraan de oplossing moet voldoen (knock-out)._
 
 **Waarom:** Open standaarden maken overstappen en koppelen mogelijk; ze verminderen lock-in.
 
-**Bronnen:** Handreiking Cloud: 2 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 2 passage(s), nog niet nagelezen
+**Bronnen:** European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen; EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement: 1 passage(s), nog niet nagelezen; GEMMA (Gemeentelijke Model Architectuur): 1 passage(s), nog niet nagelezen; Handreiking Cloud: 2 passage(s), nog niet nagelezen; NORA (Nederlandse Overheid Referentie Architectuur): 2 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 2 passage(s), nog niet nagelezen; De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI): 1 passage(s), nog niet nagelezen; VNG position paper Digitale autonomie: 1 passage(s), nog niet nagelezen
+
+### Beveiligingsupdates gedurende een vaste ondersteuningstermijn  `B-UPDATES` · V4 Kun je weg? V5 Kun je doordraaien?
+
+> Opdrachtnemer vermeldt de ondersteuningstermijn waarin hij kosteloos beveiligingsupdates levert (ten minste vijf jaar, CRA art. 13 lid 8), meldt het einde van de ondersteuning ten minste twaalf maanden vooraf en geeft inzicht in de roadmap en levenscyclus van het product.
+
+**Waarom:** Software die bij jou draait, is zo lang bruikbaar als de leverancier hem bijwerkt. De CRA legt de termijn op aan de fabrikant; in het contract maak je hem afdwingbaar en voorkom je dat je vastzit aan onveilige software (VNG EMVI4: roadmap en levenscyclus).
+
+**Bronnen:** Cyber Resilience Act (EU): 2 passage(s), nog niet nagelezen; Handreiking Cloud: 1 passage(s), nog niet nagelezen
+
+### Geen uitschakeling op afstand  `B-OP-AFSTAND` · V5 Kun je doordraaien?
+
+> De software en apparaten bevatten geen functies waarmee opdrachtnemer, zijn toeleveranciers of een derde de werking op afstand kunnen uitschakelen, beperken of wijzigen (bijvoorbeeld via licentiecontrole of updates) zonder toestemming van opdrachtgever. Opdrachtnemer beschrijft welke functies op afstand bestaan en hoe opdrachtgever die kan blokkeren.
+
+**Waarom:** Hoog risico: een buitenlandse overheid of de leverancier mag de software die jij beheert niet op afstand kunnen stilleggen (ECSF SOV-1: doordraaien bij een verzoek tot staken; CADA bijlage II 2.1 (i) en (j)).
+
+**Bronnen:** Cloud and AI Development Act (CADA, EU proposal): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen
 
 ## Overeenkomst
 
@@ -42,15 +66,15 @@ _Bepalingen in de (concept)overeenkomst._
 
 **GIBIT:** art. 26 (Overname van onderneming) regelt dit deels: verklaar het van toepassing en vul aan.
 
-**Bronnen:** GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), GIBIT 2025, art. 26.1; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 2 passage(s), nog niet nagelezen; Handreiking Cloud: 1 passage(s), nog niet nagelezen; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD: 2 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 6 passage(s), nog niet nagelezen
+**Bronnen:** GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), GIBIT 2025, art. 26.1; Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 2 passage(s), nog niet nagelezen; Digital Operational Resilience Act (DORA): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen; Handreiking Cloud: 1 passage(s), nog niet nagelezen; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD: 2 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 6 passage(s), nog niet nagelezen
 
 ### Nederlands recht en Nederlandse rechter  `B-RECHT` · V2 Onder welk recht, en bij wie ligt de zeggenschap?
 
-> Op de overeenkomst is Nederlands recht van toepassing; geschillen worden voorgelegd aan de bevoegde Nederlandse rechter.
+> Op de overeenkomst is Nederlands recht van toepassing; geschillen worden voorgelegd aan de bevoegde Nederlandse rechter. Algemene voorwaarden van opdrachtnemer zijn niet van toepassing.
 
 **Waarom:** Het recht van het contract bepaalt waar je je recht haalt (DICTU 5.1.3). Standaard bij iedere aanbesteding, maar bij leveranciersvoorwaarden van buiten de EU geen vanzelfsprekendheid.
 
-**Bronnen:** Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen
+**Bronnen:** Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen
 
 ## Overwogen en niet nodig
 
@@ -75,7 +99,7 @@ _Bepalingen in de (concept)overeenkomst._
 - Inrichting en configuratie overdraagbaar: Weinig inrichting, of licenties zonder toegang.
 - Escrow of broncode bij faillissement of stoppen: Geen maatwerk dat verloren gaat, genoeg alternatieven, of geen ernstige gevolgen bij uitval.
 - Gegevens per deelnemer gescheiden en apart over te dragen: Je koopt alleen in.
-- Gegevens van apparaten toegankelijk voor de gemeente: Geen apparaten in de scope.
+- Gegevens van apparaten toegankelijk voor opdrachtgever: Geen apparaten in de scope.
 - Gunningscriterium: portabiliteit en lock-in: Bij genoeg alternatieven en zonder hoog risico volstaan de eisen.
 - Vóór publicatie: spreiding over leveranciers of percelen overwegen: Geen kritiek proces met weinig alternatieven.
 - Back-up en herstel, ook zonder de leverancier: Bij lage gevolgen van uitval, of zonder gegevens bij de leverancier, volstaan de gewone afspraken.
@@ -84,14 +108,19 @@ _Bepalingen in de (concept)overeenkomst._
 - Continuïteit bij faillissement of stoppen van de leverancier: De leverancier heeft geen gegevens in handen.
 - Gunningscriterium: continuïteit en herstel: Alleen bij hoge gevolgen van uitval.
 - Vóór publicatie: basisregistratie en publieke cloud afwegen: Geen basisregistratie, of de gegevens blijven bij jou.
+- Vóór publicatie: e-mail en documenten in de publieke cloud (rijksdienst): Alleen voor de rijksdienst, bij e-mail of documentopslag als clouddienst.
 
 ## Antwoorden waarop dit advies rust
 
 - SEAL-niveau (vooraf bepaald): SEAL-2
+- Voor wat voor organisatie koop je in? **Gemeente, provincie, waterschap of andere decentrale overheid (ook een samenwerkingsverband zoals een GGD)**
 - Wat koop je in? **Alleen licenties: de software draait bij jou**
 - Kan de leverancier toch bij je gegevens, bijvoorbeeld via support op afstand, telemetrie of een cloudfunctie in de software? **nee**
 - Koop je via een tussenpartij (reseller) in plaats van rechtstreeks bij de maker of aanbieder? **ja**
-- Is dit proces kritiek: staat het op de IBD-lijst kritieke processen gemeenten, of is het een vitaal proces? **nee**
+- Worden er persoonsgegevens verwerkt, ook in accounts, logbestanden of dossiers? **ja**
+- Gaat het ook om bijzondere persoonsgegevens (gezondheid, strafrechtelijke gegevens) of BSN op grote schaal? **ja**
+- Gaat het om gerubriceerde informatie (Departementaal Vertrouwelijk of hoger) of om gegevens die de nationale veiligheid raken? **nee**
+- Is dit proces kritiek: een vitaal proces, het primaire proces van een essentiële entiteit, of (voor gemeenten) een proces op de IBD-lijst kritieke processen? **nee**
 - Wordt er veel ingericht, geconfigureerd of maatwerk gebouwd dat je bij een overstap zou kwijtraken? **nee**
 - Koop je samen met andere organisaties in? **nee**
 - Zit er AI in de dienst die met je gegevens werkt (bijvoorbeeld een taalmodel of automatische beoordeling)? **nee**
@@ -100,8 +129,19 @@ _Bepalingen in de (concept)overeenkomst._
 ## Bronnen van dit advies
 
 - Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 10
-- Handreiking Cloud: 9
+- Handreiking Cloud: 10
+- European Cloud Sovereignty Framework (SEAL levels): 6
 - Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 4
+- Cyber Resilience Act (EU): 3
 - Proportioneel Leveranciers- en Contractmanagement (PLC), IBD: 3
-- GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT): 1
-
+- GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT): 2
+- Cloud and AI Development Act (CADA, EU proposal): 2
+- Baseline Informatiebeveiliging Overheid 2 (BIO2): 2
+- Digital Operational Resilience Act (DORA): 2
+- NORA (Nederlandse Overheid Referentie Architectuur): 2
+- Archiefwet: 1
+- Wet open overheid (Woo): 1
+- GEMMA (Gemeentelijke Model Architectuur): 1
+- EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement: 1
+- De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI): 1
+- VNG position paper Digitale autonomie: 1

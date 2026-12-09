@@ -2,6 +2,7 @@
 naam: "HenT: hosting en technisch applicatiebeheer, Amsterdam"
 seal: SEAL-3   # aanname van het team: groot deel van het applicatielandschap, kritieke processen
 antwoorden:
+  organisatie: decentraal
   dienstmodel: beheer
   via_reseller: false
   keten_derde: true
@@ -14,6 +15,7 @@ antwoorden:
   gezamenlijk: false
   apparaten: false
 herkomst:
+  organisatie: "\"for the City of Amsterdam\""
   dienstmodel: "\"Outsourced hosting and technical application management\""
   via_reseller: "de opdrachtnemer levert zelf hosting en beheer"
   keten_derde: "\"cloud integration\"; applicaties bij een hyperscaler moeten terug kunnen"

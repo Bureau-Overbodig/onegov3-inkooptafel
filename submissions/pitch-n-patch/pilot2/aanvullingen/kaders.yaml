@@ -120,6 +120,15 @@ eisen:
 - {id: RCB-DTIA, source: rijks-cloudbeleid, locator: "§3.1 Risicoafweging (DPIA en DTIA)", kandidaat: true, basis: referentie,
    titel: "DTIA bij doorgifte naar een land zonder adequaatheidsbesluit",
    tekst: "Bij persoonsgegevens een DPIA; bij doorgifte naar een land zonder adequaatheidsbesluit ook een DTIA."}
+- {id: RCB-2.1-AFWIJKEN, source: rijks-cloudbeleid, locator: "§2.1 Eigen beleid", kandidaat: true, basis: referentie,
+   titel: "Afwijken van het cloudbeleid vooraf melden aan CIO Rijk (rijksdienst)",
+   tekst: "Wijkt een rijksorganisatie af van het cloudbeleid, dan meldt zij dat vooraf, in overleg met het kerndepartement, aan CIO Rijk; dat kan leiden tot aanwijzingen van de CISO Rijk."}
+- {id: RCB-4.5-WERKPLEK, source: rijks-cloudbeleid, locator: "§4.5 Email en bestandsopslag", kandidaat: true, basis: referentie,
+   titel: "E-mail en documenten alleen onder drie voorwaarden in de publieke cloud (rijksdienst)",
+   tekst: "E-mail en documenten worden niet in de publieke cloud verwerkt, tenzij onafhankelijk is vastgesteld dat de continuïteit anders in gevaar komt, risicoanalyse en exitplan zijn gemaakt en getoetst, en de minister het besluit met de bewindspersoon voor digitalisering heeft geaccordeerd."}
+- {id: RCB-5.4-BASISREGISTRATIES, source: rijks-cloudbeleid, locator: "§5.4 Basisregistraties", kandidaat: true, basis: referentie,
+   titel: "Brondata van basisregistraties niet in een publieke cloud",
+   tekst: "Basisregistraties worden niet (alleen) in een publieke cloud ondergebracht; publieke cloud kan voor capaciteit of prestaties, maar de brondata worden niet in een publieke cloud beheerd."}
 - {id: RCB-4.3-ESSENTIEEL, source: rijks-cloudbeleid, locator: "§4.3 Kritieke of essentiële entiteiten", kandidaat: true, basis: referentie,
    titel: "Publieke cloud van niet-EU-aanbieders afgeraden voor onder meer essentiële entiteiten (Cbw)",
    tekst: "Voor onder meer essentiële entiteiten onder de Cbw wordt publieke cloud van aanbieders onder recht van buiten de EU afgeraden."}

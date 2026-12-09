@@ -152,3 +152,62 @@ bronnen:
   pianoo:
     rol: achtergrond
     toelichting: "Algemene inkoopkennis."
+
+  # toegevoegd met de voorwaardendatabank (tooling)
+  arbit:
+    rol: achtergrond
+    toelichting: "Rijksvoorwaarden bij IT; pilot 1 werkt met de GIBIT (gemeenten)."
+  arvodi:
+    rol: achtergrond
+    toelichting: "Rijksvoorwaarden voor diensten; pilot 1 werkt met de GIBIT (gemeenten)."
+  tenderned:
+    rol: niet
+    toelichting: "Zoekdienst voor aankondigingen; geen eisen."
+  ted:
+    rol: niet
+    toelichting: "Zoekdienst voor aankondigingen; geen eisen."
+  boamp:
+    rol: niet
+    toelichting: "Zoekdienst voor aankondigingen; geen eisen."
+  oeffentlichevergabe:
+    rol: niet
+    toelichting: "Zoekdienst voor aankondigingen; geen eisen."
+  service-bund:
+    rol: niet
+    toelichting: "Zoekdienst voor aankondigingen; geen eisen."
+  vergabeblog:
+    rol: niet
+    toelichting: "Duits aanbestedingsrecht; niet van toepassing."
+  tn-339749:
+    rol: achtergrond
+    toelichting: "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  tn-342423:
+    rol: achtergrond
+    toelichting: "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  tn-343710:
+    rol: achtergrond
+    toelichting: "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  tn-372209:
+    rol: achtergrond
+    toelichting: "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  tn-410389:
+    rol: achtergrond
+    toelichting: "Casus (TenderNed); gebruikt als testcasus."
+  tn-412980:
+    rol: achtergrond
+    toelichting: "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  tn-415883:
+    rol: achtergrond
+    toelichting: "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  tn-426720:
+    rol: achtergrond
+    toelichting: "Casus (TenderNed); gebruikt als testcasus."
+  tn-427069:
+    rol: achtergrond
+    toelichting: "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  tn-440652:
+    rol: achtergrond
+    toelichting: "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  tn-451800:
+    rol: achtergrond
+    toelichting: "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."

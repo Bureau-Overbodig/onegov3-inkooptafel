@@ -189,3 +189,66 @@ bronnen:
     rol: [casus]
     casus: hent-amsterdam.yaml
     hoe: "Aankondiging op TenderNed (391737): testcasus, alleen als voorgestelde antwoorden."
+
+  # ---------------------------------------------------------------- toegevoegd met de voorwaardendatabank (tooling)
+  arbit:
+    rol: [regels]
+    waar: ["pilot2/advies.py", "pilot2/ui/app.js"]
+    hoe: "Rijksvoorwaarden bij IT. Bij de rijksdienst noemt het advies de ARBIT of ARVODI in plaats van de GIBIT; de artikelen zijn nog niet per bouwsteen gekoppeld."
+  arvodi:
+    rol: [regels]
+    waar: ["pilot2/advies.py", "pilot2/ui/app.js"]
+    hoe: "Rijksvoorwaarden voor diensten; zie arbit."
+  tenderned:
+    rol: [niet]
+    hoe: "Zoekdienst voor aankondigingen, zonder eigen eisen of regels. Wat we eruit halen, staat onder de aankondiging zelf (tn-*)."
+  ted:
+    rol: [niet]
+    hoe: "Zoekdienst voor aankondigingen, zonder eigen eisen of regels. Wat we eruit halen, staat onder de aankondiging zelf (tn-*)."
+  boamp:
+    rol: [niet]
+    hoe: "Zoekdienst voor aankondigingen, zonder eigen eisen of regels. Wat we eruit halen, staat onder de aankondiging zelf (tn-*)."
+  oeffentlichevergabe:
+    rol: [niet]
+    hoe: "Zoekdienst voor aankondigingen, zonder eigen eisen of regels. Wat we eruit halen, staat onder de aankondiging zelf (tn-*)."
+  service-bund:
+    rol: [niet]
+    hoe: "Zoekdienst voor aankondigingen, zonder eigen eisen of regels. Wat we eruit halen, staat onder de aankondiging zelf (tn-*)."
+  vergabeblog:
+    rol: [niet]
+    hoe: "Achtergrond over Duits aanbestedingsrecht; niet van toepassing op een Nederlandse aanbesteding."
+  tn-339749:
+    rol: [niet]
+    hoe: "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan."
+  tn-342423:
+    rol: [niet]
+    hoe: "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan."
+  tn-343710:
+    rol: [niet]
+    hoe: "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan."
+  tn-372209:
+    rol: [niet]
+    hoe: "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan."
+  tn-410389:
+    rol: [casus]
+    casus: bag-purmerend.yaml
+    hoe: "Aankondiging op TenderNed (410389): testcasus, alleen als voorgestelde antwoorden."
+  tn-412980:
+    rol: [niet]
+    hoe: "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan."
+  tn-415883:
+    rol: [niet]
+    hoe: "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan."
+  tn-426720:
+    rol: [casus]
+    casus: reseller-standaardprogrammatuur.yaml
+    hoe: "Aankondiging op TenderNed (426720): testcasus, alleen als voorgestelde antwoorden."
+  tn-427069:
+    rol: [niet]
+    hoe: "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan."
+  tn-440652:
+    rol: [niet]
+    hoe: "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan."
+  tn-451800:
+    rol: [niet]
+    hoe: "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan."

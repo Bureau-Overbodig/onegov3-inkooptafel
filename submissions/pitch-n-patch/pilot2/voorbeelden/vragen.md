@@ -1,10 +1,16 @@
 # Vragen en wat ervan afhangt
 
+## Voor wat voor organisatie koop je in?  `organisatie`
+
+Voor de rijksdienst zijn het rijksbrede cloudbeleid en de ABRO verplicht; voor decentrale overheden zijn ze referentie. Bij basisregistraties, e-mail en documenten en kritieke processen geeft dat een ander advies.
+
+Beslist mee over: Vóór publicatie: afweging van het jurisdictierisico vastleggen; Vóór publicatie: basisregistratie en publieke cloud afwegen; Vóór publicatie: e-mail en documenten in de publieke cloud (rijksdienst).
+
 ## Wat koop je in?  `dienstmodel`
 
 Het dienstmodel bepaalt of de leverancier je gegevens en systemen in handen heeft. Daar hangen de meeste soevereiniteitseisen aan.
 
-Beslist mee over: Datalocatie in de EER; Beheeromgeving (control plane) en support in de EER; Verwerkersovereenkomst; Subverwerkers en keten inzichtelijk, wijzigingen melden; Eisen gelden door de hele keten; Verzoeken van buitenlandse autoriteiten melden en aanvechten; Toegang van de leverancier beperkt, gelogd en inzichtelijk; Beheer met toegang tot gegevens vanuit de EER, onder EU-recht; Sleutelbeheer; Auditrecht, ook door een onafhankelijke derde; Overname of wijziging van zeggenschap melden, met recht op beëindiging; Inschrijver legt de jurisdictie per schakel in de keten vast; Gunningscriterium: bescherming tegen toegang onder niet-EU-recht; Nederlands recht en Nederlandse rechter; Vóór publicatie: afweging van het jurisdictierisico vastleggen; Periodieke heroverweging en informatie over alternatieven; Volledige export in een open formaat, op elk moment; Open standaarden en interoperabiliteit; Exitplan en exitondersteuning; Overstapvoorwaarden volgens de Data Act; Dienst blijft draaien tijdens de exit; Inrichting en configuratie overdraagbaar; Escrow of broncode bij faillissement of stoppen; Gunningscriterium: portabiliteit en lock-in; Back-up en herstel, ook zonder de leverancier; Uitwijk naar een tweede locatie; Noodscenario: de dienst valt plotseling weg (sanctie, stopzetting); Continuïteit bij faillissement of stoppen van de leverancier; Gunningscriterium: continuïteit en herstel; Vóór publicatie: basisregistratie en publieke cloud afwegen.
+Beslist mee over: Datalocatie in de EER; Beheeromgeving (control plane) en support in de EER; Verwerkersovereenkomst; Subverwerkers en keten inzichtelijk, wijzigingen melden; Eisen gelden door de hele keten; Softwarestuklijst (SBOM) en afhankelijkheden; Verzoeken van buitenlandse autoriteiten melden en aanvechten; Toegang van de leverancier beperkt, gelogd en inzichtelijk; Beheer met toegang tot gegevens vanuit de EER, onder EU-recht; Sleutelbeheer; Auditrecht, ook door een onafhankelijke derde; Overname of wijziging van zeggenschap melden, met recht op beëindiging; Inschrijver legt de jurisdictie per schakel in de keten vast; Gunningscriterium: bescherming tegen toegang onder niet-EU-recht; Nederlands recht en Nederlandse rechter; Vóór publicatie: afweging van het jurisdictierisico vastleggen; Periodieke heroverweging en informatie over alternatieven; Volledige export in een open formaat, op elk moment; Open standaarden en interoperabiliteit; Exitplan en exitondersteuning; Overstapvoorwaarden volgens de Data Act; Dienst blijft draaien tijdens de exit; Inrichting en configuratie overdraagbaar; Escrow of broncode bij faillissement of stoppen; Gunningscriterium: portabiliteit en lock-in; Beveiligingsupdates gedurende een vaste ondersteuningstermijn; Geen uitschakeling op afstand; Back-up en herstel, ook zonder de leverancier; Uitwijk naar een tweede locatie; Noodscenario: de dienst valt plotseling weg (sanctie, stopzetting); Continuïteit bij faillissement of stoppen van de leverancier; Gunningscriterium: continuïteit en herstel; Vóór publicatie: basisregistratie en publieke cloud afwegen; Vóór publicatie: e-mail en documenten in de publieke cloud (rijksdienst).
 
 ## Kan de leverancier toch bij je gegevens, bijvoorbeeld via support op afstand, telemetrie of een cloudfunctie in de software?  `toegang_gegevens`
 
@@ -28,25 +34,25 @@ Beslist mee over: Eisen gelden door de hele keten.
 
 Dan is de leverancier verwerker (AVG art. 28), en is doorgifte buiten de EER aan regels gebonden.
 
-Beslist mee over: Beheeromgeving (control plane) en support in de EER; Verwerkersovereenkomst; Beheer met toegang tot gegevens vanuit de EER, onder EU-recht; Sleutelbeheer; Gunningscriterium: bescherming tegen toegang onder niet-EU-recht; Periodieke heroverweging en informatie over alternatieven; Exitplan en exitondersteuning; Gunningscriterium: portabiliteit en lock-in.
+Beslist mee over: Beheeromgeving (control plane) en support in de EER; Verwerkersovereenkomst; Softwarestuklijst (SBOM) en afhankelijkheden; Beheer met toegang tot gegevens vanuit de EER, onder EU-recht; Sleutelbeheer; Gunningscriterium: bescherming tegen toegang onder niet-EU-recht; Periodieke heroverweging en informatie over alternatieven; Exitplan en exitondersteuning; Gunningscriterium: portabiliteit en lock-in; Geen uitschakeling op afstand.
 
 ## Gaat het ook om bijzondere persoonsgegevens (gezondheid, strafrechtelijke gegevens) of BSN op grote schaal?  `bijzondere_persoonsgegevens`
 
 Dan weegt wie erbij kan zwaarder: beheer vanuit de EER en sleutelbeheer worden eis of gunningscriterium.
 
-Beslist mee over: Beheeromgeving (control plane) en support in de EER; Beheer met toegang tot gegevens vanuit de EER, onder EU-recht; Sleutelbeheer; Gunningscriterium: bescherming tegen toegang onder niet-EU-recht; Periodieke heroverweging en informatie over alternatieven; Exitplan en exitondersteuning; Gunningscriterium: portabiliteit en lock-in.
+Beslist mee over: Beheeromgeving (control plane) en support in de EER; Softwarestuklijst (SBOM) en afhankelijkheden; Beheer met toegang tot gegevens vanuit de EER, onder EU-recht; Sleutelbeheer; Gunningscriterium: bescherming tegen toegang onder niet-EU-recht; Periodieke heroverweging en informatie over alternatieven; Exitplan en exitondersteuning; Gunningscriterium: portabiliteit en lock-in; Geen uitschakeling op afstand.
 
 ## Gaat het om gerubriceerde informatie (Departementaal Vertrouwelijk of hoger) of om gegevens die de nationale veiligheid raken?  `gerubriceerd`
 
-Dan gelden de ABRO-eisen als referentie: gegevens in Nederland of de EER en sleutels bij de gemeente.
+Dan gelden de ABRO-eisen (voor de rijksdienst verplicht, voor anderen referentie): gegevens in Nederland of de EER en sleutels bij opdrachtgever.
 
-Beslist mee over: Datalocatie in de EER; Beheeromgeving (control plane) en support in de EER; Beheer met toegang tot gegevens vanuit de EER, onder EU-recht; Sleutelbeheer; Gunningscriterium: bescherming tegen toegang onder niet-EU-recht; Periodieke heroverweging en informatie over alternatieven; Exitplan en exitondersteuning; Gunningscriterium: portabiliteit en lock-in.
+Beslist mee over: Datalocatie in de EER; Beheeromgeving (control plane) en support in de EER; Softwarestuklijst (SBOM) en afhankelijkheden; Beheer met toegang tot gegevens vanuit de EER, onder EU-recht; Sleutelbeheer; Gunningscriterium: bescherming tegen toegang onder niet-EU-recht; Periodieke heroverweging en informatie over alternatieven; Exitplan en exitondersteuning; Gunningscriterium: portabiliteit en lock-in; Geen uitschakeling op afstand.
 
-## Is dit proces kritiek: staat het op de IBD-lijst kritieke processen gemeenten, of is het een vitaal proces?  `kritiek_proces`
+## Is dit proces kritiek: een vitaal proces, het primaire proces van een essentiële entiteit, of (voor gemeenten) een proces op de IBD-lijst kritieke processen?  `kritiek_proces`
 
 Bij kritieke processen raadt het rijksbrede cloudbeleid af om af te nemen onder niet-EU-recht. Dat vraagt een vooraf onderbouwde afweging en zwaardere exit- en continuïteitseisen.
 
-Beslist mee over: Beheeromgeving (control plane) en support in de EER; Beheer met toegang tot gegevens vanuit de EER, onder EU-recht; Sleutelbeheer; Inschrijver legt de jurisdictie per schakel in de keten vast; Gunningscriterium: bescherming tegen toegang onder niet-EU-recht; Vóór publicatie: afweging van het jurisdictierisico vastleggen; Periodieke heroverweging en informatie over alternatieven; Exitplan en exitondersteuning; Escrow of broncode bij faillissement of stoppen; Gunningscriterium: portabiliteit en lock-in; Vóór publicatie: spreiding over leveranciers of percelen overwegen; Back-up en herstel, ook zonder de leverancier; Uitwijk naar een tweede locatie; Noodscenario: de dienst valt plotseling weg (sanctie, stopzetting).
+Beslist mee over: Beheeromgeving (control plane) en support in de EER; Softwarestuklijst (SBOM) en afhankelijkheden; Beheer met toegang tot gegevens vanuit de EER, onder EU-recht; Sleutelbeheer; Inschrijver legt de jurisdictie per schakel in de keten vast; Gunningscriterium: bescherming tegen toegang onder niet-EU-recht; Vóór publicatie: afweging van het jurisdictierisico vastleggen; Periodieke heroverweging en informatie over alternatieven; Exitplan en exitondersteuning; Escrow of broncode bij faillissement of stoppen; Gunningscriterium: portabiliteit en lock-in; Vóór publicatie: spreiding over leveranciers of percelen overwegen; Geen uitschakeling op afstand; Back-up en herstel, ook zonder de leverancier; Uitwijk naar een tweede locatie; Noodscenario: de dienst valt plotseling weg (sanctie, stopzetting).
 
 ## Komen er volgens de marktverkenning aanbieders in aanmerking die (via moeder, platform of support) onder recht van buiten de EU vallen?  `niet_eu_markt`
 
@@ -86,13 +92,18 @@ Beslist mee over: AI: geen training op je gegevens, bekende plaats van verwerkin
 
 ## Koop je apparaten of sensoren die gegevens maken (camera's, sensoren, meters)?  `apparaten`
 
-Dan geeft de Data Act de gemeente recht op die gegevens; dat neem je op.
+Dan geeft de Data Act je organisatie recht op die gegevens; dat neem je op.
 
-Beslist mee over: Gegevens van apparaten toegankelijk voor de gemeente.
+Beslist mee over: Gegevens van apparaten toegankelijk voor opdrachtgever; Beveiligingsupdates gedurende een vaste ondersteuningstermijn; Geen uitschakeling op afstand.
+
+## Gaat het om e-mail of de opslag van documenten (bijvoorbeeld een kantoorsuite of samenwerkingsomgeving)?  `werkplek`
+
+Voor de rijksdienst mogen e-mail en documenten alleen onder drie voorwaarden in de publieke cloud (rijksbrede cloudbeleid §4.5).
+
+Beslist mee over: Vóór publicatie: e-mail en documenten in de publieke cloud (rijksdienst).
 
 ## Gaat het om een basisregistratie (zoals BAG, BRP of BGT)?  `basisregistratie`
 
 Het rijksbrede cloudbeleid zegt dat brongegevens van basisregistraties niet (alleen) in een publieke cloud horen. Dat moet je vooraf afwegen.
 
 Beslist mee over: Vóór publicatie: basisregistratie en publieke cloud afwegen.
-

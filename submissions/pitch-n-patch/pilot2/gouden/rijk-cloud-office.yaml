@@ -1,0 +1,75 @@
+# Wat als een ministerie dezelfde kantoorsuite inkoopt? Zelfde casus en product als reseller-cloud-office, maar nu
+# voor een rijksorganisatie. Laat zien wat het soort organisatie aan het advies verandert.
+casus: reseller-standaardprogrammatuur.yaml
+aannames:
+  organisatie: rijk               # vervangt het casusantwoord: een ministerie in plaats van de GGD
+  dienstmodel: saas               # de suite draait bij de aanbieder
+  keten_derde: false              # de aanbieder van de suite draait die zelf
+  persoonsgegevens: true
+  bijzondere_persoonsgegevens: false  # gewone beleidsdossiers; geen gezondheidsgegevens op grote schaal
+  gerubriceerd: false             # gerubriceerd werk gaat niet via deze suite (§5.2 verbiedt dat in de publieke cloud)
+  kritiek_proces: true            # het ministerie is essentiële entiteit en e-mail is nodig voor zijn primaire proces
+  niet_eu_markt: true             # de grote kantoorsuites vallen onder niet-Europees recht
+  continuiteit: midden
+  inrichting: false
+  vervangbaarheid: true
+  ai: true                        # moderne kantoorsuites hebben een AI-assistent die met de documenten werkt
+  werkplek: true                  # e-mail en documenten
+  apparaten: false
+  basisregistratie: false
+verwacht:
+  B-LOCATIE: eer
+  B-CONTROLPLANE: eis
+  B-VERWERKER: contract
+  B-SUBVERWERKERS: eis
+  B-KETEN: niet
+  B-SBOM: eis
+  B-RESELLER: contract
+  B-VORDERINGEN: contract
+  B-BEHEERTOEGANG: eis
+  B-BEHEER-EER: eis
+  B-SLEUTELS: gunning
+  B-AUDIT: contract
+  B-AI: eis
+  B-OVERNAME: contract
+  B-JURISDICTIE-INFO: eis
+  B-JURISDICTIE-GUNNING: gunning
+  B-RECHT: contract
+  B-RESTRISICO: melding
+  B-HEROVERWEGING: contract
+  B-EXPORT: eis
+  B-STANDAARDEN: eis
+  B-EXIT: getest
+  B-OVERSTAP-DATAACT: contract
+  B-EXIT-CONTINUITEIT: contract
+  B-INRICHTING: niet
+  B-ESCROW: niet
+  B-GEZAMENLIJK: niet
+  B-APPARATEN: niet
+  B-LOCKIN-GUNNING: gunning
+  B-SPREIDING: niet
+  B-UPDATES: niet
+  B-OP-AFSTAND: niet
+  B-BACKUP: onafhankelijk
+  B-UITWIJK: eis
+  B-NOODSCENARIO: contract
+  B-FAILLISSEMENT: contract
+  B-CONTINUITEIT-GUNNING: niet
+  B-BASISREGISTRATIE: niet
+  B-WERKPLEK: voorwaarden
+redenering: |
+  Een ministerie koopt een kantoorsuite als SaaS via een reseller. Voor de rijksdienst is het rijksbrede cloudbeleid
+  verplicht, en dat bepaalt de toon. E-mail en documenten mogen alleen in de publieke cloud als aan drie voorwaarden
+  is voldaan (§4.5): continuïteit anders in gevaar, risicoanalyse en exitplan getoetst, en een akkoord van de minister
+  met de bewindspersoon voor digitalisering. Dat leg je vóór publicatie vast (B-WERKPLEK).
+
+  E-mail is nodig voor het primaire proces van een essentiële entiteit, en de markt bestaat vooral uit aanbieders
+  onder niet-EU-recht. Het cloudbeleid raadt dat af (§4.3). Laat je ze toe, dan wijk je af en meld je dat vooraf aan
+  CIO Rijk (B-RESTRISICO, variant melding). Voor een gemeente zou hier een gewone motivering volstaan.
+
+  Verder hetzelfde als bij een hoog risico: beheer vanuit de EER als eis, sleutels als gunningscriterium, informatie
+  over vorderingen en heroverweging bij elke verlenging. De reseller moet de eisen bij de maker neerleggen. Geen
+  escrow: genoeg alternatieven en geen maatwerk. Wel een getest exitplan, een back-up buiten de leverancier en een
+  noodscenario, omdat het proces kritiek is; dat sluit aan op de twee scenario's van het exitplan in het
+  cloudbeleid (§3.2: geplande exit en disruptieve onderbreking). Bij een basisregistratie zou de rijksdienst de
+  brongegevens als eis buiten de publieke cloud houden (§5.4); dat speelt hier niet.
