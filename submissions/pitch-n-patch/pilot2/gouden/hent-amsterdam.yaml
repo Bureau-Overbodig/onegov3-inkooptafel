@@ -1,0 +1,50 @@
+casus: hent-amsterdam.yaml
+aannames:
+  gerubriceerd: false             # gemeentelijke gegevens; geen staatsgeheimen
+  niet_eu_markt: true             # grote hostingmarkt, inclusief partijen met een niet-Europese moeder
+  ai: false                       # AI staat bij innovatie, niet als onderdeel van de dienst met gegevens
+  basisregistratie: true          # het landschap bevat registraties als BRP en BAG
+verwacht:
+  B-LOCATIE: eer
+  B-CONTROLPLANE: eis
+  B-VERWERKER: contract
+  B-SUBVERWERKERS: eis
+  B-KETEN: contract
+  B-RESELLER: niet
+  B-VORDERINGEN: contract
+  B-BEHEERTOEGANG: eis
+  B-BEHEER-EER: eis
+  B-SLEUTELS: gunning
+  B-AUDIT: contract
+  B-AI: niet
+  B-OVERNAME: contract
+  B-JURISDICTIE-INFO: eis
+  B-JURISDICTIE-GUNNING: gunning
+  B-RECHT: contract
+  B-RESTRISICO: motivering
+  B-HEROVERWEGING: contract
+  B-EXPORT: eis
+  B-STANDAARDEN: eis
+  B-EXIT: getest
+  B-OVERSTAP-DATAACT: contract
+  B-EXIT-CONTINUITEIT: contract
+  B-INRICHTING: eis
+  B-ESCROW: contract
+  B-GEZAMENLIJK: niet
+  B-APPARATEN: niet
+  B-LOCKIN-GUNNING: gunning
+  B-SPREIDING: afweging
+  B-BACKUP: onafhankelijk
+  B-UITWIJK: eis
+  B-NOODSCENARIO: contract
+  B-FAILLISSEMENT: contract
+  B-CONTINUITEIT-GUNNING: gunning
+  B-BASISREGISTRATIE: afweging
+redenering: |
+  De zwaarste casus: de leverancier beheert een groot deel van het landschap, inclusief kritieke processen en
+  bijzondere persoonsgegevens, voor maximaal 13 jaar. Bijna alles hoort erin, en in de zwaarste variant. De aankondiging
+  zegt dat er nog geen harde soevereiniteitseisen zijn; het advies laat zien dat ze wel te formuleren zijn zonder
+  herkomsteis: beheer vanuit de EER (functioneel), sleutels en jurisdictie als gunningscriterium, een getest exitplan,
+  overdraagbare inrichting (infrastructure as code), escrow, uitwijk en een noodscenario voor als een buitenlandse
+  overheid de dienst stopt. Vooraf: motiveer de keuze als een aanbieder onder niet-EU-recht valt (kritiek proces), en
+  overweeg spreiding over percelen. Sleutels bij de gemeente als eis alleen bij gerubriceerde gegevens.

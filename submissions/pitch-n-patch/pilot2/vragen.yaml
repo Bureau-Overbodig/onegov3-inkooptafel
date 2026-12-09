@@ -1,0 +1,129 @@
+# De vragen. Ze zijn afgeleid uit de beslisregels in bouwstenen.yaml, niet andersom: een vraag staat hier alleen
+# omdat minstens één bouwsteen ervan afhangt (test_nodig bewaakt dat).
+#
+# Eisen aan elke vraag:
+# - vóór de aanbesteding te beantwoorden, dus zonder de leverancier te kennen;
+# - in gewone taal, met een toelichting waar de inkoper het antwoord vindt;
+# - "weet ik niet" mag altijd: de bouwstenen die ervan afhangen worden dan een open punt.
+#
+# De volgorde is de volgorde waarin gevraagd wordt. Er wordt alleen gevraagd wat nog nodig is: een vraag die
+# geen enkele nog onbesliste bouwsteen meer verandert, wordt overgeslagen. Vervolgvragen ontstaan zo vanzelf
+# (bijvoorbeeld 'toegang_gegevens' alleen bij licenties, 'bijzondere_persoonsgegevens' alleen bij persoonsgegevens).
+#
+# Het SEAL-niveau is geen vraag: dat ligt vooraf vast (stap 02 van de challenge) en is invoer.
+
+vragen:
+  dienstmodel:
+    vraag: "Wat koop je in?"
+    type: keuze
+    opties:
+      saas: "Software als dienst (SaaS): de leverancier draait de applicatie"
+      platform: "Platform of infrastructuur (PaaS/IaaS): jij of een ander draait er iets op"
+      beheer: "Hosting en/of beheer van je eigen applicaties door de leverancier"
+      licentie: "Alleen licenties: de software draait bij jou"
+    waarom: "Het dienstmodel bepaalt of de leverancier je gegevens en systemen in handen heeft. Daar hangen de meeste soevereiniteitseisen aan."
+
+  toegang_gegevens:
+    vraag: "Kan de leverancier toch bij je gegevens, bijvoorbeeld via support op afstand, telemetrie of een cloudfunctie in de software?"
+    type: ja_nee
+    toelichting: "Ook bij software die bij jou draait, kan de leverancier toegang hebben. Kijk naar supportafspraken en of de software gegevens naar de leverancier stuurt."
+    waarom: "Dan gelden de eisen over toegang, locatie en vorderingen ook bij een licentie."
+
+  via_reseller:
+    vraag: "Koop je via een tussenpartij (reseller) in plaats van rechtstreeks bij de maker of aanbieder?"
+    type: ja_nee
+    waarom: "Een reseller draait niets. De eisen moeten dan bij de maker of aanbieder terechtkomen, en de reseller moet dat aantonen."
+
+  keten_derde:
+    vraag: "Draait de dienst (deels) bij een andere partij dan de leverancier, bijvoorbeeld een groot cloudplatform?"
+    type: ja_nee
+    toelichting: "Vóór de aanbesteding weet je dit vaak uit de marktverkenning: draaien de aanbieders op een eigen datacenter of op een publieke cloud?"
+    waarom: "Dan moeten de eisen door de hele keten gelden, niet alleen bij je contractpartij."
+
+  persoonsgegevens:
+    vraag: "Worden er persoonsgegevens verwerkt, ook in accounts, logbestanden of dossiers?"
+    type: ja_nee
+    waarom: "Dan is de leverancier verwerker (AVG art. 28), en is doorgifte buiten de EER aan regels gebonden."
+
+  bijzondere_persoonsgegevens:
+    vraag: "Gaat het ook om bijzondere persoonsgegevens (gezondheid, strafrechtelijke gegevens) of BSN op grote schaal?"
+    type: ja_nee
+    waarom: "Dan weegt wie erbij kan zwaarder: beheer vanuit de EER en sleutelbeheer worden eis of gunningscriterium."
+
+  gerubriceerd:
+    vraag: "Gaat het om gerubriceerde informatie (Departementaal Vertrouwelijk of hoger) of om gegevens die de nationale veiligheid raken?"
+    type: ja_nee
+    toelichting: "Voor gewone gemeentelijke gegevens is het antwoord nee."
+    waarom: "Dan gelden de ABRO-eisen als referentie: gegevens in Nederland of de EER en sleutels bij de gemeente."
+
+  kritiek_proces:
+    vraag: "Is dit proces kritiek: staat het op de IBD-lijst kritieke processen gemeenten, of is het een vitaal proces?"
+    type: ja_nee
+    toelichting: "Het gaat om dit proces, niet om de gemeente als geheel (elke gemeente valt onder de Cyberbeveiligingswet)."
+    waarom: "Bij kritieke processen raadt het rijksbrede cloudbeleid af om af te nemen onder niet-EU-recht. Dat vraagt een vooraf onderbouwde afweging en zwaardere exit- en continuïteitseisen."
+
+  niet_eu_markt:
+    vraag: "Komen er volgens de marktverkenning aanbieders in aanmerking die (via moeder, platform of support) onder recht van buiten de EU vallen?"
+    type: ja_nee
+    toelichting: "Je kent de winnaar nog niet. Het gaat erom of de markt zulke aanbieders bevat: dan moet je vooraf bepalen hoe je dat risico weegt."
+    waarom: "Herkomst mag geen knock-out zijn. Je legt dan vóór publicatie vast welk restrisico je accepteert, en vraagt functionele maatregelen."
+
+  continuiteit:
+    vraag: "Hoe erg is het als de dienst een werkdag niet beschikbaar is?"
+    type: keuze
+    opties:
+      laag: "Vervelend, maar het werk kan wachten"
+      midden: "Hinderlijk: burgers of wettelijke termijnen merken het"
+      hoog: "Ernstig: veiligheid, gezondheid of een wettelijke plicht komt in gevaar"
+    waarom: "Bepaalt hoe zwaar back-up buiten de leverancier, uitwijk en een noodscenario moeten zijn."
+
+  inrichting:
+    vraag: "Wordt er veel ingericht, geconfigureerd of maatwerk gebouwd dat je bij een overstap zou kwijtraken?"
+    type: ja_nee
+    waarom: "Dan moet ook de inrichting (configuratie, maatwerk, scripts) mee kunnen, niet alleen de gegevens."
+
+  vervangbaarheid:
+    vraag: "Zijn er volgens de marktverkenning genoeg alternatieven om later over te stappen?"
+    type: ja_nee
+    toelichting: "Nee als er maar één of twee aanbieders zijn, of als een overstap jaren kost."
+    waarom: "Bij weinig alternatieven moet je de overstap vooraf zwaarder borgen: getest exitplan, escrow."
+
+  gezamenlijk:
+    vraag: "Koop je samen met andere organisaties in?"
+    type: ja_nee
+    waarom: "Dan moet elke deelnemer zijn eigen gegevens apart kunnen meenemen."
+
+  ai:
+    vraag: "Zit er AI in de dienst die met je gegevens werkt (bijvoorbeeld een taalmodel of automatische beoordeling)?"
+    type: ja_nee
+    waarom: "Dan wil je vastleggen dat je gegevens niet worden gebruikt om modellen te trainen, en waar de AI draait."
+
+  apparaten:
+    vraag: "Koop je apparaten of sensoren die gegevens maken (camera's, sensoren, meters)?"
+    type: ja_nee
+    waarom: "Dan geeft de Data Act de gemeente recht op die gegevens; dat neem je op."
+
+  basisregistratie:
+    vraag: "Gaat het om een basisregistratie (zoals BAG, BRP of BGT)?"
+    type: ja_nee
+    waarom: "Het rijksbrede cloudbeleid zegt dat brongegevens van basisregistraties niet (alleen) in een publieke cloud horen. Dat moet je vooraf afwegen."
+
+# Afgeleide feiten: geen vraag, maar een vaste regel over de antwoorden. Een afgeleid feit is waar als één van de
+# voorwaarden waar is ('of'), en elke voorwaarde vereist alle sleutels ('en').
+afgeleid:
+  gegevens_bij_leverancier:
+    uitleg: "De leverancier heeft je gegevens of systemen in handen"
+    of:
+      - {dienstmodel: [saas, platform, beheer]}
+      - {dienstmodel: licentie, toegang_gegevens: true}
+  clouddienst:
+    uitleg: "Een gegevensverwerkingsdienst in de zin van de Data Act (SaaS, PaaS, IaaS, hosting)"
+    of:
+      - {dienstmodel: [saas, platform, beheer]}
+  hoog_risico:
+    uitleg: "Gevoelig genoeg voor de zwaardere varianten"
+    of:
+      - {seal: [SEAL-3, SEAL-4]}
+      - {kritiek_proces: true}
+      - {persoonsgegevens: true, bijzondere_persoonsgegevens: true}
+      - {gerubriceerd: true}

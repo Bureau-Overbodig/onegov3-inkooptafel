@@ -1,0 +1,49 @@
+casus: reseller-standaardprogrammatuur.yaml
+aannames:
+  toegang_gegevens: false         # de raamovereenkomst als geheel: software die bij de GGD draait
+  inrichting: false
+  kritiek_proces: false
+  ai: false
+  apparaten: false
+verwacht:
+  B-LOCATIE: niet
+  B-CONTROLPLANE: niet
+  B-VERWERKER: niet
+  B-SUBVERWERKERS: niet
+  B-KETEN: niet
+  B-RESELLER: contract
+  B-VORDERINGEN: niet
+  B-BEHEERTOEGANG: niet
+  B-BEHEER-EER: niet
+  B-SLEUTELS: niet
+  B-AUDIT: niet
+  B-AI: niet
+  B-OVERNAME: contract
+  B-JURISDICTIE-INFO: niet
+  B-JURISDICTIE-GUNNING: niet
+  B-RECHT: contract
+  B-RESTRISICO: niet
+  B-HEROVERWEGING: niet
+  B-EXPORT: eis
+  B-STANDAARDEN: eis
+  B-EXIT: niet
+  B-OVERSTAP-DATAACT: niet
+  B-EXIT-CONTINUITEIT: niet
+  B-INRICHTING: niet
+  B-ESCROW: niet
+  B-GEZAMENLIJK: niet
+  B-APPARATEN: niet
+  B-LOCKIN-GUNNING: niet
+  B-SPREIDING: niet
+  B-BACKUP: niet
+  B-UITWIJK: niet
+  B-NOODSCENARIO: niet
+  B-FAILLISSEMENT: niet
+  B-CONTINUITEIT-GUNNING: niet
+  B-BASISREGISTRATIE: niet
+redenering: |
+  Licenties via een reseller, software die bij de GGD draait: de leverancier heeft geen gegevens in handen, dus het
+  grootste deel van de soevereiniteitseisen is niet van toepassing. Wat blijft: de eisen moeten bij de maker
+  terechtkomen (de reseller toont dat aan), de gegevens moeten in een open formaat uit de software kunnen, open
+  standaarden, Nederlands recht, en een meldplicht bij overname (support en updates kunnen wegvallen). Het advies is
+  kort, en dat is juist: het toont de inkoper dat de rest bewust niet nodig is.

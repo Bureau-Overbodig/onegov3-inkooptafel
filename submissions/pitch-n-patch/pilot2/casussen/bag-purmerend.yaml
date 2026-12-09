@@ -1,0 +1,15 @@
+# Voorgestelde antwoorden uit cases/tenderned-bag-purmerend.md. Alleen wat de beschrijving draagt; de rest wordt gevraagd.
+naam: "SaaS BAG-applicatie, Purmerend (met Oostzaan, Waterland en Wormerland)"
+seal: SEAL-2   # aanname van het team (stap 02): kleine opdracht, grotendeels openbare gegevens
+antwoorden:
+  dienstmodel: saas
+  via_reseller: false
+  gezamenlijk: true
+  basisregistratie: true
+  apparaten: false
+herkomst:
+  dienstmodel: "\"A multi-tenant SaaS application for the BAG\""
+  via_reseller: "\"a replacement by one supplier\""
+  gezamenlijk: "\"Gemeente Purmerend procures on behalf of all four\""
+  basisregistratie: "\"The BAG is a statutory base register\""
+  apparaten: "scope: software, koppelingen, implementatie en hosting; geen apparaten"
