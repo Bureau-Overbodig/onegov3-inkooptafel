@@ -86,6 +86,7 @@ def build_data() -> dict:
         "toets": model.toets,
         "bouwstenen": bouwstenen,
         "soevereiniteit": model.soevereiniteit["vragen"],
+        "afbakening": model.soevereiniteit["afbakening"],
         "vormen": [{"id": k, "titel": t, "uitleg": u} for k, (t, u) in A.VORMEN.items()],
         "seal": seal,
         "casussen": casussen,

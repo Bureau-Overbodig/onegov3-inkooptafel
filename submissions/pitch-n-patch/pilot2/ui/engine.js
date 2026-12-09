@@ -67,27 +67,51 @@
     }
 
     // De stand van één stelknop: de eerste regel (van hoog naar laag) die klopt. Een regel die open blijft door een
-    // ontbrekend antwoord, maakt de stand onzeker: hij kan dan hoger uitkomen.
+    // ontbrekend antwoord, maakt de stand alleen onzeker als hij een hogere stand geeft dan de geldende. 'hoger' zijn
+    // die open regels: [stand, vragen].
     function stelknop(knop, antw) {
-      const onzeker = new Set();
+      let stand = 1, regel = null;
+      const open = [];
       for (let i = 0; i < knop.standen.length; i++) {
         const r = knop.standen[i];
         const [w, o] = voldoet(r.als, antw);
-        if (w === true) return { stand: r.stand, regel: i, onzeker: [...onzeker].sort() };
-        if (w === null) o.forEach((x) => onzeker.add(x));
+        if (w === true) { stand = r.stand; regel = i; break; }
+        if (w === null) open.push([r.stand, [...o].sort()]);
       }
-      return { stand: 1, regel: null, onzeker: [...onzeker].sort() };
+      const hoger = open.filter((x) => x[0] > stand);
+      return { stand, regel, onzeker: [...new Set(hoger.flatMap((x) => x[1]))].sort(), hoger };
+    }
+
+    // Hoogste stand 4 = profiel C, 3 = B; genoeg stelknoppen op stand 2 (samenloop) = B; anders A.
+    function profielVan(standen, samenloop) {
+      const hoogst = Math.max(...standen);
+      if (hoogst >= 4) return "C";
+      return hoogst === 3 || standen.filter((x) => x === 2).length >= samenloop ? "B" : "A";
     }
 
     // Een voorgesteld SEAL-niveau uit de antwoorden, via de zes stelknoppen van de SVB (seal-afleiding.yaml).
+    // onzeker: de vragen die een stelknop nog hoger kunnen zetten. kan_hoger: de vragen die daarmee ook het profiel
+    // kunnen veranderen; alleen daarvoor waarschuwen we.
     function sealVoorstel(antw) {
       const sa = model.seal_afleiding;
       const knoppen = Object.fromEntries(Object.entries(sa.stelknoppen).map(([k, kn]) => [k, stelknop(kn, antw)]));
-      const standen = Object.values(knoppen).map((x) => x.stand);
-      const hoogst = Math.max(...standen);
-      const profiel = hoogst >= 4 ? "C" : hoogst === 3 || standen.filter((x) => x === 2).length >= sa.samenloop ? "B" : "A";
+      const namen = Object.keys(knoppen);
+      const nu = namen.map((k) => knoppen[k].stand);
+      const hoogst = namen.map((k) => Math.max(knoppen[k].stand, ...knoppen[k].hoger.map((x) => x[0])));
+      const profiel = profielVan(nu, sa.samenloop);
       const onzeker = [...new Set(Object.values(knoppen).flatMap((x) => x.onzeker))].sort();
-      return { seal: sa.profielen[profiel].seal, profiel, knoppen, onzeker };
+      const kanHoger = new Set();
+      namen.forEach((k, i) => {
+        for (const [stand, vragen] of knoppen[k].hoger) {
+          // Verandert deze stand het profiel, als de andere stelknoppen blijven staan of juist ook hoger uitkomen?
+          for (const basis of [nu, hoogst]) {
+            const zonder = [...basis], met = [...basis];
+            zonder[i] = nu[i]; met[i] = stand;
+            if (profielVan(met, sa.samenloop) !== profielVan(zonder, sa.samenloop)) vragen.forEach((q) => kanHoger.add(q));
+          }
+        }
+      });
+      return { seal: sa.profielen[profiel].seal, profiel, knoppen, onzeker, kan_hoger: [...kanHoger].sort() };
     }
 
     // Uitslag van de classificatietoets per proces -> voorgestelde antwoorden (spiegel van toets_voorstel).

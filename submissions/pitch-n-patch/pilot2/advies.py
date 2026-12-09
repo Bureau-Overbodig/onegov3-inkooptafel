@@ -192,32 +192,55 @@ def nog_nodig(model: Model, antw: dict, gevraagd: set[str] = frozenset()) -> lis
 
 def stelknop(model: Model, knop: dict, antw: dict) -> dict:
     """De stand van één stelknop: de eerste regel (van hoog naar laag) die klopt. Een regel die open blijft door een
-    ontbrekend antwoord, maakt de stand onzeker: hij kan dan hoger uitkomen."""
-    onzeker: set[str] = set()
+    ontbrekend antwoord, maakt de stand alleen onzeker als hij een hogere stand geeft dan de geldende. 'hoger' zijn
+    die open regels: [stand, vragen]."""
+    stand, regel, open_regels = 1, None, []
     for i, r in enumerate(knop["standen"]):
         w, o = voldoet(model, r["als"], antw)
         if w is True:
-            return {"stand": r["stand"], "regel": i, "onzeker": sorted(onzeker)}
+            stand, regel = r["stand"], i
+            break
         if w is None:
-            onzeker |= o
-    return {"stand": 1, "regel": None, "onzeker": sorted(onzeker)}
+            open_regels.append([r["stand"], sorted(o)])
+    hoger = [x for x in open_regels if x[0] > stand]
+    return {"stand": stand, "regel": regel, "onzeker": sorted({v for _, o in hoger for v in o}), "hoger": hoger}
+
+
+def _profiel(standen: list[int], samenloop: int) -> str:
+    """Hoogste stand 4 = profiel C, 3 = B; genoeg stelknoppen op stand 2 (samenloop) = B; anders A."""
+    hoogst = max(standen)
+    if hoogst >= 4:
+        return "C"
+    return "B" if hoogst == 3 or standen.count(2) >= samenloop else "A"
 
 
 def seal_voorstel(model: Model, antw: dict) -> dict:
     """Een voorgesteld SEAL-niveau uit de antwoorden, via de zes stelknoppen van de SVB (seal-afleiding.yaml).
-    Hoogste stand 4 = profiel C, 3 = B; genoeg stelknoppen op stand 2 (samenloop) = B; anders A."""
+    onzeker: de vragen die een stelknop nog hoger kunnen zetten. kan_hoger: de vragen die daarmee ook het profiel
+    kunnen veranderen; alleen daarvoor waarschuwen we."""
     sa = model.seal_afleiding
     knoppen = {k: stelknop(model, kn, antw) for k, kn in sa["stelknoppen"].items()}
-    standen = [x["stand"] for x in knoppen.values()]
-    hoogst = max(standen)
-    if hoogst >= 4:
-        profiel = "C"
-    elif hoogst == 3 or standen.count(2) >= sa["samenloop"]:
-        profiel = "B"
-    else:
-        profiel = "A"
+    namen = list(knoppen)
+    nu = [knoppen[k]["stand"] for k in namen]
+    hoogst = [max([knoppen[k]["stand"], *[h for h, _ in knoppen[k]["hoger"]]]) for k in namen]
+    profiel = _profiel(nu, sa["samenloop"])
     onzeker = sorted({v for x in knoppen.values() for v in x["onzeker"]})
-    return {"seal": sa["profielen"][profiel]["seal"], "profiel": profiel, "knoppen": knoppen, "onzeker": onzeker}
+    kan_hoger: set[str] = set()
+    for i, k in enumerate(namen):
+        for stand, vragen in knoppen[k]["hoger"]:
+            # Verandert deze stand het profiel, als de andere stelknoppen blijven staan of juist ook hoger uitkomen?
+            for basis in (nu, hoogst):
+                zonder, met = list(basis), list(basis)
+                zonder[i], met[i] = nu[i], stand
+                if _profiel(met, sa["samenloop"]) != _profiel(zonder, sa["samenloop"]):
+                    kan_hoger |= set(vragen)
+    return {
+        "seal": sa["profielen"][profiel]["seal"],
+        "profiel": profiel,
+        "knoppen": knoppen,
+        "onzeker": onzeker,
+        "kan_hoger": sorted(kan_hoger),
+    }
 
 
 def afhankelijk(model: Model, b: dict) -> set[str]:
@@ -487,9 +510,10 @@ def render(model: Model, antw: dict, titel: str = "Nieuwe inkoop") -> str:
     L = [
         f"# Soevereiniteit in de aanbesteding: {titel}",
         "",
+        model.soevereiniteit["afbakening"],
+        "",
         f"**{antw['seal']}** · {len(op)} bouwstenen opnemen, {len(open_)} nog uit te zoeken, "
-        f"{len(res) - len(op) - len(open_)} niet nodig. Alleen soevereiniteit: gewone beveiliging en privacy staan "
-        "hier bewust niet in.",
+        f"{len(res) - len(op) - len(open_)} niet nodig.",
         "",
     ]
     for vorm, (kop, uitleg) in VORMEN.items():
@@ -578,8 +602,8 @@ def vraag_seal(model: Model, antw: dict) -> str:
         st = v["knoppen"][k]
         waarom = kn["standen"][st["regel"]]["waarom"] if st["regel"] is not None else "geen verzwarende factor"
         print(f"  {kn['titel']}: stand {st['stand']} ({waarom})")
-    if v["onzeker"]:
-        print(f"  Kan hoger uitkomen: 'weet ik niet' bij {', '.join(v['onzeker'])}.")
+    if v["kan_hoger"]:
+        print(f"  Kan hoger uitkomen: 'weet ik niet' bij {', '.join(v['kan_hoger'])}.")
     keuze = input(f"  Niveau (Enter = {v['seal']}, of {'/'.join(SEALS)}): ").strip().upper()
     return keuze if keuze in SEALS else v["seal"]
 

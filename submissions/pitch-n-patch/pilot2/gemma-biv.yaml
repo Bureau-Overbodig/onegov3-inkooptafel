@@ -1,0 +1,21 @@
+# Van de standaard-BIV in GEMMA naar de schaal van de classificatietoets.
+#
+# Waarom dit bestand bestaat: GEMMA geeft per referentiecomponent een BIV op een schaal van 1 tot 3. De
+# classificatietoets scoort B en I van 1 tot 5 en kent voor V drie niveaus (openbaar, vertrouwelijk, geheim). Wie de BIV
+# uit GEMMA overneemt in plaats van de BIV-vragen zelf te beantwoorden, heeft dus een omrekening nodig.
+#
+# Dit zijn keuzes van het team. GEMMA en de toets leggen deze omrekening niet vast, en geen inkoper, CISO of de
+# auteur van de toets heeft ze beoordeeld. Pas ze hier aan; de server en de pagina lezen dit bestand.
+#
+# - B en I: 1 (laag) wordt 2, 2 (midden) wordt 3, 3 (hoog) wordt 4. De uitersten 1 en 5 van de toets
+#   ("verwaarloosbaar", "catastrofaal") geven we niet op grond van een standaardwaarde.
+# - V: 2 wordt vertrouwelijk, 3 wordt geheim. V1 wordt bewust "onbekend": een lage standaardwaarde zegt niet dat de
+#   gegevens openbaar zijn, en "openbaar" zou het voorstel "geen persoonsgegevens" opleveren.
+#
+# Wat je mist als je de BIV overneemt: de vragen B3 (dienstverlening aan inwoners), V3 en V5 (persoonsgegevens) zijn
+# dan niet beantwoord. De voorstellen voor burgerimpact en persoonsgegevens komen er dan niet; die vragen stel je zelf.
+bron: "GEMMA ArchiMate-model, eigenschappen Beschikbaarheid, Integriteit en Vertrouwelijkheid per referentiecomponent"
+schaal: {1: laag, 2: midden, 3: hoog}
+B: {1: 2, 2: 3, 3: 4}
+I: {1: 2, 2: 3, 3: 4}
+V: {1: onbekend, 2: vertrouwelijk, 3: geheim}

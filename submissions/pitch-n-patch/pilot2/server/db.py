@@ -39,6 +39,15 @@ CREATE TABLE IF NOT EXISTS logboek (id INTEGER PRIMARY KEY AUTOINCREMENT, org TE
 """
 
 # Wat van de stand van een sessie wordt bewaard naast de antwoorden (zelfde namen als in ui/app.js).
+# Kolommen die later zijn toegevoegd; een bestaande database krijgt ze erbij (zie verbind).
+# antwoord.voorstel: uit welk voorstel het antwoord is bevestigd (leeg: zelf gekozen, of het voorstel was niet
+# in beeld).
+ERBIJ = {
+    "gebruiker": {"email": "TEXT NOT NULL DEFAULT ''"},
+    "sessie": {"verwijderd": "TEXT"},
+    "antwoord": {"voorstel": "TEXT"},
+}
+
 STAND = ("seal", "sealPerProces", "sealBron", "sealReden", "sealVoorstel", "casus", "acties")
 
 
@@ -51,6 +60,14 @@ def verbind(pad: Path | str) -> sqlite3.Connection:
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA foreign_keys = ON")
     con.executescript(SCHEMA)
+    for tabel, kolommen in ERBIJ.items():
+        bestaand = {k["name"] for k in con.execute(f"PRAGMA table_info({tabel})")}
+        for kolom, soort in kolommen.items():
+            if kolom not in bestaand:
+                con.execute(f"ALTER TABLE {tabel} ADD COLUMN {kolom} {soort}")
+    # Verzonnen adressen voor de demo-gebruikers (.example bestaat niet als echt domein).
+    con.execute("UPDATE gebruiker SET email = lower(naam) || '@' || org || '.example' WHERE email = ''")
+    con.commit()
     return con
 
 
@@ -63,8 +80,10 @@ def vul_demo(con: sqlite3.Connection, demo: dict, rollen: dict) -> None:
         con.execute("INSERT INTO organisatie VALUES (?, ?, ?)", (oid, org["naam"], json.dumps(instellingen)))
         for rid, rol in rollen.items():
             con.execute("INSERT INTO rol VALUES (?, ?, ?, ?)", (oid, rid, rol["naam"], rol.get("uitleg", "")))
+            naam = demo["gebruikers"][rid]
             con.execute(
-                "INSERT INTO gebruiker VALUES (?, ?, ?, ?)", (f"{oid}-{rid}", oid, demo["gebruikers"][rid], rid)
+                "INSERT INTO gebruiker (id, org, naam, rol, email) VALUES (?, ?, ?, ?, ?)",
+                (f"{oid}-{rid}", oid, naam, rid, f"{naam.lower()}@{oid}.example"),
             )
     con.commit()
 
@@ -104,7 +123,7 @@ def wie(con, token: str | None) -> dict | None:
     if not token:
         return None
     rij = con.execute(
-        "SELECT g.id, g.naam, g.rol, g.org, r.naam AS rol_naam, o.naam AS org_naam, o.instellingen "
+        "SELECT g.id, g.naam, g.rol, g.org, g.email, r.naam AS rol_naam, o.naam AS org_naam, o.instellingen "
         "FROM inlog i JOIN gebruiker g ON g.id = i.gebruiker JOIN organisatie o ON o.id = g.org "
         "JOIN rol r ON r.org = g.org AND r.id = g.rol WHERE i.token = ?",
         (token,),
@@ -118,6 +137,58 @@ def wie(con, token: str | None) -> dict | None:
 
 def rollen(con, org: str) -> list[dict]:
     return [dict(r) for r in con.execute("SELECT id, naam, uitleg FROM rol WHERE org = ? ORDER BY rowid", (org,))]
+
+
+# ---------------------------------------------------------------- instellingen van de organisatie
+
+
+def gebruikers(con, org: str) -> list[dict]:
+    rijen = con.execute(
+        "SELECT g.id, g.naam, g.email, g.rol, r.naam AS rol_naam FROM gebruiker g "
+        "JOIN rol r ON r.org = g.org AND r.id = g.rol WHERE g.org = ? ORDER BY r.rowid, g.naam",
+        (org,),
+    )
+    return [dict(r) for r in rijen]
+
+
+def bewaar_gebruiker(con, org: str, door: str, gid: str | None, naam: str, email: str, rol: str) -> str | None:
+    """Voeg een gebruiker toe (gid is None) of wijzig er een van deze organisatie. Geeft het id, of None als de
+    gebruiker niet bij deze organisatie hoort."""
+    nieuw = {"naam": naam, "email": email, "rol": rol}
+    if gid is None:
+        gid = f"{org}-{secrets.token_hex(4)}"
+        con.execute(
+            "INSERT INTO gebruiker (id, org, naam, rol, email) VALUES (?,?,?,?,?)", (gid, org, naam, rol, email)
+        )
+        log(con, org, door, "gebruiker toegevoegd", onderwerp=naam, nieuw=nieuw)
+    else:
+        oud = con.execute("SELECT naam, email, rol FROM gebruiker WHERE id = ? AND org = ?", (gid, org)).fetchone()
+        if not oud:
+            return None
+        if dict(oud) != nieuw:
+            con.execute(
+                "UPDATE gebruiker SET naam = ?, email = ?, rol = ? WHERE id = ? AND org = ?",
+                (naam, email, rol, gid, org),
+            )
+            anders = {k: v for k, v in nieuw.items() if oud[k] != v}
+            log(con, org, door, "gebruiker gewijzigd", onderwerp=naam, oud={k: oud[k] for k in anders}, nieuw=anders)
+    con.commit()
+    return gid
+
+
+def wijzig_organisatie(con, org: str, door: str, naam: str, soort: str) -> None:
+    rij = con.execute("SELECT naam, instellingen FROM organisatie WHERE id = ?", (org,)).fetchone()
+    instellingen = json.loads(rij["instellingen"])
+    oud = {"naam": rij["naam"], "organisatie": instellingen.get("organisatie")}
+    nieuw = {"naam": naam, "organisatie": soort}
+    if oud != nieuw:
+        instellingen["organisatie"] = soort
+        con.execute(
+            "UPDATE organisatie SET naam = ?, instellingen = ? WHERE id = ?", (naam, json.dumps(instellingen), org)
+        )
+        anders = {k: v for k, v in nieuw.items() if oud[k] != v}
+        log(con, org, door, "organisatie gewijzigd", onderwerp=naam, oud={k: oud[k] for k in anders}, nieuw=anders)
+        con.commit()
 
 
 # ---------------------------------------------------------------- logboek
@@ -141,6 +212,17 @@ def logboek(con, org: str, sessie: int) -> list[dict]:
         "JOIN gebruiker g ON g.id = l.gebruiker JOIN rol r ON r.org = g.org AND r.id = g.rol "
         "WHERE l.org = ? AND l.sessie = ? ORDER BY l.id DESC",
         (org, sessie),
+    )
+    return [{**dict(r), "oud": _json(r["oud"]), "nieuw": _json(r["nieuw"])} for r in rijen]
+
+
+def logboek_organisatie(con, org: str) -> list[dict]:
+    """Wat buiten een sessie om is gewijzigd (instellingen, gebruikers), en welke sessies zijn verwijderd."""
+    rijen = con.execute(
+        "SELECT l.tijd, l.actie, l.onderwerp, l.oud, l.nieuw, g.naam AS gebruiker, r.naam AS rol FROM logboek l "
+        "JOIN gebruiker g ON g.id = l.gebruiker JOIN rol r ON r.org = g.org AND r.id = g.rol "
+        "WHERE l.org = ? AND (l.sessie IS NULL OR l.actie = 'sessie verwijderd') ORDER BY l.id DESC LIMIT 50",
+        (org,),
     )
     return [{**dict(r), "oud": _json(r["oud"]), "nieuw": _json(r["nieuw"])} for r in rijen]
 
@@ -169,7 +251,7 @@ def sessies(con, org: str, rol: str) -> list[dict]:
         "SELECT s.id, s.titel, s.verantwoordelijke, s.bijgewerkt, s.stand, g.naam AS door, r.naam AS door_rol, "
         "(SELECT COUNT(*) FROM antwoord a WHERE a.sessie = s.id) AS antwoorden "
         "FROM sessie s JOIN gebruiker g ON g.id = s.verantwoordelijke JOIN rol r ON r.org = g.org AND r.id = g.rol "
-        "WHERE s.org = ? ORDER BY s.bijgewerkt DESC",
+        "WHERE s.org = ? AND s.verwijderd IS NULL ORDER BY s.bijgewerkt DESC",
         (org,),
     ).fetchall()
     uit = []
@@ -185,19 +267,30 @@ def sessies(con, org: str, rol: str) -> list[dict]:
 
 
 def open_voor_rol(con, sessie: int, rol: str) -> list[str]:
-    """Vragen die aan deze rol zijn toegewezen en nog geen echt antwoord hebben ('weet ik niet' telt als open)."""
+    """Vragen die aan deze rol zijn toegewezen en waar de rol nog niets mee deed."""
+    return [vraag for vraag, r in open_toegewezen(con, sessie).items() if r == rol]
+
+
+def open_toegewezen(con, sessie: int) -> dict[str, str]:
+    """Per toegewezen vraag die nog bij de rol ligt: de rol. Een vraag is afgehandeld als er een echt antwoord is,
+    of als de toegewezen rol zelf 'weet ik niet' antwoordde: dan is het een gewoon open punt."""
     rijen = con.execute(
-        "SELECT t.vraag, a.waarde FROM toewijzing t LEFT JOIN antwoord a ON a.sessie = t.sessie AND a.vraag = t.vraag "
-        "WHERE t.sessie = ? AND t.rol = ?",
-        (sessie, rol),
+        "SELECT t.vraag, t.rol, a.waarde, g.rol AS door_rol FROM toewijzing t "
+        "LEFT JOIN antwoord a ON a.sessie = t.sessie AND a.vraag = t.vraag LEFT JOIN gebruiker g ON g.id = a.door "
+        "WHERE t.sessie = ?",
+        (sessie,),
     )
-    return [r["vraag"] for r in rijen if r["waarde"] is None or json.loads(r["waarde"]) == "onbekend"]
+    return {
+        r["vraag"]: r["rol"]
+        for r in rijen
+        if r["waarde"] is None or (json.loads(r["waarde"]) == "onbekend" and r["door_rol"] != r["rol"])
+    }
 
 
 def sessie(con, org: str, sid: int) -> dict | None:
     rij = con.execute(
         "SELECT s.*, g.naam AS door, r.naam AS door_rol FROM sessie s JOIN gebruiker g ON g.id = s.verantwoordelijke "
-        "JOIN rol r ON r.org = g.org AND r.id = g.rol WHERE s.org = ? AND s.id = ?",
+        "JOIN rol r ON r.org = g.org AND r.id = g.rol WHERE s.org = ? AND s.id = ? AND s.verwijderd IS NULL",
         (org, sid),
     ).fetchone()
     if not rij:
@@ -205,9 +298,16 @@ def sessie(con, org: str, sid: int) -> dict | None:
     s = dict(rij)
     s["stand"] = json.loads(s["stand"])
     s["antwoorden"] = {
-        a["vraag"]: {"waarde": json.loads(a["waarde"]), "door": a["naam"], "rol": a["rol_naam"], "op": a["op"]}
+        a["vraag"]: {
+            "waarde": json.loads(a["waarde"]),
+            "door": a["naam"],
+            "rol": a["rol_naam"],
+            "rol_id": a["rol_id"],
+            "op": a["op"],
+            "voorstel": a["voorstel"],
+        }
         for a in con.execute(
-            "SELECT a.vraag, a.waarde, a.op, g.naam, r.naam AS rol_naam FROM antwoord a "
+            "SELECT a.vraag, a.waarde, a.op, a.voorstel, g.naam, g.rol AS rol_id, r.naam AS rol_naam FROM antwoord a "
             "JOIN gebruiker g ON g.id = a.door JOIN rol r ON r.org = g.org AND r.id = g.rol WHERE a.sessie = ?",
             (sid,),
         )
@@ -224,7 +324,37 @@ def sessie(con, org: str, sid: int) -> dict | None:
     return s
 
 
-def bewaar(con, org: str, gebruiker: str, sid: int, antwoorden: dict, wissen: list[str], stand: dict | None) -> None:
+def verwijder_sessie(con, org: str, gebruiker: str, s: dict) -> None:
+    """De sessie verdwijnt uit het overzicht. De gegevens en het logboek blijven in de database staan."""
+    con.execute("UPDATE sessie SET verwijderd = ? WHERE id = ? AND org = ?", (nu(), s["id"], org))
+    log(con, org, gebruiker, "sessie verwijderd", sessie=s["id"], onderwerp=s["titel"])
+    con.commit()
+
+
+def begin_opnieuw(con, org: str, gebruiker: str, s: dict) -> None:
+    """Wis de antwoorden, de toewijzingen en het SEAL-niveau. De naam, het voorbeeld en de processen met hun
+    toets blijven; het logboek ook."""
+    con.execute("DELETE FROM antwoord WHERE sessie = ?", (s["id"],))
+    con.execute("DELETE FROM toewijzing WHERE sessie = ?", (s["id"],))
+    stand = {"casus": s["stand"]["casus"]} if s["stand"].get("casus") else {}
+    con.execute(
+        "UPDATE sessie SET stand = ?, bijgewerkt = ? WHERE id = ? AND org = ?", (json.dumps(stand), nu(), s["id"], org)
+    )
+    oud = {"antwoorden": len(s["antwoorden"]), "toewijzingen": len(s["toewijzingen"]), "seal": s["stand"].get("seal")}
+    log(con, org, gebruiker, "sessie opnieuw begonnen", sessie=s["id"], onderwerp=s["titel"], oud=oud)
+    con.commit()
+
+
+def bewaar(
+    con,
+    org: str,
+    gebruiker: str,
+    sid: int,
+    antwoorden: dict,
+    wissen: list[str],
+    stand: dict | None,
+    bevestigd: dict | None = None,
+) -> None:
     """Schrijf gewijzigde antwoorden en de stand weg; elke wijziging komt in het logboek, met oud en nieuw."""
     huidig = sessie(con, org, sid)
     for vraag, waarde in antwoorden.items():
@@ -232,9 +362,10 @@ def bewaar(con, org: str, gebruiker: str, sid: int, antwoorden: dict, wissen: li
         if vraag in huidig["antwoorden"] and oud == waarde:
             continue
         con.execute(
-            "INSERT INTO antwoord VALUES (?,?,?,?,?) ON CONFLICT (sessie, vraag) DO UPDATE SET "
-            "waarde = excluded.waarde, door = excluded.door, op = excluded.op",
-            (sid, vraag, json.dumps(waarde), gebruiker, nu()),
+            "INSERT INTO antwoord (sessie, vraag, waarde, door, op, voorstel) VALUES (?,?,?,?,?,?) "
+            "ON CONFLICT (sessie, vraag) DO UPDATE SET "
+            "waarde = excluded.waarde, door = excluded.door, op = excluded.op, voorstel = excluded.voorstel",
+            (sid, vraag, json.dumps(waarde), gebruiker, nu(), (bevestigd or {}).get(vraag)),
         )
         actie = "antwoord gewijzigd" if vraag in huidig["antwoorden"] else "antwoord gegeven"
         log(con, org, gebruiker, actie, sessie=sid, onderwerp=vraag, oud=oud, nieuw=waarde)

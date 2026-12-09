@@ -49,7 +49,7 @@ uitspraken:
     url: "https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:RBDHA:2025:241"
     kern: "De Staat vroeg bij een aanbesteding van softwarelicenties via resellers dat de reseller een verwerkersovereenkomst sloot en onbeperkt aansprakelijk was voor schendingen van de AVG. De rechter vond beide eisen disproportioneel, omdat de reseller geen toegang heeft tot de persoonsgegevens en ze niet verwerkt; de Staat had niet aangetoond waarom het nodig was, en er waren minder bezwarende alternatieven. Hij volgde daarmee de Commissie van Aanbestedingsexperts."
     betekenis: "Leg eisen over gegevens bij de partij die er echt bij kan. Daarom zet het advies bij een reseller de eisen bij de maker of aanbieder, en vraagt het een verwerkersovereenkomst alleen als de leverancier persoonsgegevens verwerkt."
-    bouwstenen: [B-RESELLER, B-VERWERKER]
+    bouwstenen: [B-RESELLER, B-VERWERKER, B-KETEN]
     gelezen_via:
       - "https://www.dutchitchannel.nl/news/594296/rechtbank-den-haag-oordeelt-over-proportionaliteit-voorwaarden-aanbesteding-softwarelicenties"
     nagelezen: false

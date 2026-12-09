@@ -74,6 +74,96 @@ def test_elke_vraag_ligt_bij_een_bestaande_rol():
     assert all(q.get("wie") in ROLLEN for q in M.vragen.values())
 
 
+def test_verwijderen_en_opnieuw_beginnen_kan_alleen_de_verantwoordelijke(con):
+    sanne, priya = als(con, "purmerend-inkoop"), als(con, "purmerend-privacy")
+    sid = app.nieuwe_sessie(con, sanne, {"titel": "SaaS BAG", "casus": "bag-purmerend"})["id"]
+    app.bewaar(con, sanne, {"id": sid, "antwoorden": {"persoonsgegevens": True}, "stand": {"seal": "SEAL-2"}})
+    app.wijs_toe(con, sanne, {"id": sid, "vraag": "gerubriceerd", "rol": "ciso"})
+    app.proces_erbij(con, sanne, {"id": sid, "bron": "eigen", "naam": "BAG Beheer"})
+    geweigerd(403, lambda: app.sessie_opnieuw(con, priya, {"id": sid}))
+    geweigerd(403, lambda: app.sessie_weg(con, priya, {"id": sid}))
+    geweigerd(404, lambda: app.sessie_weg(con, als(con, "utrecht-inkoop"), {"id": sid}))
+
+    # Opnieuw beginnen wist antwoorden, toewijzingen en SEAL; naam, voorbeeld en processen blijven.
+    voor = app.sessies_lijst(con, sanne)[0]["voortgang"]
+    na = app.sessie_opnieuw(con, sanne, {"id": sid})
+    assert [x["antwoorden"] for x in na] == [0] and 0 == na[0]["voortgang"] < voor < 100
+    s = app.sessie_voor_pagina(con, sanne, sid)
+    assert (s["antwoorden"], s["toewijzingen"], s["stand"]) == ({}, {}, {"casus": "bag-purmerend"})
+    assert [p["naam"] for p in s["processen"]] == ["BAG Beheer"]
+    assert db.logboek(con, "purmerend", sid)[0]["actie"] == "sessie opnieuw begonnen"
+
+    # Verwijderd: weg uit het overzicht en niet meer te openen; in het logboek van de organisatie staat wie het deed.
+    assert app.sessie_weg(con, sanne, {"id": sid}) == []
+    geweigerd(404, lambda: app.sessie_voor_pagina(con, sanne, sid))
+    log = app.organisatie(con, sanne)["logboek"]
+    assert (log[0]["actie"], log[0]["onderwerp"], log[0]["gebruiker"]) == ("sessie verwijderd", "SaaS BAG", "Sanne")
+
+
+def test_de_voortgang_loopt_van_nul_tot_honderd():
+    """Alles beantwoord en het SEAL-niveau vastgelegd is 100%; niets is 0%."""
+    assert app.voortgang({}, None) == 0
+    antwoorden, seal = {}, "SEAL-2"
+    for _ in range(len(M.vragen) + 1):
+        nodig = A.nog_nodig(M, {"seal": seal, **antwoorden}, set(antwoorden))
+        if not nodig:
+            break
+        halverwege = app.voortgang(antwoorden, None)
+        assert 0 <= halverwege < 100
+        antwoorden[nodig[0]] = "onbekend"
+    assert app.voortgang(antwoorden, seal) == 100
+
+
+def test_instellingen_van_de_organisatie_mensen_rollen_en_email(con):
+    sanne = als(con, "purmerend-inkoop")
+    inst = app.organisatie(con, sanne)
+    assert {g["rol"] for g in inst["gebruikers"]} == set(ROLLEN)
+    assert all(g["email"].endswith(".example") for g in inst["gebruikers"]), "demo-adressen zijn verzonnen"
+
+    # Iemand toevoegen, en een bestaande persoon een andere rol en een ander adres geven.
+    inst = app.gebruiker_bewaar(con, sanne, {"naam": "Noor", "email": "noor@purmerend.example", "rol": "ciso"})
+    noor = next(g for g in inst["gebruikers"] if g["naam"] == "Noor")
+    inst = app.gebruiker_bewaar(con, sanne, {"id": noor["id"], "naam": "Noor", "email": "", "rol": "jurist"})
+    assert next(g for g in inst["gebruikers"] if g["id"] == noor["id"])["rol_naam"] == ROLLEN["jurist"]["naam"]
+    assert als(con, noor["id"])["rol"] == "jurist", "de nieuwe persoon kan inloggen"
+    assert [(r["actie"], r["onderwerp"]) for r in inst["logboek"][:2]] == [
+        ("gebruiker gewijzigd", "Noor"),
+        ("gebruiker toegevoegd", "Noor"),
+    ]
+    assert inst["logboek"][0]["nieuw"] == {"email": "", "rol": "jurist"}
+
+    geweigerd(400, lambda: app.gebruiker_bewaar(con, sanne, {"naam": "X", "email": "geen-adres", "rol": "ciso"}))
+    geweigerd(400, lambda: app.gebruiker_bewaar(con, sanne, {"naam": "X", "email": "", "rol": "bestaat-niet"}))
+    geweigerd(400, lambda: app.gebruiker_bewaar(con, sanne, {"naam": " ", "rol": "ciso"}))
+    # Een gebruiker van een andere organisatie kun je niet wijzigen.
+    geweigerd(404, lambda: app.gebruiker_bewaar(con, sanne, {"id": "utrecht-inkoop", "naam": "X", "rol": "ciso"}))
+    assert noor["id"] not in {g["id"] for g in app.organisatie(con, als(con, "utrecht-inkoop"))["gebruikers"]}
+
+    inst = app.organisatie_wijzig(con, sanne, {"naam": "Purmerend", "organisatie": "rijk"})
+    assert (inst["naam"], inst["organisatie"]) == ("Purmerend", "rijk")
+    assert db.organisaties(con) and "Purmerend" in {o["naam"] for o in db.organisaties(con)}
+    geweigerd(400, lambda: app.organisatie_wijzig(con, sanne, {"naam": "Purmerend", "organisatie": "onzin"}))
+
+
+def test_een_bestaande_database_krijgt_de_nieuwe_kolommen(tmp_path):
+    """Wie de server al draaide, houdt zijn sessies: de kolommen komen erbij en de adressen worden gevuld."""
+    oud = db.sqlite3.connect(tmp_path / "oud.db")
+    oud.executescript(
+        "CREATE TABLE organisatie (id TEXT PRIMARY KEY, naam TEXT NOT NULL, instellingen TEXT NOT NULL);"
+        "CREATE TABLE gebruiker (id TEXT PRIMARY KEY, org TEXT NOT NULL, naam TEXT NOT NULL, rol TEXT NOT NULL);"
+        "CREATE TABLE sessie (id INTEGER PRIMARY KEY AUTOINCREMENT, org TEXT NOT NULL, titel TEXT NOT NULL,"
+        " verantwoordelijke TEXT NOT NULL, stand TEXT NOT NULL DEFAULT '{}', aangemaakt TEXT NOT NULL,"
+        " bijgewerkt TEXT NOT NULL);"
+        "INSERT INTO organisatie VALUES ('purmerend', 'Gemeente Purmerend', '{}');"
+        "INSERT INTO gebruiker VALUES ('purmerend-inkoop', 'purmerend', 'Sanne', 'inkoop');"
+    )
+    oud.commit()
+    oud.close()
+    con = db.verbind(tmp_path / "oud.db")
+    assert con.execute("SELECT email FROM gebruiker").fetchone()["email"] == "sanne@purmerend.example"
+    assert con.execute("SELECT verwijderd FROM sessie").fetchall() == []
+
+
 def test_een_organisatie_ziet_geen_sessie_van_een_andere(con):
     sanne, vreemd = als(con, "purmerend-inkoop"), als(con, "utrecht-inkoop")
     sid = app.nieuwe_sessie(con, sanne, {"titel": "SaaS BAG"})["id"]
@@ -145,7 +235,8 @@ def test_elke_wijziging_staat_in_het_logboek(con):
         ("Priya", "antwoord gewijzigd", "persoonsgegevens", "onbekend", True),
     ]
     assert all(r["tijd"] and r["rol"] for r in log)
-    assert not [f for f in dir(db) if "logboek" in f and f != "logboek"], (
+    bron = (HERE / "server" / "db.py").read_text(encoding="utf-8")
+    assert "UPDATE logboek" not in bron and "DELETE FROM logboek" not in bron, (
         "het logboek kan alleen worden gelezen en aangevuld"
     )
 
@@ -189,6 +280,29 @@ def test_de_uitslag_heeft_de_velden_van_toets_naar_vragen():
     zonder = {**TOETS, "proceskritikaliteit": {"gevolg_72u": "merkbaar", "noodoplossing": "deels"}}
     assert koppeling.uitslag(proces("X", zonder))["proceskritikaliteit"] == "onbekend"
     assert koppeling.uitslagen([proces("Nog te doen", None)]) == []
+
+
+def test_de_biv_uit_gemma_overnemen_is_een_omrekening_uit_gemma_biv_yaml():
+    """GEMMA scoort van 1 tot 3, de toets van 1 tot 5: de omrekening staat in gemma-biv.yaml, niet in code."""
+    regels = koppeling.gemma_biv()
+    schaal = {s["score"] for s in koppeling.toets_definitie()["schaal"]}
+    assert set(regels["B"]) == set(regels["I"]) == set(regels["V"]) == {1, 2, 3}
+    assert set(regels["B"].values()) | set(regels["I"].values()) <= schaal
+    assert set(regels["V"].values()) <= {"openbaar", "vertrouwelijk", "geheim", "onbekend"}
+    assert regels["V"][1] != "openbaar", "een lage standaardwaarde zegt niet dat er geen persoonsgegevens zijn"
+
+    gemma = {**TOETS, "biv_bron": "gemma"}  # de BIV-antwoorden in TOETS tellen dan niet mee
+    pr = koppeling.profiel("BAG Beheer", gemma, {"B": 2, "I": 3, "V": 1})
+    assert (pr["proceskritikaliteit"], pr["B"], pr["I"], pr["V"], pr["biv_bron"]) == ("kern", 3, 4, "onbekend", "gemma")
+    assert pr["B_bepaald_door"] == ["GEMMA B2"]
+    u = koppeling.uitslag({"naam": "BAG Beheer", "profiel": pr, "toets": gemma})
+    assert (u["b"], u["b3"], u["v"], u["V5"], u["basisregistratie"]) == (3, None, "onbekend", None, "ja")
+    v = koppeling.voorstellen(M, [{"naam": "BAG Beheer", "profiel": pr, "toets": gemma, "extra": {}}], IK)
+    assert v["continuiteit"]["waarde"] == "midden" and "persoonsgegevens" not in v and "burgerimpact" not in v
+    with pytest.raises(ValueError):
+        koppeling.profiel("Eigen proces", gemma, None)  # zonder standaard in GEMMA valt er niets over te nemen
+    with pytest.raises(ValueError):
+        koppeling.profiel("X", {"biv_bron": "elders"}, {"B": 2})
 
 
 def test_de_toets_stelt_antwoorden_voor_met_herkomst():
@@ -346,3 +460,59 @@ def test_inloggen_geeft_een_koekje_en_daarmee_de_eigen_sessies(site):
     assert json.loads(site("/api/sessies", {"titel": "SaaS BAG"}, mee)[1]) == {"id": 1}
     assert [s["titel"] for s in json.loads(site("/api/sessies", koppen=mee)[1])] == ["SaaS BAG"]
     assert site("/api/uitlog", {}, mee)[0] == 200 and site("/api/sessies", koppen=mee)[0] == 401
+
+
+# ---------------------------------------------------------------- persona-review: verantwoording
+
+
+def test_bevestigd_voorstel_staat_bij_het_antwoord(con):
+    """'Door jou bevestigd' mag alleen als het voorstel bij het beantwoorden in beeld was: de pagina meldt dat per
+    antwoord, de server bewaart het bij het antwoord en wist het als het antwoord verandert."""
+    ik = als(con, "purmerend-inkoop")
+    sid = app.nieuwe_sessie(con, ik, {"titel": "BAG"})["id"]
+    body = {
+        "id": sid,
+        "antwoorden": {"dienstmodel": "saas", "ai": False},
+        "bevestigd": {"dienstmodel": "het voorbeeld"},
+    }
+    s = app.bewaar(con, ik, body)
+    assert s["antwoorden"]["dienstmodel"]["voorstel"] == "het voorbeeld"
+    assert s["antwoorden"]["ai"]["voorstel"] is None
+    s = app.bewaar(con, ik, {"id": sid, "antwoorden": {"dienstmodel": "licentie"}})
+    assert s["antwoorden"]["dienstmodel"]["voorstel"] is None
+    geweigerd(400, lambda: app.bewaar(con, ik, {"id": sid, "antwoorden": {"ai": True}, "bevestigd": {"ai": 7}}))
+
+
+# ---------------------------------------------------------------- persona-review: toegewezen vragen
+
+
+def test_weet_ik_niet_van_de_toegewezen_rol_is_afgehandeld(con):
+    """De privacy officer kan 'weet ik niet' antwoorden: dan is de vraag van zijn lijst af en staat het in het
+    logboek. Voor de verantwoordelijke blijft het een gewoon open punt."""
+    sanne, priya = als(con, "purmerend-inkoop"), als(con, "purmerend-privacy")
+    sid = app.nieuwe_sessie(con, sanne, {"titel": "BAG"})["id"]
+    app.wijs_toe(con, sanne, {"id": sid, "vraag": "persoonsgegevens", "rol": "privacy"})
+    assert db.open_voor_rol(con, sid, "privacy") == ["persoonsgegevens"]
+    s = app.bewaar(con, priya, {"id": sid, "antwoorden": {"persoonsgegevens": "onbekend"}})
+    assert db.open_voor_rol(con, sid, "privacy") == []
+    assert s["ligt_bij"] == {}
+    regels = [r for r in db.logboek(con, "purmerend", sid) if r["actie"] == "antwoord gegeven"]
+    assert [(r["onderwerp"], r["nieuw"], r["rol"]) for r in regels] == [
+        ("persoonsgegevens", "onbekend", "Privacy officer")
+    ]
+
+
+def test_toewijzen_is_geen_antwoord_weet_ik_niet(con):
+    """Een toegewezen vraag 'ligt bij' de rol. De verantwoordelijke geeft daarmee geen antwoord: er komt geen
+    antwoord 'weet ik niet' in de database en geen logregel 'antwoord gegeven'."""
+    sanne = als(con, "purmerend-inkoop")
+    sid = app.nieuwe_sessie(con, sanne, {"titel": "BAG"})["id"]
+    app.wijs_toe(con, sanne, {"id": sid, "vraag": "persoonsgegevens", "rol": "privacy"})
+    s = app.bewaar(con, sanne, {"id": sid, "antwoorden": {"persoonsgegevens": "onbekend", "ai": "onbekend"}})
+    assert "persoonsgegevens" not in s["antwoorden"] and s["antwoorden"]["ai"]["waarde"] == "onbekend"
+    assert s["ligt_bij"] == {"persoonsgegevens": "Privacy officer"}
+    acties = [(r["actie"], r["onderwerp"]) for r in db.logboek(con, "purmerend", sid)]
+    assert ("antwoord gegeven", "persoonsgegevens") not in acties and ("antwoord gegeven", "ai") in acties
+    # Een echt antwoord van de verantwoordelijke op een toegewezen vraag blijft wel gewoon mogelijk.
+    s = app.bewaar(con, sanne, {"id": sid, "antwoorden": {"persoonsgegevens": True}})
+    assert s["antwoorden"]["persoonsgegevens"]["waarde"] is True and s["ligt_bij"] == {}

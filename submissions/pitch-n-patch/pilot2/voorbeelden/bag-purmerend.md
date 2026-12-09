@@ -1,10 +1,20 @@
 # Soevereiniteit in de aanbesteding: SaaS BAG-applicatie, Purmerend (met Oostzaan, Waterland en Wormerland) (met de aannames uit gouden/)
 
-**SEAL-2** · 21 bouwstenen opnemen, 0 nog uit te zoeken, 18 niet nodig. Alleen soevereiniteit: gewone beveiliging en privacy staan hier bewust niet in.
+Dit advies gaat alleen over soevereiniteit. Gewone informatiebeveiliging (BIO2, MFA, patchen, ISO 27001) en privacy zonder doorgifte vallen erbuiten.
+
+**SEAL-2** · 22 bouwstenen opnemen, 0 nog uit te zoeken, 22 niet nodig.
 
 ## Vóór publicatie
 
 _Wat je zelf vastlegt voordat de aanbesteding de markt op gaat._
+
+### Vóór publicatie: stem af of een DPIA nodig is  `B-DPIA` · V1 Wie kan erbij?
+
+> Stem met de privacy officer af of een DPIA nodig is (verplicht bij hoog risico, AVG art. 35); de uitkomst kan extra eisen geven.
+
+**Waarom:** Er worden persoonsgegevens verwerkt. Dit advies gaat alleen over soevereiniteit; of een DPIA nodig is en wat eruit volgt, bepaalt de privacy officer.
+
+**Bronnen:** Algemene verordening gegevensbescherming (AVG / GDPR), art. 35 (gegevensbeschermingseffectbeoordeling)
 
 ### Vóór publicatie: afweging van het jurisdictierisico vastleggen  `B-RESTRISICO` · V2 Onder welk recht, en bij wie ligt de zeggenschap?
 
@@ -68,7 +78,7 @@ _Eisen waaraan de oplossing moet voldoen (knock-out)._
 
 ### Inschrijver legt de jurisdictie per schakel in de keten vast  `B-JURISDICTIE-INFO` · V2 Onder welk recht, en bij wie ligt de zeggenschap?
 
-> De inschrijver geeft per schakel in de keten (eigen organisatie, moeder, hosting, platform, support) aan onder welk recht die valt, welke wetgeving van buiten de EU toegang tot gegevens kan afdwingen, en of die wetgeving verplicht kwetsbaarheden te melden aan autoriteiten van buiten de EU voordat ze bekend zijn.
+> De inschrijver geeft per schakel in de keten (eigen organisatie, moeder, hosting, platform, support) aan onder welk recht die valt, welke wetgeving van buiten de EER toegang tot gegevens kan afdwingen, en of die wetgeving verplicht kwetsbaarheden te melden aan autoriteiten van buiten de EER voordat ze bekend zijn.
 
 **Waarom:** Je kunt het jurisdictierisico alleen wegen als je het kent (SVB-voorvraag J). Het is informatie, geen uitsluitingsgrond.
 
@@ -172,7 +182,7 @@ _Bepalingen in de (concept)overeenkomst._
 
 ### Verzoeken van buitenlandse autoriteiten melden en aanvechten  `B-VORDERINGEN` · V1 Wie kan erbij? V2 Onder welk recht, en bij wie ligt de zeggenschap?
 
-> Opdrachtnemer meldt ieder verzoek of bevel van een autoriteit buiten de EU om gegevens van opdrachtgever te verstrekken direct aan opdrachtgever (tenzij dat wettelijk verboden is), toetst het aan het EU-recht, vecht het aan waar mogelijk en verstrekt niet meer dan strikt nodig. Hij neemt redelijke technische, juridische en organisatorische maatregelen om onrechtmatige toegang te voorkomen (Data Act art. 32).
+> Opdrachtnemer meldt ieder verzoek of bevel van een autoriteit buiten de EER om gegevens van opdrachtgever te verstrekken direct aan opdrachtgever (tenzij dat wettelijk verboden is), toetst het aan het EU-recht, vecht het aan waar mogelijk en verstrekt niet meer dan strikt nodig. Hij neemt redelijke technische, juridische en organisatorische maatregelen om onrechtmatige toegang te voorkomen (Data Act art. 32).
 
 **Waarom:** Geldt voor elke leverancier, ook een Europese (trede 2 van de herkomstladder): het is functioneel en dus geen herkomsteis. Voor clouddiensten is het een wettelijke plicht (Data Act art. 32).
 
@@ -212,7 +222,7 @@ _Bepalingen in de (concept)overeenkomst._
 
 > Op de overeenkomst is Nederlands recht van toepassing; geschillen worden voorgelegd aan de bevoegde Nederlandse rechter. Algemene voorwaarden van opdrachtnemer zijn niet van toepassing.
 
-**Waarom:** Het recht van het contract bepaalt waar je je recht haalt (DICTU 5.1.3). Standaard bij iedere aanbesteding, maar bij leveranciersvoorwaarden van buiten de EU geen vanzelfsprekendheid.
+**Waarom:** Het recht van het contract bepaalt waar je je recht haalt (DICTU 5.1.3). Standaard bij iedere aanbesteding, maar bij leveranciersvoorwaarden van buiten de EER geen vanzelfsprekendheid.
 
 **Bronnen:** Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen
 
@@ -240,7 +250,7 @@ _Bepalingen in de (concept)overeenkomst._
 
 ### Overstapvoorwaarden volgens de Data Act  `B-OVERSTAP-DATAACT` · V4 Kun je weg?
 
-> De overeenkomst bevat de overstapvoorwaarden van Data Act art. 25: opzegtermijn van ten hoogste twee maanden, een overgangsperiode van ten minste 30 dagen, volledige overdracht van exporteerbare gegevens en digitale activa, en afbouw van overstapkosten.
+> De overeenkomst bevat de overstapvoorwaarden van Data Act art. 25: een opzegtermijn van ten hoogste twee maanden; een overgangsperiode van ten hoogste 30 kalenderdagen (verlengbaar in de gevallen van art. 25 lid 4); daarna een ophaalperiode van ten minste 30 dagen; volledige overdracht van exporteerbare gegevens en digitale activa; en vanaf 12 januari 2027 geen overstapkosten (tot dan ten hoogste de kosten die de aanbieder ervoor maakt, art. 29).
 
 **Waarom:** Wettelijke plicht voor gegevensverwerkingsdiensten. GIBIT art. 29 dekt de minimumtermijnen niet volledig.
 
@@ -281,18 +291,22 @@ _Bepalingen in de (concept)overeenkomst._
 - Beheeromgeving (control plane) en support in de EER: Bij SaaS zonder hoog risico valt dit onder de datalocatie; bij licenties is er geen beheeromgeving bij de leverancier.
 - Softwarestuklijst (SBOM) en afhankelijkheden: Bij een dienst zonder hoog risico draagt de leverancier de zorg voor zijn componenten; de keten zie je via de subverwerkers.
 - Bij een reseller: eisen bij de maker of aanbieder: Je koopt rechtstreeks in.
-- Sleutelbeheer: Zonder hoog risico of gerubriceerde gegevens is sleutelbeheer bij de leverancier aanvaardbaar.
+- Sleutelbeheer: Zonder hoog risico, gerubriceerde gegevens of SEAL-4 is sleutelbeheer bij de leverancier aanvaardbaar.
 - AI: geen training op je gegevens, bekende plaats van verwerking: Geen AI in de dienst.
 - Gunningscriterium: bescherming tegen toegang onder niet-EU-recht: Zonder hoog risico weegt de meld- en betwistplicht voldoende.
+- Vóór publicatie: kiezen hoe je zware eisen toepast bij processen van verschillende zwaarte: Eén soort proces, of processen van gelijke zwaarte: het advies geldt voor de hele dienst.
+- Afbakening: voor welke processen de dienst is, en welke eisen per proces gelden: Eén soort proces: alle eisen gelden voor de hele dienst.
+- Zwaardere maatregelen alleen waar nodig: het zware proces gescheiden houden: Eén soort proces, geen zware eisen, of licenties: de leverancier draait dan geen omgeving die hij kan scheiden.
+- Als het gebruik zwaarder wordt: de eisen van het zwaardere niveau gaan gelden: Eén soort proces: valt onder de gewone wijzigingsafspraken.
 - Periodieke heroverweging en informatie over alternatieven: Alleen nodig als je bij een hoog risico mogelijk kiest voor een aanbieder onder niet-EU-recht.
 - Inrichting en configuratie overdraagbaar: Weinig inrichting, of licenties zonder toegang.
 - Escrow of broncode bij faillissement of stoppen: Geen maatwerk dat verloren gaat, genoeg alternatieven, of geen ernstige gevolgen bij uitval.
 - Gegevens van apparaten toegankelijk voor opdrachtgever: Geen apparaten in de scope.
 - Gunningscriterium: portabiliteit en lock-in: Bij genoeg alternatieven en zonder hoog risico volstaan de eisen.
-- Vóór publicatie: spreiding over leveranciers of percelen overwegen: Geen kritiek proces met weinig alternatieven.
+- Vóór publicatie: spreiding over leveranciers of percelen overwegen: Geen kritiek proces met weinig alternatieven, en geen SEAL-4.
 - Beveiligingsupdates gedurende een vaste ondersteuningstermijn: Bij een dienst (SaaS, platform, beheer) houdt de leverancier de software zelf bij; dat valt onder de dienstafspraken.
 - Geen uitschakeling op afstand: Bij SaaS en beheer draait de dienst bij de leverancier: daar dekken het noodscenario en de exit dit risico. Zonder hoog risico of kritiek proces is de eis niet proportioneel.
-- Uitwijk naar een tweede locatie: Uitwijk alleen bij hoge gevolgen of een kritiek proces (proportionaliteit).
+- Uitwijk naar een tweede locatie: Uitwijk alleen bij hoge gevolgen, een kritiek proces of SEAL-4 (proportionaliteit).
 - Noodscenario: de dienst valt plotseling weg (sanctie, stopzetting): Alleen nodig als een buitenlandse overheid de dienst kan stoppen en uitval ernstig is.
 - Gunningscriterium: continuïteit en herstel: Alleen bij hoge gevolgen van uitval.
 - Vóór publicatie: e-mail en documenten in de publieke cloud (rijksdienst): Alleen voor de rijksdienst, bij e-mail of documentopslag als clouddienst.
@@ -304,11 +318,12 @@ _Bepalingen in de (concept)overeenkomst._
 - Wat koop je in? **Software als dienst (SaaS): de leverancier draait de applicatie**
 - Koop je via een tussenpartij (reseller) in plaats van rechtstreeks bij de maker of aanbieder? **nee**
 - Draait de dienst (deels) bij een andere partij dan de leverancier, bijvoorbeeld een groot cloudplatform? **ja**
+- Gebruiken processen van duidelijk verschillende zwaarte deze dienst? Bijvoorbeeld vergunningen en jeugdzorgdossiers in hetzelfde zaaksysteem. **nee**
 - Worden er persoonsgegevens verwerkt, ook in accounts, logbestanden of dossiers? **ja**
 - Gaat het ook om bijzondere persoonsgegevens (gezondheid, strafrechtelijke gegevens) of BSN op grote schaal? **nee**
 - Gaat het om gerubriceerde informatie (Departementaal Vertrouwelijk of hoger) of om gegevens die de nationale veiligheid raken? **nee**
 - Is dit proces kritiek: een vitaal proces, het primaire proces van een essentiële entiteit, of (voor gemeenten) een proces op de IBD-lijst kritieke processen? **nee**
-- Komen er volgens de marktverkenning aanbieders in aanmerking die (via moeder, platform of support) onder recht van buiten de EU vallen? **ja**
+- Komen er volgens de marktverkenning aanbieders in aanmerking die (via moeder, platform of support) onder recht van buiten de EER vallen? **ja**
 - Hoe erg is het als de dienst een werkdag niet beschikbaar is? **Hinderlijk: burgers of wettelijke termijnen merken het**
 - Wordt er veel ingericht, geconfigureerd of maatwerk gebouwd dat je bij een overstap zou kwijtraken? **nee**
 - Zijn er volgens de marktverkenning genoeg alternatieven om later over te stappen? **ja**
@@ -330,7 +345,7 @@ _Bepalingen in de (concept)overeenkomst._
 - Baseline Informatiebeveiliging Overheid 2 (BIO2): 9
 - Digital Operational Resilience Act (DORA): 8
 - De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI): 5
-- Algemene verordening gegevensbescherming (AVG / GDPR): 3
+- Algemene verordening gegevensbescherming (AVG / GDPR): 4
 - EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement: 3
 - Data Act (EU): 2
 - Checklists soevereiniteit Profiel A, B en C (SVB, concept): 2

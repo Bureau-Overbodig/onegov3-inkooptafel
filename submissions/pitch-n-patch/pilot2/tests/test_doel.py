@@ -83,7 +83,9 @@ def test_elke_bouwsteen_is_beslist_bij_elke_combinatie_van_antwoorden(bid):
 
 def test_weet_ik_niet_wordt_een_open_punt_met_de_vraag_erbij():
     bes = A.beslis(
-        M, M.bouwstenen["B-VERWERKER"], {"seal": "SEAL-2", "dienstmodel": "saas", "persoonsgegevens": "onbekend"}
+        M,
+        M.bouwstenen["B-VERWERKER"],
+        {"seal": "SEAL-2", "dienstmodel": "saas", "via_reseller": False, "persoonsgegevens": "onbekend"},
     )
     assert bes.status == "open" and bes.ontbreekt == {"persoonsgegevens"}
 
@@ -167,7 +169,18 @@ def test_elke_bouwsteen_beantwoordt_een_soevereiniteitsvraag():
         assert b["v"] and set(b["v"]) <= set(M.soevereiniteit["vragen"]), bid
 
 
-HERKOMST = ["nationaliteit", "gevestigd in", "europees bedrijf", "nederlands bedrijf", "eigendom van een europe"]
+# Woorden die een eis tot een herkomst- of zeggenschapstoets maken. Een eis mag alleen functioneel zijn: wat de dienst
+# moet doen of borgen, niet van wie de leverancier is.
+HERKOMST = [
+    "nationaliteit",
+    "gevestigd in",
+    "europees bedrijf",
+    "nederlands bedrijf",
+    "eigendom",
+    "doorzettingsmacht",
+    "zeggenschap",
+    "moedermaatschappij",
+]
 
 
 def test_herkomst_is_nooit_een_eis():
@@ -188,3 +201,90 @@ def test_cli_rendert_elke_casus(capsys):
         assert A.main([str(c)]) == 0
         out = capsys.readouterr().out
         assert "Bronnen van dit advies" in out and "Overwogen en niet nodig" in out
+
+
+# ---------------------------------------------------------------- persona-review: reseller, Data Act, op afstand
+
+RESELLER = {
+    "organisatie": "decentraal",
+    "dienstmodel": "saas",
+    "via_reseller": True,
+    "keten_derde": True,
+    "persoonsgegevens": True,
+}
+
+
+def test_via_een_reseller_ligt_de_verwerkersovereenkomst_bij_de_maker():
+    """ECLI:NL:RBDHA:2025:241: een verwerkersovereenkomst eisen van een reseller die niet bij de gegevens kan, is
+    disproportioneel. De verplichting ligt bij de maker of aanbieder; de reseller zorgt dat die er is."""
+    res = A.advies(M, {**RESELLER, "seal": "SEAL-2"})
+    for bid in ("B-VERWERKER", "B-KETEN"):
+        assert res[bid].variant == "reseller", bid
+        tekst = M.bouwstenen[bid]["varianten"]["reseller"]["tekst"].lower()
+        assert "maker of aanbieder" in tekst and "reseller" in tekst, bid
+        assert "RBDHA:2025:241" in res[bid].waarom, bid
+    direct = A.advies(M, {**RESELLER, "via_reseller": False, "seal": "SEAL-2"})
+    assert direct["B-VERWERKER"].variant == "contract" and direct["B-KETEN"].variant == "contract"
+    uitspraak = A.load_yaml(HERE / "rechtspraak.yaml")["uitspraken"]["softwareone"]
+    assert {"B-VERWERKER", "B-KETEN"} <= set(uitspraak["bouwstenen"])
+
+
+def test_licentie_krijgt_geen_verbod_op_werking_op_afstand():
+    """Vrijwel alle standaardsoftware heeft licentieactivering: een verbod is bij licenties een knock-out. Daar vragen
+    we te beschrijven wat er op afstand kan en hoe je het blokkeert. Het verbod blijft bij platform en apparaten."""
+    basis = {"organisatie": "decentraal", "toegang_gegevens": False, "persoonsgegevens": True, "seal": "SEAL-2"}
+    zwaar = {"bijzondere_persoonsgegevens": True}
+    licentie = A.advies(M, {**basis, **zwaar, "dienstmodel": "licentie", "apparaten": False})["B-OP-AFSTAND"]
+    assert licentie.variant == "informatie"
+    tekst = M.bouwstenen["B-OP-AFSTAND"]["varianten"]["informatie"]["tekst"]
+    assert "beschrijft" in tekst and "blokkeren of uitstellen" in tekst and "bevatten geen functies" not in tekst
+    assert A.advies(M, {**basis, **zwaar, "dienstmodel": "platform"})["B-OP-AFSTAND"].variant == "eis"
+    met_apparaten = A.advies(M, {**basis, **zwaar, "dienstmodel": "licentie", "apparaten": True})
+    assert met_apparaten["B-OP-AFSTAND"].variant == "eis"
+
+
+def test_scheiding_van_omgevingen_alleen_als_de_leverancier_de_dienst_draait():
+    """Een reseller van licenties draait geen omgeving: een criterium over gescheiden tenants, sleutels en back-ups
+    past daar niet."""
+    assert all(
+        set(r["als"]["dienstmodel"]) == {"saas", "platform", "beheer"} for r in M.bouwstenen["B-SCHEIDING"]["regels"]
+    )
+    antw, _ = gouden_antwoorden(HERE / "gouden" / "reseller-processen-verschillend.yaml")
+    assert antw["dienstmodel"] == "licentie" and antw["processen_verschillend"] is True
+    assert A.advies(M, antw)["B-SCHEIDING"].status == "niet"
+
+
+def test_overstap_volgt_de_termijnen_van_de_data_act():
+    tekst = M.bouwstenen["B-OVERSTAP-DATAACT"]["varianten"]["contract"]["tekst"]
+    for stuk in (
+        "ten hoogste twee maanden",
+        "ten hoogste 30 kalenderdagen",
+        "art. 25 lid 4",
+        "ten minste 30 dagen",
+        "12 januari 2027",
+    ):
+        assert stuk in tekst, stuk
+    assert "ten minste 30 dagen, volledige" not in tekst, "de overgangsperiode is een maximum, geen minimum"
+
+
+# ---------------------------------------------------------------- persona-review: wat dit advies wel en niet is
+
+
+def test_het_advies_zegt_dat_het_alleen_over_soevereiniteit_gaat():
+    """Eén vaste zin, uit soevereiniteit.yaml en niet uit de code: bovenaan het advies en in de kopie."""
+    zin = M.soevereiniteit["afbakening"]
+    assert zin.startswith("Dit advies gaat alleen over soevereiniteit.") and "BIO2" in zin and "—" not in zin
+    antw, _ = gouden_antwoorden(GOUDEN[0])
+    assert A.render(M, antw).splitlines()[2] == zin
+    app = (HERE / "ui" / "app.js").read_text(encoding="utf-8")
+    assert "D.afbakening" in app and "Gewone informatiebeveiliging" not in app
+
+
+def test_bij_persoonsgegevens_een_actiepunt_over_de_dpia_voor_de_privacy_officer():
+    basis = {"organisatie": "decentraal", "dienstmodel": "saas", "seal": "SEAL-2"}
+    met = A.advies(M, {**basis, "persoonsgegevens": True})["B-DPIA"]
+    variant = M.bouwstenen["B-DPIA"]["varianten"][met.variant]
+    assert met.status == "op" and variant["vorm"] == "voorbereiding" and "privacy" in variant["wie"].lower()
+    assert "AVG art. 35" in variant["tekst"]
+    assert A.advies(M, {**basis, "persoonsgegevens": False})["B-DPIA"].status == "niet"
+    assert A.advies(M, {**basis, "persoonsgegevens": A.ONBEKEND})["B-DPIA"].status == "open"

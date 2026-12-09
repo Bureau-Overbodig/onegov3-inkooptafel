@@ -109,7 +109,7 @@ vragen:
   niet_eu_markt:
     kort: "Aanbieders onder niet-EU-recht in de markt"
     wie: jurist
-    vraag: "Komen er volgens de marktverkenning aanbieders in aanmerking die (via moeder, platform of support) onder recht van buiten de EU vallen?"
+    vraag: "Komen er volgens de marktverkenning aanbieders in aanmerking die (via moeder, platform of support) onder recht van buiten de EER vallen?"
     type: ja_nee
     toelichting: "Je kent de winnaar nog niet. Het gaat erom of de markt zulke aanbieders bevat: dan moet je vooraf bepalen hoe je dat risico weegt."
     waarom: "Herkomst mag geen knock-out zijn. Je legt dan vóór publicatie vast welk restrisico je accepteert, en vraagt functionele maatregelen."

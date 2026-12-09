@@ -99,3 +99,110 @@ Een taalmodel via GreenPT (Europese infrastructuur) loopt de pilot kritisch door
 - Zichtbaar in de README: waar en waarom het taalmodel wordt gebruikt, zoals `docs/integrations/greenpt-api.md` vraagt. Dit kan ook meedingen naar de bonusprijs van GreenPT.
 
 Aanleiding: feedback tijdens de hackathon (9 december 2026).
+
+## Verantwoording die klopt: wie, welke herkomst, en hoe het SEAL-niveau ontstond
+
+### Wens
+
+Het tabblad "Je antwoorden" en de afdruk moeten het dossier kunnen dragen. Nu gaan er drie dingen mis:
+- na het vastleggen van het SEAL-niveau staan gegeven antwoorden onder "Niet gevraagd, want maakt niets uit", juist die het niveau droegen (burgerimpact, bijzondere persoonsgegevens);
+- "Voorstel uit ..., door jou bevestigd" wordt achteraf afgeleid uit de waarde, ook als het antwoord eerder werd gegeven dan het voorstel bestond;
+- een toegewezen vraag telt overal als "weet ik niet" van de verantwoordelijke (SEAL-stap, sessielijst, logboek).
+
+### Idee
+
+- Elk gegeven antwoord tonen, met "gebruikt voor het SEAL-voorstel" waar het alleen daar meetelde. "Niet gevraagd" alleen voor vragen zonder antwoord.
+- De herkomst opslaan op het moment van antwoorden (eigen antwoord, of voorstel uit toets of voorbeeld bevestigd), niet achteraf afleiden.
+- "Ligt bij [rol]" in plaats van "weet ik niet" zolang een toegewezen vraag open is; geen logregel "weet ik niet" bij het toewijzen.
+- De tabel met stelknoppen (stand en het antwoord dat de stand bepaalde) in "Je antwoorden", in de kopie en in de afdruk. In de kantlijn "voorgesteld uit je antwoorden" in plaats van "vooraf bepaald" als het niveau niet vooraf vastlag.
+- Bij een opgeslagen advies vastleggen met welke versie van de regels het is berekend (commit of hash van de YAML).
+
+Aanleiding: persona-review met AI-agents (9 december 2026); gezien in vier runs en nagekeken in `ui/app.js` (`antwoordenHTML`, `bepaaldDoor`).
+
+## Een gelijkwaardig scherm voor toegewezen rollen
+
+### Wens
+
+Wie een vraag toegewezen krijgt, ziet in "Vragen voor mij" een uitgeklede versie: geen "Weet ik niet", geen begrippen, geen "Waarom vragen we dit?", en op een telefoon loopt het scherm uit beeld. Een "weet ik niet" van de toegewezen rol sluit de vraag niet af (`db.open_voor_rol` telt "onbekend" als open). Klikt een niet-verantwoordelijke in het gewone vragenscherm, dan verandert het scherm wel, maar wordt er stil niets bewaard.
+
+### Idee
+
+- Dezelfde vraagkaart als in de wizard, met "Weet ik niet", begrippen en uitleg; bij de vraag over kritieke processen een link naar de IBD-lijst.
+- "Weet ik niet" van de toegewezen rol vastleggen als afgehandeld, met naam en tijd, zodat de verantwoordelijke ziet dat de vraag terug is.
+- Een melding als een wijziging niet wordt bewaard, of het gewone vragenscherm alleen-lezen maken voor wie niet verantwoordelijk is.
+- Antwoordknoppen laten afbreken op smalle schermen.
+
+Aanleiding: persona-review met AI-agents (9 december 2026); gezien door jurist, privacy officer, proceseigenaar en architect.
+
+## Teksten plakklaar voor PvE en overeenkomst
+
+### Wens
+
+De teksten zijn nu een goede checklist, maar nog geen plaktekst. Gunningscriteria hebben geen weging, geen beoordelingsschaal (alleen sleutelbeheer heeft er een) en niet wat de inschrijver indient. Eisen zeggen niet met welk bewijs een inschrijver voldoet. Plaatshouders voor termijnen en lijsten ontbreken. "Kopieer alle teksten" zet de interne "Waarom:"-regels tussen de eisen en laat "Niet nodig" weg.
+
+### Idee
+
+- Per variant in `bouwstenen.yaml` een veld `bewijs` (verklaring, locatieoverzicht, subverwerkerslijst, ISAE 3402 of SOC 2, testverslag), getoond in de kantlijn en bij kopiëren.
+- Per gunningscriterium drie vaste regels met plaatshouders: wat de inschrijver levert, een schaal met maatregelen (zoals bij `B-SLEUTELS`), en `[weging]`.
+- Twee kopieerknoppen: "voor PvE en overeenkomst" (alleen teksten, vaste nummers) en "voor het dossier" (met waarom, niet nodig en antwoorden).
+- Altijd één regel bovenaan het advies: alleen soevereiniteit; gewone informatiebeveiliging (BIO2, MFA, ISO 27001) en privacy zonder doorgifte vallen erbuiten. Bij persoonsgegevens een actiepunt "stem met de privacy officer af of een DPIA nodig is".
+- Laat een inkoper en een jurist de contractteksten nalezen. De persona's vonden onder meer: de Data Act-termijnen in `B-OVERSTAP-DATAACT` (overgangsperiode is een maximum, de ophaalperiode ontbreekt, overstapkosten zijn vanaf 12 januari 2027 verboden), de overnamemelding "vooraf" (onuitvoerbaar bij geheimhouding en beursregels), en het toestemmingsmodel voor subverwerkers dat in PvE en verwerkersovereenkomst verschilt.
+
+Aanleiding: persona-review met AI-agents (9 december 2026); inkoop, jurist, leverancier en jury.
+
+## Reseller en raamovereenkomst als eigen route
+
+### Wens
+
+Bij een reseller landen nu verplichtingen bij de partij die er niets aan kan doen. B-VERWERKER en B-KETEN kijken niet naar `via_reseller`, zodat de reseller de verwerkersovereenkomst en de ketengarantie krijgt; de tool linkt zelf naar ECLI:NL:RBDHA:2025:241, die dat disproportioneel noemde. "Geen uitschakeling op afstand (bijvoorbeeld via licentiecontrole)" wordt bij licenties en hoog risico een knock-out die vrijwel geen standaardsoftware haalt. B-SCHEIDING en B-AFBAKENING kijken niet naar het dienstmodel. Een raamovereenkomst met nadere overeenkomsten voor verschillende productcategorieën past niet in één dienstmodel.
+
+### Idee
+
+- Varianten voor `via_reseller: true` bij B-VERWERKER en B-KETEN: de maker of aanbieder sluit de verwerkersovereenkomst; de reseller zorgt dat die er is.
+- B-OP-AFSTAND voor licenties als informatie-eis ("beschrijft welke functies op afstand bestaan, inclusief licentiecontrole, en hoe opdrachtgever ze kan blokkeren") of als gunningscriterium; als eis alleen bij SaaS of apparaten.
+- De voorwaarde dienstmodel `[saas, platform, beheer]` bij B-SCHEIDING.
+- Een melding bij `via_reseller` met open punten: leg de eisen per productcategorie vóór publicatie vast.
+- Gouden testcases: reseller met processen van verschillende zwaarte, en een kantoorsuite als SaaS via een reseller.
+
+Aanleiding: persona-review met AI-agents (9 december 2026); leverancier, jurist en jury.
+
+## Een SEAL-voorstel dat proportioneel en stabiel is
+
+### Wens
+
+De BAG-casus, die het team zelf als klein en sober (SEAL-2) beschrijft, krijgt met de aannames van het eigen gouden advies SEAL-3: vier stelknoppen op stand 2 geven via `samenloop: 3` profiel B, en dus hoog risico. Ook een gewoon financieel systeem van een kleine gemeente kwam op SEAL-3. Persoonsgegevens tellen dubbel: in de stelknop gegevens en via de optie "of hun gegevens zitten erin" bij burgerimpact. Daarnaast:
+- de verkapte herkomsteis in de eis-variant van B-BEHEER-EER ("zonder doorzettingsmacht van partijen van buiten de EU"), die bij hoog risico geldt en die `test_herkomst_is_nooit_een_eis` niet vangt;
+- "EU" en "EER" door elkaar in vragen, eisen en begrippen;
+- in een gedeelde sessie staat het voorstel eerst op SEAL-2 met "reguliere borging is toereikend", zolang de zware vragen nog bij collega's liggen;
+- "Het kan hoger uitkomen" verschijnt ook als dat niet kan, zelfs bij SEAL-4;
+- "wijzig" bij het SEAL-niveau wist het vastgelegde niveau meteen, ook als je alleen kijkt;
+- één CISO-antwoord (kritiek proces) maakt van de GGD SEAL-3 of SEAL-4;
+- de vraag over aanbieders onder niet-EU-recht heeft een scheef risico: een te snel "nee" laat waarborgen stil vervallen.
+
+### Idee
+
+- Een test die voor de gouden BAG-aannames SEAL-2 eist; daarna `samenloop` of de telling van de stelknop gegevens bijstellen, en "of hun gegevens zitten erin" uit `burgerimpact.midden` halen.
+- B-BEHEER-EER functioneel maken ("zo ingericht dat partijen van buiten de EER zonder medewerking van opdrachtgever geen toegang tot gegevens kunnen afdwingen"), en "doorzettingsmacht" en "zeggenschap" in de woordenlijst van de herkomsttest.
+- Overal "buiten de EER" waar het om recht en beheer gaat.
+- Geen voorstel tonen (en niet laten vastleggen) zolang een stelknop afhangt van een toegewezen, open vraag.
+- In `stelknop()` een open regel alleen als onzeker tellen als hij een hogere stand kan geven dan de geldende, en het profiel kan veranderen.
+- Bij het voorstel één zin over de gevoeligheid ("dit niveau hangt af van: kritiek proces = ja; met nee wordt het SEAL-3").
+- Bij SEAL-4, of hoog risico met weinig alternatieven, een actiepunt marktconsultatie vóór publicatie.
+- In `toets-naar-vragen.yaml` de regel `{v: openbaar} → false` bij persoonsgegevens en bijzondere persoonsgegevens schrappen: openbare persoonsgegevens vallen ook onder de AVG, en accounts en logbestanden zijn er altijd.
+
+Aanleiding: persona-review met AI-agents (9 december 2026); de BAG-uitkomst is nagerekend met `advies.seal_voorstel`.
+
+## Van één aanbesteding naar een landschap
+
+### Wens
+
+Een informatiemanager wil dit herhalen voor veel systemen (scenario 5). Nu kan dat niet: geen upload of batch, geen uitvoer als data, geen SEAL-kolom in het sessieoverzicht. Twee vragen (keten bij een derde, AI) zijn vóór de aanbesteding niet te beantwoorden, waardoor B-KETEN en B-AI altijd open blijven. "Nog uitzoeken" zegt niet hoe je een open punt uitzoekt.
+
+### Idee
+
+- `advies.py --json` voor advies en SEAL-voorstel, en een lus over een map met antwoordbestanden; een SEAL-kolom (en "afwijkend van voorstel") in de sessietabel.
+- B-KETEN en B-AI opnemen bij `gegevens_bij_leverancier`, met een voorwaarde in de tekst ("voor zover de dienst deels bij een derde draait", "als de dienst AI bevat"), of er een beleidsvraag van maken ("sta je toe dat ...").
+- Per vraag een veld `uitzoeken` (één zin, met een link of een knop naar Processen), getoond onder elk open punt.
+- Een bouwsteen voor identiteit en vertrouwensankers (zie de wens hierboven) en offline werken als continuïteitsvraag (GGD, cellencomplex).
+
+Aanleiding: persona-review met AI-agents (9 december 2026); architect, proceseigenaar en kleine gemeente.

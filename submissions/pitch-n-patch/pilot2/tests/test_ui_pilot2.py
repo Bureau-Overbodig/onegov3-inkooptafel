@@ -168,3 +168,229 @@ def test_engine_js_advies_per_proces_als_advies_py():
     )
     for (a, p, s), j in zip(sets, json.loads(uit.stdout), strict=True):
         assert j == A.advies_per_proces(M, a, p, s), f"verschil bij {a}, {p}, {s}"
+
+
+# ------------------------------------------------------------------ de pagina zelf (app.js), zonder browser
+def pagina(scenario: str, invoer=None):
+    """Draai een stukje JavaScript tegen de geladen pagina (tests/pagina.js); P is window.Pilot."""
+    uit = subprocess.run(
+        ["node", str(HERE / "tests" / "pagina.js"), json.dumps(invoer)],
+        input=scenario,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return json.loads(uit.stdout)
+
+
+def gouden_antwoorden(naam: str) -> dict:
+    d = A.load_yaml(HERE / "gouden" / f"{naam}.yaml")
+    antw, _ = A.lees_antwoorden(M, HERE / "casussen" / d["casus"])
+    return {q: w for q, w in {**antw, **d["aannames"]}.items() if q != "seal"}
+
+
+# Beantwoord de vragen in de volgorde van de pagina tot het SEAL-voorstel, en leg dat voorstel vast.
+TOT_SEAL = """
+const antw = invoer;
+P.laad({});
+for (let i = 0; i < 60; i++) {
+  P.renderVraag();
+  const q = P.state.huidig;
+  if (!q) break;
+  P.beantwoord(q, q in antw ? antw[q] : "onbekend");
+}
+const voor = P.verantwoording();
+P.legSealVast();
+"""
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node niet beschikbaar")
+def test_verantwoording_toont_elk_gegeven_antwoord_ook_na_het_vastleggen_van_seal():
+    """Review: een vraag die alleen het SEAL-voorstel bepaalde (burgerimpact) verdween na het vastleggen uit
+    'Je antwoorden' en stond dan onder 'Niet gevraagd'."""
+    for naam in ("bag-purmerend", "ggd-forensisch", "reseller-standaardprogrammatuur"):
+        r = pagina(
+            TOT_SEAL
+            + "const v = P.verantwoording(); return {v, voor, gegeven: Object.keys(P.state.antwoorden),"
+            + " html: P.antwoordenHTML(), kop: P.aantalAntwoorden(), dossier: P.dossierTekst()};",
+            gouden_antwoorden(naam),
+        )
+        v = r["v"]
+        getoond = v["advies"] + v["seal"] + v["overig"]
+        assert sorted(getoond) == sorted(r["gegeven"]), naam
+        assert not set(v["nietGevraagd"]) & set(r["gegeven"]), naam
+        assert r["kop"] == len(v["advies"]) + len(v["seal"]), naam
+        assert "burgerimpact" in r["voor"]["advies"], naam
+        assert "burgerimpact" in getoond, naam
+        if v["seal"]:
+            assert "Gebruikt voor het SEAL-voorstel" in r["html"], naam
+            assert "GEBRUIKT VOOR HET SEAL-VOORSTEL" in r["dossier"], naam
+    assert "burgerimpact" in v["seal"]  # licentie zonder gegevens: burgerimpact beslist alleen over het niveau
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node niet beschikbaar")
+def test_verantwoording_toont_de_zes_stelknoppen_met_het_antwoord_dat_de_stand_bepaalde():
+    r = pagina(
+        TOT_SEAL
+        + "return {knoppen: P.verantwoording().stelknoppen, html: P.antwoordenHTML(), dossier: P.dossierTekst()};",
+        gouden_antwoorden("bag-purmerend"),
+    )
+    assert len(r["knoppen"]) == len(M.seal_afleiding["stelknoppen"]) == 6
+    assert all(1 <= k["stand"] <= 4 and k["titel"] for k in r["knoppen"])
+    hoog = [k for k in r["knoppen"] if k["stand"] > 1]
+    assert hoog and all(k["door"] for k in hoog)
+    for k in r["knoppen"]:
+        assert k["titel"] in r["html"] and k["titel"] in r["dossier"]
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node niet beschikbaar")
+def test_bevestigd_alleen_als_het_voorstel_in_beeld_was():
+    """Een antwoord dat toevallig gelijk is aan een voorstel dat er bij het beantwoorden nog niet was, is niet
+    'door jou bevestigd'."""
+    r = pagina("""
+P.laad({});
+P.beantwoord("dienstmodel", "saas");                 // geen voorstel in beeld
+const zonder = P.antwoordenHTML();
+P.laad({ casus: "bag-purmerend", antwoorden: { dienstmodel: "saas" } });
+const gelijk = P.antwoordenHTML();                   // nu is er een voorstel, maar het is nooit getoond
+P.laad({ casus: "bag-purmerend" });
+P.beantwoord("dienstmodel", "saas");                 // voorstel in beeld en gekozen
+const bevestigd = P.antwoordenHTML();
+return { zonder, gelijk, bevestigd, staat: P.state.bevestigd };
+""")
+    assert "bevestigd" not in r["zonder"]
+    assert "door jou bevestigd" not in r["gelijk"] and "Gelijk aan het voorstel uit" in r["gelijk"]
+    assert "door jou bevestigd" in r["bevestigd"]
+    assert r["staat"] == {"dienstmodel": "het voorbeeld"}
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node niet beschikbaar")
+def test_seal_in_de_kantlijn_noemt_de_echte_herkomst():
+    r = pagina(
+        TOT_SEAL + "return P.bepaaldDoor({ seal: ['SEAL-3'] }, { seal: P.state.seal });",
+        gouden_antwoorden("bag-purmerend"),
+    )
+    assert "vooraf bepaald" not in r and "voorgesteld uit je antwoorden" in r
+
+
+# Een omgeving (omgeving.js) zoals de pagina die onder de server ziet, voor zover app.js ernaar vraagt.
+OMGEVING = """
+window.Omgeving = { magNaar: () => true, render() {}, bewaar() {}, balk() {}, eigenCasus: () => true, bijStart() {},
+  thuis() {}, voorstel: () => null, bijVraag: () => "", wie: () => "", ligtBij: () => "",
+  ligtBijNaam: (q) => (invoer.ligt_bij || {})[q] || "", magWijzigen: () => invoer.melding || "" };
+let gemeld = "";
+"""
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node niet beschikbaar")
+def test_wie_alleen_mag_inzien_krijgt_een_melding_en_wijzigt_niets():
+    """Review: de pagina deed alsof het antwoord was bewaard, maar de server kreeg het nooit."""
+    melding = 'Alleen Sanne kan dit wijzigen; jouw vragen staan onder "Vragen voor mij".'
+    r = pagina(
+        OMGEVING
+        + """
+P.laad({ antwoorden: { dienstmodel: "saas" } });
+P.toast = (t) => { gemeld = t; };
+P.beantwoord("dienstmodel", "licentie");
+P.legSealVast();
+return { antwoord: P.state.antwoorden.dienstmodel, seal: P.state.seal, gemeld };
+""",
+        {"melding": melding},
+    )
+    assert r == {"antwoord": "saas", "seal": None, "gemeld": melding}
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node niet beschikbaar")
+def test_toegewezen_open_vraag_ligt_bij_de_rol_en_is_geen_weet_ik_niet():
+    r = pagina(
+        OMGEVING
+        + """
+P.laad({ antwoorden: { dienstmodel: "saas", persoonsgegevens: "onbekend", ai: "onbekend" } });
+const tekst = (q) => P.antwoordTekst(q, "onbekend");
+return { toegewezen: tekst("persoonsgegevens"), eigen: tekst("ai"), html: P.antwoordenHTML() };
+""",
+        {"ligt_bij": {"persoonsgegevens": "Privacy officer"}},
+    )
+    assert r["toegewezen"] == "ligt bij Privacy officer" and r["eigen"] == "weet ik niet"
+    assert "Toegewezen, nog geen antwoord" in r["html"]
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node niet beschikbaar")
+def test_seal_wijzigen_wist_het_niveau_pas_bij_een_nieuw_niveau():
+    """Review: 'wijzig' wiste het niveau meteen; wie daarna terugging, had een advies zonder SEAL-niveau."""
+    r = pagina(
+        TOT_SEAL
+        + """
+const eerst = P.state.seal;
+P.herzieSeal();
+const tijdens = P.state.seal;
+P.ga("advies");                                  // toch niet: terug naar het advies
+const terug = [P.state.seal, P.state.sealHerzien];
+P.herzieSeal();
+P.state.sealKeuze = "SEAL-4";
+P.legSealVast();
+return { eerst, tijdens, terug, na: [P.state.seal, P.state.sealBron, P.state.sealHerzien] };
+""",
+        gouden_antwoorden("bag-purmerend"),
+    )
+    assert r["eerst"] == r["tijdens"] == r["terug"][0] == "SEAL-3" and r["terug"][1] is False
+    assert r["na"] == ["SEAL-4", "afwijkend", False]
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node niet beschikbaar")
+def test_geen_seal_voorstel_zolang_een_toegewezen_vraag_een_stelknop_raakt():
+    antw = {q: w for q, w in gouden_antwoorden("bag-purmerend").items() if q != "gerubriceerd"}
+    scenario = (
+        OMGEVING
+        + TOT_SEAL.replace("P.legSealVast();", "")
+        + "const html = P.sealStapHTML(); const gelukt = P.legSealVast(); return { html, gelukt, seal: P.state.seal };"
+    )
+    wacht = pagina(scenario, {**antw, "ligt_bij": {"gerubriceerd": "CISO"}})
+    assert "Nog geen voorstel: wacht op CISO" in wacht["html"] and "Voorgesteld:" not in wacht["html"]
+    assert wacht["gelukt"] is False and wacht["seal"] is None
+    # Zonder toewijzing is hetzelfde open antwoord een gewone waarschuwing, en vastleggen kan.
+    zelf = pagina(scenario, antw)
+    assert "Voorgesteld:" in zelf["html"] and "Het kan hoger uitkomen" in zelf["html"] and zelf["gelukt"] is True
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node niet beschikbaar")
+def test_de_kopie_begint_met_de_afbakening():
+    r = pagina(TOT_SEAL + "return P.dossierTekst().split('\\n')[1];", gouden_antwoorden("bag-purmerend"))
+    assert r == M.soevereiniteit["afbakening"]
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node niet beschikbaar")
+def test_twee_kopieen_een_voor_de_stukken_en_een_voor_het_dossier():
+    """Voor PvE en overeenkomst: alleen de teksten, per stuk genummerd, klaar om te plakken. Voor het dossier: ook
+    de reden, wat niet nodig is, de antwoorden en de stelknoppen."""
+    r = pagina(
+        TOT_SEAL + "return { pve: P.pveTekst(), dossier: P.dossierTekst() };", gouden_antwoorden("bag-purmerend")
+    )
+    pve, dossier = r["pve"], r["dossier"]
+    for kop in ("PROGRAMMA VAN EISEN", "OVEREENKOMST"):
+        assert kop in pve and kop in dossier
+    for woord in ("Waarom:", "NIET NODIG", "JE ANTWOORDEN", "STELKNOPPEN", "VÓÓR PUBLICATIE", "Wie:"):
+        assert woord not in pve, woord
+    for woord in (
+        "Waarom:",
+        "OVERWOGEN EN NIET NODIG",
+        "JE ANTWOORDEN",
+        "DE ZES STELKNOPPEN",
+        "VÓÓR PUBLICATIE",
+        "Wie:",
+    ):
+        assert woord in dossier, woord
+    eis = M.bouwstenen["B-EXPORT"]["varianten"]["eis"]["tekst"]
+    assert "\n1. " in pve and eis in pve
+    html = (HERE / "ui" / "app.js").read_text(encoding="utf-8")
+    assert "Kopieer voor PvE en overeenkomst" in html and "Kopieer voor het dossier" in html
+
+
+def test_de_afdruk_bevat_de_actiepunten_voor_publicatie():
+    """De afdruk toont alle stukken achter elkaar, ook 'Vóór publicatie' met wie en wanneer."""
+    css = (HERE / "ui" / "style.css").read_text(encoding="utf-8")
+    druk = css[css.rindex("@media print {") :]
+    druk = druk[: druk.index("\n}")]
+    assert ".paneel { display: block !important;" in druk
+    verborgen = druk[: druk.index("{ display: none !important; }")]
+    assert not any(x in verborgen for x in (".actiepunten", ".actie,", ".actie ", ".velden", ".afbakening"))

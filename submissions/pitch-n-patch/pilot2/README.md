@@ -4,7 +4,7 @@
 
 Alles hieronder is aan dat doel getoetst. Een casus of een bestaand aanbestedingsstuk is niets meer dan een bron van voorgestelde antwoorden, precies zoals een AI-voorstel later zou werken. Een mens bevestigt elk antwoord.
 
-**De UI:** open [`ui/index.html`](ui/index.html) met een dubbelklik (werkt offline). Met `python server/app.py` krijg je er een [omgeving per organisatie](#omgeving-per-organisatie-server) bij: sessies, rollen, toewijzen, een logboek en de toets op procesniveau. Je krijgt alleen de vragen die bij jouw inkoop iets uitmaken. Ligt het SEAL-niveau nog niet vast, dan stelt de tool het daarna voor op basis van je antwoorden; jij legt het vast. Dan volgt het advies. Een casus kan antwoorden voorstellen.
+**De UI heet Eisenwijzer.** Open [`ui/index.html`](ui/index.html) met een dubbelklik (werkt offline). Met `python server/app.py` krijg je er een [omgeving per organisatie](#omgeving-per-organisatie-server) bij: sessies, rollen, toewijzen, een logboek en de toets op procesniveau. Je krijgt alleen de vragen die bij jouw inkoop iets uitmaken. Ligt het SEAL-niveau nog niet vast, dan stelt de tool het daarna voor op basis van je antwoorden; jij legt het vast. Dan volgt het advies. Een casus kan antwoorden voorstellen.
 
 ```bash
 python advies.py -i                                    # nieuwe inkoop: vraag voor vraag, SEAL-niveau voorgesteld aan het eind
@@ -38,14 +38,14 @@ Pilot 1 begon bij de bronnen: alle eisen importeren en hopen dat de vragen eruit
 
 Pilot 2 begint bij het advies:
 
-1. **Bouwstenen** ([`bouwstenen.yaml`](bouwstenen.yaml)): 38 dingen die een aanbesteding over soevereiniteit kan bevatten, zoals datalocatie, de meld- en betwistplicht bij buitenlandse vorderingen, het exitplan en escrow. Per bouwsteen:
+1. **Bouwstenen** ([`bouwstenen.yaml`](bouwstenen.yaml)): 44 dingen die een aanbesteding over soevereiniteit kan bevatten, zoals datalocatie, de meld- en betwistplicht bij buitenlandse vorderingen, het exitplan en escrow. Per bouwsteen:
    - varianten (bijvoorbeeld exitplan "basis" of "getest");
    - een vorm: eis, gunningscriterium, contract of voorbereiding;
    - een concepttekst;
    - een **beslistabel**.
 
    De bronnen zijn onderbouwing: elke bouwsteen verwijst naar de passages die hij afdekt.
-2. **Vragen** ([`vragen.yaml`](vragen.yaml)): 16 stuks, afgeleid uit de beslistabellen. Een vraag bestaat alleen als hij ergens de uitkomst verandert. Elke vraag is vóór de aanbesteding te beantwoorden, zonder de leverancier te kennen.
+2. **Vragen** ([`vragen.yaml`](vragen.yaml)): 20 stuks, afgeleid uit de beslistabellen. Een vraag bestaat alleen als hij ergens de uitkomst verandert. Elke vraag is vóór de aanbesteding te beantwoorden, zonder de leverancier te kennen.
 3. **Alleen soevereiniteit** ([`soevereiniteit.yaml`](soevereiniteit.yaml)): elke bouwsteen beantwoordt een van vijf vragen. Gewone informatiebeveiliging (MFA, patchen, ISO 27001, SOC), privacy zonder doorgifte en eigen organisatie vallen er bewust buiten.
 
    | | Vraag |
@@ -94,12 +94,15 @@ De verwerking leverde drie nieuwe bouwstenen op: **softwarestuklijst (SBOM)** (E
 
 | Casus | Vragen gesteld | Opnemen | Niet nodig |
 |---|---|---|---|
-| BAG Purmerend (SEAL-2) | 16 | 21 | 18 |
-| GGD forensisch (SEAL-3) | 15 | 27 | 12 |
-| HenT Amsterdam (SEAL-3) | 15 | 32 | 7 |
-| Reseller, licenties (SEAL-2) | 11 | 8 | 31 |
-| Reseller, maar een kantoorsuite als SaaS (SEAL-2) | 16 | 26 | 13 |
-| Dezelfde kantoorsuite, maar voor een ministerie (SEAL-2) | 17 | 29 | 10 |
+| BAG Purmerend (SEAL-2) | 17 | 22 | 22 |
+| GGD forensisch (SEAL-3) | 16 | 28 | 16 |
+| HenT Amsterdam (SEAL-3) | 16 | 33 | 11 |
+| Reseller, licenties (SEAL-2) | 12 | 9 | 35 |
+| Dezelfde reseller, met processen van verschillende zwaarte (SEAL-2) | 12 | 12 | 32 |
+| Reseller, maar een kantoorsuite als SaaS (SEAL-2) | 17 | 27 | 17 |
+| Dezelfde kantoorsuite, maar voor een ministerie (SEAL-2) | 18 | 30 | 14 |
+
+Stand van 9 december 2026, met het vooraf vastgelegde niveau uit de casus en de aannames uit `gouden/`: 44 bouwstenen, 20 vragen. Opnieuw maken: `python advies.py gouden/<casus>.yaml` (de kopregel geeft de aantallen).
 
 Het aantal vragen hangt af van de antwoorden: bij licenties zonder toegang tot gegevens vervallen de meeste. De volledige adviezen staan in [`voorbeelden/`](voorbeelden/).
 
@@ -138,28 +141,37 @@ python server/gemma_bouw.py     # één keer: haalt het GEMMA-model op en maakt 
 python server/app.py            # http://127.0.0.1:8770
 ```
 
-Krijg je `ModuleNotFoundError: No module named 'yaml'`, dan is de omgeving niet geactiveerd.
+Krijg je `ModuleNotFoundError: No module named 'yaml'`, dan is de omgeving niet geactiveerd. Met `python server/app.py --leeg` begin je opnieuw met alleen de demo-gegevens (alle sessies weg).
 
 Zonder server werkt `ui/index.html` precies zoals voorheen. Onder de server komt erbij:
 
 - **Een eigen omgeving per organisatie.** Demo-organisaties ([`server/demo.yaml`](server/demo.yaml)): de vier grote gemeenten en de organisaties uit de casussen. Een organisatie ziet nooit een sessie van een andere; de database vraagt altijd op organisatie ([`server/db.py`](server/db.py)).
 - **Rollen** ([`rollen.yaml`](rollen.yaml)): inkoop, privacy officer, CISO, proceseigenaar, architect, jurist. Elke vraag in `vragen.yaml` heeft een veld `wie`: de rol bij wie het antwoord meestal ligt.
 - **Eén verantwoordelijke, die vragen toewijst.** Wie de sessie start, is verantwoordelijk en wijst een vraag met één klik toe aan een andere rol. Voor hem telt die vraag voorlopig als "weet ik niet": hij kan door, en het advies toont het open punt met "ligt bij ...". De toegewezen rol ziet alleen zijn eigen vragen. De server dwingt af wie wat mag ([`server/rechten.py`](server/rechten.py)).
-- **Sessies bewaren en terugzien.** Elk antwoord wordt meteen bewaard, met wie het gaf en wanneer.
+- **Sessies bewaren en terugzien.** Elk antwoord wordt meteen bewaard, met wie het gaf en wanneer. Het startscherm ("Sessies") toont bovenaan een nieuwe sessie en daaronder de lopende. De verantwoordelijke kan er een sessie verwijderen of opnieuw beginnen. Opnieuw beginnen wist de antwoorden, de toewijzingen en het SEAL-niveau; de processen met hun toets blijven. Een verwijderde sessie verdwijnt uit het overzicht; de gegevens en het logboek blijven in de database.
+- **Instellingen van de organisatie** ("Organisatie"): naam en soort organisatie, de mensen met hun rol en e-mailadres, iemand toevoegen, en wat er aan de instellingen is gewijzigd. De e-mailadressen zijn verzonnen (`.example`); er wordt geen mail verstuurd.
+- **Voorbeelden van de eigen organisatie.** Je ziet alleen de voorbeelden van je eigen organisatie, in het menu onder "Voorbeelden" en bij een nieuwe sessie. Organisaties zonder voorbeeld beantwoorden alles zelf.
+- **Een zijbalk** met alle schermen: de organisatie, de sessies, de stappen van de open sessie (uitgangspunt, vragen, advies, processen, vragen voor mij, logboek), de uitleg (zo werkt het, bronnen, begrippen) en onderaan wie je bent. Een klik op "Eisenwijzer" linksboven brengt je terug naar het startscherm.
 - **Een logboek** per sessie: wie, wanneer, wat, de oude en de nieuwe waarde. Het wordt alleen aangevuld.
 
 ### Toets op procesniveau
 
 Een aanbesteding gaat over een toepassing die een of meer processen ondersteunt. Onder "Processen" kies je die processen en doe je per proces de classificatietoets (kritikaliteit en BIV, `data/toets.yaml`). De berekening is de bestaande `tooling/inkooptafel/toets.py`; die is niet nagebouwd.
 
+- **Eén zoekveld voor beide registers.** Je zoekt tegelijk in het verwerkingsregister van je organisatie en in GEMMA. De verwerkingen staan bovenaan (die gaan over je eigen werk), GEMMA eronder. Valt één van de twee uit, dan werkt de andere door.
 - **GEMMA.** Een "GEMMA procesregister" onder die naam bestaat niet. Het GEMMA-ArchiMate-model van VNG Realisatie koppelt referentiecomponenten via applicatieservices aan bedrijfsfuncties. Je zoekt het soort toepassing (bijvoorbeeld de BAG-beheercomponent) en krijgt de bedrijfsfuncties erbij (BAG Beheer), met de standaard-BIV uit GEMMA als referentie naast je eigen toets.
 - **Verwerkingsregister.** Waar een organisatie een openbaar register heeft, zoek je daarin: Purmerend, Amsterdam en Utrecht op registervanverwerkingen.nl, Den Haag via eigen open data. Voor Rotterdam, de GGD's, BsGW, Den Helder en Montfoort is geen openbaar register gevonden.
 - **Zelf toevoegen** kan altijd.
+- **De toets in stappen.** Kritikaliteit, beschikbaarheid, integriteit en vertrouwelijkheid elk op een eigen scherm. De uitkomst zie je als vier meters, met de waarde in woorden en de vraag die hem bepaalde.
+- **BIV overnemen uit GEMMA** ([`gemma-biv.yaml`](gemma-biv.yaml)). Heeft GEMMA een standaard-BIV voor het soort toepassing, dan kun je die overnemen en alleen de kritikaliteit toetsen. GEMMA scoort van 1 tot 3 en de toets van 1 tot 5; de omrekening staat in dat bestand en is een keuze van het team. Je mist dan de voorstellen voor burgerimpact en persoonsgegevens.
+- **Antwoorden die al gegeven zijn, blijven staan.** Bij elk voorstel uit de toets zie je of de vraag al is beantwoord, door wie, en of dat afwijkt van het voorstel.
 - **Van toets naar vragen** ([`toets-naar-vragen.yaml`](toets-naar-vragen.yaml)). De server heeft geen eigen regels: hij zet de uitslag per proces om naar de velden van dat bestand, en `advies.toets_voorstel` (in de pagina `engine.js`) stelt de antwoorden voor, zoals bij een uitslag die je met de hand invult op de losse pagina. Dat geeft voorstellen bij onder meer kritiek proces, gevolgen van uitval, gevolgen voor inwoners, persoonsgegevens en basisregistratie. Het voorstel verschijnt bij de vraag met de herkomst (het proces en de regel); de gebruiker bevestigt of wijzigt het. De toets beantwoordt nooit zelf een vraag. Onder de server is het handmatige invulblok voor de toets op de startpagina verborgen: de uitslag komt uit "Processen".
 
 ### Wat dit nog niet is
 
+- **Geen beheerdersrol.** Iedereen in de organisatie mag de instellingen wijzigen en iemand een andere rol geven. Een gebruiker verwijderen kan niet.
 - **Geen echte inlog en niet veilig voor echte gegevens.** Vóór gebruik door een gemeente: inlog via de inlogdienst van de organisatie, een databaseserver met back-ups, HTTPS en hosting, en afspraken over de persoonsgegevens die de app dan bewaart (namen en handelingen van medewerkers).
+- **De regels van toets naar SEAL en advies zijn niet beoordeeld.** Hoe de toets doorwerkt, en wat hij nog niet doet (de I-score telt nergens mee), staat in [`../docs/van-toets-naar-advies.md`](../docs/van-toets-naar-advies.md) en in de UI onder "Zo werkt het", deel 4.
 - **Een bedrijfsfunctie is geen proces.** GEMMA koppelt componenten aan bedrijfsfuncties en bijna nooit aan processen. Of de toets op dat niveau zinvol is, is niet afgestemd met de auteur van de toets.
 - **De rol per vraag is een keuze van het team**, net als de koppelregels in `toets-naar-vragen.yaml`. Ze zijn niet door een inkoper of CISO beoordeeld.
 - **registervanverwerkingen.nl is geen officiële bron** (een initiatief van een bedrijf, zonder licentie, met een ongedocumenteerde zoek-URL). Valt het weg, dan werkt de rest door. Een verwerking noemt geen applicatie: de koppeling met de aanbesteding legt de gebruiker.
@@ -168,6 +180,11 @@ Een aanbesteding gaat over een toepassing die een of meer processen ondersteunt.
 
 ## Beperkingen (eerlijk)
 
+- **Getest door AI-agents, niet door gebruikers.** Op 9 december 2026 liepen AI-agents in negen rollen (onder meer inkoper, jurist, CISO, privacy officer, architect, kleine gemeente, leverancier en jury) de tool door. Dat is geen gebruikerstest: geen inkoper heeft de tool in een echte aanbesteding gebruikt. De fouten die zij vonden en die we konden herstellen, zijn hersteld. Wat nog open staat:
+  - de teksten zijn nog niet plakklaar: er staat geen bewijsmiddel bij, en gunningscriteria hebben geen schaal en geen weging;
+  - de reseller-route is niet af: raamovereenkomsten met nadere overeenkomsten zitten niet in het model;
+  - twee vragen zijn vóór de aanbesteding vaak niet te beantwoorden: of de dienst bij een derde draait (keten) en of er AI in zit;
+  - de tool kijkt naar één aanbesteding: geen overzicht van het hele applicatielandschap en geen verwerking van meerdere inkopen tegelijk.
 - **De gouden adviezen zijn voorlopig.** Claude (AI) schreef ze, en ook de regels. De toets is dus niet onafhankelijk. Eén keer week het gouden advies af (escrow bij de GGD), en daarop is een regel aangepast. Laat een inkoper ze nalopen; zie [`gouden/README.md`](gouden/README.md).
 - **De bouwsteenteksten zijn concepten**, gebaseerd op de nagelezen kern van pilot 1. De passages die als "nog niet nagelezen" in het advies staan, komen uit de kandidaten.
 - **De BIV-classificatie zit er niet in.** Het SEAL-voorstel gebruikt de vragen van dit model, niet de volledige classificatietoets.

@@ -7,6 +7,9 @@
 # in 'items' staan; de kwaliteitscheck faalt anders. [] betekent: bewust buiten soevereiniteit.
 # De indeling is een keuze van het team: na te lopen.
 
+# De vaste zin bovenaan elk advies en in de kopie: wat dit advies niet is.
+afbakening: "Dit advies gaat alleen over soevereiniteit. Gewone informatiebeveiliging (BIO2, MFA, patchen, ISO 27001) en privacy zonder doorgifte vallen erbuiten."
+
 vragen:
   V1: {titel: "Wie kan erbij?", uitleg: "Toegang tot gegevens en systemen door de leverancier, zijn keten of buitenlandse autoriteiten."}
   V2: {titel: "Onder welk recht, en bij wie ligt de zeggenschap?", uitleg: "Jurisdictie, vestiging, eigendom en overname van de leverancier en de keten."}

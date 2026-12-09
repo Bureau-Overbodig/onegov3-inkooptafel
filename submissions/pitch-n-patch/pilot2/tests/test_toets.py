@@ -103,3 +103,13 @@ def test_advies_per_proces_toont_alleen_wat_verschilt():
     assert "B-SLEUTELS" in verschil  # SEAL-4 vraagt sleutels bij de organisatie, SEAL-3 niet als eis
     assert verschil["B-SLEUTELS"]["Jeugdzorgdossiers"] == {"status": "op", "variant": "eis"}
     assert "B-AFBAKENING" not in verschil  # gedeeld: geldt voor de hele dienst
+
+
+def test_v_openbaar_zegt_niets_over_persoonsgegevens():
+    """Review: openbare gegevens kunnen persoonsgegevens zijn (de BAG, het Handelsregister). 'V openbaar' mag dus
+    geen 'nee' voorstellen bij persoonsgegevens; de tool stelt de vraag dan gewoon. Gerubriceerd kan wel: nee."""
+    uit = A.toets_voorstel(M, [{"naam": "BAG", "proceskritikaliteit": "kern", "v": "openbaar"}])["antwoorden"]
+    assert "persoonsgegevens" not in uit and "bijzondere_persoonsgegevens" not in uit
+    assert uit["gerubriceerd"] is False
+    for q in ("persoonsgegevens", "bijzondere_persoonsgegevens"):
+        assert all(r["dan"] is True for r in T["regels"][q]), f"{q}: de toets stelt alleen 'ja' voor"

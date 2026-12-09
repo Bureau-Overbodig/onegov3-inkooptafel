@@ -95,3 +95,44 @@ def test_seal_4_is_strenger_dan_seal_3():
     drie, vier = A.advies(M, {**antw, "seal": "SEAL-3"}), A.advies(M, {**antw, "seal": "SEAL-4"})
     anders = {b for b in drie if (drie[b].status, drie[b].variant) != (vier[b].status, vier[b].variant)}
     assert {"B-SLEUTELS", "B-UITWIJK", "B-BACKUP", "B-SPREIDING"} <= anders
+
+
+# ---------------------------------------------------------------- persona-review: wanneer is het voorstel onzeker?
+
+
+def test_open_regel_met_dezelfde_stand_maakt_de_stelknop_niet_onzeker():
+    """Afhankelijkheid staat al op stand 2 door de inrichting. Dat 'draait bij een derde' onbekend is, kan die stand
+    niet hoger maken: die regel geeft ook stand 2."""
+    v = voorstel(inrichting=True, keten_derde=A.ONBEKEND)
+    knop = v["knoppen"]["afhankelijkheid"]
+    assert knop["stand"] == 2 and knop["onzeker"] == []
+    assert "keten_derde" not in v["onzeker"]
+
+
+def test_open_regel_met_een_hogere_stand_blijft_onzeker():
+    v = voorstel(persoonsgegevens=True, bijzondere_persoonsgegevens=A.ONBEKEND)
+    assert v["knoppen"]["gegevens"]["stand"] == 2
+    assert v["knoppen"]["gegevens"]["onzeker"] == ["bijzondere_persoonsgegevens"]
+    assert v["kan_hoger"] == ["bijzondere_persoonsgegevens"], "stand 3 maakt van profiel A profiel B"
+
+
+def test_geen_waarschuwing_bij_profiel_c():
+    """Hoger dan profiel C bestaat niet: wat er verder nog open staat, verandert het voorstel niet."""
+    v = voorstel(gerubriceerd=True, burgerimpact=A.ONBEKEND, kritiek_proces=A.ONBEKEND)
+    assert v["profiel"] == "C" and v["kan_hoger"] == []
+    assert "burgerimpact" in v["onzeker"], "de stelknop zelf is wel onzeker: dat blijft zichtbaar"
+
+
+def test_geen_waarschuwing_als_de_hogere_stand_het_profiel_niet_verandert():
+    """Profiel B door een kritiek proces. Burgerimpact kan hooguit stand 3 worden: dat blijft profiel B."""
+    v = voorstel(kritiek_proces=True, burgerimpact=A.ONBEKEND)
+    assert v["profiel"] == "B" and "burgerimpact" in v["onzeker"] and v["kan_hoger"] == []
+    # Een open antwoord dat wel naar profiel C kan leiden, waarschuwt wel.
+    v = voorstel(kritiek_proces=True, burgerimpact=A.ONBEKEND, continuiteit=A.ONBEKEND)
+    assert v["kan_hoger"] == ["continuiteit"]
+
+
+def test_samenloop_telt_mee_voor_de_waarschuwing():
+    """Twee stelknoppen op stand 2; een derde kan er nog bij komen en dan is het profiel B."""
+    v = voorstel(persoonsgegevens=True, continuiteit="midden", burgerimpact=A.ONBEKEND)
+    assert v["profiel"] == "A" and v["kan_hoger"] == ["burgerimpact"]

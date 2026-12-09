@@ -44,11 +44,11 @@ regels:
     - {als: {b3: [3]}, dan: midden, waarom: "B3 3: dienstverlening hapert binnen twee werkdagen"}
     - {als: {b3: [1, 2]}, dan: laag, waarom: "B3 1 of 2: dienstverlening hapert pas na een week"}
   persoonsgegevens:
+    # Geen 'nee' bij V Openbaar: openbare gegevens kunnen persoonsgegevens zijn (BAG, Handelsregister). Dan stelt de
+    # tool de vraag gewoon.
     - {als: {V5: ja}, dan: true, waarom: "V5: niet-openbare persoonsgegevens"}
-    - {als: {v: openbaar}, dan: false, waarom: "V Openbaar: geen niet-openbare persoonsgegevens"}
   bijzondere_persoonsgegevens:
     - {als: {V3: ja}, dan: true, waarom: "V3: openbaarmaking kan levensgevaar of onomkeerbare schade geven"}
-    - {als: {v: openbaar}, dan: false, waarom: "V Openbaar"}
   gerubriceerd:
     - {als: {v: openbaar}, dan: false, waarom: "V Openbaar"}
   basisregistratie:
