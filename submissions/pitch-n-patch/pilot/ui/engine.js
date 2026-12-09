@@ -23,28 +23,42 @@
     return String(w);
   }
 
-  function beoordeel(eis, seal, feiten) {
-    const levels = eis.levels || [], wens = eis.wens || [];
-    const alleenWens = eis.basis !== "wet" && !levels.includes(seal) && wens.includes(seal);
-    if (eis.basis !== "wet" && !levels.includes(seal) && !alleenWens) {
-      const alle = [...new Set(levels.concat(wens))].sort();
-      return { status: "weggelaten", reden: `hoort niet bij ${seal} (wel bij ${alle.join(", ")})`, open: [] };
-    }
+  function toetsScope(als, feiten) {
     const open = [];
-    for (const [feit, wanted] of Object.entries(eis.als || {})) {
+    for (const [feit, wanted] of Object.entries(als || {})) {
       const value = feit in feiten ? feiten[feit] : ONBEKEND;
       if (isOnbekend(value)) open.push(feit);
       else if (!matches(value, wanted)) {
-        return {
-          status: "weggelaten",
-          reden: `geldt alleen als ${feit} = ${describe(wanted)} (hier: ${describe(value)})`,
-          open: [],
-        };
+        return { status: "weggelaten", reden: `geldt alleen als ${feit} = ${describe(wanted)} (hier: ${describe(value)})`, open: [] };
       }
     }
     if (open.length) return { status: "open", reden: "", open };
-    return { status: alleenWens ? "wens" : "eis", reden: "", open: [] };
+    return { status: "eis", reden: "", open: [] };
   }
+
+  // Spiegel van pilot.niveau(): de BBN-selectie (VNG-matrix) gaat voor zodra het BBN bekend is.
+  function niveau(eis, seal, feiten) {
+    if (eis.basis === "wet") return [true, false, ""];
+    const waarde = "bbn" in feiten ? feiten.bbn : ONBEKEND;
+    let eisOp, wensOp, hier;
+    if (eis.bbn && !isOnbekend(waarde)) { eisOp = eis.bbn.eis || []; wensOp = eis.bbn.wens || []; hier = waarde; }
+    else { eisOp = eis.levels || []; wensOp = eis.wens || []; hier = seal; }
+    if (eisOp.includes(hier)) return [true, false, ""];
+    if (wensOp.includes(hier)) return [false, true, ""];
+    const alle = [...new Set(eisOp.concat(wensOp))].sort().join(", ");
+    return [false, false, `hoort niet bij ${describe(hier)} (wel bij ${alle})`];
+  }
+
+  // Spiegel van pilot.beoordeel().
+  function beoordeel(eis, seal, feiten) {
+    const [opNiveau, alleenWens, reden] = niveau(eis, seal, feiten);
+    if (!opNiveau && !alleenWens) return { status: "weggelaten", reden, open: [] };
+    const u = toetsScope(eis.als, feiten);
+    if (u.status === "eis" && alleenWens) return { status: "wens", reden: "", open: [] };
+    return u;
+  }
+
+
 
   const euro = (n) => "€ " + Math.round(n).toLocaleString("nl-NL").replace(/ /g, " ").replace(/,/g, ".");
 

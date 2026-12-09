@@ -48,7 +48,7 @@ De uitvoer van deze drie runs staat in [`voorbeelden/`](voorbeelden/).
 | [`ui/`](ui/) | De demo: `index.html` + `engine.js` (dezelfde logica in JavaScript) + `data.js` (gegenereerd door `build.py`) |
 | [`bibliotheek/`](bibliotheek/) | Kandidaat-eisen uit alle bronnen (VNG, SVB, IBD, DICTU, wetten), nog na te lezen; `importeer.py` maakt de VNG-, SVB- en DICTU-bestanden opnieuw |
 | [`bronnen.yaml`](bronnen.yaml) | Per bron wat de tool ermee doet (ook als hij geen eisen oplevert) |
-| [`tests/`](tests/) | 56 tests: de ideeën, de kwaliteitscheck, en of de UI en Python precies hetzelfde uitkomen |
+| [`tests/`](tests/) | 87 tests: de ideeën, de kwaliteitscheck, en of de UI en Python precies hetzelfde uitkomen |
 
 ## Wat de pilot laat zien (BAG, SEAL-2)
 
@@ -152,3 +152,7 @@ Een kandidaat heeft `kandidaat: true` en `verified: false`. In het advies staan 
 - IBD-borgingsniveau 2/3 ≈ continuïteit midden/hoog;
 - het onderdeel (Programma van Eisen of overeenkomst) is afgeleid uit het gevraagde bewijs;
 - de scope (SaaS of hosting) is afgeleid uit trefwoorden.
+
+## BBN en SEAL
+
+Het SEAL-niveau ligt vooraf vast. De VNG Handreiking cloud kiest haar eisen echter per basisbeveiligingsniveau (BBN1–3, uit de BIV-classificatie). Elke VNG-eis draagt daarom zijn eigen BBN-selectie (`bbn: {eis: [...], wens: [...]}`). Is de vraag naar het BBN beantwoord, dan volgt de eis de VNG-matrix. Zo niet, dan geldt de aanname BBN1/2/3 ≈ SEAL-1/2/3.

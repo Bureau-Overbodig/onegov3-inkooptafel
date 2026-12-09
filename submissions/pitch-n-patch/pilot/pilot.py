@@ -84,15 +84,10 @@ class Uitkomst:
     open_feiten: list[str] = field(default_factory=list)
 
 
-def beoordeel(eis: dict, seal: str, feiten: dict) -> Uitkomst:
-    """Past deze eis bij het niveau en de scope? Een harde mismatch gaat voor 'onbekend'.
-    Staat het niveau alleen onder 'wens', dan is de uitkomst een wens (gunningscriterium), geen eis."""
-    levels, wens = eis.get("levels") or [], eis.get("wens") or []
-    alleen_wens = eis["basis"] != "wet" and seal not in levels and seal in wens
-    if eis["basis"] != "wet" and seal not in levels and not alleen_wens:
-        return Uitkomst("weggelaten", f"hoort niet bij {seal} (wel bij {', '.join(sorted(set(levels + wens)))})")
+def toets_scope(als: dict, feiten: dict) -> Uitkomst:
+    """Voldoet de scope aan de voorwaarden? Een harde mismatch gaat voor 'onbekend'."""
     onbekend = []
-    for feit, wanted in (eis.get("als") or {}).items():
+    for feit, wanted in (als or {}).items():
         value = feiten.get(feit, ONBEKEND)
         if is_onbekend(value):
             onbekend.append(feit)
@@ -100,7 +95,37 @@ def beoordeel(eis: dict, seal: str, feiten: dict) -> Uitkomst:
             return Uitkomst("weggelaten", f"geldt alleen als {feit} = {describe(wanted)} (hier: {describe(value)})")
     if onbekend:
         return Uitkomst("open", open_feiten=onbekend)
-    return Uitkomst("wens" if alleen_wens else "eis")
+    return Uitkomst("eis")
+
+
+def niveau(eis: dict, seal: str, feiten: dict) -> tuple[bool, bool, str]:
+    """(eis op dit niveau, alleen wens op dit niveau, reden als geen van beide).
+    Een eis met een 'bbn'-selectie (VNG-matrix) volgt het basisbeveiligingsniveau zodra dat bekend is;
+    anders, of zonder 'bbn', telt het SEAL-niveau."""
+    if eis["basis"] == "wet":
+        return True, False, ""
+    bbn, waarde = eis.get("bbn"), feiten.get("bbn", ONBEKEND)
+    if bbn and not is_onbekend(waarde):
+        eis_op, wens_op, hier = bbn.get("eis") or [], bbn.get("wens") or [], waarde
+    else:
+        eis_op, wens_op, hier = eis.get("levels") or [], eis.get("wens") or [], seal
+    if hier in eis_op:
+        return True, False, ""
+    if hier in wens_op:
+        return False, True, ""
+    alle = ", ".join(sorted(set(eis_op + wens_op)))
+    return False, False, f"hoort niet bij {describe(hier)} (wel bij {alle})"
+
+
+def beoordeel(eis: dict, seal: str, feiten: dict) -> Uitkomst:
+    """Past deze eis bij het niveau en de scope? Op een wens-niveau wordt een eis een gunningscriterium."""
+    op_niveau, alleen_wens, reden = niveau(eis, seal, feiten)
+    if not op_niveau and not alleen_wens:
+        return Uitkomst("weggelaten", reden)
+    u = toets_scope(eis.get("als"), feiten)
+    if u.status == "eis" and alleen_wens:
+        return Uitkomst("wens")
+    return u
 
 
 @dataclass
@@ -332,7 +357,7 @@ def herkomst(feit: str, bibliotheek: dict, feitdefs: dict) -> list[dict]:
     met bron en vindplaats. Afgeleid uit de bibliotheek, dus altijd actueel."""
     out = []
     for e in bibliotheek["eisen"]:
-        if feit in (e.get("als") or {}):
+        if feit in (e.get("als") or {}) or (feit == "bbn" and e.get("bbn")):
             out.append({"id": e["id"], "titel": e["titel"], "source": e["source"], "locator": e["locator"]})
         if feit == "gibit" and e.get("gibit"):
             out.append(

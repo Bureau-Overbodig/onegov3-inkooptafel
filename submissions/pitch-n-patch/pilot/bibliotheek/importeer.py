@@ -105,6 +105,12 @@ def vng(koppeling: dict[str, str], bestaand: set[str]) -> list[dict]:
             "adressaat": "hoster" if scope == "PaaS/IaaS" else "dienstverlener",
             "levels": levels,
             "wens": wens,
+            "bbn": {
+                "eis": [f"bbn{n}" for n in (1, 2, 3) if in_bereik(code, VEREIST[n])],
+                "wens": [
+                    f"bbn{n}" for n in (1, 2, 3) if in_bereik(code, GEWENST[n]) and not in_bereik(code, VEREIST[n])
+                ],
+            },
             "als": als,
             "basis": "baseline",
             "source": "handreiking-cloud",
@@ -121,6 +127,7 @@ def vng(koppeling: dict[str, str], bestaand: set[str]) -> list[dict]:
         if "Wens" in type_:  # een wens is nooit knock-out: altijd gunningscriterium
             item["wens"] = sorted(set(levels + wens))
             item["levels"] = []
+            item["bbn"] = {"eis": [], "wens": sorted(set(item["bbn"]["eis"] + item["bbn"]["wens"]))}
         uit.append(item)
     return uit
 

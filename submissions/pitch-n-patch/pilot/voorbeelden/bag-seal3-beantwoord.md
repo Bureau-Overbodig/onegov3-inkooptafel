@@ -1,31 +1,25 @@
 # Soevereiniteit in de aanbesteding: SaaS BAG-applicatie, Purmerend (met Oostzaan, Waterland en Wormerland)
 
-**SEAL-3** · 21 nagelezen eisen en gunningscriteria, plus 127 kandidaten uit de bronnen (van 207 op dit niveau); 17 via de GIBIT, 7 open vragen.
+**SEAL-3** · 21 nagelezen eisen en gunningscriteria, plus 127 kandidaten uit de bronnen (van 207 op dit niveau); 17 via de GIBIT, 5 open vragen.
 
 ## 1. Vóór publicatie: zelf regelen
 
 _Wat de organisatie zelf moet uitzoeken of vastleggen voordat de aanbesteding de markt op gaat._
 
-- **Uitzoeken:** Gaat het om gerubriceerde informatie of om gegevens die de nationale veiligheid raken?  
-  Alleen dan gelden de strengere ABRO-eisen voor datalocatie en sleutelbeheer als referentie. Voor gewone gemeentelijke gegevens horen ze er niet bij. Hangt ervan af: `ABRO-01`, `ABRO-02`
-
-- **Uitzoeken:** Valt de leverancier, zijn moederbedrijf, een onderaannemer, het beheer of het support onder recht van een land buiten de EU/EER?  
+- **Uitzoeken:** Kan de leverancier, zijn moederbedrijf, een onderaannemer, het beheer of het support onder recht van een land buiten de EU/EER vallen?  
   Dan kan een buitenlandse autoriteit de leverancier verplichten gegevens te geven. De leverancier moet zulke verzoeken melden en aanvechten, en jij legt vast hoe je dit restrisico beoordeelt. Hangt ervan af: `JUR-01`, `JUR-02`
 
-- **Uitzoeken:** Is dit proces vitaal of kritiek: valt de organisatie als essentiële entiteit onder de Cyberbeveiligingswet, is zij aangewezen onder de Wwke, of is het een vitaal proces?  
+- **Uitzoeken:** Is dit proces kritiek of vitaal: staat het op de IBD-lijst van kritieke processen, of is het een vitaal proces onder de Wwke?  
   Voor kritieke processen raadt het rijksbrede cloudbeleid af om diensten af te nemen van een leverancier die onder recht buiten de EU valt. Dat weeg je dan zwaarder mee. Hangt ervan af: `KRIT-01`
 
-- **Uitzoeken:** Welke beschikbaarheids- en vertrouwelijkheidsklasse (BBN) heeft het proces?  
-  De VNG-handreiking stelt bij BBN2 en BBN3 extra voorwaarden aan diensten die niet onder EU-recht vallen. Het SEAL-niveau is daar niet hetzelfde als. Hangt ervan af: `BBN-01`
+- **Uitzoeken:** Welk basisbeveiligingsniveau (BBN) heeft het proces?  
+  De VNG-handreiking kiest haar eisen per BBN: wat bij BBN1 een wens is, is bij BBN2 of BBN3 vereist. Ook stelt zij bij BBN2 en BBN3 extra voorwaarden aan diensten die niet onder EU-recht vallen. Het SEAL-niveau is daar niet hetzelfde als. Hangt ervan af: `BBN-01`
 
 - **Uitzoeken:** Kun je gegevens en configuratie eenvoudig meenemen naar een andere leverancier?  
   Bij lage portabiliteit wil je een uitgewerkt exitplan met datamigratie en export van de configuratie. Hangt ervan af: `AUT-01`
 
 - **Uitzoeken:** Bestaat er een reëel alternatief als je van leverancier wilt wisselen?  
   Bij lage vervangbaarheid heb je extra borging nodig: escrow ook van configuraties en sleutels. Hangt ervan af: `AUT-02`
-
-- **Uitzoeken:** Bevat de scope apparaten of sensoren die gegevens genereren (bijvoorbeeld camera's, verkeerssensoren of energiemeters)?  
-  Dan geeft de Data Act de gemeente recht op de gegevens van die apparaten, en moet de verkoper vooraf zeggen welke gegevens ze maken. Hangt ervan af: `APP-01`
 
 ### VNG-G16 Niet-EU-leveranciers alleen als er geen alternatief is
 
@@ -455,6 +449,12 @@ _Wat je bewust niet vraagt, en waarom. Daarmee onderbouw je dat je eisen proport
 
 - `VNG-P01` Infrastructure as Code: geldt alleen als dienstmodel = paas of iaas (hier: saas)
 
+- `ABRO-01` Gerubriceerde gegevens blijven in Nederland of de EER: geldt alleen als gerubriceerd = ja (hier: nee)
+
+- `ABRO-02` Sleutelbeheer door de gemeente of een derde partij: geldt alleen als gerubriceerd = ja (hier: nee)
+
+- `APP-01` Gegevens van verbonden apparaten toegankelijk voor de gemeente: geldt alleen als verbonden_apparaten = ja (hier: nee)
+
 - 63 kandidaat-eisen uit de bronnen passen niet bij dit niveau of deze scope.
 
 ## Bronnen van dit advies
@@ -514,11 +514,11 @@ Niet gebruikt: Kadernota bestuurlijke bandbreedtes digitale voorzieningenplaatsi
 - Zit er AI in de dienst (bijvoorbeeld een taalmodel of automatische classificatie)? **nee**
 - Draait de leverancier de dienst in een eigen datacenter, of bij een ander bedrijf (bijvoorbeeld een grote cloudaanbieder)? **ja**
 - Wat is de geraamde opdrachtwaarde in euro's, exclusief btw, over de hele looptijd? **200000**
-- Is dit proces vitaal of kritiek: valt de organisatie als essentiële entiteit onder de Cyberbeveiligingswet, is zij aangewezen onder de Wwke, of is het een vitaal proces? **onbekend**
-- Gaat het om gerubriceerde informatie of om gegevens die de nationale veiligheid raken? **onbekend**
-- Valt de leverancier, zijn moederbedrijf, een onderaannemer, het beheer of het support onder recht van een land buiten de EU/EER? **onbekend**
+- Is dit proces kritiek of vitaal: staat het op de IBD-lijst van kritieke processen, of is het een vitaal proces onder de Wwke? **onbekend**
+- Gaat het om gerubriceerde informatie of om gegevens die de nationale veiligheid raken? **nee**
+- Kan de leverancier, zijn moederbedrijf, een onderaannemer, het beheer of het support onder recht van een land buiten de EU/EER vallen? **onbekend**
 - Bestaat er een reëel alternatief als je van leverancier wilt wisselen? **onbekend**
 - Kun je gegevens en configuratie eenvoudig meenemen naar een andere leverancier? **onbekend**
-- Welke beschikbaarheids- en vertrouwelijkheidsklasse (BBN) heeft het proces? **onbekend**
-- Bevat de scope apparaten of sensoren die gegevens genereren (bijvoorbeeld camera's, verkeerssensoren of energiemeters)? **onbekend**
+- Welk basisbeveiligingsniveau (BBN) heeft het proces? **onbekend**
+- Bevat de scope apparaten of sensoren die gegevens genereren (bijvoorbeeld camera's, verkeerssensoren of energiemeters)? **nee**
 

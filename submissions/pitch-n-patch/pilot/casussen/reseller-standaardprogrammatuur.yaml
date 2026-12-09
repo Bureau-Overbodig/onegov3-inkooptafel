@@ -15,3 +15,10 @@ feiten:
   bijzondere_persoonsgegevens: onbekend
   beheertoegang_leverancier: false
   raamovereenkomst: true         # raamovereenkomst met nadere overeenkomsten
+  bbn: onbekend
+  kritieke_entiteit: onbekend
+  gerubriceerd: onbekend
+  jurisdictie_keten: onbekend    # de producent van de software, niet de reseller
+  vervangbaarheid: onbekend
+  portabiliteit: onbekend
+  verbonden_apparaten: false     # licenties, geen apparaten

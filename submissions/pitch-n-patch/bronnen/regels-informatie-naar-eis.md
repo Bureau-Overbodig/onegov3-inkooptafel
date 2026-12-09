@@ -199,7 +199,7 @@ De pilot vraagt nu naar `dienstmodel`, `persoonsgegevens`, `bijzondere_persoonsg
 | `gerubriceerd` | Gaat het om gerubriceerde of nationale-veiligheidsinformatie? | Zet de ABRO-referentie-eisen en een eis op sleutelbeheer aan | ABRO, rijksbeleid §5.2 |
 | `jurisdictie_keten` | Valt de leverancier, zijn moeder, een onderaannemer, de control plane of het support onder recht buiten de EU/EER? | Voorvraag J van de SVB: bepaalt of maatregelen volstaan | SVB checklists, ECSF SOV-2, CADA |
 | `vervangbaarheid` en `portabiliteit` | Bestaat er een reëel alternatief, en zijn data en configuratie meeneembaar? | De PLC-dimensie digitale autonomie: bepaalt escrow, getest exitplan en niveau | IBD PLC H9, tabel 6–8 |
-| `vertrouwelijkheid` (BBN) | Welke BBN-klasse (1–3) heeft het proces? | De VNG-matrix maakt eisen vereist of gewenst op basis van BBN; het SEAL-niveau is niet hetzelfde | VNG handreiking H4 en bijlage 7 |
+| `bbn` (BBN; eerder `vertrouwelijkheid`) | Welke BBN-klasse (1–3) heeft het proces? | De VNG-matrix maakt eisen vereist of gewenst op basis van BBN; het SEAL-niveau is niet hetzelfde | VNG handreiking H4 en bijlage 7 |
 | `verbonden_apparaten` | Bevat de scope apparaten of sensoren die gegevens genereren? | Zet de Data Act hoofdstuk II–IV aan; de ECSF en DICTU dekken dit niet | VNG position paper, Data Act |
 
 Een zevende is **afleidbaar** en hoeft niet gevraagd: `gegevens_bij_leverancier` volgt uit `dienstmodel` en `rol_leverancier` (SaaS, PaaS, IaaS en hosting: ja; licentie on-premise: nee). Veel eisen in de kruistabel staan op "alleen als de leverancier gegevens heeft".

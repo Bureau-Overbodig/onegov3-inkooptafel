@@ -76,7 +76,7 @@ def test_b_personeel_wordt_functionele_eis_plus_gunningscriterium():
 
 
 def test_b_geen_enkele_eis_in_het_advies_gaat_over_herkomst():
-    r = run(beheertoegang_leverancier=True, kritieke_entiteit=True, vertrouwelijkheid="bbn3")
+    r = run(beheertoegang_leverancier=True, kritieke_entiteit=True, bbn="bbn3")
     gevoelig = {e["id"] for e in BIB["eisen"] if e.get("gevoelig")}
     assert gevoelig  # er zijn gevoelige items...
     assert not gevoelig & ids(r.eisen)  # ...maar geen enkel is een eis
@@ -135,7 +135,7 @@ def test_d_locatie_vervalt_bij_een_licentie_zonder_gegevens_bij_de_leverancier()
 
 @pytest.mark.parametrize(
     "feit",
-    ["kritieke_entiteit", "gerubriceerd", "jurisdictie_keten", "vervangbaarheid", "portabiliteit", "vertrouwelijkheid"]
+    ["kritieke_entiteit", "gerubriceerd", "jurisdictie_keten", "vervangbaarheid", "portabiliteit", "bbn"]
     + ["verbonden_apparaten"],
 )
 def test_nieuw_feit_heeft_een_bron(feit):
@@ -161,6 +161,34 @@ def test_verbonden_apparaten_is_wettelijke_ondergrens_op_elk_niveau():
 
 
 def test_kritieke_entiteit_en_bbn_geven_aandachtspunt_en_geen_eis():
-    r = run(kritieke_entiteit=True, vertrouwelijkheid="bbn3")
+    r = run(kritieke_entiteit=True, bbn="bbn3")
     assert {"KRIT-01", "BBN-01"} <= ids(r.aandacht)
     assert not {"KRIT-01", "BBN-01"} & ids(r.eisen)
+
+
+# ---------------------------------------------------------------- BBN volgt de VNG-matrix
+
+
+def test_bbn_gaat_voor_seal_bij_vng_eisen():
+    eis = {
+        "id": "X",
+        "type": "eis",
+        "basis": "baseline",
+        "levels": ["SEAL-2", "SEAL-3", "SEAL-4"],
+        "wens": ["SEAL-1"],
+        "bbn": {"eis": ["bbn2", "bbn3"], "wens": ["bbn1"]},
+        "als": {},
+    }
+    assert pilot.beoordeel(eis, "SEAL-1", {}).status == "wens"  # onbekend BBN: het SEAL-niveau telt
+    assert pilot.beoordeel(eis, "SEAL-1", {"bbn": "bbn2"}).status == "eis"  # bekend BBN gaat voor
+    assert pilot.beoordeel(eis, "SEAL-3", {"bbn": "bbn1"}).status == "wens"
+
+
+def test_vng_kandidaten_dragen_de_bbn_matrix():
+    vng = [e for e in BIB["eisen"] if e["source"] == "handreiking-cloud" and e.get("kandidaat")]
+    assert vng and all("bbn" in e for e in vng)
+
+
+def test_bbn_vraag_noemt_de_vng_eisen_als_herkomst():
+    h = pilot.herkomst("bbn", BIB, FEITDEFS)
+    assert sum(1 for x in h if x["source"] == "handreiking-cloud") > 40

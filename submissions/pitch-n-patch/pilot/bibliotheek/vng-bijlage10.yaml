@@ -12,6 +12,12 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
   als:
     dienstmodel: &id001
     - saas
@@ -38,6 +44,12 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
   als:
     dienstmodel: *id001
   basis: baseline
@@ -61,6 +73,12 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
   als:
     dienstmodel: *id001
   basis: baseline
@@ -84,6 +102,12 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
   als:
     dienstmodel: *id001
   basis: baseline
@@ -107,6 +131,12 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
   als:
     dienstmodel: *id001
   basis: baseline
@@ -130,6 +160,12 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
   als:
     dienstmodel: *id001
   basis: baseline
@@ -153,6 +189,12 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
   als:
     dienstmodel: *id001
   basis: baseline
@@ -176,6 +218,12 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
   als:
     dienstmodel: *id001
   basis: baseline
@@ -198,6 +246,11 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-2
+  bbn:
+    eis:
+    - bbn3
+    wens:
+    - bbn2
   als:
     dienstmodel: *id001
   basis: baseline
@@ -220,6 +273,11 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-2
+  bbn:
+    eis:
+    - bbn3
+    wens:
+    - bbn2
   als:
     dienstmodel: *id001
   basis: baseline
@@ -242,6 +300,11 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-2
+  bbn:
+    eis:
+    - bbn3
+    wens:
+    - bbn2
   als:
     dienstmodel: *id001
   basis: baseline
@@ -264,6 +327,11 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-2
+  bbn:
+    eis:
+    - bbn3
+    wens:
+    - bbn2
   als:
     dienstmodel: *id001
   basis: baseline
@@ -287,6 +355,12 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
   als:
     dienstmodel: *id001
   basis: baseline
@@ -309,6 +383,12 @@ eisen:
   - SEAL-2
   - SEAL-3
   - SEAL-4
+  bbn:
+    eis: []
+    wens:
+    - bbn1
+    - bbn2
+    - bbn3
   als:
     dienstmodel: *id001
   basis: baseline
@@ -331,6 +411,12 @@ eisen:
   - SEAL-2
   - SEAL-3
   - SEAL-4
+  bbn:
+    eis: []
+    wens:
+    - bbn1
+    - bbn2
+    - bbn3
   als:
     dienstmodel: *id001
   basis: baseline
@@ -354,6 +440,12 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
   als:
     dienstmodel: *id001
   basis: baseline
@@ -377,6 +469,12 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
   als:
     dienstmodel: *id001
   basis: baseline
@@ -400,6 +498,12 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
   als:
     dienstmodel: *id001
   basis: baseline
@@ -423,6 +527,12 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
   als:
     dienstmodel: *id001
   basis: baseline
@@ -446,6 +556,12 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
   als:
     dienstmodel: *id001
   basis: baseline
@@ -469,6 +585,12 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
   als:
     dienstmodel: *id001
   basis: baseline
@@ -491,6 +613,12 @@ eisen:
   - SEAL-2
   - SEAL-3
   - SEAL-4
+  bbn:
+    eis:
+    - bbn1
+    - bbn2
+    - bbn3
+    wens: []
   als:
     dienstmodel: *id001
   basis: baseline
@@ -513,6 +641,12 @@ eisen:
   - SEAL-2
   - SEAL-3
   - SEAL-4
+  bbn:
+    eis:
+    - bbn1
+    - bbn2
+    - bbn3
+    wens: []
   als:
     dienstmodel: *id001
   basis: baseline
@@ -535,6 +669,12 @@ eisen:
   - SEAL-2
   - SEAL-3
   - SEAL-4
+  bbn:
+    eis:
+    - bbn1
+    - bbn2
+    - bbn3
+    wens: []
   als:
     dienstmodel: *id001
   basis: baseline
@@ -557,6 +697,12 @@ eisen:
   - SEAL-2
   - SEAL-3
   - SEAL-4
+  bbn:
+    eis:
+    - bbn1
+    - bbn2
+    - bbn3
+    wens: []
   als:
     dienstmodel: *id001
   basis: baseline
@@ -579,6 +725,12 @@ eisen:
   - SEAL-2
   - SEAL-3
   - SEAL-4
+  bbn:
+    eis:
+    - bbn1
+    - bbn2
+    - bbn3
+    wens: []
   als:
     dienstmodel: *id001
   basis: baseline
@@ -601,6 +753,12 @@ eisen:
   - SEAL-2
   - SEAL-3
   - SEAL-4
+  bbn:
+    eis:
+    - bbn1
+    - bbn2
+    - bbn3
+    wens: []
   als:
     dienstmodel: *id001
   basis: baseline
@@ -623,6 +781,12 @@ eisen:
   - SEAL-2
   - SEAL-3
   - SEAL-4
+  bbn:
+    eis:
+    - bbn1
+    - bbn2
+    - bbn3
+    wens: []
   als:
     dienstmodel: *id001
   basis: baseline
@@ -645,6 +809,12 @@ eisen:
   - SEAL-2
   - SEAL-3
   - SEAL-4
+  bbn:
+    eis:
+    - bbn1
+    - bbn2
+    - bbn3
+    wens: []
   als:
     dienstmodel: *id001
   basis: baseline
@@ -667,6 +837,12 @@ eisen:
   - SEAL-2
   - SEAL-3
   - SEAL-4
+  bbn:
+    eis:
+    - bbn1
+    - bbn2
+    - bbn3
+    wens: []
   als:
     dienstmodel: *id001
   basis: baseline
@@ -690,6 +866,12 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
   als:
     dienstmodel: saas
   basis: baseline
@@ -713,6 +895,12 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
   als:
     dienstmodel: saas
   basis: baseline
@@ -735,6 +923,11 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-2
+  bbn:
+    eis:
+    - bbn3
+    wens:
+    - bbn2
   als:
     dienstmodel: saas
   basis: baseline
@@ -757,6 +950,12 @@ eisen:
   - SEAL-2
   - SEAL-3
   - SEAL-4
+  bbn:
+    eis: []
+    wens:
+    - bbn1
+    - bbn2
+    - bbn3
   als:
     dienstmodel: saas
   basis: baseline
@@ -780,6 +979,12 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
   als:
     dienstmodel: saas
   basis: baseline
@@ -803,6 +1008,12 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
   als:
     dienstmodel: saas
   basis: baseline
@@ -824,6 +1035,11 @@ eisen:
   - SEAL-2
   - SEAL-3
   - SEAL-4
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens: []
   als:
     dienstmodel:
     - paas
@@ -847,6 +1063,11 @@ eisen:
   - SEAL-2
   - SEAL-3
   - SEAL-4
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens: []
   als:
     dienstmodel:
     - paas
@@ -871,6 +1092,11 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-2
+  bbn:
+    eis:
+    - bbn3
+    wens:
+    - bbn2
   als:
     dienstmodel:
     - paas
@@ -895,6 +1121,11 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-2
+  bbn:
+    eis:
+    - bbn3
+    wens:
+    - bbn2
   als:
     dienstmodel:
     - paas
@@ -919,6 +1150,11 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-2
+  bbn:
+    eis:
+    - bbn3
+    wens:
+    - bbn2
   als:
     dienstmodel:
     - paas
@@ -944,6 +1180,12 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
   als:
     dienstmodel:
     - paas
@@ -968,6 +1210,12 @@ eisen:
   - SEAL-2
   - SEAL-3
   - SEAL-4
+  bbn:
+    eis: []
+    wens:
+    - bbn1
+    - bbn2
+    - bbn3
   als:
     dienstmodel:
     - paas
@@ -993,6 +1241,12 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
   als:
     dienstmodel:
     - paas
@@ -1015,6 +1269,10 @@ eisen:
   levels:
   - SEAL-3
   - SEAL-4
+  bbn:
+    eis:
+    - bbn3
+    wens: []
   als:
     dienstmodel:
     - paas
@@ -1040,6 +1298,12 @@ eisen:
   - SEAL-4
   wens:
   - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
   als:
     dienstmodel:
     - paas

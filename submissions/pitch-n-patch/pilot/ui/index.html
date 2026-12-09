@@ -286,7 +286,9 @@
     if (h.some((x) => x.id === "regel")) return true;
     return h.some((x) => {
       const e = EIS[x.id];
-      if (!e || !(e.basis === "wet" || e.levels.includes(state.seal))) return false;
+      // Het BBN bepaalt zelf het niveau van VNG-eisen; anders moet de eis op dit SEAL-niveau (eis of wens) gelden.
+      const opNiveau = e && (e.basis === "wet" || (f === "bbn" && e.bbn) || (e.levels || []).concat(e.wens || []).includes(state.seal));
+      if (!opNiveau) return false;
       return Object.entries(e.als || {}).every(([k, w]) => k === f || E.isOnbekend(state.feiten[k]) || E.matches(state.feiten[k], w));
     });
   }

@@ -5,6 +5,7 @@ Notable changes to the team submission. Format: [Keep a Changelog](https://keepa
 ## [Unreleased]
 
 ### Added
+- The new scope questions are integrated in the engine and UI: VNG candidates follow the BBN answer (VNG matrix) when known and fall back to the SEAL mapping otherwise; the BBN question lists those VNG requirements as its origin; parity tests cover the new facts; all four cases answer the new questions (mostly "onbekend", with a reason).
 - Seven new scope questions from the source analysis (`kritieke_entiteit`, `gerubriceerd`, `jurisdictie_keten`, `vervangbaarheid`, `portabiliteit`, `vertrouwelijkheid` (BBN), `verbonden_apparaten`) with 13 library items that depend on them (LOC-01, KEY-01, ABRO-01/02, JUR-01/02, KRIT-01, BBN-01, PERS-01/02, AUT-01/02, APP-01), all read against the source text. Origin-sensitive items are functional requirements, award criteria or points of attention, never a knock-out on origin.
 - `pilot/tests/test_bronregels.py`: the four worked examples of `bronnen/regels-informatie-naar-eis.md` as tests (sleutelbeheer "bij voorkeur" is award criterium not requirement; EU staff becomes a functional requirement plus criterion; ABRO only when classified; EER location stays a requirement even with GIBIT).
 - `bronnen/soevereiniteitsrelevantie.md`: per source which information matters for sovereignty (five questions V1–V5), what can be skipped, information type and binding force for a municipality; flags that Data Act art. 32, GIBIT art. 30 and CADA art. 30 were missing from the cross-reference table.
@@ -21,7 +22,12 @@ Notable changes to the team submission. Format: [Keep a Changelog](https://keepa
 - New library items: WET-AVG-03 (DPIA, AVG art. 35/28), RES-01 (reseller: requirements belong with the producer), VNG-S04 (supplier access), SVB-O2 (PAM); continuity items now only apply to services.
 - Case validation (`controleer_casus`) and property-based tests over all cases.
 
+### Fixed
+- UI relevance ignored requirements that are only a wish at the chosen SEAL level.
+
 ### Changed
+- `vertrouwelijkheid` renamed to `bbn` (it is the highest of B, I and V, not confidentiality alone).
+- `kritieke_entiteit` asks about the process, not the organisation (every municipality is an essential entity under the Cbw); `jurisdictie_keten` is answered from the market scan, as the supplier is not known before the tender.
 - Proportionality: turnover cap for framework agreements follows Aw 2.90 lid 5 c/d.
 - Team folder renamed to `submissions/pitch-n-patch/`.
 - `pilot/`: first pilot on the BAG case (Purmerend). Scope facts with "onbekend" as open questions, a 26-item library (Wet BAG, AVG, Data Act, VNG, GIBIT, IBD PLC, SVB) with source and locator, statutory floor that never drops, GIBIT activation, proportionality amounts, a quality check on the library, 23 tests and example outputs.
@@ -31,7 +37,6 @@ Notable changes to the team submission. Format: [Keep a Changelog](https://keepa
 - `bronnen/manifest.yaml` and `bronnen/fetch.py`: reproducible download of 23 documents, 9 Dutch laws (BWB open data) and 8 EU acts (Cellar, Dutch), with sha256 to detect silently replaced publisher files; plain-text extraction to `cache/txt/`.
 - `data/sources.yaml`: ten sources with `origin: team` (aanbestedingswet, aanbestedingsrichtlijn-2014-24, nis2, cer-richtlijn, uavg, gids-proportionaliteit, pianoo-derde-landen, abro, eurostack-buy-european, vng-position-paper-digitale-autonomie).
 
-### Changed
 - `data/sources.yaml`: `dpia-framework` now links to the Model DPIA Rijksdienst (KCBR); `handreiking-exit` gets a note that it was not found online and where exit is covered instead.
 
 ### Found
@@ -39,3 +44,4 @@ Notable changes to the team submission. Format: [Keep a Changelog](https://keepa
 - GIBIT 2025 art. 29 covers exit and switching but not the Data Act art. 25 minimum terms (≤ 2 months notice, ≥ 30 days data retrieval): a requirement cannot simply be marked "covered by GIBIT".
 - Cbw and Wwke have been in force since 15 August 2026; the SVB library still labels them "anticiperend".
 - vng.nl serves a newer GIBIT 2025 Artikelen (19 March 2026) than copies dated 23 February 2026.
+

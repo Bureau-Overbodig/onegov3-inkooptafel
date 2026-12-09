@@ -15,3 +15,10 @@ feiten:
   bijzondere_persoonsgegevens: true   # "gevoelige informatie", vrijwel zeker bijzondere categorieën
   beheertoegang_leverancier: true     # technisch applicatiebeheer
   raamovereenkomst: onbekend
+  bbn: onbekend
+  kritieke_entiteit: onbekend    # 126 applicaties: waarschijnlijk zitten er kritieke processen tussen
+  gerubriceerd: onbekend
+  jurisdictie_keten: onbekend
+  vervangbaarheid: onbekend
+  portabiliteit: onbekend
+  verbonden_apparaten: false     # hosting en beheer, geen apparaten
