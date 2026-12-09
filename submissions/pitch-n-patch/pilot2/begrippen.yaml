@@ -68,9 +68,9 @@ begrippen:
     uitleg: "Het onderzoek vóór de aanbesteding naar welke aanbieders en oplossingen er zijn. Daaruit weet je bijvoorbeeld of er genoeg alternatieven zijn en waar de aanbieders hun dienst draaien."
     bron: {source: aanbestedingswet, locator: "art. 2.51 (voorafgaande marktconsultatie)"}
   niet_eu_recht:
-    term: "Recht van buiten de EU"
-    ook: ["niet-EU-recht", "buiten de EU"]
-    uitleg: "Wetten van een land buiten de Europese Unie die een leverancier kunnen verplichten gegevens af te geven, ook als die in Europa staan. Dat kan gelden via de moedermaatschappij, het cloudplatform of het supportteam."
+    term: "Recht van buiten de EER"
+    ook: ["niet-EU-recht", "buiten de EER", "buiten de EU"]
+    uitleg: "Wetten van een land buiten de Europese Economische Ruimte (de EU plus Noorwegen, IJsland en Liechtenstein) die een leverancier kunnen verplichten gegevens af te geven, ook als die in Europa staan. Dat kan gelden via de moedermaatschappij, het cloudplatform of het supportteam."
     bron: {source: ecsf, locator: "SOV-2 en SOV-4"}
   eer:
     term: "EER"

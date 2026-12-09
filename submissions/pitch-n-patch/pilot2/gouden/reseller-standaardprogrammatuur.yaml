@@ -13,6 +13,7 @@ verwacht:
   B-LOCATIE: niet
   B-CONTROLPLANE: niet
   B-VERWERKER: niet
+  B-DPIA: afstemmen
   B-SUBVERWERKERS: niet
   B-KETEN: niet
   B-RESELLER: contract
@@ -52,7 +53,7 @@ verwacht:
   B-WERKPLEK: niet
   B-SBOM: eis
   B-UPDATES: eis
-  B-OP-AFSTAND: eis
+  B-OP-AFSTAND: informatie   # licenties: beschrijven en blokkeerbaar maken in plaats van een verbod (persona-review)
 redenering: |
   Licenties via een reseller, software die bij de GGD draait: de leverancier heeft geen gegevens in handen, dus het
   grootste deel van de soevereiniteitseisen is niet van toepassing. Wat blijft: de eisen moeten bij de maker

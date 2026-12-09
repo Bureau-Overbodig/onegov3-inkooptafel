@@ -106,7 +106,7 @@ window.DATA = {
   "niet_eu_markt": {
    "kort": "Aanbieders onder niet-EU-recht in de markt",
    "wie": "jurist",
-   "vraag": "Komen er volgens de marktverkenning aanbieders in aanmerking die (via moeder, platform of support) onder recht van buiten de EU vallen?",
+   "vraag": "Komen er volgens de marktverkenning aanbieders in aanmerking die (via moeder, platform of support) onder recht van buiten de EER vallen?",
    "type": "ja_nee",
    "toelichting": "Je kent de winnaar nog niet. Het gaat erom of de markt zulke aanbieders bevat: dan moet je vooraf bepalen hoe je dat risico weegt.",
    "waarom": "Herkomst mag geen knock-out zijn. Je legt dan vóór publicatie vast welk restrisico je accepteert, en vraagt functionele maatregelen."
@@ -566,13 +566,6 @@ window.DATA = {
      },
      "dan": true,
      "waarom": "V5: niet-openbare persoonsgegevens"
-    },
-    {
-     "als": {
-      "v": "openbaar"
-     },
-     "dan": false,
-     "waarom": "V Openbaar: geen niet-openbare persoonsgegevens"
     }
    ],
    "bijzondere_persoonsgegevens": [
@@ -582,13 +575,6 @@ window.DATA = {
      },
      "dan": true,
      "waarom": "V3: openbaarmaking kan levensgevaar of onomkeerbare schade geven"
-    },
-    {
-     "als": {
-      "v": "openbaar"
-     },
-     "dan": false,
-     "waarom": "V Openbaar"
     }
    ],
    "gerubriceerd": [
@@ -1041,10 +1027,25 @@ window.DATA = {
    "varianten": {
     "contract": {
      "vorm": "contract",
+     "label": "rechtstreeks bij de leverancier",
      "tekst": "Opdrachtnemer sluit een verwerkersovereenkomst volgens AVG art. 28 lid 3, inclusief subverwerkers alleen met voorafgaande schriftelijke toestemming (lid 2)."
+    },
+    "reseller": {
+     "vorm": "contract",
+     "label": "via een reseller",
+     "tekst": "De maker of aanbieder die persoonsgegevens van opdrachtgever verwerkt, sluit met opdrachtgever een verwerkersovereenkomst volgens AVG art. 28 lid 3, met subverwerkers alleen na voorafgaande schriftelijke toestemming (lid 2). Opdrachtnemer (de reseller) zorgt dat die overeenkomst er is voordat de dienst in gebruik gaat. Opdrachtnemer sluit zelf alleen een verwerkersovereenkomst voor zover hij zelf persoonsgegevens van opdrachtgever verwerkt."
     }
    },
    "regels": [
+    {
+     "als": {
+      "via_reseller": true,
+      "gegevens_bij_leverancier": true,
+      "persoonsgegevens": true
+     },
+     "dan": "reseller",
+     "waarom": "Je koopt via een reseller: de maker of aanbieder verwerkt de persoonsgegevens, niet de reseller. Een verwerkersovereenkomst eisen van een reseller die niet bij de gegevens kan, vond de rechter disproportioneel (ECLI:NL:RBDHA:2025:241). De reseller zorgt dat de overeenkomst met de maker of aanbieder er is."
+    },
     {
      "als": {
       "gegevens_bij_leverancier": true,
@@ -1070,6 +1071,41 @@ window.DATA = {
      "source": "avg",
      "locator": "art. 28 lid 2",
      "nagelezen": true
+    }
+   ],
+   "praktijk": []
+  },
+  "B-DPIA": {
+   "titel": "Vóór publicatie: stem af of een DPIA nodig is",
+   "v": [
+    "V1"
+   ],
+   "varianten": {
+    "afstemmen": {
+     "vorm": "voorbereiding",
+     "tekst": "Stem met de privacy officer af of een DPIA nodig is (verplicht bij hoog risico, AVG art. 35); de uitkomst kan extra eisen geven.",
+     "wie": "Privacy officer, met de proceseigenaar",
+     "wanneer": "Vóór publicatie, zodat extra eisen nog in de stukken kunnen"
+    }
+   },
+   "regels": [
+    {
+     "als": {
+      "persoonsgegevens": true
+     },
+     "dan": "afstemmen",
+     "waarom": "Er worden persoonsgegevens verwerkt. Dit advies gaat alleen over soevereiniteit; of een DPIA nodig is en wat eruit volgt, bepaalt de privacy officer."
+    }
+   ],
+   "anders": "Geen persoonsgegevens: een DPIA is niet aan de orde.",
+   "gibit": null,
+   "passages": [
+    {
+     "id": "",
+     "titel": "",
+     "nagelezen": true,
+     "source": "avg",
+     "locator": "art. 35 (gegevensbeschermingseffectbeoordeling)"
     }
    ],
    "praktijk": []
@@ -1326,10 +1362,25 @@ window.DATA = {
    "varianten": {
     "contract": {
      "vorm": "contract",
+     "label": "rechtstreeks bij de leverancier",
      "tekst": "Opdrachtnemer legt de soevereiniteitseisen uit deze overeenkomst aantoonbaar op aan iedere partij in de keten die toegang heeft tot gegevens of systemen (hosting, platform, support) en staat in voor de naleving."
+    },
+    "reseller": {
+     "vorm": "contract",
+     "label": "via een reseller",
+     "tekst": "De soevereiniteitseisen uit deze overeenkomst gelden voor de maker of aanbieder van de dienst en voor iedere partij in diens keten die toegang heeft tot gegevens of systemen (hosting, platform, support). Opdrachtnemer (de reseller) zorgt dat de maker of aanbieder zich daaraan jegens opdrachtgever verbindt en toont dat bij inschrijving aan met diens voorwaarden of verklaring. Opdrachtnemer staat in voor wat hij zelf levert."
     }
    },
    "regels": [
+    {
+     "als": {
+      "via_reseller": true,
+      "gegevens_bij_leverancier": true,
+      "keten_derde": true
+     },
+     "dan": "reseller",
+     "waarom": "Je koopt via een reseller: die draait de dienst niet en kan de keten niet zelf binden. De verplichting ligt bij de maker of aanbieder; de reseller zorgt dat die er is (vergelijk ECLI:NL:RBDHA:2025:241: leg eisen bij de partij die er echt bij kan)."
+    },
     {
      "als": {
       "gegevens_bij_leverancier": true,
@@ -1555,7 +1606,7 @@ window.DATA = {
    "varianten": {
     "contract": {
      "vorm": "contract",
-     "tekst": "Opdrachtnemer meldt ieder verzoek of bevel van een autoriteit buiten de EU om gegevens van opdrachtgever te verstrekken direct aan opdrachtgever (tenzij dat wettelijk verboden is), toetst het aan het EU-recht, vecht het aan waar mogelijk en verstrekt niet meer dan strikt nodig. Hij neemt redelijke technische, juridische en organisatorische maatregelen om onrechtmatige toegang te voorkomen (Data Act art. 32)."
+     "tekst": "Opdrachtnemer meldt ieder verzoek of bevel van een autoriteit buiten de EER om gegevens van opdrachtgever te verstrekken direct aan opdrachtgever (tenzij dat wettelijk verboden is), toetst het aan het EU-recht, vecht het aan waar mogelijk en verstrekt niet meer dan strikt nodig. Hij neemt redelijke technische, juridische en organisatorische maatregelen om onrechtmatige toegang te voorkomen (Data Act art. 32)."
     }
    },
    "regels": [
@@ -1790,7 +1841,7 @@ window.DATA = {
    "varianten": {
     "eis": {
      "vorm": "eis",
-     "tekst": "Beheer en support met toegang tot gegevens van opdrachtgever worden uitgevoerd vanuit de EER door personen en entiteiten die onder EU-recht vallen, zonder doorzettingsmacht van partijen van buiten de EU."
+     "tekst": "Beheer en support met toegang tot gegevens van opdrachtgever worden uitgevoerd vanuit de EER, en zijn zo ingericht dat partijen van buiten de EER zonder medewerking van opdrachtgever geen toegang tot die gegevens kunnen afdwingen. Opdrachtnemer beschrijft de maatregelen waarmee hij dit borgt."
     },
     "gunning": {
      "vorm": "gunningscriterium",
@@ -2459,7 +2510,7 @@ window.DATA = {
    "varianten": {
     "eis": {
      "vorm": "eis",
-     "tekst": "De inschrijver geeft per schakel in de keten (eigen organisatie, moeder, hosting, platform, support) aan onder welk recht die valt, welke wetgeving van buiten de EU toegang tot gegevens kan afdwingen, en of die wetgeving verplicht kwetsbaarheden te melden aan autoriteiten van buiten de EU voordat ze bekend zijn."
+     "tekst": "De inschrijver geeft per schakel in de keten (eigen organisatie, moeder, hosting, platform, support) aan onder welk recht die valt, welke wetgeving van buiten de EER toegang tot gegevens kan afdwingen, en of die wetgeving verplicht kwetsbaarheden te melden aan autoriteiten van buiten de EER voordat ze bekend zijn."
     }
    },
    "regels": [
@@ -2583,7 +2634,7 @@ window.DATA = {
    "varianten": {
     "gunning": {
      "vorm": "gunningscriterium",
-     "tekst": "Gunningscriterium: hoe goed is de dienst afgeschermd tegen toegang onder recht van buiten de EU? Beoordeeld op functionele maatregelen (zeggenschap, beheer, sleutels, juridische structuur), niet op de nationaliteit van de inschrijver."
+     "tekst": "Gunningscriterium: hoe goed is de dienst afgeschermd tegen toegang onder recht van buiten de EER? Beoordeeld op functionele maatregelen (zeggenschap, beheer, sleutels, juridische structuur), niet op de nationaliteit van de inschrijver."
     }
    },
    "regels": [
@@ -2730,7 +2781,7 @@ window.DATA = {
       ]
      },
      "dan": "contract",
-     "waarom": "Het recht van het contract bepaalt waar je je recht haalt (DICTU 5.1.3). Standaard bij iedere aanbesteding, maar bij leveranciersvoorwaarden van buiten de EU geen vanzelfsprekendheid."
+     "waarom": "Het recht van het contract bepaalt waar je je recht haalt (DICTU 5.1.3). Standaard bij iedere aanbesteding, maar bij leveranciersvoorwaarden van buiten de EER geen vanzelfsprekendheid."
     }
    ],
    "anders": "Altijd van toepassing zodra het dienstmodel bekend is.",
@@ -3091,6 +3142,11 @@ window.DATA = {
    "regels": [
     {
      "als": {
+      "dienstmodel": [
+       "saas",
+       "platform",
+       "beheer"
+      ],
       "processen_verschillend": true,
       "seal": "SEAL-4"
      },
@@ -3099,6 +3155,11 @@ window.DATA = {
     },
     {
      "als": {
+      "dienstmodel": [
+       "saas",
+       "platform",
+       "beheer"
+      ],
       "processen_verschillend": true,
       "hoog_risico": true
      },
@@ -3106,7 +3167,7 @@ window.DATA = {
      "waarom": "Zware eisen voor een deel van de processen: beloon de inschrijver die ze gericht kan toepassen, zodat de lichtere processen niet onnodig zwaar worden."
     }
    ],
-   "anders": "Eén soort proces, of geen zware eisen: geen scheiding nodig.",
+   "anders": "Eén soort proces, geen zware eisen, of licenties: de leverancier draait dan geen omgeving die hij kan scheiden.",
    "gibit": null,
    "passages": [
     {
@@ -4355,7 +4416,7 @@ window.DATA = {
    "varianten": {
     "contract": {
      "vorm": "contract",
-     "tekst": "De overeenkomst bevat de overstapvoorwaarden van Data Act art. 25: opzegtermijn van ten hoogste twee maanden, een overgangsperiode van ten minste 30 dagen, volledige overdracht van exporteerbare gegevens en digitale activa, en afbouw van overstapkosten."
+     "tekst": "De overeenkomst bevat de overstapvoorwaarden van Data Act art. 25: een opzegtermijn van ten hoogste twee maanden; een overgangsperiode van ten hoogste 30 kalenderdagen (verlengbaar in de gevallen van art. 25 lid 4); daarna een ophaalperiode van ten minste 30 dagen; volledige overdracht van exporteerbare gegevens en digitale activa; en vanaf 12 januari 2027 geen overstapkosten (tot dan ten hoogste de kosten die de aanbieder ervoor maakt, art. 29)."
     }
    },
    "regels": [
@@ -5084,25 +5145,29 @@ window.DATA = {
    "varianten": {
     "eis": {
      "vorm": "eis",
+     "label": "verbod",
      "tekst": "De software en apparaten bevatten geen functies waarmee opdrachtnemer, zijn toeleveranciers of een derde de werking op afstand kunnen uitschakelen, beperken of wijzigen (bijvoorbeeld via licentiecontrole of updates) zonder toestemming van opdrachtgever. Opdrachtnemer beschrijft welke functies op afstand bestaan en hoe opdrachtgever die kan blokkeren."
+    },
+    "informatie": {
+     "vorm": "eis",
+     "label": "beschrijven en blokkeerbaar maken",
+     "tekst": "Opdrachtnemer beschrijft welke functies de werking op afstand kunnen uitschakelen of beperken, inclusief licentiecontrole en updates, en hoe opdrachtgever die kan blokkeren of uitstellen. Licentievalidatie werkt ten minste [30] dagen zonder verbinding door."
     }
    },
    "regels": [
     {
      "als": {
       "dienstmodel": [
-       "licentie",
        "platform"
       ],
       "hoog_risico": true
      },
      "dan": "eis",
-     "waarom": "Hoog risico: een buitenlandse overheid of de leverancier mag de software die jij beheert niet op afstand kunnen stilleggen (ECSF SOV-1: doordraaien bij een verzoek tot staken; CADA bijlage II 2.1 (i) en (j))."
+     "waarom": "Hoog risico: een buitenlandse overheid of de leverancier mag het platform dat jij beheert niet op afstand kunnen stilleggen (ECSF SOV-1: doordraaien bij een verzoek tot staken; CADA bijlage II 2.1 (i) en (j))."
     },
     {
      "als": {
       "dienstmodel": [
-       "licentie",
        "platform"
       ],
       "kritiek_proces": true
@@ -5117,6 +5182,26 @@ window.DATA = {
      },
      "dan": "eis",
      "waarom": "Apparaten bij een hoog risico: ook die mogen niet op afstand uit te schakelen zijn."
+    },
+    {
+     "als": {
+      "dienstmodel": [
+       "licentie"
+      ],
+      "hoog_risico": true
+     },
+     "dan": "informatie",
+     "waarom": "Hoog risico bij licenties: vrijwel alle standaardsoftware controleert de licentie en haalt updates op, dus een verbod sluit de markt uit. Wel wil je weten wat er op afstand kan en het kunnen blokkeren of uitstellen (ECSF SOV-1: doordraaien bij een verzoek tot staken; CADA bijlage II 2.1 (i) en (j))."
+    },
+    {
+     "als": {
+      "dienstmodel": [
+       "licentie"
+      ],
+      "kritiek_proces": true
+     },
+     "dan": "informatie",
+     "waarom": "Kritiek proces bij licenties: uitschakeling op afstand is een continuïteitsrisico, dus je wilt weten wat er kan en het kunnen blokkeren of uitstellen."
     }
    ],
    "anders": "Bij SaaS en beheer draait de dienst bij de leverancier: daar dekken het noodscenario en de exit dit risico. Zonder hoog risico of kritiek proces is de eis niet proportioneel.",
@@ -5506,7 +5591,7 @@ window.DATA = {
    "varianten": {
     "contract": {
      "vorm": "contract",
-     "tekst": "Het exitplan bevat naast een geplande overstap een scenario voor plotselinge onderbreking (bijvoorbeeld door sancties of een besluit van een overheid buiten de EU), met een back-up buiten de dienst en een aanpak om binnen een afgesproken termijn door te draaien."
+     "tekst": "Het exitplan bevat naast een geplande overstap een scenario voor plotselinge onderbreking (bijvoorbeeld door sancties of een besluit van een overheid buiten de EER), met een back-up buiten de dienst en een aanpak om binnen een afgesproken termijn door te draaien."
     }
    },
    "regels": [
@@ -5834,6 +5919,7 @@ window.DATA = {
    "uitleg": "Continuïteit als de leverancier of zijn jurisdictie wegvalt: uitwijk, herstel, faillissement."
   }
  },
+ "afbakening": "Dit advies gaat alleen over soevereiniteit. Gewone informatiebeveiliging (BIO2, MFA, patchen, ISO 27001) en privacy zonder doorgifte vallen erbuiten.",
  "vormen": [
   {
    "id": "voorbereiding",
@@ -6167,12 +6253,13 @@ window.DATA = {
    }
   },
   "niet_eu_recht": {
-   "term": "Recht van buiten de EU",
+   "term": "Recht van buiten de EER",
    "ook": [
     "niet-EU-recht",
+    "buiten de EER",
     "buiten de EU"
    ],
-   "uitleg": "Wetten van een land buiten de Europese Unie die een leverancier kunnen verplichten gegevens af te geven, ook als die in Europa staan. Dat kan gelden via de moedermaatschappij, het cloudplatform of het supportteam.",
+   "uitleg": "Wetten van een land buiten de Europese Economische Ruimte (de EU plus Noorwegen, IJsland en Liechtenstein) die een leverancier kunnen verplichten gegevens af te geven, ook als die in Europa staan. Dat kan gelden via de moedermaatschappij, het cloudplatform of het supportteam.",
    "bron": {
     "source": "ecsf",
     "locator": "SOV-2 en SOV-4",
@@ -6476,7 +6563,8 @@ window.DATA = {
     "betekenis": "Leg eisen over gegevens bij de partij die er echt bij kan. Daarom zet het advies bij een reseller de eisen bij de maker of aanbieder, en vraagt het een verwerkersovereenkomst alleen als de leverancier persoonsgegevens verwerkt.",
     "bouwstenen": [
      "B-RESELLER",
-     "B-VERWERKER"
+     "B-VERWERKER",
+     "B-KETEN"
     ],
     "gelezen_via": [
      "https://www.dutchitchannel.nl/news/594296/rechtbank-den-haag-oordeelt-over-proportionaliteit-voorwaarden-aanbesteding-softwarelicenties"

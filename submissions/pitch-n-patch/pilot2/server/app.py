@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import mimetypes
+import re
 import sys
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -85,6 +86,9 @@ def sessie_voor_pagina(con, ik: dict, sid) -> dict:
     s = _sessie(con, ik, sid)
     s["mag_alles"] = rechten.is_verantwoordelijke(ik, s)
     s["voor_mij"] = db.open_voor_rol(con, s["id"], ik["rol"])
+    # Toegewezen vragen die nog bij de rol liggen: de pagina toont "ligt bij ..." in plaats van "weet ik niet".
+    namen = {r["id"]: r["naam"] for r in db.rollen(con, ik["org"])}
+    s["ligt_bij"] = {q: namen.get(rol, rol) for q, rol in db.open_toegewezen(con, s["id"]).items()}
     s["toets"] = koppeling.uitslagen(s["processen"])
     s["voorstellen"] = koppeling.voorstellen(MODEL, s["processen"], ik)
     return s
@@ -93,7 +97,7 @@ def sessie_voor_pagina(con, ik: dict, sid) -> dict:
 def ik_route(con, ik: dict | None) -> dict:
     if not ik:
         return {"ik": None, "organisaties": db.organisaties(con)}
-    zichtbaar = {k: ik[k] for k in ("id", "naam", "rol", "rol_naam", "org", "org_naam")}
+    zichtbaar = {k: ik[k] for k in ("id", "naam", "email", "rol", "rol_naam", "org", "org_naam")}
     return {
         "ik": zichtbaar,
         "rollen": db.rollen(con, ik["org"]),
@@ -112,13 +116,107 @@ def nieuwe_sessie(con, ik: dict, body: dict) -> dict:
     return {"id": db.maak_sessie(con, ik["org"], ik["id"], titel, casus)}
 
 
+def _eigen_sessie(con, ik: dict, body: dict) -> dict:
+    s = _sessie(con, ik, body.get("id"))
+    if not rechten.is_verantwoordelijke(ik, s):
+        raise Probleem("Alleen de verantwoordelijke van de sessie mag dit.", 403)
+    return s
+
+
+def voortgang(antwoorden: dict, seal) -> int:
+    """Hoe ver een sessie is, in procenten: de beantwoorde vragen plus het vastgelegde SEAL-niveau, van alles wat
+    deze sessie nog vraagt. Welke vragen dat zijn, hangt af van de antwoorden (advies.nog_nodig); een open vraag
+    telt als "weet ik niet", net als in de pagina. "Weet ik niet" is ook een antwoord."""
+    antw, gevraagd, beantwoord = {"seal": seal}, set(), 0
+    while True:
+        nodig = A.nog_nodig(MODEL, antw, gevraagd)
+        if not nodig:
+            break
+        vraag = nodig[0]
+        gevraagd.add(vraag)
+        if vraag in antwoorden:
+            antw[vraag] = antwoorden[vraag]
+            beantwoord += 1
+    return round(100 * (beantwoord + bool(seal)) / (len(gevraagd) + 1))
+
+
+def sessies_lijst(con, ik: dict, _q=None) -> list[dict]:
+    lijst = db.sessies(con, ik["org"], ik["rol"])
+    for s in lijst:
+        antwoorden = {q: a["waarde"] for q, a in db.sessie(con, ik["org"], s["id"])["antwoorden"].items()}
+        s["voortgang"] = voortgang(antwoorden, s["seal"])
+    return lijst
+
+
+def sessie_weg(con, ik: dict, body: dict) -> list[dict]:
+    db.verwijder_sessie(con, ik["org"], ik["id"], _eigen_sessie(con, ik, body))
+    return sessies_lijst(con, ik)
+
+
+def sessie_opnieuw(con, ik: dict, body: dict) -> list[dict]:
+    db.begin_opnieuw(con, ik["org"], ik["id"], _eigen_sessie(con, ik, body))
+    return sessies_lijst(con, ik)
+
+
+# Demo: iedereen in de organisatie mag de instellingen wijzigen; er is nog geen beheerdersrol.
+def organisatie(con, ik: dict, _q=None) -> dict:
+    return {
+        "naam": ik["org_naam"],
+        "organisatie": ik["instellingen"].get("organisatie"),
+        "verwerkingen": ik["instellingen"].get("verwerkingen"),
+        "gebruikers": db.gebruikers(con, ik["org"]),
+        "rollen": db.rollen(con, ik["org"]),
+        "logboek": db.logboek_organisatie(con, ik["org"]),
+    }
+
+
+def _opnieuw_ik(con, ik: dict) -> dict:
+    """Na een wijziging kunnen de eigen naam, rol of organisatienaam anders zijn."""
+    rij = con.execute("SELECT token FROM inlog WHERE gebruiker = ? LIMIT 1", (ik["id"],)).fetchone()
+    return db.wie(con, rij["token"]) if rij else ik
+
+
+def organisatie_wijzig(con, ik: dict, body: dict) -> dict:
+    naam = str(body.get("naam", "")).strip()[:120]
+    soort = body.get("organisatie")
+    if not naam or soort not in MODEL.vragen["organisatie"]["opties"]:
+        raise Probleem("Geef een naam en kies het soort organisatie.")
+    db.wijzig_organisatie(con, ik["org"], ik["id"], naam, soort)
+    return organisatie(con, _opnieuw_ik(con, ik))
+
+
+def gebruiker_bewaar(con, ik: dict, body: dict) -> dict:
+    naam = str(body.get("naam", "")).strip()[:80]
+    email = str(body.get("email", "")).strip()[:200]
+    if not naam:
+        raise Probleem("Geef een naam.")
+    if email and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+        raise Probleem("Dit is geen e-mailadres.")
+    rol = _rol(con, ik, body.get("rol"))
+    if not rol:
+        raise Probleem("Kies een rol.")
+    if db.bewaar_gebruiker(con, ik["org"], ik["id"], body.get("id") or None, naam, email, rol) is None:
+        raise Probleem("Deze gebruiker bestaat niet in jouw organisatie.", 404)
+    return organisatie(con, _opnieuw_ik(con, ik))
+
+
 def bewaar(con, ik: dict, body: dict) -> dict:
     s = _sessie(con, ik, body.get("id"))
     antwoorden = body.get("antwoorden") or {}
     wissen = [str(q) for q in body.get("wissen") or []]
     stand = body.get("stand")
+    bevestigd = body.get("bevestigd") or {}
     if not isinstance(antwoorden, dict) or (stand is not None and not isinstance(stand, dict)):
         raise Probleem("Onleesbaar verzoek.")
+    if not isinstance(bevestigd, dict) or not all(isinstance(b, str) and len(b) <= 80 for b in bevestigd.values()):
+        raise Probleem("Onleesbaar verzoek.")
+    # Een toegewezen vraag ligt bij de rol. "Weet ik niet" van een ander is daar geen antwoord op: het wordt niet
+    # bewaard en komt niet in het logboek. Alleen de rol zelf kan "weet ik niet" antwoorden.
+    antwoorden = {
+        q: w
+        for q, w in antwoorden.items()
+        if not (w == A.ONBEKEND and q in s["toewijzingen"] and s["toewijzingen"][q]["rol"] != ik["rol"])
+    }
     geweigerd = [q for q in [*antwoorden, *wissen] if not rechten.mag_antwoorden(ik, s, q)]
     if geweigerd or ((stand is not None or wissen) and not rechten.is_verantwoordelijke(ik, s)):
         raise Probleem(
@@ -130,7 +228,7 @@ def bewaar(con, ik: dict, body: dict) -> dict:
         raise Probleem("; ".join(fouten))
     if stand and stand.get("casus") and not (PILOT / "casussen" / f"{stand['casus']}.yaml").is_file():
         raise Probleem("Dit voorbeeld bestaat niet.")
-    db.bewaar(con, ik["org"], ik["id"], s["id"], antwoorden, wissen, stand)
+    db.bewaar(con, ik["org"], ik["id"], s["id"], antwoorden, wissen, stand, bevestigd)
     return sessie_voor_pagina(con, ik, s["id"])
 
 
@@ -186,7 +284,7 @@ def toets_invullen(con, ik: dict, body: dict) -> dict:
     if not isinstance(antwoorden, dict):
         raise Probleem("Onleesbaar verzoek.")
     try:
-        profiel = koppeling.profiel(p["naam"], antwoorden)
+        profiel = koppeling.profiel(p["naam"], antwoorden, p["extra"].get("biv"))
     except ValueError as fout:
         raise Probleem(f"De toets klopt niet: {fout}") from None
     db.bewaar_toets(con, ik["org"], ik["id"], s["id"], p, antwoorden, profiel)
@@ -201,9 +299,10 @@ def register(doe) -> dict:
 
 
 GET = {
-    "/api/sessies": lambda con, ik, q: db.sessies(con, ik["org"], ik["rol"]),
+    "/api/sessies": sessies_lijst,
     "/api/sessie": lambda con, ik, q: sessie_voor_pagina(con, ik, q.get("id")),
     "/api/logboek": lambda con, ik, q: db.logboek(con, ik["org"], _sessie(con, ik, q.get("id"))["id"]),
+    "/api/organisatie": organisatie,
     "/api/toets": lambda con, ik, q: koppeling.toets_definitie(),
     "/api/gemma": lambda con, ik, q: register(lambda: {"resultaten": registers.zoek_gemma(q.get("zoek", ""))}),
     "/api/verwerkingen": lambda con, ik, q: register(
@@ -213,6 +312,10 @@ GET = {
 POST = {
     "/api/sessies": nieuwe_sessie,
     "/api/sessie/bewaar": bewaar,
+    "/api/sessie/verwijder": sessie_weg,
+    "/api/sessie/opnieuw": sessie_opnieuw,
+    "/api/organisatie": organisatie_wijzig,
+    "/api/organisatie/gebruiker": gebruiker_bewaar,
     "/api/sessie/toewijzen": wijs_toe,
     "/api/proces": proces_erbij,
     "/api/proces/verwijder": proces_weg,
@@ -318,10 +421,13 @@ def maak_server(port: int, db_pad: Path) -> HTTPServer:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Omgeving per organisatie voor pilot 2 (demo, alleen lokaal).")
     ap.add_argument("--port", type=int, default=8770)
+    ap.add_argument("--leeg", action="store_true", help="wis de database en begin met de demo-gegevens")
     ap.add_argument("--db", type=Path, default=Handler.db_pad, help="standaard: server/data/omgeving.db")
     args = ap.parse_args(argv)
+    if args.leeg:
+        args.db.unlink(missing_ok=True)
     server = maak_server(args.port, args.db)
-    print(f"Omgeving per organisatie (demo): http://127.0.0.1:{args.port}  ·  stoppen met Ctrl+C")
+    print(f"Omgeving per organisatie (demo) van Eisenwijzer: http://127.0.0.1:{args.port}  ·  stoppen met Ctrl+C")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

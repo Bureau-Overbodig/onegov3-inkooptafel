@@ -1,6 +1,20 @@
 # Soevereiniteit in de aanbesteding: Standaardprogrammatuur via een reseller, GGD Hollands Noorden (met de aannames uit gouden/)
 
-**SEAL-2** · 8 bouwstenen opnemen, 0 nog uit te zoeken, 31 niet nodig. Alleen soevereiniteit: gewone beveiliging en privacy staan hier bewust niet in.
+Dit advies gaat alleen over soevereiniteit. Gewone informatiebeveiliging (BIO2, MFA, patchen, ISO 27001) en privacy zonder doorgifte vallen erbuiten.
+
+**SEAL-2** · 9 bouwstenen opnemen, 0 nog uit te zoeken, 35 niet nodig.
+
+## Vóór publicatie
+
+_Wat je zelf vastlegt voordat de aanbesteding de markt op gaat._
+
+### Vóór publicatie: stem af of een DPIA nodig is  `B-DPIA` · V1 Wie kan erbij?
+
+> Stem met de privacy officer af of een DPIA nodig is (verplicht bij hoog risico, AVG art. 35); de uitkomst kan extra eisen geven.
+
+**Waarom:** Er worden persoonsgegevens verwerkt. Dit advies gaat alleen over soevereiniteit; of een DPIA nodig is en wat eruit volgt, bepaalt de privacy officer.
+
+**Bronnen:** Algemene verordening gegevensbescherming (AVG / GDPR), art. 35 (gegevensbeschermingseffectbeoordeling)
 
 ## Programma van Eisen
 
@@ -53,9 +67,9 @@ _Eisen waaraan de oplossing moet voldoen (knock-out)._
 
 ### Geen uitschakeling op afstand  `B-OP-AFSTAND` · V5 Kun je doordraaien?
 
-> De software en apparaten bevatten geen functies waarmee opdrachtnemer, zijn toeleveranciers of een derde de werking op afstand kunnen uitschakelen, beperken of wijzigen (bijvoorbeeld via licentiecontrole of updates) zonder toestemming van opdrachtgever. Opdrachtnemer beschrijft welke functies op afstand bestaan en hoe opdrachtgever die kan blokkeren.
+> Opdrachtnemer beschrijft welke functies de werking op afstand kunnen uitschakelen of beperken, inclusief licentiecontrole en updates, en hoe opdrachtgever die kan blokkeren of uitstellen. Licentievalidatie werkt ten minste [30] dagen zonder verbinding door.
 
-**Waarom:** Hoog risico: een buitenlandse overheid of de leverancier mag de software die jij beheert niet op afstand kunnen stilleggen (ECSF SOV-1: doordraaien bij een verzoek tot staken; CADA bijlage II 2.1 (i) en (j)).
+**Waarom:** Hoog risico bij licenties: vrijwel alle standaardsoftware controleert de licentie en haalt updates op, dus een verbod sluit de markt uit. Wel wil je weten wat er op afstand kan en het kunnen blokkeren of uitstellen (ECSF SOV-1: doordraaien bij een verzoek tot staken; CADA bijlage II 2.1 (i) en (j)).
 
 **Bronnen:** Cloud and AI Development Act (CADA, EU proposal): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen
 
@@ -90,7 +104,7 @@ _Bepalingen in de (concept)overeenkomst._
 
 > Op de overeenkomst is Nederlands recht van toepassing; geschillen worden voorgelegd aan de bevoegde Nederlandse rechter. Algemene voorwaarden van opdrachtnemer zijn niet van toepassing.
 
-**Waarom:** Het recht van het contract bepaalt waar je je recht haalt (DICTU 5.1.3). Standaard bij iedere aanbesteding, maar bij leveranciersvoorwaarden van buiten de EU geen vanzelfsprekendheid.
+**Waarom:** Het recht van het contract bepaalt waar je je recht haalt (DICTU 5.1.3). Standaard bij iedere aanbesteding, maar bij leveranciersvoorwaarden van buiten de EER geen vanzelfsprekendheid.
 
 **Bronnen:** Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen
 
@@ -109,12 +123,16 @@ _Bepalingen in de (concept)overeenkomst._
 - Verzoeken van buitenlandse autoriteiten melden en aanvechten: De leverancier heeft geen gegevens in handen.
 - Toegang van de leverancier beperkt, gelogd en inzichtelijk: De leverancier heeft geen toegang.
 - Beheer met toegang tot gegevens vanuit de EER, onder EU-recht: Op SEAL-1 zonder verhoogd risico, of zonder gegevens bij de leverancier, niet nodig.
-- Sleutelbeheer: Zonder hoog risico of gerubriceerde gegevens is sleutelbeheer bij de leverancier aanvaardbaar.
+- Sleutelbeheer: Zonder hoog risico, gerubriceerde gegevens of SEAL-4 is sleutelbeheer bij de leverancier aanvaardbaar.
 - Auditrecht, ook door een onafhankelijke derde: De leverancier heeft geen gegevens in handen.
 - AI: geen training op je gegevens, bekende plaats van verwerking: Geen AI in de dienst.
 - Inschrijver legt de jurisdictie per schakel in de keten vast: Op SEAL-1 zonder kritiek proces, of zonder gegevens bij de leverancier, niet nodig.
 - Gunningscriterium: bescherming tegen toegang onder niet-EU-recht: Zonder hoog risico weegt de meld- en betwistplicht voldoende.
 - Vóór publicatie: afweging van het jurisdictierisico vastleggen: Geen aanbieders onder niet-EU-recht in de markt, of geen gegevens bij de leverancier.
+- Vóór publicatie: kiezen hoe je zware eisen toepast bij processen van verschillende zwaarte: Eén soort proces, of processen van gelijke zwaarte: het advies geldt voor de hele dienst.
+- Afbakening: voor welke processen de dienst is, en welke eisen per proces gelden: Eén soort proces: alle eisen gelden voor de hele dienst.
+- Zwaardere maatregelen alleen waar nodig: het zware proces gescheiden houden: Eén soort proces, geen zware eisen, of licenties: de leverancier draait dan geen omgeving die hij kan scheiden.
+- Als het gebruik zwaarder wordt: de eisen van het zwaardere niveau gaan gelden: Eén soort proces: valt onder de gewone wijzigingsafspraken.
 - Periodieke heroverweging en informatie over alternatieven: Alleen nodig als je bij een hoog risico mogelijk kiest voor een aanbieder onder niet-EU-recht.
 - Exitplan en exitondersteuning: Bij licenties zonder toegang heb je de gegevens zelf; de export volstaat.
 - Overstapvoorwaarden volgens de Data Act: Geen clouddienst in de zin van de Data Act.
@@ -124,9 +142,9 @@ _Bepalingen in de (concept)overeenkomst._
 - Gegevens per deelnemer gescheiden en apart over te dragen: Je koopt alleen in.
 - Gegevens van apparaten toegankelijk voor opdrachtgever: Geen apparaten in de scope.
 - Gunningscriterium: portabiliteit en lock-in: Bij genoeg alternatieven en zonder hoog risico volstaan de eisen.
-- Vóór publicatie: spreiding over leveranciers of percelen overwegen: Geen kritiek proces met weinig alternatieven.
-- Back-up en herstel, ook zonder de leverancier: Bij lage gevolgen van uitval, of zonder gegevens bij de leverancier, volstaan de gewone afspraken.
-- Uitwijk naar een tweede locatie: Uitwijk alleen bij hoge gevolgen of een kritiek proces (proportionaliteit).
+- Vóór publicatie: spreiding over leveranciers of percelen overwegen: Geen kritiek proces met weinig alternatieven, en geen SEAL-4.
+- Back-up en herstel, ook zonder de leverancier: Bij lage gevolgen van uitval onder SEAL-4, of zonder gegevens bij de leverancier, volstaan de gewone afspraken.
+- Uitwijk naar een tweede locatie: Uitwijk alleen bij hoge gevolgen, een kritiek proces of SEAL-4 (proportionaliteit).
 - Noodscenario: de dienst valt plotseling weg (sanctie, stopzetting): Alleen nodig als een buitenlandse overheid de dienst kan stoppen en uitval ernstig is.
 - Continuïteit bij faillissement of stoppen van de leverancier: De leverancier heeft geen gegevens in handen.
 - Gunningscriterium: continuïteit en herstel: Alleen bij hoge gevolgen van uitval.
@@ -140,6 +158,7 @@ _Bepalingen in de (concept)overeenkomst._
 - Wat koop je in? **Alleen licenties: de software draait bij jou**
 - Kan de leverancier toch bij je gegevens, bijvoorbeeld via support op afstand, telemetrie of een cloudfunctie in de software? **nee**
 - Koop je via een tussenpartij (reseller) in plaats van rechtstreeks bij de maker of aanbieder? **ja**
+- Gebruiken processen van duidelijk verschillende zwaarte deze dienst? Bijvoorbeeld vergunningen en jeugdzorgdossiers in hetzelfde zaaksysteem. **nee**
 - Worden er persoonsgegevens verwerkt, ook in accounts, logbestanden of dossiers? **ja**
 - Gaat het ook om bijzondere persoonsgegevens (gezondheid, strafrechtelijke gegevens) of BSN op grote schaal? **ja**
 - Gaat het om gerubriceerde informatie (Departementaal Vertrouwelijk of hoger) of om gegevens die de nationale veiligheid raken? **nee**
@@ -162,6 +181,7 @@ _Bepalingen in de (concept)overeenkomst._
 - Baseline Informatiebeveiliging Overheid 2 (BIO2): 2
 - Digital Operational Resilience Act (DORA): 2
 - NORA (Nederlandse Overheid Referentie Architectuur): 2
+- Algemene verordening gegevensbescherming (AVG / GDPR): 1
 - Archiefwet: 1
 - Wet open overheid (Woo): 1
 - GEMMA (Gemeentelijke Model Architectuur): 1

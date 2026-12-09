@@ -21,7 +21,8 @@ aannames:
 verwacht:
   B-LOCATIE: eer
   B-CONTROLPLANE: eis
-  B-VERWERKER: contract
+  B-VERWERKER: reseller   # via een reseller: de maker of aanbieder sluit de verwerkersovereenkomst (ECLI:NL:RBDHA:2025:241)
+  B-DPIA: afstemmen
   B-SUBVERWERKERS: eis
   B-KETEN: niet
   B-SBOM: eis

@@ -48,7 +48,7 @@ organisaties:
     organisatie: decentraal
     casussen: [ggd-forensisch]
   bsgw:
-    naam: BsGW (belastingsamenwerking gemeenten en waterschappen)
+    naam: BsGW
     organisatie: decentraal
     casussen: [bsgw-hosting]
   den-helder:
