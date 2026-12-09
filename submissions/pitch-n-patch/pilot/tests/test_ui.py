@@ -21,13 +21,15 @@ import pilot  # noqa: E402
 BIB = pilot.load_yaml(PILOT / "bibliotheek.yaml")
 BAG = pilot.load_yaml(PILOT / "casussen" / "bag-purmerend.yaml")["feiten"]
 
+CASUSSEN = {p.stem: pilot.load_yaml(p) for p in sorted((PILOT / "casussen").glob("*.yaml"))}
 VARIANTEN = [
     ("SEAL-2", {}),
     ("SEAL-2", {"persoonsgegevens": True, "gibit": True, "hosting_door_derde": True}),
     ("SEAL-3", {"persoonsgegevens": False, "gibit": False}),
     ("SEAL-1", {"dienstmodel": "iaas", "continuiteit": "hoog", "ai": True}),
-    ("SEAL-4", {"gezamenlijke_inkoop": False, "opdrachtwaarde": "onbekend"}),
+    ("SEAL-4", {"gezamenlijke_inkoop": False, "opdrachtwaarde": "onbekend", "wettelijke_registratie": ["brp", "bag"]}),
     ("SEAL-3", {k: "onbekend" for k in BAG}),
+    ("SEAL-2", {"raamovereenkomst": True, "rol_leverancier": "reseller", "wettelijke_registratie": []}),
 ]
 
 NODE_SCRIPT = r"""
@@ -75,6 +77,7 @@ def test_engine_js_gelijk_aan_pilot_py(tmp_path):
     script = tmp_path / "parity.js"
     script.write_text(NODE_SCRIPT, encoding="utf-8")
     varianten = [[seal, {**BAG, **extra}] for seal, extra in VARIANTEN]
+    varianten += [[c["seal"], c["feiten"]] for c in CASUSSEN.values()]
     res = subprocess.run(
         ["node", str(script), str(PILOT / "ui" / "data.js"), str(PILOT / "ui" / "engine.js")],
         input=json.dumps(varianten),

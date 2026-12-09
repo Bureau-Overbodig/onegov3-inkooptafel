@@ -91,6 +91,20 @@ eisen:
     uitleg: "De Dataverordening verplicht aanbieders van clouddiensten dit in het contract te zetten. De gemeente hoeft er niet om te onderhandelen, maar moet wel controleren dat het erin staat. Let op: GIBIT 2025 art. 29 regelt het exitplan en de overstap, maar noemt deze termijnen niet. Neem ze daarom ook bij gebruik van de GIBIT expliciet op."
     bewijs: "Conceptcontract of algemene voorwaarden van de leverancier."
 
+  - id: WET-AVG-03
+    titel: DPIA vóór contractering, met medewerking van de leverancier
+    type: eis
+    adressaat: dienstverlener
+    levels: [SEAL-1, SEAL-2, SEAL-3, SEAL-4]
+    als: {bijzondere_persoonsgegevens: true}
+    basis: wet
+    source: avg
+    locator: "art. 35 lid 3 onder b (DPIA bij grootschalige verwerking van bijzondere categorieën); art. 28 lid 3 onder f (bijstand van de verwerker)"
+    verified: true
+    tekst: "De leverancier verleent de organisatie bijstand bij het uitvoeren van een gegevensbeschermingseffectbeoordeling (DPIA) en levert daarvoor de benodigde informatie over de verwerking, de beveiliging en de subverwerkers."
+    uitleg: "De DPIA is een plicht van de organisatie zelf, en moet klaar zijn vóór de gunning. Van de leverancier vraag je de informatie die daarvoor nodig is. Gebruik bijvoorbeeld het Model DPIA Rijksdienst."
+    bewijs: "Ingevulde informatie voor de DPIA (verwerkingen, locaties, beveiliging, subverwerkers)."
+
   # ---------- Portabiliteit en exit (VNG) ----------
   - id: VNG-G07
     titel: Volledige data-export in een open formaat
@@ -137,17 +151,17 @@ eisen:
     bewijs: "Exitplan."
 
   - id: GEZ-01
-    titel: Gegevens per gemeente gescheiden en apart over te dragen
+    titel: Gegevens per deelnemer gescheiden en apart over te dragen
     type: eis
     adressaat: dienstverlener
     levels: [SEAL-1, SEAL-2, SEAL-3, SEAL-4]
     als: {gezamenlijke_inkoop: true, dienstmodel: [saas, paas, iaas]}
     basis: baseline
     source: handreiking-cloud
-    locator: "bijlage 10, S01 en G07 (toegepast per deelnemende gemeente)"
+    locator: "bijlage 10, S01 en G07 (toegepast per deelnemer)"
     verified: true
-    tekst: "De gegevens van elke deelnemende gemeente zijn logisch gescheiden en kunnen per gemeente worden geëxporteerd en overgedragen, zonder medewerking van de andere gemeenten."
-    uitleg: "Bij een gezamenlijke inkoop moet één gemeente kunnen uitstappen (bijvoorbeeld na een herindeling) zonder de anderen mee te slepen. Dit is een toepassing van twee VNG-eisen op de gezamenlijke situatie (eigen afleiding van het team)."
+    tekst: "De gegevens van elke deelnemende organisatie zijn logisch gescheiden en kunnen per deelnemer worden geëxporteerd en overgedragen, zonder medewerking van de andere deelnemers."
+    uitleg: "Bij een gezamenlijke inkoop moet één deelnemer kunnen uitstappen (bijvoorbeeld na een herindeling) zonder de anderen mee te slepen. Dit is een toepassing van twee VNG-eisen op de gezamenlijke situatie (eigen afleiding van het team)."
     bewijs: "Beschrijving van het datamodel en de exportfunctie per tenant."
 
   # ---------- Keten en jurisdictie ----------
@@ -223,13 +237,27 @@ eisen:
     uitleg: "Een eis over de herkomst van de leverancier is juridisch gevoelig. Ondernemers uit landen met een handelsakkoord (GPA) hebben recht op gelijke toegang. Zie PIANOo, 'Aanbesteden en derde landen'."
     bewijs: "n.v.t."
 
+  - id: RES-01
+    titel: Bij een reseller liggen de eisen bij de softwaremaker en de hoster
+    type: aandachtspunt
+    adressaat: gemeente
+    levels: [SEAL-1, SEAL-2, SEAL-3, SEAL-4]
+    als: {rol_leverancier: reseller}
+    basis: referentie
+    source: ibd-plc
+    locator: "Classificatieproces PLC, §2.2 Ketenpositie"
+    verified: true
+    tekst: "Vraag de reseller de voorwaarden van de producent te leveren, en beoordeel per nadere overeenkomst of het product een clouddienst is. Is dat zo, stel de eisen voor dat dienstmodel dan aan de producent of de hoster, via de reseller."
+    uitleg: "Een reseller verkoopt licenties en draait niets. Eisen over data, locatie, back-up en exit raken hem niet. De IBD noemt dit de ketenpositie."
+    bewijs: "n.v.t."
+
   # ---------- Continuïteit ----------
   - id: VNG-G26
     titel: Continuïteit en incidentafhandeling met responstijden
     type: eis
     adressaat: dienstverlener
     levels: [SEAL-1, SEAL-2, SEAL-3, SEAL-4]
-    als: {}
+    als: {dienstmodel: [saas, paas, iaas]}
     basis: baseline
     source: handreiking-cloud
     locator: "bijlage 10, G26"
@@ -243,7 +271,7 @@ eisen:
     type: eis
     adressaat: dienstverlener
     levels: [SEAL-1, SEAL-2, SEAL-3, SEAL-4]
-    als: {}
+    als: {dienstmodel: [saas, paas, iaas]}
     basis: baseline
     source: handreiking-cloud
     locator: "bijlage 10, G32"
@@ -257,7 +285,7 @@ eisen:
     type: eis
     adressaat: dienstverlener
     levels: [SEAL-2, SEAL-3, SEAL-4]
-    als: {continuiteit: [midden, hoog]}
+    als: {continuiteit: [midden, hoog], dienstmodel: [saas, paas, iaas]}
     basis: baseline
     source: handreiking-cloud
     locator: "bijlage 10, G35"
@@ -272,7 +300,7 @@ eisen:
     type: eis
     adressaat: dienstverlener
     levels: [SEAL-3, SEAL-4]
-    als: {continuiteit: hoog}
+    als: {continuiteit: hoog, dienstmodel: [saas, paas, iaas]}
     basis: baseline
     source: handreiking-cloud
     locator: "bijlage 10, G29"
@@ -341,6 +369,34 @@ eisen:
     tekst: "Na een overname van de leverancier blijft de leverancier aan alle contractuele eisen voldoen, en blijft de continuïteit geborgd."
     uitleg: "Een overname door een partij buiten de EU kan de afspraken over locatie en zeggenschap ongemerkt veranderen."
     bewijs: "n.v.t. (contractbepaling)"
+
+  - id: VNG-S04
+    titel: Toegang van de leverancier beperkt, gecontroleerd en gelogd
+    type: eis
+    adressaat: dienstverlener
+    levels: [SEAL-2, SEAL-3, SEAL-4]
+    als: {beheertoegang_leverancier: true, dienstmodel: saas}
+    basis: baseline
+    source: handreiking-cloud
+    locator: "bijlage 10, S04"
+    verified: true
+    tekst: "Toegang van de leverancier tot gegevens van de organisatie is beperkt tot wat nodig is, vooraf geautoriseerd en wordt gelogd. De organisatie kan de logging inzien."
+    uitleg: "Wie beheertoegang heeft, kan bij de gegevens. Dat moet uitzondering zijn, niet regel."
+    bewijs: "Beschrijving van het toegangsmodel en de logging."
+
+  - id: SVB-O2
+    titel: Privileged access tot infrastructuurbeheer (PAM/PIM)
+    type: eis
+    adressaat: hoster
+    levels: [SEAL-3, SEAL-4]
+    als: {beheertoegang_leverancier: true, dienstmodel: [paas, iaas]}
+    basis: referentie
+    source: svb-checklists
+    locator: "checklist profiel B, O2 Privileged access tot infrastructuurbeheer (PAM/PIM)"
+    verified: false
+    tekst: "Beheeraccounts met verhoogde rechten worden beheerd via privileged access management: persoonsgebonden, tijdelijk toegekend, met sterke authenticatie, en alle handelingen worden gelogd."
+    uitleg: "Bij hosting en technisch beheer heeft de leverancier de sleutels van het hele landschap. In de SVB-checklist is dit een aansluitverplichting voor het hele landschap. De toetspunten zijn nog niet door het team nagelezen."
+    bewijs: "Beschrijving van de PAM-inrichting en een voorbeeld van de logging."
 
   # ---------- AI ----------
   - id: AI-01

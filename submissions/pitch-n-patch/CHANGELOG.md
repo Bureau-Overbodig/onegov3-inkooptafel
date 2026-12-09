@@ -7,7 +7,13 @@ Notable changes to the team submission. Format: [Keep a Changelog](https://keepa
 ### Added
 - `pilot/ui/`: offline demo page (`index.html`) with the same selection logic in JavaScript (`engine.js`), data generated from the YAML (`build.py` → `data.js`), live delta per answer, print/PDF; a parity test checks that UI and `pilot.py` give identical results.
 
+- Three more cases from `cases/` (GGD forensic, reseller standard software, HenT hosting) and an empty-scope option in the UI.
+- New scope questions: role of the supplier (reseller), special categories of personal data, supplier admin access, framework agreement; `wettelijke_registratie` is now multiple choice.
+- New library items: WET-AVG-03 (DPIA, AVG art. 35/28), RES-01 (reseller: requirements belong with the producer), VNG-S04 (supplier access), SVB-O2 (PAM); continuity items now only apply to services.
+- Case validation (`controleer_casus`) and property-based tests over all cases.
+
 ### Changed
+- Proportionality: turnover cap for framework agreements follows Aw 2.90 lid 5 c/d.
 - Team folder renamed to `submissions/pitch-n-patch/`.
 - `pilot/`: first pilot on the BAG case (Purmerend). Scope facts with "onbekend" as open questions, a 26-item library (Wet BAG, AVG, Data Act, VNG, GIBIT, IBD PLC, SVB) with source and locator, statutory floor that never drops, GIBIT activation, proportionality amounts, a quality check on the library, 23 tests and example outputs.
 - `data/sources.yaml`: `wet-bag`; `bronnen/manifest.yaml`: Wet BAG (BWBR0023466).

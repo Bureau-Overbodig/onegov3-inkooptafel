@@ -15,15 +15,36 @@ feiten:
     waarom: "Bij persoonsgegevens is de leverancier verwerker. De AVG verplicht dan een verwerkersovereenkomst."
 
   wettelijke_registratie:
-    vraag: "Houdt de gemeente met deze dienst een basisregistratie bij? Zo ja, welke?"
-    type: keuze
+    vraag: "Worden met deze dienst basisregistraties bijgehouden? Kies alles wat van toepassing is."
+    type: meerkeuze
     opties: [geen, bag, brp, woz, bgt]
     waarom: "Voor een basisregistratie schrijft de wet voor hoe en hoe snel gegevens naar de landelijke voorziening gaan."
 
-  gezamenlijke_inkoop:
-    vraag: "Koop je samen met andere gemeenten in?"
+  rol_leverancier:
+    vraag: "Wat doet de partij die je contracteert: levert en draait zij de dienst, maakt zij de software, of verkoopt zij alleen door (reseller)?"
+    type: keuze
+    opties: [dienstverlener, softwaremaker, reseller]
+    waarom: "Een reseller draait niets. Eisen over data, locatie en continuïteit moet je dan bij de softwaremaker of de hoster neerleggen."
+
+  bijzondere_persoonsgegevens:
+    vraag: "Gaat het om gevoelige persoonsgegevens: medische gegevens, strafrechtelijke gegevens, of andere bijzondere categorieën?"
     type: ja_nee
-    waarom: "De gegevens van elke gemeente moeten dan gescheiden blijven, en elke gemeente moet zelfstandig kunnen uitstappen."
+    waarom: "Bij grootschalige verwerking daarvan is een DPIA verplicht, en vraag je de leverancier daaraan mee te werken."
+
+  beheertoegang_leverancier:
+    vraag: "Krijgt de leverancier beheertoegang tot systemen of gegevens (bijvoorbeeld voor hosting, technisch beheer of support)?"
+    type: ja_nee
+    waarom: "Wie beheertoegang heeft, kan bij de gegevens. Die toegang moet beperkt, gecontroleerd en gelogd zijn."
+
+  raamovereenkomst:
+    vraag: "Sluit je een raamovereenkomst waaronder later losse opdrachten (nadere overeenkomsten) worden geplaatst?"
+    type: ja_nee
+    waarom: "Bij een raamovereenkomst reken je de grens voor een omzeteis anders uit."
+
+  gezamenlijke_inkoop:
+    vraag: "Koop je samen met andere organisaties in (bijvoorbeeld andere gemeenten of GGD's)?"
+    type: ja_nee
+    waarom: "De gegevens van elke deelnemer moeten dan gescheiden blijven, en elke deelnemer moet zelfstandig kunnen uitstappen."
 
   gibit:
     vraag: "Neem je de GIBIT 2025 op als inkoopvoorwaarden?"

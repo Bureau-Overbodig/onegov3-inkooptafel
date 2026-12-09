@@ -5,9 +5,10 @@
   const ONBEKEND = "onbekend";
   const SEALS = ["SEAL-1", "SEAL-2", "SEAL-3", "SEAL-4"];
 
-  const isOnbekend = (v) => v === undefined || v === null || v === ONBEKEND;
+  const isOnbekend = (v) => v === undefined || v === null || v === ONBEKEND || (Array.isArray(v) && v.length === 0);
 
   function matches(value, wanted) {
+    if (Array.isArray(value)) return value.some((v) => matches(v, wanted)); // meerkeuze-feit
     if (Array.isArray(wanted)) return wanted.includes(value);
     if (wanted !== null && typeof wanted === "object") {
       return (!("min" in wanted) || value >= wanted.min) && (!("max" in wanted) || value <= wanted.max);
@@ -48,12 +49,24 @@
     const regels = [];
     const w = feiten.opdrachtwaarde;
     if (typeof w === "number") {
-      regels.push({
-        regel: `Stel in beginsel geen omzeteis. Doe je het toch, motiveer dat dan zwaarwegend, en vraag ten hoogste driemaal de opdrachtwaarde: **${euro(3 * w)}**.`,
-        source: "aanbestedingswet",
-        locator: "art. 2.90 lid 3 en lid 5",
-        verified: true,
-      });
+      if (feiten.raamovereenkomst === true) {
+        regels.push({
+          regel:
+            "Stel in beginsel geen omzeteis. Bij een raamovereenkomst geldt als grens driemaal de waarde van de " +
+            "specifieke opdrachten die gelijktijdig worden uitgevoerd; is die niet bekend, dan driemaal de waarde " +
+            `van de raamovereenkomst (**${euro(3 * w)}**). Reken met de eerste als dat kan.`,
+          source: "aanbestedingswet",
+          locator: "art. 2.90 lid 3 en lid 5 onder c en d",
+          verified: true,
+        });
+      } else {
+        regels.push({
+          regel: `Stel in beginsel geen omzeteis. Doe je het toch, motiveer dat dan zwaarwegend, en vraag ten hoogste driemaal de opdrachtwaarde: **${euro(3 * w)}**.`,
+          source: "aanbestedingswet",
+          locator: "art. 2.90 lid 3 en lid 5",
+          verified: true,
+        });
+      }
       regels.push({
         regel: `Vraag hoogstens één referentie per kerncompetentie, met een omvang van ten hoogste 60% van de opdrachtwaarde: **${euro(0.6 * w)}**.`,
         source: "gids-proportionaliteit",

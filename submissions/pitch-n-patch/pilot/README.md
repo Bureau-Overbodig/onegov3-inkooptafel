@@ -11,7 +11,7 @@ Open **[`ui/index.html`](ui/index.html)** in een browser. Dubbelklikken volstaat
 - Elk antwoord laat zien wat er verandert ("+2 eisen (WET-AVG-01, WET-AVG-02) · open vragen 3 → 2"). Dat is het demomoment.
 - Wissel van SEAL-niveau bovenaan; met "Afdrukken / PDF" maak je een uitdraai.
 
-Demoscript van 3 minuten: laad de BAG-casus → wijs op "18 → 12" en de 3 open vragen → beantwoord persoonsgegevens (de AVG-eisen komen erbij) → beantwoord de GIBIT (4 eisen worden "activeren") → open WET-BAG-01 (bron: Wet BAG art. 31, met link) → schakel naar SEAL-3 → laat "Weggelaten" zien.
+Demoscript van 3 minuten: laad de BAG-casus → wijs op "21 → 13" en de 3 open vragen → beantwoord persoonsgegevens (de AVG-eisen komen erbij) → beantwoord de GIBIT (4 eisen worden "activeren") → open WET-BAG-01 (bron: Wet BAG art. 31, met link) → schakel naar SEAL-3 → laat "Weggelaten" zien.
 
 De UI gebruikt dezelfde YAML. `ui/build.py` zet die om naar `ui/data.js`, en een test controleert dat `ui/engine.js` exact dezelfde selectie maakt als `pilot.py`. Er is één bron van waarheid, en er draait geen LLM.
 
@@ -37,17 +37,17 @@ De uitvoer van deze drie runs staat in [`voorbeelden/`](voorbeelden/).
 | [`casussen/bag-purmerend.yaml`](casussen/bag-purmerend.yaml) | De casus: alleen wat in de openbare aankondiging staat, de rest is "onbekend" |
 | [`pilot.py`](pilot.py) | Selectie, open vragen, GIBIT, proportionaliteit, kwaliteitscheck, Markdown-uitvoer (alleen PyYAML) |
 | [`ui/`](ui/) | De demo: `index.html` + `engine.js` (dezelfde logica in JavaScript) + `data.js` (gegenereerd door `build.py`) |
-| [`tests/`](tests/) | 25 tests: de ideeën, de kwaliteitscheck, en of de UI en Python precies hetzelfde uitkomen |
+| [`tests/`](tests/) | 43 tests: de ideeën, de kwaliteitscheck, en of de UI en Python precies hetzelfde uitkomen |
 
 ## Wat de pilot laat zien (BAG, SEAL-2)
 
 | | Zoals aangekondigd | Vragen beantwoord |
 |---|---|---|
-| Items op SEAL-2 als je de scope negeert | 18 | 18 |
-| Eisen | 12 | 11 |
+| Items op SEAL-2 als je de scope negeert | 21 | 21 |
+| Eisen | 13 | 12 |
 | Geregeld via GIBIT (activeren) | — | 4 |
 | Gunningscriteria | 1 | 1 |
-| Weggelaten, elk met een reden | 10 | 10 |
+| Weggelaten, elk met een reden | 13 | 13 |
 | Open vragen | 3 | 0 |
 
 1. **De scope snijdt, en zegt waarom.** Geen AI, dus geen AI-eis. SaaS, dus geen Infrastructure as Code. Continuïteit is "midden", dus geen geo-redundantie. Elke weggelaten eis staat in de lijst met een reden.
@@ -79,3 +79,30 @@ De uitvoer van deze drie runs staat in [`voorbeelden/`](voorbeelden/).
 Dezelfde antwoorden geven altijd dezelfde eisen, met dezelfde redenen. De selectie is pure regelgeving uit YAML (`als`-voorwaarden, niveaus, basis), en er draait geen taalmodel. Dat is bewust: de challenge vraagt dat beslissingen leesbaar en testbaar zijn ("no decision hidden in a prompt"), en een inkoper moet een uitkomst kunnen verdedigen.
 
 Een LLM heeft alleen geholpen bij het **opstellen** van de bibliotheek: bronnen samenvatten en eisteksten formuleren (Claude, via Claude Code). Elke eis is daarna nagelezen in de brontekst (`verified: true`, met vindplaats). Een LLM zou later kunnen helpen bij het voorstellen van nieuwe eisen of het invullen van scope-vragen uit een aankondiging, maar altijd als voorstel dat een mens controleert, nooit bij de selectie zelf.
+
+## Niet op één casus ingericht
+
+De motor kent geen casus. Een casus is alleen een YAML-bestand met een SEAL-niveau en antwoorden op de vragen uit `feiten.yaml`, en alles wat je niet weet laat je op `onbekend`. Wat niet vaststaat, wordt een vraag; er wordt niets aangenomen.
+
+Getest op alle vier de casussen uit `cases/`, die heel verschillend zijn:
+
+| Casus | Wat de pilot laat zien |
+|---|---|
+| BAG Purmerend (SaaS) | wettelijke koppeling (Wet BAG), gezamenlijke inkoop, AVG |
+| GGD forensisch (kort beschreven) | 7 open vragen, met het dienstmodel als eerste. De DPIA-plicht volgt al uit "bijzondere persoonsgegevens" |
+| Reseller standaardsoftware | bijna niets geldt voor een reseller: 1 eis, plus een aandachtspunt om de eisen bij de producent neer te leggen, en een andere omzetregel voor een raamovereenkomst |
+| HenT Amsterdam (hosting) | geen SaaS-eisen, wel privileged access (PAM), IaC, geo-redundantie en exit |
+
+`tests/test_casussen.py` controleert eigenschappen in plaats van vaste aantallen:
+- elke casus is geldig;
+- elk item krijgt een plek (eis, weggelaten of open vraag);
+- bij een lege scope wordt niets aangenomen;
+- een reseller krijgt geen dienst-eisen;
+- een fout in een casus wordt gemeld.
+
+Een **nieuwe casus** voeg je zo toe:
+- kopieer een YAML uit `casussen/` en vul in wat je weet (`python pilot.py jouw-casus.yaml` meldt fouten);
+- draai `python ui/build.py`, dan staat hij in de keuzelijst;
+- of kies in de UI "Lege scope" en beantwoord de vragen live.
+
+**Wat het beperkt** is de bibliotheek (30 eisen), niet de motor. Een nieuw soort inkoop vraagt om nieuwe eisen en soms een nieuwe vraag in `feiten.yaml`, zoals nu `rol_leverancier` en `beheertoegang_leverancier`.

@@ -18,8 +18,8 @@ window.PILOT_DATA = {
    "waarom": "Bij persoonsgegevens is de leverancier verwerker. De AVG verplicht dan een verwerkersovereenkomst."
   },
   "wettelijke_registratie": {
-   "vraag": "Houdt de gemeente met deze dienst een basisregistratie bij? Zo ja, welke?",
-   "type": "keuze",
+   "vraag": "Worden met deze dienst basisregistraties bijgehouden? Kies alles wat van toepassing is.",
+   "type": "meerkeuze",
    "opties": [
     "geen",
     "bag",
@@ -29,10 +29,35 @@ window.PILOT_DATA = {
    ],
    "waarom": "Voor een basisregistratie schrijft de wet voor hoe en hoe snel gegevens naar de landelijke voorziening gaan."
   },
-  "gezamenlijke_inkoop": {
-   "vraag": "Koop je samen met andere gemeenten in?",
+  "rol_leverancier": {
+   "vraag": "Wat doet de partij die je contracteert: levert en draait zij de dienst, maakt zij de software, of verkoopt zij alleen door (reseller)?",
+   "type": "keuze",
+   "opties": [
+    "dienstverlener",
+    "softwaremaker",
+    "reseller"
+   ],
+   "waarom": "Een reseller draait niets. Eisen over data, locatie en continuïteit moet je dan bij de softwaremaker of de hoster neerleggen."
+  },
+  "bijzondere_persoonsgegevens": {
+   "vraag": "Gaat het om gevoelige persoonsgegevens: medische gegevens, strafrechtelijke gegevens, of andere bijzondere categorieën?",
    "type": "ja_nee",
-   "waarom": "De gegevens van elke gemeente moeten dan gescheiden blijven, en elke gemeente moet zelfstandig kunnen uitstappen."
+   "waarom": "Bij grootschalige verwerking daarvan is een DPIA verplicht, en vraag je de leverancier daaraan mee te werken."
+  },
+  "beheertoegang_leverancier": {
+   "vraag": "Krijgt de leverancier beheertoegang tot systemen of gegevens (bijvoorbeeld voor hosting, technisch beheer of support)?",
+   "type": "ja_nee",
+   "waarom": "Wie beheertoegang heeft, kan bij de gegevens. Die toegang moet beperkt, gecontroleerd en gelogd zijn."
+  },
+  "raamovereenkomst": {
+   "vraag": "Sluit je een raamovereenkomst waaronder later losse opdrachten (nadere overeenkomsten) worden geplaatst?",
+   "type": "ja_nee",
+   "waarom": "Bij een raamovereenkomst reken je de grens voor een omzeteis anders uit."
+  },
+  "gezamenlijke_inkoop": {
+   "vraag": "Koop je samen met andere organisaties in (bijvoorbeeld andere gemeenten of GGD's)?",
+   "type": "ja_nee",
+   "waarom": "De gegevens van elke deelnemer moeten dan gescheiden blijven, en elke deelnemer moet zelfstandig kunnen uitstappen."
   },
   "gibit": {
    "vraag": "Neem je de GIBIT 2025 op als inkoopvoorwaarden?",
@@ -185,6 +210,28 @@ window.PILOT_DATA = {
    "bewijs": "Conceptcontract of algemene voorwaarden van de leverancier."
   },
   {
+   "id": "WET-AVG-03",
+   "titel": "DPIA vóór contractering, met medewerking van de leverancier",
+   "type": "eis",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "bijzondere_persoonsgegevens": true
+   },
+   "basis": "wet",
+   "source": "avg",
+   "locator": "art. 35 lid 3 onder b (DPIA bij grootschalige verwerking van bijzondere categorieën); art. 28 lid 3 onder f (bijstand van de verwerker)",
+   "verified": true,
+   "tekst": "De leverancier verleent de organisatie bijstand bij het uitvoeren van een gegevensbeschermingseffectbeoordeling (DPIA) en levert daarvoor de benodigde informatie over de verwerking, de beveiliging en de subverwerkers.",
+   "uitleg": "De DPIA is een plicht van de organisatie zelf, en moet klaar zijn vóór de gunning. Van de leverancier vraag je de informatie die daarvoor nodig is. Gebruik bijvoorbeeld het Model DPIA Rijksdienst.",
+   "bewijs": "Ingevulde informatie voor de DPIA (verwerkingen, locaties, beveiliging, subverwerkers)."
+  },
+  {
    "id": "VNG-G07",
    "titel": "Volledige data-export in een open formaat",
    "type": "eis",
@@ -258,7 +305,7 @@ window.PILOT_DATA = {
   },
   {
    "id": "GEZ-01",
-   "titel": "Gegevens per gemeente gescheiden en apart over te dragen",
+   "titel": "Gegevens per deelnemer gescheiden en apart over te dragen",
    "type": "eis",
    "adressaat": "dienstverlener",
    "levels": [
@@ -277,10 +324,10 @@ window.PILOT_DATA = {
    },
    "basis": "baseline",
    "source": "handreiking-cloud",
-   "locator": "bijlage 10, S01 en G07 (toegepast per deelnemende gemeente)",
+   "locator": "bijlage 10, S01 en G07 (toegepast per deelnemer)",
    "verified": true,
-   "tekst": "De gegevens van elke deelnemende gemeente zijn logisch gescheiden en kunnen per gemeente worden geëxporteerd en overgedragen, zonder medewerking van de andere gemeenten.",
-   "uitleg": "Bij een gezamenlijke inkoop moet één gemeente kunnen uitstappen (bijvoorbeeld na een herindeling) zonder de anderen mee te slepen. Dit is een toepassing van twee VNG-eisen op de gezamenlijke situatie (eigen afleiding van het team).",
+   "tekst": "De gegevens van elke deelnemende organisatie zijn logisch gescheiden en kunnen per deelnemer worden geëxporteerd en overgedragen, zonder medewerking van de andere deelnemers.",
+   "uitleg": "Bij een gezamenlijke inkoop moet één deelnemer kunnen uitstappen (bijvoorbeeld na een herindeling) zonder de anderen mee te slepen. Dit is een toepassing van twee VNG-eisen op de gezamenlijke situatie (eigen afleiding van het team).",
    "bewijs": "Beschrijving van het datamodel en de exportfunctie per tenant."
   },
   {
@@ -396,6 +443,28 @@ window.PILOT_DATA = {
    "bewijs": "n.v.t."
   },
   {
+   "id": "RES-01",
+   "titel": "Bij een reseller liggen de eisen bij de softwaremaker en de hoster",
+   "type": "aandachtspunt",
+   "adressaat": "gemeente",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "rol_leverancier": "reseller"
+   },
+   "basis": "referentie",
+   "source": "ibd-plc",
+   "locator": "Classificatieproces PLC, §2.2 Ketenpositie",
+   "verified": true,
+   "tekst": "Vraag de reseller de voorwaarden van de producent te leveren, en beoordeel per nadere overeenkomst of het product een clouddienst is. Is dat zo, stel de eisen voor dat dienstmodel dan aan de producent of de hoster, via de reseller.",
+   "uitleg": "Een reseller verkoopt licenties en draait niets. Eisen over data, locatie, back-up en exit raken hem niet. De IBD noemt dit de ketenpositie.",
+   "bewijs": "n.v.t."
+  },
+  {
    "id": "VNG-G26",
    "titel": "Continuïteit en incidentafhandeling met responstijden",
    "type": "eis",
@@ -406,7 +475,13 @@ window.PILOT_DATA = {
     "SEAL-3",
     "SEAL-4"
    ],
-   "als": {},
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
    "basis": "baseline",
    "source": "handreiking-cloud",
    "locator": "bijlage 10, G26",
@@ -426,7 +501,13 @@ window.PILOT_DATA = {
     "SEAL-3",
     "SEAL-4"
    ],
-   "als": {},
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
    "basis": "baseline",
    "source": "handreiking-cloud",
    "locator": "bijlage 10, G32",
@@ -449,6 +530,11 @@ window.PILOT_DATA = {
     "continuiteit": [
      "midden",
      "hoog"
+    ],
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
     ]
    },
    "basis": "baseline",
@@ -470,7 +556,12 @@ window.PILOT_DATA = {
     "SEAL-4"
    ],
    "als": {
-    "continuiteit": "hoog"
+    "continuiteit": "hoog",
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
    },
    "basis": "baseline",
    "source": "handreiking-cloud",
@@ -560,6 +651,52 @@ window.PILOT_DATA = {
    "tekst": "Na een overname van de leverancier blijft de leverancier aan alle contractuele eisen voldoen, en blijft de continuïteit geborgd.",
    "uitleg": "Een overname door een partij buiten de EU kan de afspraken over locatie en zeggenschap ongemerkt veranderen.",
    "bewijs": "n.v.t. (contractbepaling)"
+  },
+  {
+   "id": "VNG-S04",
+   "titel": "Toegang van de leverancier beperkt, gecontroleerd en gelogd",
+   "type": "eis",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "beheertoegang_leverancier": true,
+    "dienstmodel": "saas"
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, S04",
+   "verified": true,
+   "tekst": "Toegang van de leverancier tot gegevens van de organisatie is beperkt tot wat nodig is, vooraf geautoriseerd en wordt gelogd. De organisatie kan de logging inzien.",
+   "uitleg": "Wie beheertoegang heeft, kan bij de gegevens. Dat moet uitzondering zijn, niet regel.",
+   "bewijs": "Beschrijving van het toegangsmodel en de logging."
+  },
+  {
+   "id": "SVB-O2",
+   "titel": "Privileged access tot infrastructuurbeheer (PAM/PIM)",
+   "type": "eis",
+   "adressaat": "hoster",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "beheertoegang_leverancier": true,
+    "dienstmodel": [
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-checklists",
+   "locator": "checklist profiel B, O2 Privileged access tot infrastructuurbeheer (PAM/PIM)",
+   "verified": false,
+   "tekst": "Beheeraccounts met verhoogde rechten worden beheerd via privileged access management: persoonsgebonden, tijdelijk toegekend, met sterke authenticatie, en alle handelingen worden gelogd.",
+   "uitleg": "Bij hosting en technisch beheer heeft de leverancier de sleutels van het hele landschap. In de SVB-checklist is dit een aansluitverplichting voor het hele landschap. De toetspunten zijn nog niet door het team nagelezen.",
+   "bewijs": "Beschrijving van de PAM-inrichting en een voorbeeld van de logging."
   },
   {
    "id": "AI-01",
@@ -684,6 +821,10 @@ window.PILOT_DATA = {
    "name": "Proportioneel Leveranciers- en Contractmanagement (PLC), IBD",
    "url": "https://www.informatiebeveiligingsdienst.nl/plc-proportioneel-leveranciers-en-contractmanagement/"
   },
+  "svb-checklists": {
+   "name": "Checklists soevereiniteit Profiel A, B en C (SVB, concept)",
+   "url": "https://github.com/govtechnl/onegov3-inkooptafel/tree/main/resources/svb"
+  },
   "svb-maatregelenbibliotheek": {
    "name": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
    "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf"
@@ -699,14 +840,81 @@ window.PILOT_DATA = {
    "seal": "SEAL-2",
    "feiten": {
     "dienstmodel": "saas",
-    "wettelijke_registratie": "bag",
+    "wettelijke_registratie": [
+     "bag"
+    ],
     "gezamenlijke_inkoop": true,
     "persoonsgegevens": "onbekend",
     "gibit": "onbekend",
     "continuiteit": "midden",
     "ai": false,
     "hosting_door_derde": "onbekend",
-    "opdrachtwaarde": 200000
+    "opdrachtwaarde": 200000,
+    "rol_leverancier": "dienstverlener",
+    "bijzondere_persoonsgegevens": false,
+    "beheertoegang_leverancier": true,
+    "raamovereenkomst": false
+   }
+  },
+  "ggd-forensisch": {
+   "naam": "Forensische applicatie, GGD (vervanging eigenbouw)",
+   "seal": "SEAL-3",
+   "feiten": {
+    "dienstmodel": "onbekend",
+    "persoonsgegevens": true,
+    "wettelijke_registratie": [
+     "geen"
+    ],
+    "gezamenlijke_inkoop": true,
+    "gibit": "onbekend",
+    "continuiteit": "onbekend",
+    "ai": "onbekend",
+    "hosting_door_derde": "onbekend",
+    "opdrachtwaarde": "onbekend",
+    "rol_leverancier": "onbekend",
+    "bijzondere_persoonsgegevens": true,
+    "beheertoegang_leverancier": "onbekend",
+    "raamovereenkomst": "onbekend"
+   }
+  },
+  "hent-amsterdam": {
+   "naam": "HenT: hosting en technisch applicatiebeheer, Amsterdam",
+   "seal": "SEAL-3",
+   "feiten": {
+    "dienstmodel": "iaas",
+    "persoonsgegevens": true,
+    "wettelijke_registratie": "onbekend",
+    "gezamenlijke_inkoop": false,
+    "gibit": "onbekend",
+    "continuiteit": "hoog",
+    "ai": "onbekend",
+    "hosting_door_derde": false,
+    "opdrachtwaarde": 153400000,
+    "rol_leverancier": "dienstverlener",
+    "bijzondere_persoonsgegevens": true,
+    "beheertoegang_leverancier": true,
+    "raamovereenkomst": "onbekend"
+   }
+  },
+  "reseller-standaardprogrammatuur": {
+   "naam": "Standaardprogrammatuur via een reseller, GGD Hollands Noorden",
+   "seal": "SEAL-2",
+   "feiten": {
+    "dienstmodel": "licentie",
+    "persoonsgegevens": "onbekend",
+    "wettelijke_registratie": [
+     "geen"
+    ],
+    "gezamenlijke_inkoop": false,
+    "gibit": "onbekend",
+    "continuiteit": "midden",
+    "ai": "onbekend",
+    "hosting_door_derde": "onbekend",
+    "opdrachtwaarde": 14000000,
+    "rol_leverancier": "reseller",
+    "bijzondere_persoonsgegevens": "onbekend",
+    "beheertoegang_leverancier": false,
+    "raamovereenkomst": true
    }
   }
  }

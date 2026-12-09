@@ -1,10 +1,10 @@
 # SaaS BAG-applicatie, Purmerend (met Oostzaan, Waterland en Wormerland)
 
-**SEAL-niveau:** SEAL-3 · **Scope:** dienstmodel = saas, wettelijke_registratie = bag, gezamenlijke_inkoop = ja, persoonsgegevens = ja, gibit = ja, continuiteit = midden, ai = nee, hosting_door_derde = ja, opdrachtwaarde = 200000
+**SEAL-niveau:** SEAL-3 · **Scope:** dienstmodel = saas, wettelijke_registratie = bag, gezamenlijke_inkoop = ja, persoonsgegevens = ja, gibit = ja, continuiteit = midden, ai = nee, hosting_door_derde = ja, opdrachtwaarde = 200000, rol_leverancier = dienstverlener, bijzondere_persoonsgegevens = nee, beheertoegang_leverancier = ja, raamovereenkomst = nee
 
-> Op SEAL-3 staan **26** items in de bibliotheek. Passend bij deze scope: **14** eisen, **6** via GIBIT, **2** gunningscriteria. **3** weggelaten met reden, **0** open vragen.
+> Op SEAL-3 staan **30** items in de bibliotheek. Passend bij deze scope: **15** eisen, **6** via GIBIT, **2** gunningscriteria. **6** weggelaten met reden, **0** open vragen.
 
-## Eisen (14)
+## Eisen (15)
 
 ### WET-BAG-01 Koppeling met de landelijke voorziening BAG
 *Aan: softwaremaker*
@@ -52,14 +52,14 @@ Waarom: Voorkomt dat de gemeente tijdens een overstap zonder systeem zit.
 Bewijs: Exitplan.  
 Bron: _Handreiking Cloud, bijlage 10, S05 · basis: baseline · ✓ nagelezen_
 
-### GEZ-01 Gegevens per gemeente gescheiden en apart over te dragen
+### GEZ-01 Gegevens per deelnemer gescheiden en apart over te dragen
 *Aan: dienstverlener*
 
-> De gegevens van elke deelnemende gemeente zijn logisch gescheiden en kunnen per gemeente worden geëxporteerd en overgedragen, zonder medewerking van de andere gemeenten.
+> De gegevens van elke deelnemende organisatie zijn logisch gescheiden en kunnen per deelnemer worden geëxporteerd en overgedragen, zonder medewerking van de andere deelnemers.
 
-Waarom: Bij een gezamenlijke inkoop moet één gemeente kunnen uitstappen (bijvoorbeeld na een herindeling) zonder de anderen mee te slepen. Dit is een toepassing van twee VNG-eisen op de gezamenlijke situatie (eigen afleiding van het team).  
+Waarom: Bij een gezamenlijke inkoop moet één deelnemer kunnen uitstappen (bijvoorbeeld na een herindeling) zonder de anderen mee te slepen. Dit is een toepassing van twee VNG-eisen op de gezamenlijke situatie (eigen afleiding van het team).  
 Bewijs: Beschrijving van het datamodel en de exportfunctie per tenant.  
-Bron: _Handreiking Cloud, bijlage 10, S01 en G07 (toegepast per deelnemende gemeente) · basis: baseline · ✓ nagelezen_
+Bron: _Handreiking Cloud, bijlage 10, S01 en G07 (toegepast per deelnemer) · basis: baseline · ✓ nagelezen_
 
 ### VNG-S03 Inzicht in subverwerkers en locaties
 *Aan: dienstverlener*
@@ -136,6 +136,15 @@ Bewijs: ISO/IEC 27001-certificaat met een passende scope.
 Ook goed: ISAE 3402 type II- of SOC 2-verklaring; of een onderbouwde eigen verklaring (IBD PLC: volstaat bij een lager borgingsniveau).  
 Bron: _GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), GIBIT 2025, art. 32 (Informatiebeveiliging) en art. 38 (Periodieke derdenverklaring); dit is het bewijs bij inschrijving, de GIBIT regelt de verplichting tijdens het contract · basis: contract · ✓ nagelezen_
 
+### VNG-S04 Toegang van de leverancier beperkt, gecontroleerd en gelogd
+*Aan: dienstverlener*
+
+> Toegang van de leverancier tot gegevens van de organisatie is beperkt tot wat nodig is, vooraf geautoriseerd en wordt gelogd. De organisatie kan de logging inzien.
+
+Waarom: Wie beheertoegang heeft, kan bij de gegevens. Dat moet uitzondering zijn, niet regel.  
+Bewijs: Beschrijving van het toegangsmodel en de logging.  
+Bron: _Handreiking Cloud, bijlage 10, S04 · basis: baseline · ✓ nagelezen_
+
 ## Al geregeld in GIBIT 2025: activeren, niet opnieuw eisen (6)
 
 - **WET-AVG-01 Verwerkersovereenkomst**: GIBIT art. 31 (Verwerkersrelatie). Bron van de eis: _Algemene verordening gegevensbescherming (AVG / GDPR), art. 28 lid 3 · basis: wet · ✓ nagelezen_
@@ -182,9 +191,12 @@ Bron: _Handreiking Cloud, bijlage 10, G16 · basis: baseline · ✓ nagelezen_
 - Vraag hoogstens één referentie per kerncompetentie, met een omvang van ten hoogste 60% van de opdrachtwaarde: **€ 120.000**. _Gids Proportionaliteit, 3e herziening, voorschrift 3.5 G · ✓ nagelezen_
 - Je voegt de behoefte van meerdere gemeenten samen. Motiveer in de aanbestedingsstukken waarom je niet in percelen opdeelt (toegang voor het MKB). _Aanbestedingswet 2012 and Aanbestedingsbesluit, art. 1.5 lid 2 en lid 3 · ✓ nagelezen_
 
-## Weggelaten (3)
+## Weggelaten (6)
 
+- `WET-AVG-03` DPIA vóór contractering, met medewerking van de leverancier: geldt alleen als bijzondere_persoonsgegevens = ja (hier: nee)
+- `RES-01` Bij een reseller liggen de eisen bij de softwaremaker en de hoster: geldt alleen als rol_leverancier = reseller (hier: dienstverlener)
 - `VNG-G29` Geo-redundantie: geldt alleen als continuiteit = hoog (hier: midden)
+- `SVB-O2` Privileged access tot infrastructuurbeheer (PAM/PIM): geldt alleen als dienstmodel = paas of iaas (hier: saas)
 - `AI-01` Geen training op gegevens van de gemeente: geldt alleen als ai = ja (hier: nee)
 - `VNG-P01` Infrastructure as Code: geldt alleen als dienstmodel = paas of iaas (hier: saas)
 

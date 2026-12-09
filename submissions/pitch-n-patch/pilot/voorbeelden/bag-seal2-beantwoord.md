@@ -1,10 +1,10 @@
 # SaaS BAG-applicatie, Purmerend (met Oostzaan, Waterland en Wormerland)
 
-**SEAL-niveau:** SEAL-2 · **Scope:** dienstmodel = saas, wettelijke_registratie = bag, gezamenlijke_inkoop = ja, persoonsgegevens = ja, gibit = ja, continuiteit = midden, ai = nee, hosting_door_derde = ja, opdrachtwaarde = 200000
+**SEAL-niveau:** SEAL-2 · **Scope:** dienstmodel = saas, wettelijke_registratie = bag, gezamenlijke_inkoop = ja, persoonsgegevens = ja, gibit = ja, continuiteit = midden, ai = nee, hosting_door_derde = ja, opdrachtwaarde = 200000, rol_leverancier = dienstverlener, bijzondere_persoonsgegevens = nee, beheertoegang_leverancier = ja, raamovereenkomst = nee
 
-> Op SEAL-2 staan **18** items in de bibliotheek. Passend bij deze scope: **11** eisen, **4** via GIBIT, **1** gunningscriteria. **10** weggelaten met reden, **0** open vragen.
+> Op SEAL-2 staan **21** items in de bibliotheek. Passend bij deze scope: **12** eisen, **4** via GIBIT, **1** gunningscriteria. **13** weggelaten met reden, **0** open vragen.
 
-## Eisen (11)
+## Eisen (12)
 
 ### WET-BAG-01 Koppeling met de landelijke voorziening BAG
 *Aan: softwaremaker*
@@ -43,14 +43,14 @@ Bewijs: Beschrijving van de exportfunctie en het formaat.
 Kan ook als gunningscriterium: EMVI2 Portabiliteit en lock-in  
 Bron: _Handreiking Cloud, bijlage 10, G07 · basis: baseline · ✓ nagelezen_
 
-### GEZ-01 Gegevens per gemeente gescheiden en apart over te dragen
+### GEZ-01 Gegevens per deelnemer gescheiden en apart over te dragen
 *Aan: dienstverlener*
 
-> De gegevens van elke deelnemende gemeente zijn logisch gescheiden en kunnen per gemeente worden geëxporteerd en overgedragen, zonder medewerking van de andere gemeenten.
+> De gegevens van elke deelnemende organisatie zijn logisch gescheiden en kunnen per deelnemer worden geëxporteerd en overgedragen, zonder medewerking van de andere deelnemers.
 
-Waarom: Bij een gezamenlijke inkoop moet één gemeente kunnen uitstappen (bijvoorbeeld na een herindeling) zonder de anderen mee te slepen. Dit is een toepassing van twee VNG-eisen op de gezamenlijke situatie (eigen afleiding van het team).  
+Waarom: Bij een gezamenlijke inkoop moet één deelnemer kunnen uitstappen (bijvoorbeeld na een herindeling) zonder de anderen mee te slepen. Dit is een toepassing van twee VNG-eisen op de gezamenlijke situatie (eigen afleiding van het team).  
 Bewijs: Beschrijving van het datamodel en de exportfunctie per tenant.  
-Bron: _Handreiking Cloud, bijlage 10, S01 en G07 (toegepast per deelnemende gemeente) · basis: baseline · ✓ nagelezen_
+Bron: _Handreiking Cloud, bijlage 10, S01 en G07 (toegepast per deelnemer) · basis: baseline · ✓ nagelezen_
 
 ### VNG-S03 Inzicht in subverwerkers en locaties
 *Aan: dienstverlener*
@@ -108,6 +108,15 @@ Bewijs: ISO/IEC 27001-certificaat met een passende scope.
 Ook goed: ISAE 3402 type II- of SOC 2-verklaring; of een onderbouwde eigen verklaring (IBD PLC: volstaat bij een lager borgingsniveau).  
 Bron: _GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), GIBIT 2025, art. 32 (Informatiebeveiliging) en art. 38 (Periodieke derdenverklaring); dit is het bewijs bij inschrijving, de GIBIT regelt de verplichting tijdens het contract · basis: contract · ✓ nagelezen_
 
+### VNG-S04 Toegang van de leverancier beperkt, gecontroleerd en gelogd
+*Aan: dienstverlener*
+
+> Toegang van de leverancier tot gegevens van de organisatie is beperkt tot wat nodig is, vooraf geautoriseerd en wordt gelogd. De organisatie kan de logging inzien.
+
+Waarom: Wie beheertoegang heeft, kan bij de gegevens. Dat moet uitzondering zijn, niet regel.  
+Bewijs: Beschrijving van het toegangsmodel en de logging.  
+Bron: _Handreiking Cloud, bijlage 10, S04 · basis: baseline · ✓ nagelezen_
+
 ## Al geregeld in GIBIT 2025: activeren, niet opnieuw eisen (4)
 
 - **WET-AVG-01 Verwerkersovereenkomst**: GIBIT art. 31 (Verwerkersrelatie). Bron van de eis: _Algemene verordening gegevensbescherming (AVG / GDPR), art. 28 lid 3 · basis: wet · ✓ nagelezen_
@@ -132,15 +141,18 @@ Bron: _Handreiking Cloud, bijlage 11, EMVI2 · basis: baseline · ✓ nagelezen_
 - Vraag hoogstens één referentie per kerncompetentie, met een omvang van ten hoogste 60% van de opdrachtwaarde: **€ 120.000**. _Gids Proportionaliteit, 3e herziening, voorschrift 3.5 G · ✓ nagelezen_
 - Je voegt de behoefte van meerdere gemeenten samen. Motiveer in de aanbestedingsstukken waarom je niet in percelen opdeelt (toegang voor het MKB). _Aanbestedingswet 2012 and Aanbestedingsbesluit, art. 1.5 lid 2 en lid 3 · ✓ nagelezen_
 
-## Weggelaten (10)
+## Weggelaten (13)
 
+- `WET-AVG-03` DPIA vóór contractering, met medewerking van de leverancier: geldt alleen als bijzondere_persoonsgegevens = ja (hier: nee)
 - `VNG-S05` Dienst blijft beschikbaar tijdens de exitfase: hoort niet bij SEAL-2 (wel bij SEAL-3, SEAL-4)
 - `VNG-S09` Wijzigingen in subverwerkers actief melden: hoort niet bij SEAL-2 (wel bij SEAL-3, SEAL-4)
 - `VNG-G11` Data en dienstverlening onder EU-recht: hoort niet bij SEAL-2 (wel bij SEAL-3, SEAL-4)
 - `VNG-G16` Niet-EU-leveranciers alleen als er geen alternatief is: hoort niet bij SEAL-2 (wel bij SEAL-3, SEAL-4)
+- `RES-01` Bij een reseller liggen de eisen bij de softwaremaker en de hoster: geldt alleen als rol_leverancier = reseller (hier: dienstverlener)
 - `VNG-G29` Geo-redundantie: hoort niet bij SEAL-2 (wel bij SEAL-3, SEAL-4)
 - `GIBIT-25` Software Bill of Materials (SBOM): hoort niet bij SEAL-2 (wel bij SEAL-3, SEAL-4)
 - `GIBIT-26` Overname van de leverancier: hoort niet bij SEAL-2 (wel bij SEAL-3, SEAL-4)
+- `SVB-O2` Privileged access tot infrastructuurbeheer (PAM/PIM): hoort niet bij SEAL-2 (wel bij SEAL-3, SEAL-4)
 - `AI-01` Geen training op gegevens van de gemeente: geldt alleen als ai = ja (hier: nee)
 - `EMVI-6` Gunningscriterium: continuïteit en herstel: hoort niet bij SEAL-2 (wel bij SEAL-3, SEAL-4)
 - `VNG-P01` Infrastructure as Code: geldt alleen als dienstmodel = paas of iaas (hier: saas)

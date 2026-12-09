@@ -143,7 +143,7 @@
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-  const LABELS = { saas: "SaaS", paas: "PaaS", iaas: "IaaS", licentie: "Licenties", geen: "Geen", bag: "BAG", brp: "BRP", woz: "WOZ", bgt: "BGT", laag: "Laag", midden: "Midden", hoog: "Hoog" };
+  const LABELS = { dienstverlener: "Dienstverlener", softwaremaker: "Softwaremaker", reseller: "Reseller", saas: "SaaS", paas: "PaaS", iaas: "IaaS", licentie: "Licenties", geen: "Geen", bag: "BAG", brp: "BRP", woz: "WOZ", bgt: "BGT", laag: "Laag", midden: "Midden", hoog: "Hoog" };
   const BASIS = { wet: "wet", baseline: "baseline", contract: "contract", referentie: "referentie", verzwarend: "verzwarend" };
 
   let state = { casus: null, seal: "SEAL-2", feiten: {} };
@@ -189,6 +189,10 @@
     if (def.type === "ja_nee") {
       opts = [[true, "Ja"], [false, "Nee"]].map(([w, l]) =>
         `<button data-f="${feit}" data-v="${w}" class="${v === w ? "on" : ""}">${l}</button>`).join("");
+    } else if (def.type === "meerkeuze") {
+      const gekozen = Array.isArray(v) ? v : [];
+      opts = def.opties.map((o) =>
+        `<button data-f="${feit}" data-m="${esc(o)}" class="${gekozen.includes(o) ? "on" : ""}">${esc(LABELS[o] || o)}</button>`).join("");
     } else if (def.type === "keuze") {
       opts = def.opties.map((o) =>
         `<button data-f="${feit}" data-v="${esc(o)}" class="${v === o ? "on" : ""}">${esc(LABELS[o] || o)}</button>`).join("");
@@ -209,6 +213,18 @@
         let w = raw === "__onb" ? E.ONBEKEND : raw;
         if (def.type === "ja_nee" && raw !== "__onb") w = raw === "true";
         zet(f, w);
+      };
+    });
+    root.querySelectorAll("button[data-m]").forEach((b) => {
+      b.onclick = () => {
+        const f = b.dataset.f, o = b.dataset.m;
+        let cur = Array.isArray(state.feiten[f]) ? [...state.feiten[f]] : [];
+        if (o === "geen") cur = cur.includes("geen") ? [] : ["geen"];
+        else {
+          cur = cur.filter((x) => x !== "geen");
+          cur = cur.includes(o) ? cur.filter((x) => x !== o) : cur.concat(o);
+        }
+        zet(f, cur.length ? cur : E.ONBEKEND);
       };
     });
     root.querySelectorAll("input[data-f]").forEach((i) => {

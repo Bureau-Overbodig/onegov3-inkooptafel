@@ -42,10 +42,12 @@ def load_sources() -> dict[str, dict]:
 
 
 def is_onbekend(value) -> bool:
-    return value is None or value == ONBEKEND
+    return value is None or value == ONBEKEND or value == []
 
 
 def matches(value, wanted) -> bool:
+    if isinstance(value, list):  # meerkeuze-feit: past als één van de gekozen waarden past
+        return any(matches(v, wanted) for v in value)
     if isinstance(wanted, list):
         return value in wanted
     if isinstance(wanted, dict):
@@ -134,15 +136,20 @@ def proportionaliteit(feiten: dict) -> list[dict]:
     regels = []
     waarde = feiten.get("opdrachtwaarde")
     if isinstance(waarde, (int, float)):
-        regels.append(
-            {
-                "regel": "Stel in beginsel geen omzeteis. Doe je het toch, motiveer dat dan zwaarwegend, "
-                f"en vraag ten hoogste driemaal de opdrachtwaarde: **{euro(3 * waarde)}**.",
-                "source": "aanbestedingswet",
-                "locator": "art. 2.90 lid 3 en lid 5",
-                "verified": True,
-            }
-        )
+        if feiten.get("raamovereenkomst") is True:
+            omzet = (
+                "Stel in beginsel geen omzeteis. Bij een raamovereenkomst geldt als grens driemaal de waarde van de "
+                "specifieke opdrachten die gelijktijdig worden uitgevoerd; is die niet bekend, dan driemaal de waarde "
+                f"van de raamovereenkomst (**{euro(3 * waarde)}**). Reken met de eerste als dat kan."
+            )
+            locator = "art. 2.90 lid 3 en lid 5 onder c en d"
+        else:
+            omzet = (
+                "Stel in beginsel geen omzeteis. Doe je het toch, motiveer dat dan zwaarwegend, "
+                f"en vraag ten hoogste driemaal de opdrachtwaarde: **{euro(3 * waarde)}**."
+            )
+            locator = "art. 2.90 lid 3 en lid 5"
+        regels.append({"regel": omzet, "source": "aanbestedingswet", "locator": locator, "verified": True})
         regels.append(
             {
                 "regel": "Vraag hoogstens één referentie per kerncompetentie, met een omvang van ten hoogste 60% "
@@ -188,7 +195,7 @@ def kwaliteitscheck(bibliotheek: dict, feitdefs: dict, sources: dict) -> list[tu
             d = feitdefs.get(feit)
             if d is None:
                 out.append(("FOUT", i, f"voorwaarde op onbekend feit '{feit}'"))
-            elif d["type"] == "keuze":
+            elif d["type"] in ("keuze", "meerkeuze"):
                 for w in wanted if isinstance(wanted, list) else [wanted]:
                     if w not in d["opties"]:
                         out.append(("FOUT", i, f"'{w}' is geen optie van '{feit}'"))
@@ -202,6 +209,30 @@ def kwaliteitscheck(bibliotheek: dict, feitdefs: dict, sources: dict) -> list[tu
         if any(k in bewijs for k in ("iso", "certificaat", "soc 2")) and not eis.get("alternatief_bewijs"):
             out.append(("LET OP", i, "vraagt een certificaat zonder alternatief bewijs ('of gelijkwaardig')"))
     return out
+
+
+def controleer_casus(casus: dict, feitdefs: dict) -> list[str]:
+    """Een nieuwe casus moet de bestaande vragen gebruiken, met geldige antwoorden."""
+    fouten = []
+    if casus.get("seal") not in SEALS:
+        fouten.append(f"seal '{casus.get('seal')}' is geen SEAL-1..4")
+    for feit, value in (casus.get("feiten") or {}).items():
+        d = feitdefs.get(feit)
+        if d is None:
+            fouten.append(f"onbekend feit '{feit}' (zie feiten.yaml)")
+            continue
+        if is_onbekend(value):
+            continue
+        t = d["type"]
+        if t == "ja_nee" and not isinstance(value, bool):
+            fouten.append(f"'{feit}' moet ja/nee (true/false) of onbekend zijn, niet '{value}'")
+        elif t == "keuze" and value not in d["opties"]:
+            fouten.append(f"'{value}' is geen optie van '{feit}' ({', '.join(d['opties'])})")
+        elif t == "meerkeuze" and not (isinstance(value, list) and all(v in d["opties"] for v in value)):
+            fouten.append(f"'{feit}' moet een lijst uit {', '.join(d['opties'])} zijn")
+        elif t == "getal" and (isinstance(value, bool) or not isinstance(value, (int, float))):
+            fouten.append(f"'{feit}' moet een getal zijn")
+    return fouten
 
 
 # ---------------------------------------------------------------- weergave
@@ -325,6 +356,11 @@ def main(argv: list[str] | None = None) -> int:
     casus = load_yaml(args.casus)
     feiten = dict(casus["feiten"])
     feiten.update(parse_antwoord(a) for a in args.antwoord)
+    fouten = controleer_casus({**casus, "feiten": feiten}, feitdefs)
+    if fouten:
+        for f in fouten:
+            print(f"FOUT in casus: {f}", file=sys.stderr)
+        return 1
     seal = args.seal or casus["seal"]
     print(render(casus, seal, feiten, selecteer(bibliotheek, seal, feiten), feitdefs, sources))
     return 0
