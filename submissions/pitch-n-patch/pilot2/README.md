@@ -159,6 +159,8 @@ Wat de gebruiker ziet:
   - de hele **beslistabel**, met de regel die bij jou gold gemarkeerd.
 - **Niet nodig:** elk onderdeel met de reden, voor je dossier.
 - **Je antwoorden en bronnen:** per antwoord of het van jou komt of een bevestigd voorstel is, welke vragen niet gesteld zijn, en op welke bronnen het advies rust.
+- **Begrippen:** elk woord uit `begrippen.yaml` (de enige plek met uitleg) krijgt in vragen en toelichting een stippellijn; wijzen, tabben of klikken geeft de uitleg met bron. In de kantlijn staan de begrippen uit de gekozen tekst, in Hulp de hele lijst. `tests/test_begrippen.py` eist een uitleg, bestaande bronnen, één begrip per schrijfwijze, en dat elk begrip echt ergens voorkomt.
+- **Een antwoord wijzigen:** komen er daardoor vervolgvragen bij, dan ga je daar direct heen ("Nieuwe vraag door je wijziging", met hoeveel er nog komen) en daarna terug naar het advies. Antwoorden die er niet meer toe doen, worden genoemd.
 - **Hulp:** elk label (SEAL, V1–V5, soort tekst, nagelezen, open punt, afgeleid feit, GIBIT) opent de uitleg op de juiste plek; vandaar ook naar "Hoe werkt het?" met de diagrammen en het bronnenregister.
 - **Overig:**
   - sneltoetsen (1–4 en ?), voor schermlezers aangekondigd;

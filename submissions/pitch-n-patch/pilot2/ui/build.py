@@ -19,6 +19,20 @@ import advies as A  # noqa: E402
 import diagrammen  # noqa: E402
 
 
+def begrippen(srcs: dict) -> dict:
+    """De begrippenlijst (begrippen.yaml), met de naam van de bron erbij."""
+    uit = {}
+    for k, b in A.load_yaml(A.HERE / "begrippen.yaml")["begrippen"].items():
+        bron = b.get("bron")
+        uit[k] = {
+            "term": b["term"],
+            "ook": b.get("ook") or [],
+            "uitleg": b["uitleg"],
+            "bron": {**bron, "naam": srcs[bron["source"]]["name"]} if bron else None,
+        }
+    return uit
+
+
 def build_data() -> dict:
     model = A.Model.laad()
     srcs = A.sources()
@@ -73,6 +87,7 @@ def build_data() -> dict:
         "vormen": [{"id": k, "titel": t, "uitleg": u} for k, (t, u) in A.VORMEN.items()],
         "seal": seal,
         "casussen": casussen,
+        "begrippen": begrippen(srcs),
         "bronnen": {
             i: {"name": srcs[i]["name"], "url": srcs[i].get("url")}
             for i in sorted(gebruikt | set(register))
