@@ -22,6 +22,12 @@ _Eisen waaraan de oplossing moet voldoen (knock-out)._
 
 **Bronnen:** Handreiking Cloud, bijlage 10, G07; Archiefwet: 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; Digital Operational Resilience Act (DORA): 1 passage(s), nog niet nagelezen; Handreiking Cloud: 5 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 2 passage(s), nog niet nagelezen; Wet open overheid (Woo): 1 passage(s), nog niet nagelezen
 
+**Zo vragen anderen het** (3 voorbeelden uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
+
+- _Gemeente Montfoort, Gemeente Montfoort - Financieel Systeem_ (eis): “Opdrachtnemer moet de opdrachtgever de mogelijkheid bieden alle gegevens die worden bewaard in de SaaS-applicatie geautomatiseerd, middels standaard functionaliteit (dus geen aanvullend maatwerk) en zonder tussenkomst van de aanbieder te kunnen ophalen gebruikmakend van open standaarden. (zie https://www.forumstandaardisatie.nl/open-standaarden) De actualiteit van deze beschikbaar gestelde gegevens komt overeen met …” [bron](https://www.tenderned.nl/aankondigingen/overzicht/451800)
+- _ARBIT-2022 art. 32.3_ (contractclausule): “Na afloop van de Overeenkomst retourneert of vernietigt Wederpartij, dit naar keuze van Opdrachtgever, onverwijld alle haar door Opdrachtgever ter hand gestelde documenten, boeken, bescheiden en andere zaken (waaronder begrepen gegevensdragers). Wederpartij informeert Opdrachtgever indien wettelijke voorschriften het onverwijld vernietigen naar haar mening verhinderen.” [bron](https://wetten.overheid.nl/BWBR0047124/2022-09-10)
+- _ARBIT-2022 art. 32.4_ (contractclausule): “Na afloop van de Overeenkomst retourneert of wist Wederpartij, dit naar keuze van Opdrachtgever, onverwijld alle haar door Opdrachtgever verstrekte, en op basis daarvan in opdracht van Opdrachtgever, gegenereerde gegevens, inclusief persoonsgegevens. Wederpartij zorgt ervoor dat, vanaf het door Opdrachtgever bepaalde moment en, indien toepasselijk, niet eerder dan na retournering, deze gegevens van haar systemen en …” [bron](https://wetten.overheid.nl/BWBR0047124/2022-09-10)
+
 ### Open standaarden en interoperabiliteit  `B-STANDAARDEN` · V4 Kun je weg?
 
 > De oplossing ondersteunt de open standaarden die voor dit domein gelden (pas-toe-of-leg-uit-lijst van het Forum Standaardisatie) en biedt gedocumenteerde koppelvlakken zonder extra licentie.
@@ -29,6 +35,13 @@ _Eisen waaraan de oplossing moet voldoen (knock-out)._
 **Waarom:** Open standaarden maken overstappen en koppelen mogelijk; ze verminderen lock-in.
 
 **Bronnen:** European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen; EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement: 1 passage(s), nog niet nagelezen; GEMMA (Gemeentelijke Model Architectuur): 1 passage(s), nog niet nagelezen; Handreiking Cloud: 2 passage(s), nog niet nagelezen; NORA (Nederlandse Overheid Referentie Architectuur): 2 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 2 passage(s), nog niet nagelezen; De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI): 1 passage(s), nog niet nagelezen; VNG position paper Digitale autonomie: 1 passage(s), nog niet nagelezen
+
+**Zo vragen anderen het** (11 voorbeelden uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
+
+- _Gemeente Den Helder, Datafundament gemeente Den Helder_ (eis): “De Opdrachtnemer past de relevante open standaarden van Forum Standaardisatie toe volgens het geldende ‘’pas toe of leg uit’’-regime.” [bron](https://www.tenderned.nl/aankondigingen/overzicht/440652)
+- _Gemeente Montfoort, Gemeente Montfoort - Financieel Systeem_ (eis): “Binnen de architectuur van opdrachtgever wordt gebruik gemaakt van de 'Pas toe of leg uit'-lijst van het forum standaardisatie (zie https://www.forumstandaardisatie.nl/open-standaarden/verplicht). Voor zover voor de SaaS-applicatie van toepassing is, dient te worden voldaan aan deze standaarden.” [bron](https://www.tenderned.nl/aankondigingen/overzicht/451800)
+- _Gemeente Zevenaar, Applicatie Schuldhulpverlening  _ (eis): “De applicatie moet voldoen aan de relevante open standaarden zoals opgenomen op de 'pas toe of leg uit'-lijst van het Forum Standaardisatie (https://www.forumstandaardisatie.nl/).” [bron](https://www.tenderned.nl/aankondigingen/overzicht/412980)
+- _… en 8 meer in de voorwaardendatabank (`data/voorwaarden.yaml`)._
 
 ### Beveiligingsupdates gedurende een vaste ondersteuningstermijn  `B-UPDATES` · V4 Kun je weg? V5 Kun je doordraaien?
 
@@ -68,6 +81,11 @@ _Bepalingen in de (concept)overeenkomst._
 
 **Bronnen:** GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), GIBIT 2025, art. 26.1; Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 2 passage(s), nog niet nagelezen; Digital Operational Resilience Act (DORA): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen; Handreiking Cloud: 1 passage(s), nog niet nagelezen; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD: 2 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 6 passage(s), nog niet nagelezen
 
+**Zo vragen anderen het** (2 voorbeelden uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
+
+- _ARBIT-2022 art. 30.3_ (contractclausule): “Opdrachtgever kan zonder voorafgaande aanmaning of ingebrekestelling met onmiddellijke ingang buiten rechte de Overeenkomst schriftelijk ontbinden, indien Wederpartij (voorlopige) surseance van betaling aanvraagt, Wederpartij zijn faillissement aanvraagt of in staat van faillissement wordt verklaard, de onderneming van Wederpartij wordt ontbonden, Wederpartij zijn onderneming staakt, sprake is van een ingrijpende …” [bron](https://wetten.overheid.nl/BWBR0047124/2022-09-10)
+- _ARVODI-2025 art. 21.3_ (contractclausule): “Opdrachtgever kan zonder voorafgaande aanmaning of ingebrekestelling met onmiddellijke ingang buiten rechte de Overeenkomst schriftelijk of per e-mail ontbinden, als: a. Opdrachtnemer (voorlopige) surseance van betaling aanvraagt of Opdrachtnemer (voorlopige) surseance van betaling wordt verleend, b. Opdrachtnemer faillissement aanvraagt of in staat van faillissement wordt verklaard, c. de onderneming van …” [bron](https://wetten.overheid.nl/BWBR0050901/2025-03-29)
+
 ### Nederlands recht en Nederlandse rechter  `B-RECHT` · V2 Onder welk recht, en bij wie ligt de zeggenschap?
 
 > Op de overeenkomst is Nederlands recht van toepassing; geschillen worden voorgelegd aan de bevoegde Nederlandse rechter. Algemene voorwaarden van opdrachtnemer zijn niet van toepassing.
@@ -75,6 +93,11 @@ _Bepalingen in de (concept)overeenkomst._
 **Waarom:** Het recht van het contract bepaalt waar je je recht haalt (DICTU 5.1.3). Standaard bij iedere aanbesteding, maar bij leveranciersvoorwaarden van buiten de EU geen vanzelfsprekendheid.
 
 **Bronnen:** Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen
+
+**Zo vragen anderen het** (2 voorbeelden uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
+
+- _ARVODI-2025 art. 32.2_ (contractclausule): “Op de Overeenkomst is uitsluitend Nederlands recht van toepassing.” [bron](https://wetten.overheid.nl/BWBR0050901/2025-03-29)
+- _ARBIT-2022 art. 37.2_ (contractclausule): “Op de Overeenkomst is Nederlands recht van toepassing met uitdrukkelijke uitsluiting van regels van internationaal privaatrecht waaronder het Weens Koopverdrag.” [bron](https://wetten.overheid.nl/BWBR0047124/2022-09-10)
 
 ## Overwogen en niet nodig
 
@@ -145,3 +168,4 @@ _Bepalingen in de (concept)overeenkomst._
 - EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement: 1
 - De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI): 1
 - VNG position paper Digitale autonomie: 1
+

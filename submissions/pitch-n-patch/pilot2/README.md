@@ -55,6 +55,15 @@ Pilot 2 begint bij het advies:
    | V4 | Kun je weg? |
    | V5 | Kun je doordraaien? |
 
+## Wat inkopers in de praktijk vragen ([`praktijk.yaml`](praktijk.yaml))
+
+De voorwaardendatabank (`data/voorwaarden.yaml`: 88 voorwaarden uit 11 echte aanbestedingen en uit ARBIT-2022 en ARVODI-2025) is ook uitvoer. Bij elke bouwsteen die in het advies komt, staat "Zo vragen anderen het": hoe anderen het hebben geformuleerd, met opdrachtgever, document, artikel en link.
+
+- **Een voorbeeld, geen bron.** De beslistabellen en vragen veranderen er niet door. Je ziet wat er in de markt gebeurt en neemt over wat past.
+- **Let op bij afwijkingen.** Vraagt een voorbeeld iets wat dit model niet adviseert, dan staat dat erbij met de reden. Voorbeeld: Montfoort eist een hostingpartij zonder vestiging in de VS. Dat is een herkomsteis; het advies vraagt de afscherming functioneel.
+- **Niets valt tussen wal en schip.** 87 van de 88 voorwaarden hangen aan een bouwsteen. De ene die dat niet doet (de hele applicatie als open source eisen) staat in `praktijk.yaml` met de reden. Een test faalt als er een voorwaarde bij komt die niet is gekoppeld.
+- **Wat het zegt over de vragen.** De praktijk levert geen nieuwe vraag op die iets beslist: alles wat inkopers vragen valt onder een bestaande bouwsteen. Wat de voorbeelden wel laten zien, is hoe vaak de termijn voor het exitplan verschilt (acht weken, drie maanden, een vaste datum).
+
 ## Alle bronnen verwerkt ([`bronnen.yaml`](bronnen.yaml))
 
 Elke bron uit `data/sources.yaml` (66) staat in het register, met hoe hij is verwerkt:

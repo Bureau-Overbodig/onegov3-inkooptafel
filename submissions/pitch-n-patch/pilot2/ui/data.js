@@ -1,5 +1,6 @@
 // Gegenereerd door ui/build.py uit vragen.yaml, bouwstenen.yaml, soevereiniteit.yaml, seal.yaml,
-// bronnen.yaml, casussen/, aanvullingen/ en de bibliotheek van pilot 1. Niet met de hand wijzigen.
+// bronnen.yaml, praktijk.yaml (+ data/voorwaarden.yaml), casussen/, aanvullingen/ en de bibliotheek van
+// pilot 1. Niet met de hand wijzigen.
 window.DATA = {
  "vragen": {
   "organisatie": {
@@ -364,6 +365,162 @@ window.DATA = {
      "locator": "Aanbevelingen; 'Neem digitale autonomie mee in aanbesteding en inkoop'",
      "nagelezen": false
     }
+   ],
+   "praktijk": [
+    {
+     "id": "VW-TN-440652-E58",
+     "soort": "eis",
+     "titel": "Datasoevereiniteit: opslag en verwerking binnen de EER",
+     "tekst": "De Opdrachtnemer waarborgt datasoevereiniteit. Alle gegevens binnen het datafundament, inclusief ruwe, gevalideerde en gebruiksklare data, back-ups, logbestanden en tijdelijke verwerkingsdata, worden fysiek opgeslagen binnen de Europese Economische Ruimte (EER). Verwerking van gegevens vindt eveneens plaats binnen de EER, tenzij de Opdrachtgever hiervoor vooraf schriftelijk toestemming heeft gegeven. De Opdrachtnemer maakt aantoonbaar (bijvoorbeeld via een verwerkersregister of leverancierenoverzicht) dat onderaannemers en subverwerkers aan dezelfde eis voldoen, en toont aan dat geen data buiten de EER kan worden gerepliceerd, gecached of gebackupt via diensten van cloudleveranciers die buiten deze eis vallen.",
+     "opdrachtgever": "Gemeente Den Helder",
+     "aanbesteding": "Datafundament gemeente Den Helder",
+     "document": "Bijlage 6 Programma van Eisen Datafundament.pdf",
+     "artikel": "E58",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/440652",
+     "datum": "2026-09-20",
+     "model": false,
+     "let_op": "Nauwkeurig over wat onder de locatie valt: ook ruwe en gevalideerde data, back-ups en logs. Dat is wat de bouwsteen ook vraagt."
+    },
+    {
+     "id": "VW-TN-415883-01",
+     "soort": "eis",
+     "titel": "Datacenter, opslag en subverwerkers binnen de EU",
+     "tekst": "Het RIS/BIS dient te worden geleverd vanuit een datacenter dat is ondergebracht binnen de (West)- Europese Unie. Ook de opslag en het (data) transport van gegevens vindt plaats binnen de(West)-Europese Unie.Tevens alle subverwerkers, subleveranciers of ketenpartners die toegang hebben tot persoonsgegevens of bedrijfsdata in het kader van deze opdracht, eveneens binnen de Europese Unie zijn gevestigd én de gegevens uitsluitend binnen de EU verwerken.",
+     "opdrachtgever": "Gemeente Noordwijk",
+     "aanbesteding": "Raads en Bestuursinformatiesysteem (RIS/BIS)",
+     "document": "Bijlage_A_Programma_van_Eisen_en_Wensen.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/415883",
+     "datum": "2026-03-15",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-415883-02",
+     "soort": "eis",
+     "titel": "Melding van andere opslaglocatie",
+     "tekst": "Als data, bijvoorbeeld om back-up-redenen, op een andere geografische locatie (maar wel altijd binnen de Europese Unie) wordt opgeslagen dan de locatie van waaruit het RIS/BIS wordt aangeboden, dan dient dit expliciet te worden gemeld.",
+     "opdrachtgever": "Gemeente Noordwijk",
+     "aanbesteding": "Raads en Bestuursinformatiesysteem (RIS/BIS)",
+     "document": "Bijlage_A_Programma_van_Eisen_en_Wensen.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/415883",
+     "datum": "2026-03-15",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-343710-04",
+     "soort": "eis",
+     "titel": "Datacenters en opslag binnen de EER",
+     "tekst": "De Dienstverlener dient gebruik te maken van binnen de EER (Europese Econonische Ruimte) gesitueerde datacenters, waarbij de data van Opdrachtgever binnen de EER is opgeslagen.",
+     "opdrachtgever": "Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW)",
+     "aanbesteding": "Hosting, storage en kantoorinfrastructuur voor Belastingsamenwerking Gemeenten en Waterschappen (BsGW)",
+     "document": "Bijlage D1 - Programma van Eisen en Wensen - Onderdeel 1 Hosting en Storage.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/343710",
+     "datum": "2024-07-18",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-372209-02",
+     "soort": "eis",
+     "titel": "Opslag binnen de EER",
+     "tekst": "De data moet worden opgeslagen in een land binnen de EER (Europese Economische Regio).",
+     "opdrachtgever": "Omgevingsdienst Noord-Holland Noord",
+     "aanbesteding": "Zaak- en VTH applicatie op basis van open source software",
+     "document": "Bijlage 06 - UPDATE nav 1e NvI - Zaak- en VTH applicatie - Programma van Eisen.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/372209",
+     "datum": "2025-03-27",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-451800-01",
+     "soort": "eis",
+     "titel": "Opslag binnen de EER zonder vestiging in de VS",
+     "tekst": "De opslag van data vindt plaats binnen de Europese Economische Ruimte en bij een hostingpartij/datacenter die geen vestiging heeft in de Verenigde Staten, dit in verband met de USA Freedom Act.",
+     "opdrachtgever": "Gemeente Montfoort",
+     "aanbesteding": "Gemeente Montfoort - Financieel Systeem",
+     "document": "Bijlage A - Programma van Eisen.docx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/451800",
+     "datum": "2026-12-02",
+     "model": false,
+     "let_op": "De eis 'geen vestiging in de Verenigde Staten' is een herkomsteis. Dit advies neemt dat niet op: de datalocatie in de EER blijft een eis, en de afscherming tegen toegang onder niet-EU-recht vraagt het functioneel (beheer vanuit de EER, sleutels, meld- en betwistplicht)."
+    },
+    {
+     "id": "VW-TN-427069-02",
+     "soort": "eis",
+     "titel": "Subverwerkers, hostinglocaties en EU/EER-jurisdictie",
+     "tekst": "Opdrachtnemer verstrekt en actualiseert een overzicht van alle subverwerkers, hun rol en de gebruikte hostinglocaties. Data wordt uitsluitend opgeslagen en verwerkt binnen de EU/EER en valt niet onder jurisdictie buiten de EU/EER, tenzij Opdrachtgever vooraf schriftelijk anders instemt.",
+     "opdrachtgever": "Gemeenschappelijke Regeling Belastingsamenwerking SaBeWa Zeeland",
+     "aanbesteding": "Beeldmateriaal  Sabewa Zeeland en deelnemende gemeenten",
+     "document": "Bijlage 06 Programma van Eisen.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/427069",
+     "datum": "2026-05-31",
+     "model": false,
+     "let_op": "Combineert subverwerkers, locatie en jurisdictie in één eis. Dit advies scheidt ze, zodat elk onderdeel een eigen toets en beslissing heeft."
+    },
+    {
+     "id": "VW-TN-339749-02",
+     "soort": "contractclausule",
+     "titel": "Doorgifte buiten de EER alleen met toestemming",
+     "tekst": "Verwerker is uitsluitend gerechtigd tot doorgifte van Persoonsgegevens aan een derde land buiten de Europese Economische Ruimte (EER) of aan een internationale organisatie indien Onderwijsinstelling daarvoor specifieke schriftelijke toestemming heeft gegeven, tenzij een op Verwerker van toepassing zijnde Unierechtelijke of lidstaatrechtelijke bepaling Verwerker tot doorgifte verplicht. In dat geval stelt Verwerker Onderwijsinstelling voorafgaand aan de doorgifte schriftelijk op de hoogte van deze bepaling, tenzij de betreffende wetgeving deze kennisgeving om gewichtige redenen van algemeen belang verbiedt.",
+     "opdrachtgever": "Koning Willem I College",
+     "aanbesteding": "Datacenter",
+     "document": "Bijlage 5 Standaard verwerkersovereenkomst-4.0 met KW1C info.docx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/339749",
+     "datum": "2024-06-19",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-339749-03",
+     "soort": "contractclausule",
+     "titel": "Doorgifte conform AVG met opgave van derde landen",
+     "tekst": "Indien na toestemming van Onderwijsinstelling Persoonsgegevens worden doorgegeven aan derde landen buiten de EER of aan een internationale organisatie zoals bedoeld in artikel 4 sub 26 AVG, dan zien Partijen erop toe dat dit alleen plaatsvindt conform wettelijke voorschriften en eventuele verplichtingen die in dit verband op Onderwijsinstelling rusten. Indien van toepassing staat in Bijlage 1 bij deze Verwerkersovereenkomst een opgave van de derde landen waar, of internationale organisaties door wie, de Persoonsgegevens worden Verwerkt. Daarbij wordt tevens aangegeven op welke wijze is voldaan aan de voorwaarden op basis van de AVG voor doorgifte van Persoonsgegevens aan derde landen of internationale organisaties.",
+     "opdrachtgever": "Koning Willem I College",
+     "aanbesteding": "Datacenter",
+     "document": "Bijlage 5 Standaard verwerkersovereenkomst-4.0 met KW1C info.docx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/339749",
+     "datum": "2024-06-19",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-339749-04",
+     "soort": "contractclausule",
+     "titel": "Aanvullende maatregelen bij modelcontract",
+     "tekst": "Als voor de doorgifte naar een derde land buiten de EER gebruik wordt gemaakt van een door de Europese Commissie goedgekeurd modelcontract (standard contractual clauses), dan moeten er indien nodig voldoende aanvullende maatregelen worden genomen om te waarborgen dat het niveau van bescherming van de Persoonsgegevens tijdens en na de doorgifte gelijkwaardig is aan het beschermingsniveau binnen de EER. Deze maatregelen moeten worden beschreven in Bijlage 1.",
+     "opdrachtgever": "Koning Willem I College",
+     "aanbesteding": "Datacenter",
+     "document": "Bijlage 5 Standaard verwerkersovereenkomst-4.0 met KW1C info.docx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/339749",
+     "datum": "2024-06-19",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-343710-4-3",
+     "soort": "contractclausule",
+     "titel": "Verwerking buiten de EER",
+     "tekst": "Verwerker of diens subverwerkers verwerken Persoonsgegevens alleen buiten de Europese Economische Ruimte als Verwerker daarvoor uitdrukkelijk schriftelijk toestemming heeft gekregen van Verwerkingsverantwoordelijke. Voorafgaand aan een toestemmingsverzoek voert de Verwerker een gegevensbeschermingseffectbeoordeling uit teneinde in toereikende waarborgen te voorzien ter bescherming van de rechten en vrijheden van betrokkenen tijdens de verwerking buiten de Europese Economische Ruimte. Uit de gegevensbeschermingseffectbeoordeling voortkomende aanvullende waarborgen maken integraal onderdeel uit van de normen in Bijlage 2 van deze Verwerkersovereenkomst waaraan Verwerker zich committeert.",
+     "opdrachtgever": "Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW)",
+     "aanbesteding": "Hosting, storage en kantoorinfrastructuur voor Belastingsamenwerking Gemeenten en Waterschappen (BsGW)",
+     "document": "Bijlage H - Standaard verwerkersovereenkomst.pdf",
+     "artikel": "4.3",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/343710",
+     "datum": "2024-07-18",
+     "model": false,
+     "let_op": null
+    }
    ]
   },
   "B-CONTROLPLANE": {
@@ -456,7 +613,8 @@ window.DATA = {
      "locator": "Framework, §2 dimensie III",
      "nagelezen": false
     }
-   ]
+   ],
+   "praktijk": []
   },
   "B-VERWERKER": {
    "titel": "Verwerkersovereenkomst",
@@ -496,7 +654,8 @@ window.DATA = {
      "locator": "art. 28 lid 2",
      "nagelezen": true
     }
-   ]
+   ],
+   "praktijk": []
   },
   "B-SUBVERWERKERS": {
    "titel": "Subverwerkers en keten inzichtelijk, wijzigingen melden",
@@ -654,6 +813,92 @@ window.DATA = {
      "locator": "overheidsmaatregel 5.21.04",
      "nagelezen": false
     }
+   ],
+   "praktijk": [
+    {
+     "id": "VW-TN-339749-05",
+     "soort": "contractclausule",
+     "titel": "Melding van en bezwaar tegen nieuwe subverwerkers",
+     "tekst": "Tijdens de duur van de Verwerkersovereenkomst licht Verwerker Onderwijsinstelling in over een voorgenomen toevoeging van een nieuwe Subverwerker of wijziging in de samenstelling van de bestaande Subverwerkers, waarbij Onderwijsinstelling de mogelijkheid wordt geboden tegen deze veranderingen bezwaar te maken. De bezwaartermijn bedraagt 6 weken volgend op schriftelijke inlichting aan Onderwijsinstelling over de voorgenomen toevoeging of wijziging.",
+     "opdrachtgever": "Koning Willem I College",
+     "aanbesteding": "Datacenter",
+     "document": "Bijlage 5 Standaard verwerkersovereenkomst-4.0 met KW1C info.docx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/339749",
+     "datum": "2024-06-19",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-343710-4-5",
+     "soort": "contractclausule",
+     "titel": "Subverwerkers",
+     "tekst": "De ten tijde van het afsluiten van deze Verwerkersovereenkomst bekende subverwerkers vermeldt Verwerker in tabel 3 van Bijlage 1. Verwerkingsverantwoordelijke verleent hierbij algemene toestemming voor de inschakeling van subverwerkers. Verwerker houdt na de start van de werkzaamheden Verwerkingsverantwoordelijke op de hoogte van de beoogde inschakeling van nieuwe subverwerkers. Bij de inschakeling van subverwerkers blijven artikel 28.2 en 28.4 AVG onverkort van kracht.",
+     "opdrachtgever": "Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW)",
+     "aanbesteding": "Hosting, storage en kantoorinfrastructuur voor Belastingsamenwerking Gemeenten en Waterschappen (BsGW)",
+     "document": "Bijlage H - Standaard verwerkersovereenkomst.pdf",
+     "artikel": "4.5",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/343710",
+     "datum": "2024-07-18",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-427069-02",
+     "soort": "eis",
+     "titel": "Subverwerkers, hostinglocaties en EU/EER-jurisdictie",
+     "tekst": "Opdrachtnemer verstrekt en actualiseert een overzicht van alle subverwerkers, hun rol en de gebruikte hostinglocaties. Data wordt uitsluitend opgeslagen en verwerkt binnen de EU/EER en valt niet onder jurisdictie buiten de EU/EER, tenzij Opdrachtgever vooraf schriftelijk anders instemt.",
+     "opdrachtgever": "Gemeenschappelijke Regeling Belastingsamenwerking SaBeWa Zeeland",
+     "aanbesteding": "Beeldmateriaal  Sabewa Zeeland en deelnemende gemeenten",
+     "document": "Bijlage 06 Programma van Eisen.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/427069",
+     "datum": "2026-05-31",
+     "model": false,
+     "let_op": "Combineert subverwerkers, locatie en jurisdictie in één eis. Dit advies scheidt ze, zodat elk onderdeel een eigen toets en beslissing heeft."
+    },
+    {
+     "id": "VW-TN-339749-06",
+     "soort": "contractclausule",
+     "titel": "Zelfde verplichtingen voor subverwerkers",
+     "tekst": "Verwerker is verplicht iedere Subverwerker via een overeenkomst of andere rechtshandeling minimaal dezelfde verplichtingen inzake gegevensbescherming op te leggen als in deze Verwerkersovereenkomst aan Verwerker zijn opgelegd. Verwerker zal op verzoek van Onderwijsinstelling afschriften verstrekken van deze Subverwerkersovereenkomsten, of van de relevante passages uit de Subverwerkersovereenkomst of een andere overeenkomst of een andere bindende rechtshandeling tussen Verwerker en de door deze overeenkomstig artikel 11 lid 1 van deze Verwerkersovereenkomst ingeschakelde Subverwerker.",
+     "opdrachtgever": "Koning Willem I College",
+     "aanbesteding": "Datacenter",
+     "document": "Bijlage 5 Standaard verwerkersovereenkomst-4.0 met KW1C info.docx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/339749",
+     "datum": "2024-06-19",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-339749-07",
+     "soort": "contractclausule",
+     "titel": "Teruglevering en vernietiging door subverwerkers",
+     "tekst": "Verwerker ziet erop toe en waarborgt dat ook alle Subverwerkers die betrokken zijn bij de Verwerking van de Persoonsgegevens, de Persoonsgegevens (laten) terugleveren en/of vernietigen na het verstrijken van bewaartermijnen dan wel de termijn voor het terugleveren en/of vernietigen zoals bedoeld in lid 2.",
+     "opdrachtgever": "Koning Willem I College",
+     "aanbesteding": "Datacenter",
+     "document": "Bijlage 5 Standaard verwerkersovereenkomst-4.0 met KW1C info.docx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/339749",
+     "datum": "2024-06-19",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-342423-10-4",
+     "soort": "contractclausule",
+     "titel": "Subverwerkers bij beëindiging",
+     "tekst": "De Leverancier zal alle subverwerkers die betrokken zijn bij de verwerking van de persoonsgegevens op de hoogte stellen van de beëindiging van de overeenkomst en zal waarborgen dat alle subverwerkers de persoonsgegevens retourneren, verwijderen danwel (laten) vernietigen, zoals in het vorige lid bepaald.",
+     "opdrachtgever": "Gemeente Hoeksche Waard",
+     "aanbesteding": "Control- en Procesmodelleringsapplicatie",
+     "document": "Bijlage 4- Conceptovereenkomst Control- en Procesmodelleringsapplicatie d.d. 7-11-23 versie definitief.pdf",
+     "artikel": "10.4",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/342423",
+     "datum": "2024-07-09",
+     "model": false,
+     "let_op": null
+    }
    ]
   },
   "B-KETEN": {
@@ -707,6 +952,78 @@ window.DATA = {
      "source": "bio2",
      "locator": "overheidsmaatregel 5.21.03",
      "nagelezen": false
+    }
+   ],
+   "praktijk": [
+    {
+     "id": "VW-ARBIT-23-1",
+     "soort": "contractclausule",
+     "titel": "Onderaanneming",
+     "tekst": "Bij het uitvoeren van de Overeenkomst mag Wederpartij alleen met voorafgaande toestemming van Opdrachtgever gebruik maken van de diensten van derden. Deze toestemming, waaraan door Opdrachtgever nadere voorwaarden kunnen worden verbonden, wordt niet zonder redelijke grond geweigerd.",
+     "opdrachtgever": "ARBIT-2022",
+     "aanbesteding": "",
+     "document": "ARBIT-2022",
+     "artikel": "23.1",
+     "url": "https://wetten.overheid.nl/BWBR0047124/2022-09-10",
+     "datum": "2022-09-10",
+     "model": true,
+     "let_op": null
+    },
+    {
+     "id": "VW-ARBIT-23-2",
+     "soort": "contractclausule",
+     "titel": "Onderaanneming",
+     "tekst": "Toestemming van Opdrachtgever laat de eigen verantwoordelijkheid en aansprakelijkheid van Wederpartij voor de nakoming van de krachtens de Overeenkomst op hem rustende verplichtingen en de krachtens de belasting-, zorgverzekerings- en sociale verzekeringswetgeving op hem als werkgever rustende verplichtingen, onverlet.",
+     "opdrachtgever": "ARBIT-2022",
+     "aanbesteding": "",
+     "document": "ARBIT-2022",
+     "artikel": "23.2",
+     "url": "https://wetten.overheid.nl/BWBR0047124/2022-09-10",
+     "datum": "2022-09-10",
+     "model": true,
+     "let_op": null
+    },
+    {
+     "id": "VW-ARVODI-6-1",
+     "soort": "contractclausule",
+     "titel": "Onderaanneming",
+     "tekst": "Opdrachtnemer kan voor het uitvoeren van de Diensten alleen na toestemming van Opdrachtgever onderaannemers inschakelen of vervangen. Opdrachtgever weigert deze toestemming niet op onredelijke gronden. Opdrachtgever kan hieraan voorwaarden verbinden.",
+     "opdrachtgever": "ARVODI-2025",
+     "aanbesteding": "",
+     "document": "ARVODI-2025",
+     "artikel": "6.1",
+     "url": "https://wetten.overheid.nl/BWBR0050901/2025-03-29",
+     "datum": "2025-03-29",
+     "model": true,
+     "let_op": null
+    },
+    {
+     "id": "VW-ARVODI-6-2",
+     "soort": "contractclausule",
+     "titel": "Onderaanneming",
+     "tekst": "Als Opdrachtgever toestemming geeft voor het inschakelen of vervangen van onderaannemers is en blijft Opdrachtnemer verantwoordelijk en aansprakelijk voor het nakomen van verplichtingen uit de Overeenkomst en verplichtingen uit belasting- en socialeverzekeringswetgeving.",
+     "opdrachtgever": "ARVODI-2025",
+     "aanbesteding": "",
+     "document": "ARVODI-2025",
+     "artikel": "6.2",
+     "url": "https://wetten.overheid.nl/BWBR0050901/2025-03-29",
+     "datum": "2025-03-29",
+     "model": true,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-339749-06",
+     "soort": "contractclausule",
+     "titel": "Zelfde verplichtingen voor subverwerkers",
+     "tekst": "Verwerker is verplicht iedere Subverwerker via een overeenkomst of andere rechtshandeling minimaal dezelfde verplichtingen inzake gegevensbescherming op te leggen als in deze Verwerkersovereenkomst aan Verwerker zijn opgelegd. Verwerker zal op verzoek van Onderwijsinstelling afschriften verstrekken van deze Subverwerkersovereenkomsten, of van de relevante passages uit de Subverwerkersovereenkomst of een andere overeenkomst of een andere bindende rechtshandeling tussen Verwerker en de door deze overeenkomstig artikel 11 lid 1 van deze Verwerkersovereenkomst ingeschakelde Subverwerker.",
+     "opdrachtgever": "Koning Willem I College",
+     "aanbesteding": "Datacenter",
+     "document": "Bijlage 5 Standaard verwerkersovereenkomst-4.0 met KW1C info.docx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/339749",
+     "datum": "2024-06-19",
+     "model": false,
+     "let_op": null
     }
    ]
   },
@@ -776,7 +1093,8 @@ window.DATA = {
      "locator": "bijlage I, deel II, punt 1; bijlage II, punt 9",
      "nagelezen": false
     }
-   ]
+   ],
+   "praktijk": []
   },
   "B-RESELLER": {
    "titel": "Bij een reseller: eisen bij de maker of aanbieder",
@@ -808,7 +1126,8 @@ window.DATA = {
      "locator": "Classificatieproces PLC, §2.2 Ketenpositie",
      "nagelezen": true
     }
-   ]
+   ],
+   "praktijk": []
   },
   "B-VORDERINGEN": {
    "titel": "Verzoeken van buitenlandse autoriteiten melden en aanvechten",
@@ -890,7 +1209,8 @@ window.DATA = {
      "locator": "S2 Soevereine overheidscloud (VNG Handreiking cloud, bijlage 8)",
      "nagelezen": false
     }
-   ]
+   ],
+   "praktijk": []
   },
   "B-BEHEERTOEGANG": {
    "titel": "Toegang van de leverancier beperkt, gelogd en inzichtelijk",
@@ -1041,7 +1361,8 @@ window.DATA = {
      "locator": "bijlage 11, EMVI5 Governance en transparantie",
      "nagelezen": false
     }
-   ]
+   ],
+   "praktijk": []
   },
   "B-BEHEER-EER": {
    "titel": "Beheer met toegang tot gegevens vanuit de EER, onder EU-recht",
@@ -1171,6 +1492,22 @@ window.DATA = {
      "locator": "Framework, §2 dimensie III",
      "nagelezen": false
     }
+   ],
+   "praktijk": [
+    {
+     "id": "VW-TN-440652-8-3",
+     "soort": "contractclausule",
+     "titel": "Opslag, verwerking en beheer onder EU-jurisdictie",
+     "tekst": "Alle gegevens (inclusief back-ups en logs) worden uitsluitend binnen de EER opgeslagen en verwerkt. Beheer vindt uitsluitend plaats onder EU-jurisdictie; toegang of doorgifte van buiten de EER is niet toegestaan.",
+     "opdrachtgever": "Gemeente Den Helder",
+     "aanbesteding": "Datafundament gemeente Den Helder",
+     "document": "Bijlage 8 Concept Overeenkomst.docx",
+     "artikel": "8.3",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/440652",
+     "datum": "2026-09-20",
+     "model": false,
+     "let_op": null
+    }
    ]
   },
   "B-SLEUTELS": {
@@ -1279,7 +1616,8 @@ window.DATA = {
      "locator": "Framework, §2 dimensie IV",
      "nagelezen": false
     }
-   ]
+   ],
+   "praktijk": []
   },
   "B-AUDIT": {
    "titel": "Auditrecht, ook door een onafhankelijke derde",
@@ -1395,6 +1733,64 @@ window.DATA = {
      "locator": "art. 30 lid 3 onder e",
      "nagelezen": false
     }
+   ],
+   "praktijk": [
+    {
+     "id": "VW-ARBIT-5-2",
+     "soort": "contractclausule",
+     "titel": "Kwaliteitsborging, informatieverstrekking en audits",
+     "tekst": "Wederpartij stelt op verzoek van Opdrachtgever alle informatie ter beschikking die nodig is om aan te tonen dat de verplichtingen uit de Overeenkomst zijn en worden nagekomen.",
+     "opdrachtgever": "ARBIT-2022",
+     "aanbesteding": "",
+     "document": "ARBIT-2022",
+     "artikel": "5.2",
+     "url": "https://wetten.overheid.nl/BWBR0047124/2022-09-10",
+     "datum": "2022-09-10",
+     "model": true,
+     "let_op": null
+    },
+    {
+     "id": "VW-ARBIT-5-3",
+     "soort": "contractclausule",
+     "titel": "Kwaliteitsborging, informatieverstrekking en audits",
+     "tekst": "Opdrachtgever kan een audit (laten) uitvoeren als concrete omstandigheden daartoe aanleiding geven. Wederpartij verleent alle medewerking aan audits, waaronder begrepen audits bij personeel van Wederpartij, tenzij dit redelijkerwijs niet van haar kan worden verwacht.",
+     "opdrachtgever": "ARBIT-2022",
+     "aanbesteding": "",
+     "document": "ARBIT-2022",
+     "artikel": "5.3",
+     "url": "https://wetten.overheid.nl/BWBR0047124/2022-09-10",
+     "datum": "2022-09-10",
+     "model": true,
+     "let_op": null
+    },
+    {
+     "id": "VW-ARBIT-5-5",
+     "soort": "contractclausule",
+     "titel": "Kwaliteitsborging, informatieverstrekking en audits",
+     "tekst": "Opdrachtgever is steeds bevoegd om naar aanleiding van op grond van dit artikel verkregen informatie maatregelen voor te stellen. Wederpartij is gehouden aan die maatregelen in redelijkheid uitvoering te geven.",
+     "opdrachtgever": "ARBIT-2022",
+     "aanbesteding": "",
+     "document": "ARBIT-2022",
+     "artikel": "5.5",
+     "url": "https://wetten.overheid.nl/BWBR0047124/2022-09-10",
+     "datum": "2022-09-10",
+     "model": true,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-410389-08",
+     "soort": "eis",
+     "titel": "",
+     "tekst": "Na afsluiting van de overdracht zal door de opdrachtnemer worden aangetoond dat de databases geheel zijn geschoond (inclusief documentatie en dergelijke). De opdrachtnemer zal op geen enkele wijze gegevens of informatie achterhouden. Tot minimaal 12 (twaalf) maanden na afronding van de overdracht zal de opdrachtnemer de mogelijkheid geven aan de opdrachtgever, óf aan een door de opdrachtgever aangestelde externe auditor, een audit uit te voeren gericht op het volledig en juist overdragen en schonen van voornoemde informatie en documentatie. LET OP: deze audit betreft betreft uitsluitend een controle op het schonen/verwijderen van data en is een uitzondering op de reguliere auditbehoefte, die alleen tijdens de looptijd mag worden uitgevoerd.",
+     "opdrachtgever": "Gemeente Purmerend",
+     "aanbesteding": "SaaS BAG applicatie gemeente Purmerend",
+     "document": "Bijlage 1B BAG voorziening - ICT inkoopvereisten 921380.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/410389",
+     "datum": "2026-02-01",
+     "model": false,
+     "let_op": null
+    }
    ]
   },
   "B-AI": {
@@ -1462,7 +1858,8 @@ window.DATA = {
      "locator": "§2, SOV-3",
      "nagelezen": false
     }
-   ]
+   ],
+   "praktijk": []
   },
   "B-OVERNAME": {
    "titel": "Overname of wijziging van zeggenschap melden, met recht op beëindiging",
@@ -1597,6 +1994,36 @@ window.DATA = {
      "locator": "art. 30 lid 3 onder b",
      "nagelezen": false
     }
+   ],
+   "praktijk": [
+    {
+     "id": "VW-ARBIT-30-3",
+     "soort": "contractclausule",
+     "titel": "Ontbinding en opzegging",
+     "tekst": "Opdrachtgever kan zonder voorafgaande aanmaning of ingebrekestelling met onmiddellijke ingang buiten rechte de Overeenkomst schriftelijk ontbinden, indien Wederpartij (voorlopige) surseance van betaling aanvraagt, Wederpartij zijn faillissement aanvraagt of in staat van faillissement wordt verklaard, de onderneming van Wederpartij wordt ontbonden, Wederpartij zijn onderneming staakt, sprake is van een ingrijpende wijziging in de zeggenschap over de activiteiten van de onderneming van Wederpartij, op een aanmerkelijk deel van het vermogen van Wederpartij beslag wordt gelegd of Wederpartij anderszins niet langer in staat moet worden geacht de verplichtingen uit de Overeenkomst na te komen. Deze bevoegdheid geldt ook indien zich gedurende de looptijd van de Overeenkomst ten aanzien van Wederpartij uitsluitingsgronden voordoen als bedoeld in artikel 2.86 van de Aanbestedingswet 2012.",
+     "opdrachtgever": "ARBIT-2022",
+     "aanbesteding": "",
+     "document": "ARBIT-2022",
+     "artikel": "30.3",
+     "url": "https://wetten.overheid.nl/BWBR0047124/2022-09-10",
+     "datum": "2022-09-10",
+     "model": true,
+     "let_op": null
+    },
+    {
+     "id": "VW-ARVODI-21-3",
+     "soort": "contractclausule",
+     "titel": "Ontbinding en opzegging",
+     "tekst": "Opdrachtgever kan zonder voorafgaande aanmaning of ingebrekestelling met onmiddellijke ingang buiten rechte de Overeenkomst schriftelijk of per e-mail ontbinden, als: a. Opdrachtnemer (voorlopige) surseance van betaling aanvraagt of Opdrachtnemer (voorlopige) surseance van betaling wordt verleend, b. Opdrachtnemer faillissement aanvraagt of in staat van faillissement wordt verklaard, c. de onderneming van Opdrachtnemer wordt ontbonden, Opdrachtnemer diens onderneming staakt, of sprake is van een ingrijpende wijziging in de zeggenschap over de activiteiten van de onderneming van Opdrachtnemer, waaronder een fusie of splitsing, d. op een aanmerkelijk deel van het vermogen van Opdrachtnemer beslag wordt gelegd, of e. Opdrachtnemer door andere omstandigheden niet langer in staat wordt geacht de verplichtingen uit de Overeenkomst na te kunnen komen. Opdrachtgever hoeft in al die gevallen geen schadevergoeding te betalen. Deze bevoegdheid geldt ook als zich gedurende de looptijd van de Overeenkomst verplichte uitsluitingsgronden voordoen als bedoeld in de aanbestedingswet- en regelgeving. Dit geldt ook als er facultatieve uitsluitingsgronden in de aanbestedingsstukken van toepassing zijn verklaard.",
+     "opdrachtgever": "ARVODI-2025",
+     "aanbesteding": "",
+     "document": "ARVODI-2025",
+     "artikel": "21.3",
+     "url": "https://wetten.overheid.nl/BWBR0050901/2025-03-29",
+     "datum": "2025-03-29",
+     "model": true,
+     "let_op": null
+    }
    ]
   },
   "B-JURISDICTIE-INFO": {
@@ -1690,6 +2117,36 @@ window.DATA = {
      "source": "gemma",
      "locator": "S1 Hoog geclassificeerd (VNG Handreiking cloud, bijlage 8)",
      "nagelezen": false
+    }
+   ],
+   "praktijk": [
+    {
+     "id": "VW-TN-343710-03",
+     "soort": "eis",
+     "titel": "Risicoanalyse bij wetgeving van buiten de EER",
+     "tekst": "Wanneer bedrijfsonderdelen onderhevig zijn aan wet- en regelgeving uit landen buiten de EER c.q. landen waarover de Europese Commissie geen positief adequaatheidsbesluit heeft genomen, heeft Dienstverlener daarvoor een risicoanalyse uitgevoerd t.a.v. de risico's voor de rechten en vrijheden van betrokkenen waarvan gegevens worden verwerkt in de voorziening en neemt Dienstverlener in overleg met de opdrachtgever passende maatregelen getroffen om deze risico's te mitigeren.",
+     "opdrachtgever": "Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW)",
+     "aanbesteding": "Hosting, storage en kantoorinfrastructuur voor Belastingsamenwerking Gemeenten en Waterschappen (BsGW)",
+     "document": "Bijlage D1 - Programma van Eisen en Wensen - Onderdeel 1 Hosting en Storage.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/343710",
+     "datum": "2024-07-18",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-427069-02",
+     "soort": "eis",
+     "titel": "Subverwerkers, hostinglocaties en EU/EER-jurisdictie",
+     "tekst": "Opdrachtnemer verstrekt en actualiseert een overzicht van alle subverwerkers, hun rol en de gebruikte hostinglocaties. Data wordt uitsluitend opgeslagen en verwerkt binnen de EU/EER en valt niet onder jurisdictie buiten de EU/EER, tenzij Opdrachtgever vooraf schriftelijk anders instemt.",
+     "opdrachtgever": "Gemeenschappelijke Regeling Belastingsamenwerking SaBeWa Zeeland",
+     "aanbesteding": "Beeldmateriaal  Sabewa Zeeland en deelnemende gemeenten",
+     "document": "Bijlage 06 Programma van Eisen.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/427069",
+     "datum": "2026-05-31",
+     "model": false,
+     "let_op": "Combineert subverwerkers, locatie en jurisdictie in één eis. Dit advies scheidt ze, zodat elk onderdeel een eigen toets en beslissing heeft."
     }
    ]
   },
@@ -1794,6 +2251,36 @@ window.DATA = {
      "locator": "Framework, §2 dimensie I en §5 stap 1",
      "nagelezen": false
     }
+   ],
+   "praktijk": [
+    {
+     "id": "VW-TN-440652-02",
+     "soort": "gunningscriterium",
+     "titel": "Groeipad naar een autonome oplossing",
+     "tekst": "A. Beschrijf uw mogelijkheden en groeipad om een geheel autonome oplossing te creëren (hieronder verstaan wij bijvoorbeeld een oplossing die diensten van die volledig onder Europese jurisdictie opereren, ook al zijn die aangeboden in de vorm van een 'soevereine' cloud). B. Beschrijf op welke wijze beheerrechten binnen uw organisatie zijn ingericht voor de aangeboden ICT-prestatie. C. Beschrijf op welke wijze uw organisatie Opdrachtgever vooraf informeert over wijzigingen in de keten van subverwerkers en ketenpartijen.",
+     "opdrachtgever": "Gemeente Den Helder",
+     "aanbesteding": "Datafundament gemeente Den Helder",
+     "document": "Offerteaanvraag Datafundament Den Helder.pdf",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/440652",
+     "datum": "2026-09-20",
+     "model": false,
+     "let_op": "Als gunningscriterium: sluit aan bij dit advies. Let op dat de beoordeling over functionele maatregelen gaat en niet over de herkomst van de inschrijver."
+    },
+    {
+     "id": "VW-TN-451800-02",
+     "soort": "eis",
+     "titel": "Volledig soeverein functioneren",
+     "tekst": "De applicatie en de bijbehorende data moeten volledig soeverein kunnen functioneren. Dit houdt in dat de opdrachtgever te allen tijde de volledige juridische, organisatorische en technische controle behoudt over alle data, metadata en de software. De oplossing dient vrij te zijn van extraterritoriale claims en mag geen technische of operationele barrières bevatten (vendor lock-in) die een migratie naar een andere infrastructuur of leverancier belemmeren.",
+     "opdrachtgever": "Gemeente Montfoort",
+     "aanbesteding": "Gemeente Montfoort - Financieel Systeem",
+     "document": "Bijlage A - Programma van Eisen.docx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/451800",
+     "datum": "2026-12-02",
+     "model": false,
+     "let_op": "Hier als eis geformuleerd en niet toetsbaar zonder naar herkomst te kijken ('vrij van extraterritoriale claims'). Dit advies maakt er een gunningscriterium van op functionele maatregelen, en bij een hoog risico een eis voor beheer vanuit de EER."
+    }
    ]
   },
   "B-RECHT": {
@@ -1844,6 +2331,36 @@ window.DATA = {
      "source": "bio2",
      "locator": "overheidsmaatregel 5.20.02",
      "nagelezen": false
+    }
+   ],
+   "praktijk": [
+    {
+     "id": "VW-ARVODI-32-2",
+     "soort": "contractclausule",
+     "titel": "Geschillen en toepasselijk recht",
+     "tekst": "Op de Overeenkomst is uitsluitend Nederlands recht van toepassing.",
+     "opdrachtgever": "ARVODI-2025",
+     "aanbesteding": "",
+     "document": "ARVODI-2025",
+     "artikel": "32.2",
+     "url": "https://wetten.overheid.nl/BWBR0050901/2025-03-29",
+     "datum": "2025-03-29",
+     "model": true,
+     "let_op": null
+    },
+    {
+     "id": "VW-ARBIT-37-2",
+     "soort": "contractclausule",
+     "titel": "Geschillen en toepasselijk recht",
+     "tekst": "Op de Overeenkomst is Nederlands recht van toepassing met uitdrukkelijke uitsluiting van regels van internationaal privaatrecht waaronder het Weens Koopverdrag.",
+     "opdrachtgever": "ARBIT-2022",
+     "aanbesteding": "",
+     "document": "ARBIT-2022",
+     "artikel": "37.2",
+     "url": "https://wetten.overheid.nl/BWBR0047124/2022-09-10",
+     "datum": "2022-09-10",
+     "model": true,
+     "let_op": null
     }
    ]
   },
@@ -2025,7 +2542,8 @@ window.DATA = {
      "locator": "3.8 Verwerkingslocaties",
      "nagelezen": false
     }
-   ]
+   ],
+   "praktijk": []
   },
   "B-HEROVERWEGING": {
    "titel": "Periodieke heroverweging en informatie over alternatieven",
@@ -2088,7 +2606,8 @@ window.DATA = {
      "locator": "Aanbevelingen",
      "nagelezen": false
     }
-   ]
+   ],
+   "praktijk": []
   },
   "B-EXPORT": {
    "titel": "Volledige export in een open formaat, op elk moment",
@@ -2202,6 +2721,50 @@ window.DATA = {
      "locator": "art. 6.1",
      "nagelezen": false
     }
+   ],
+   "praktijk": [
+    {
+     "id": "VW-TN-451800-04",
+     "soort": "eis",
+     "titel": "Geautomatiseerde data-export via open standaarden",
+     "tekst": "Opdrachtnemer moet de opdrachtgever de mogelijkheid bieden alle gegevens die worden bewaard in de SaaS-applicatie geautomatiseerd, middels standaard functionaliteit (dus geen aanvullend maatwerk) en zonder tussenkomst van de aanbieder te kunnen ophalen gebruikmakend van open standaarden. (zie https://www.forumstandaardisatie.nl/open-standaarden) De actualiteit van deze beschikbaar gestelde gegevens komt overeen met de actualiteit van de gegevens in de brondatabase van de leverancier.",
+     "opdrachtgever": "Gemeente Montfoort",
+     "aanbesteding": "Gemeente Montfoort - Financieel Systeem",
+     "document": "Bijlage A - Programma van Eisen.docx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/451800",
+     "datum": "2026-12-02",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-ARBIT-32-3",
+     "soort": "contractclausule",
+     "titel": "Exitclausule",
+     "tekst": "Na afloop van de Overeenkomst retourneert of vernietigt Wederpartij, dit naar keuze van Opdrachtgever, onverwijld alle haar door Opdrachtgever ter hand gestelde documenten, boeken, bescheiden en andere zaken (waaronder begrepen gegevensdragers). Wederpartij informeert Opdrachtgever indien wettelijke voorschriften het onverwijld vernietigen naar haar mening verhinderen.",
+     "opdrachtgever": "ARBIT-2022",
+     "aanbesteding": "",
+     "document": "ARBIT-2022",
+     "artikel": "32.3",
+     "url": "https://wetten.overheid.nl/BWBR0047124/2022-09-10",
+     "datum": "2022-09-10",
+     "model": true,
+     "let_op": null
+    },
+    {
+     "id": "VW-ARBIT-32-4",
+     "soort": "contractclausule",
+     "titel": "Exitclausule",
+     "tekst": "Na afloop van de Overeenkomst retourneert of wist Wederpartij, dit naar keuze van Opdrachtgever, onverwijld alle haar door Opdrachtgever verstrekte, en op basis daarvan in opdracht van Opdrachtgever, gegenereerde gegevens, inclusief persoonsgegevens. Wederpartij zorgt ervoor dat, vanaf het door Opdrachtgever bepaalde moment en, indien toepasselijk, niet eerder dan na retournering, deze gegevens van haar systemen en systemen van haar onderaannemers worden gewist (inclusief verwijderen van kopieën). Wederpartij informeert Opdrachtgever indien wettelijke voorschriften het onverwijld wissen naar haar mening verhinderen.",
+     "opdrachtgever": "ARBIT-2022",
+     "aanbesteding": "",
+     "document": "ARBIT-2022",
+     "artikel": "32.4",
+     "url": "https://wetten.overheid.nl/BWBR0047124/2022-09-10",
+     "datum": "2022-09-10",
+     "model": true,
+     "let_op": null
+    }
    ]
   },
   "B-STANDAARDEN": {
@@ -2308,6 +2871,162 @@ window.DATA = {
      "source": "vng-position-paper-digitale-autonomie",
      "locator": "Kernboodschappen",
      "nagelezen": false
+    }
+   ],
+   "praktijk": [
+    {
+     "id": "VW-TN-440652-E44",
+     "soort": "eis",
+     "titel": "Open standaarden van Forum Standaardisatie",
+     "tekst": "De Opdrachtnemer past de relevante open standaarden van Forum Standaardisatie toe volgens het geldende ‘’pas toe of leg uit’’-regime.",
+     "opdrachtgever": "Gemeente Den Helder",
+     "aanbesteding": "Datafundament gemeente Den Helder",
+     "document": "Bijlage 6 Programma van Eisen Datafundament.pdf",
+     "artikel": "E44",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/440652",
+     "datum": "2026-09-20",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-451800-05",
+     "soort": "eis",
+     "titel": "'Pas toe of leg uit'-lijst",
+     "tekst": "Binnen de architectuur van opdrachtgever wordt gebruik gemaakt van de 'Pas toe of leg uit'-lijst van het forum standaardisatie (zie https://www.forumstandaardisatie.nl/open-standaarden/verplicht). Voor zover voor de SaaS-applicatie van toepassing is, dient te worden voldaan aan deze standaarden.",
+     "opdrachtgever": "Gemeente Montfoort",
+     "aanbesteding": "Gemeente Montfoort - Financieel Systeem",
+     "document": "Bijlage A - Programma van Eisen.docx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/451800",
+     "datum": "2026-12-02",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-412980-01",
+     "soort": "eis",
+     "titel": "Open standaarden van de 'pas toe of leg uit'-lijst",
+     "tekst": "De applicatie moet voldoen aan de relevante open standaarden zoals opgenomen op de 'pas toe of leg uit'-lijst van het Forum Standaardisatie (https://www.forumstandaardisatie.nl/).",
+     "opdrachtgever": "Gemeente Zevenaar",
+     "aanbesteding": "Applicatie Schuldhulpverlening  ",
+     "document": "Bijlage A - Programma van eisen en wensen schuldhulpverleningsapplicatie_definitief.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/412980",
+     "datum": "2026-02-21",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-410389-01",
+     "soort": "eis",
+     "titel": "",
+     "tekst": "Oplossing voldoet aan de vereisten van forum standaardisatie gedurende de looptijd van het contract. Daarbij geldt dat opdrachtgever behoort tot een overheidsorganisatie en daardoor alle normen gezien moeten worden als 'pas toe'",
+     "opdrachtgever": "Gemeente Purmerend",
+     "aanbesteding": "SaaS BAG applicatie gemeente Purmerend",
+     "document": "Bijlage 1B BAG voorziening - ICT inkoopvereisten 921380.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/410389",
+     "datum": "2026-02-01",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-440652-01",
+     "soort": "eis",
+     "titel": "Ontsluiting via standaard API's",
+     "tekst": "Gegevens worden ontsloten via standaard API’s of andere gangbare uitwisselstandaarden zoals benoemd op Forum Standaardisatie.",
+     "opdrachtgever": "Gemeente Den Helder",
+     "aanbesteding": "Datafundament gemeente Den Helder",
+     "document": "Bijlage 6 Programma van Eisen Datafundament.pdf",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/440652",
+     "datum": "2026-09-20",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-343710-02",
+     "soort": "eis",
+     "titel": "Interoperabiliteit en portabiliteit",
+     "tekst": "De diensten van Dienstverlener zijn bruikbaar (interoperabiliteit) op verschillende IT platforms en kunnen met standaarden verschillende IT-platforms met elkaar verbinden en data overdragen (portabiliteit) naar andere Dienstverleners/cloud service providers.",
+     "opdrachtgever": "Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW)",
+     "aanbesteding": "Hosting, storage en kantoorinfrastructuur voor Belastingsamenwerking Gemeenten en Waterschappen (BsGW)",
+     "document": "Bijlage D1 - Programma van Eisen en Wensen - Onderdeel 1 Hosting en Storage.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/343710",
+     "datum": "2024-07-18",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-412980-05",
+     "soort": "eis",
+     "titel": "Interoperabiliteit en portabiliteit van clouddiensten",
+     "tekst": "Cloud-services zijn bruikbaar (interoperabiliteit) op verschillende ITplatforms en kunnen met standaarden verschillende IT-platforms met elkaar verbinden en data overdragen (portabiliteit) naar andere CSP’s.",
+     "opdrachtgever": "Gemeente Zevenaar",
+     "aanbesteding": "Applicatie Schuldhulpverlening  ",
+     "document": "Bijlage A - Programma van eisen en wensen schuldhulpverleningsapplicatie_definitief.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/412980",
+     "datum": "2026-02-21",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-342423-T-E11",
+     "soort": "eis",
+     "titel": "Gegevensuitwisseling via open standaarden",
+     "tekst": "Data uitwisseling voor onder andere koppelingen, integraties, import/export vindt plaats via bestanden en protocollen die voorkomen op de lijst van open standaarden (zoals onder andere StUF, API's; zie https://www.forumstandaardisatie.nl).",
+     "opdrachtgever": "Gemeente Hoeksche Waard",
+     "aanbesteding": "Control- en Procesmodelleringsapplicatie",
+     "document": "Bijlage 3- Programma van eisen en wensen Control- en Procesmodelleringsapplicatie d.d. 7-11-23 versie definitief.pdf",
+     "artikel": "T-E11",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/342423",
+     "datum": "2024-07-09",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-451800-06",
+     "soort": "eis",
+     "titel": "Koppelingen blijven voldoen aan nieuwe versies",
+     "tekst": "Opdrachtnemer garandeert dat de geïmplementeerde koppelingen ook in de toekomst blijven voldoen aan nieuwe versies van de “pas toe of leg uit”-lijst van forum standaardisatie.",
+     "opdrachtgever": "Gemeente Montfoort",
+     "aanbesteding": "Gemeente Montfoort - Financieel Systeem",
+     "document": "Bijlage A - Programma van Eisen.docx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/451800",
+     "datum": "2026-12-02",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-426720-6-1",
+     "soort": "contractclausule",
+     "titel": "Blijvende interoperabiliteit",
+     "tekst": "Leverancier draagt gedurende de looptijd van deze Tripartite-overeenkomst zorg dat: 1. de Standaardprogrammatuur steeds tijdig geschikt zal blijven voor gegevensuitwisseling met de overige relevante onderdelen van het Applicatielandschap (voor zover bekend bij Leverancier) en in dat kader aan de overeengekomen Interoperabiliteitseisen zal blijven voldoen; 2. bij het uitbrengen van Updates en/of Upgrades de performance van de Standaardprogrammatuur ten minste gelijk blijft en dat de Standaardprogrammatuur blijft voldoen aan het Overeengekomen gebruik.",
+     "opdrachtgever": "Gemeenschappelijke Gezondheidsdienst Hollands Noorden",
+     "aanbesteding": "Levering Standaardprogrammatuur t.b.v. GGD HN",
+     "document": "Bijlage 7.5.3 Concept Tripartite-overeenkomst 20260422-1.pdf",
+     "artikel": "6.1",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/426720",
+     "datum": "2026-05-29",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-451800-03",
+     "soort": "eis",
+     "titel": "Ondersteuning van open source kantoorsoftware",
+     "tekst": "De SaaS-applicatie moet de meest recente versie inclusief de 3 daaraan voorafgaande versies van Microsoft Office én vergelijkbare Opensource alternatieven als LibreOffice of MijnBureau_Nextcloud, ondersteunen.",
+     "opdrachtgever": "Gemeente Montfoort",
+     "aanbesteding": "Gemeente Montfoort - Financieel Systeem",
+     "document": "Bijlage A - Programma van Eisen.docx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/451800",
+     "datum": "2026-12-02",
+     "model": false,
+     "let_op": "Dit gaat over ondersteuning van open kantoorformaten, een functionele eis rond interoperabiliteit. Bij soevereiniteit hoort het alleen voor zover het overstappen makkelijker maakt."
     }
    ]
   },
@@ -2566,6 +3285,442 @@ window.DATA = {
      "locator": "Analyse van afhankelijkheden",
      "nagelezen": false
     }
+   ],
+   "praktijk": [
+    {
+     "id": "VW-TN-451800-4-1",
+     "soort": "contractclausule",
+     "titel": "Definitief exitplan binnen drie maanden",
+     "tekst": "Opdrachtnemer stelt uiterlijk binnen drie (3) maanden na inwerkingtreding van de Overeenkomst, in overleg met Opdrachtgever, een definitief exitplan op. Het exitplan wordt opgesteld met inachtneming van Bijlage L – Exitplan en artikel 29 van de GIBIT 2025.",
+     "opdrachtgever": "Gemeente Montfoort",
+     "aanbesteding": "Gemeente Montfoort - Financieel Systeem",
+     "document": "Aanbestedingsdocument Finanieel systeem.docx",
+     "artikel": "4.1",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/451800",
+     "datum": "2026-12-02",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-440652-14-1",
+     "soort": "contractclausule",
+     "titel": "Exit-plan binnen acht weken",
+     "tekst": "Uiterlijk 8 weken na inwerkingtreding van de Overeenkomst stelt Opdrachtnemer een eerste versie van het Exit-plan op conform artikel 29 GIBIT 2025.",
+     "opdrachtgever": "Gemeente Den Helder",
+     "aanbesteding": "Datafundament gemeente Den Helder",
+     "document": "Bijlage 8 Concept Overeenkomst.docx",
+     "artikel": "14.1",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/440652",
+     "datum": "2026-09-20",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-372209-01",
+     "soort": "contractclausule",
+     "titel": "Exit-plan binnen acht weken",
+     "tekst": "Opdrachtnemer verplicht zich om binnen 8 weken na ondertekening een exit-plan als bedoeld in artikel 26 GIBIT op te stellen. De overstap van Opdrachtgever naar een ander systeem, afschaling en/of overdracht wordt nader uitgewerkt in dat Exit-plan.",
+     "opdrachtgever": "Omgevingsdienst Noord-Holland Noord",
+     "aanbesteding": "Zaak- en VTH applicatie op basis van open source software",
+     "document": "Bijlage 03 - UPDATE nav 1e NvI - Zaak- en VTH applicatie - Conceptovereenkomst.pdf",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/372209",
+     "datum": "2025-03-27",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-451800-07",
+     "soort": "eis",
+     "titel": "Opzet van het exitplan",
+     "tekst": "Het exitplan voorziet in doelstelling, scope, reikwijdte, risicomanagement, governance en leiding, projectaanpak tot exit.",
+     "opdrachtgever": "Gemeente Montfoort",
+     "aanbesteding": "Gemeente Montfoort - Financieel Systeem",
+     "document": "Bijlage L- Exitplan.docx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/451800",
+     "datum": "2026-12-02",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-451800-08",
+     "soort": "eis",
+     "titel": "Beëindigingsscenario's in het exitplan",
+     "tekst": "Het exitplan voorziet in verschillende beëindigingsscenario’s, waaronder reguliere afloop, voortijdige beëindiging en ontbinding bij wanprestatie. Per scenario worden passende exitverplichtingen en termijnen vastgesteld.",
+     "opdrachtgever": "Gemeente Montfoort",
+     "aanbesteding": "Gemeente Montfoort - Financieel Systeem",
+     "document": "Bijlage L- Exitplan.docx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/451800",
+     "datum": "2026-12-02",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-451800-09",
+     "soort": "eis",
+     "titel": "Terugvalscenario bij mislukte migratie",
+     "tekst": "Het exitplan bevat een terugvalscenario voor het geval de migratie mislukt of onvolledig is. Hierbij worden tijdelijke voortzetting of hergebruik van de bestaande dienst geborgd.",
+     "opdrachtgever": "Gemeente Montfoort",
+     "aanbesteding": "Gemeente Montfoort - Financieel Systeem",
+     "document": "Bijlage L- Exitplan.docx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/451800",
+     "datum": "2026-12-02",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-451800-4-2",
+     "soort": "contractclausule",
+     "titel": "Exitplan actueel houden",
+     "tekst": "Opdrachtnemer draagt er zorg voor dat het exitplan gedurende de volledige looptijd van de Overeenkomst actueel blijft. Op eerste verzoek van Opdrachtgever wordt het exitplan geëvalueerd en, indien noodzakelijk, geactualiseerd.",
+     "opdrachtgever": "Gemeente Montfoort",
+     "aanbesteding": "Gemeente Montfoort - Financieel Systeem",
+     "document": "Aanbestedingsdocument Finanieel systeem.docx",
+     "artikel": "4.2",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/451800",
+     "datum": "2026-12-02",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-451800-4-3",
+     "soort": "contractclausule",
+     "titel": "Inhoud van het exitplan",
+     "tekst": "Het exitplan voorziet in ieder geval in een beheerste beëindiging en overdracht van de dienstverlening, waaronder de overdracht van data, documentatie, systeemspecificaties en overige voor continuering van de dienstverlening noodzakelijke informatie aan Opdrachtgever en/of een door Opdrachtgever aangewezen opvolgende leverancier.",
+     "opdrachtgever": "Gemeente Montfoort",
+     "aanbesteding": "Gemeente Montfoort - Financieel Systeem",
+     "document": "Aanbestedingsdocument Finanieel systeem.docx",
+     "artikel": "4.3",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/451800",
+     "datum": "2026-12-02",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-451800-4-4",
+     "soort": "contractclausule",
+     "titel": "Medewerking bij beëindiging",
+     "tekst": "Bij beëindiging van de Overeenkomst verleent Opdrachtnemer alle redelijkerwijs noodzakelijke medewerking aan de uitvoering van het exitplan en aan een ordelijke overgang naar Opdrachtgever en/of een opvolgende leverancier.",
+     "opdrachtgever": "Gemeente Montfoort",
+     "aanbesteding": "Gemeente Montfoort - Financieel Systeem",
+     "document": "Aanbestedingsdocument Finanieel systeem.docx",
+     "artikel": "4.4",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/451800",
+     "datum": "2026-12-02",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-427069-10-1",
+     "soort": "contractclausule",
+     "titel": "Exit-plan onderdeel van de overeenkomst",
+     "tekst": "Het door Leverancier bij inschrijving ingediende exit-plan vormt een integraal onderdeel van de Overeenkomst. Leverancier houdt het exit-plan gedurende de looptijd van de Overeenkomst actueel en actualiseert het op verzoek van Opdrachtgever indien wijzigingen in de ICT Prestatie, dienstverlening of organisatie daartoe aanleiding geven.",
+     "opdrachtgever": "Gemeenschappelijke Regeling Belastingsamenwerking SaBeWa Zeeland",
+     "aanbesteding": "Beeldmateriaal  Sabewa Zeeland en deelnemende gemeenten",
+     "document": "Bijlage 07 Conceptovereenkomst.pdf",
+     "artikel": "10.1",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/427069",
+     "datum": "2026-05-31",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-427069-10-2",
+     "soort": "contractclausule",
+     "titel": "Inhoud van het exit-plan",
+     "tekst": "Leverancier werkt het bij inschrijving ingediende exit-plan gedurende de looptijd van de Overeenkomst nader uit en actualiseert dit waar nodig. Het exit-plan bevat in ieder geval de condities voor beperkte voortzetting van de ICT Prestatie als bedoeld in artikel 29 lid 8 GIBIT, waaronder de raadpleegbaarheid van historische data, de overdracht van data en metadata, de benodigde documentatie en de ondersteuning bij migratie naar een opvolgende leverancier.",
+     "opdrachtgever": "Gemeenschappelijke Regeling Belastingsamenwerking SaBeWa Zeeland",
+     "aanbesteding": "Beeldmateriaal  Sabewa Zeeland en deelnemende gemeenten",
+     "document": "Bijlage 07 Conceptovereenkomst.pdf",
+     "artikel": "10.2",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/427069",
+     "datum": "2026-05-31",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-427069-03",
+     "soort": "gunningscriterium",
+     "titel": "Exitstrategie en beëindiging dienstverlening",
+     "tekst": "Kwaliteit en uitvoerbaarheid van de organisatorische en technische aanpak bij beëindiging van de overeenkomst en overgang naar een opvolgende leverancier. Hogere scores worden toegekend naarmate: • De exitstrategie concreter en uitvoerbaarder is uitgewerkt; • Kennisoverdracht, documentatie en ondersteuning beter zijn geborgd; • En de afhankelijkheid van medewerking van de zittende leverancier beperkter is.",
+     "opdrachtgever": "Gemeenschappelijke Regeling Belastingsamenwerking SaBeWa Zeeland",
+     "aanbesteding": "Beeldmateriaal  Sabewa Zeeland en deelnemende gemeenten",
+     "document": "Beschrijvend document aanbesteding beeldmateriaal def.pdf",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/427069",
+     "datum": "2026-05-31",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-339749-01",
+     "soort": "gunningscriterium",
+     "titel": "Exitstrategie als gunningscriterium",
+     "tekst": "Beschrijf op maximaal 1 pagina A4 uw Exit strategie in geval beide partijen in de toekomst besluiten uit elkaar te gaan. (5%)",
+     "opdrachtgever": "Koning Willem I College",
+     "aanbesteding": "Datacenter",
+     "document": "Aanbestedingsleidraad Datacenter.docx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/339749",
+     "datum": "2024-06-19",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-410389-02",
+     "soort": "eis",
+     "titel": "",
+     "tekst": "Het exitplan is een projectplan voor het overdragen van de relevante diensten en data. De opdrachtnemer is verantwoordelijk voor het opstellen van het exitplan en dient door opdrachtgever geaccodeerd te worden.",
+     "opdrachtgever": "Gemeente Purmerend",
+     "aanbesteding": "SaaS BAG applicatie gemeente Purmerend",
+     "document": "Bijlage 1B BAG voorziening - ICT inkoopvereisten 921380.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/410389",
+     "datum": "2026-02-01",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-410389-03",
+     "soort": "eis",
+     "titel": "",
+     "tekst": "Het exitplan bevat onder andere complete en actuele overzichten van alle componenten (o.a. data, scripts, documentatie en kennis) die benodigd zijn voor het leveren van de betreffende diensten en overgedragen moeten zijn voor de (EO*).",
+     "opdrachtgever": "Gemeente Purmerend",
+     "aanbesteding": "SaaS BAG applicatie gemeente Purmerend",
+     "document": "Bijlage 1B BAG voorziening - ICT inkoopvereisten 921380.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/410389",
+     "datum": "2026-02-01",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-410389-04",
+     "soort": "eis",
+     "titel": "",
+     "tekst": "Het exitplan omvat een lijst van alle specifiek ontwikkelde scripts en koppelingen die in gebruik zijn ten behoeve van de levering van de betreffende diensten. Aangegeven zijn het eigenaarschap en de licentiesituatie waarbij de opdrachtgever, indien mogelijk, het recht krijgt licenties te vervreemden (verwerven en aan een opvolgend opdrachtnemer ter beschikking te stellen).",
+     "opdrachtgever": "Gemeente Purmerend",
+     "aanbesteding": "SaaS BAG applicatie gemeente Purmerend",
+     "document": "Bijlage 1B BAG voorziening - ICT inkoopvereisten 921380.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/410389",
+     "datum": "2026-02-01",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-410389-05",
+     "soort": "eis",
+     "titel": "",
+     "tekst": "De exitstrategie en het exitplan maken onderdeel uit van de dienstverlening en daarom is er geen aanvullende vergoeding verschuldigd en opdrachtnemer mag geen extra kosten in rekening brengen voor alle werkzaamheden die hierop betrekking hebben.",
+     "opdrachtgever": "Gemeente Purmerend",
+     "aanbesteding": "SaaS BAG applicatie gemeente Purmerend",
+     "document": "Bijlage 1B BAG voorziening - ICT inkoopvereisten 921380.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/410389",
+     "datum": "2026-02-01",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-410389-07",
+     "soort": "eis",
+     "titel": "",
+     "tekst": "Gedurende de looptijd van de overeenkomst heeft de opdrachtgever de bevoegdheid om de nakoming van de in dit document genoemde vereisten en het gestelde in het door partijen geaccordeerde exitplan te toetsen op basis van een audit.",
+     "opdrachtgever": "Gemeente Purmerend",
+     "aanbesteding": "SaaS BAG applicatie gemeente Purmerend",
+     "document": "Bijlage 1B BAG voorziening - ICT inkoopvereisten 921380.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/410389",
+     "datum": "2026-02-01",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-412980-02",
+     "soort": "eis",
+     "titel": "Exit-plan volgens GIBIT",
+     "tekst": "De leverancier conformeert zich met het aangaan van de opdracht met de GIBIT voorwaarden. Een exit-plan is hiervan onderdeel en wordt op verzoek van de opdrachtgever opgesteld. Deze voorziet in de afspraken rondom het beëindigen van de overeenkomst. De GIBIT Inkoopvoorwaarden 2023 artikel 26 is hierbij van toepassing.",
+     "opdrachtgever": "Gemeente Zevenaar",
+     "aanbesteding": "Applicatie Schuldhulpverlening  ",
+     "document": "Bijlage A - Programma van eisen en wensen schuldhulpverleningsapplicatie_definitief.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/412980",
+     "datum": "2026-02-21",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-412980-03",
+     "soort": "eis",
+     "titel": "Kosten van de exit in de prijs",
+     "tekst": "Uitvoering van het Exitplan: De kosten van de uitvoering van het Exitplan (de eigenlijke Exit) zijn onderdeel van de prijsopgave van de inschrijver in de aanbieding, of zij daar nu wel of niet expliciet als separate kostenpost zijn opgevoerd.",
+     "opdrachtgever": "Gemeente Zevenaar",
+     "aanbesteding": "Applicatie Schuldhulpverlening  ",
+     "document": "Bijlage A - Programma van eisen en wensen schuldhulpverleningsapplicatie_definitief.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/412980",
+     "datum": "2026-02-21",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-412980-04",
+     "soort": "eis",
+     "titel": "Exitstrategie in de clouddienstenovereenkomst",
+     "tekst": "In de clouddienstenovereenkomst tussen de CSP en Cloud Service Consument (CSC, ook wel 'afnemer') behoort een exitstrategie te zijn opgenomen waarbij zowel een aantal bepalingen6 over exit zijn opgenomen, als een aantal condities6 die aanleiding kunnen geven tot een exit.",
+     "opdrachtgever": "Gemeente Zevenaar",
+     "aanbesteding": "Applicatie Schuldhulpverlening  ",
+     "document": "Bijlage A - Programma van eisen en wensen schuldhulpverleningsapplicatie_definitief.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/412980",
+     "datum": "2026-02-21",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-412980-10-1",
+     "soort": "contractclausule",
+     "titel": "Exit-plan",
+     "tekst": "Leverancier verplicht zich reeds nu uiterlijk vóór 1 maart 2027 een exit-plan als bedoeld in artikel 26 GIBIT 2023 op te stellen. Het exit-plan wordt nader uitgewerkt in een service level agreement.",
+     "opdrachtgever": "Gemeente Zevenaar",
+     "aanbesteding": "Applicatie Schuldhulpverlening  ",
+     "document": "Bijlage E - Concept Overeenkomst.pdf",
+     "artikel": "10.1",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/412980",
+     "datum": "2026-02-21",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-343710-01",
+     "soort": "eis",
+     "titel": "Exitstrategie in de overeenkomst",
+     "tekst": "In de overeenkomst tussen Dienstverlener en Opdrachtgever behoort een exit strategie te zijn opgenomen waarbij zowel een aantal bepalingen over exit zijn opgenomen, als een aantal condities die aanleiding kunnen geven tot een exit.",
+     "opdrachtgever": "Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW)",
+     "aanbesteding": "Hosting, storage en kantoorinfrastructuur voor Belastingsamenwerking Gemeenten en Waterschappen (BsGW)",
+     "document": "Bijlage D1 - Programma van Eisen en Wensen - Onderdeel 1 Hosting en Storage.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/343710",
+     "datum": "2024-07-18",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-343710-06",
+     "soort": "eis",
+     "titel": "Medewerking aan de exitstrategie",
+     "tekst": "De leverancier verklaart algehele medewerking te verlenen aan de uitvoering van noodzakelijke en door de opdrachtgever gewenste werkzaamheden en maatregelen in het kader van de exitstrategie.",
+     "opdrachtgever": "Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW)",
+     "aanbesteding": "Hosting, storage en kantoorinfrastructuur voor Belastingsamenwerking Gemeenten en Waterschappen (BsGW)",
+     "document": "Bijlage D3 -Programma van Eisen en Wensen - Onderdeel 3 Servicemanagement.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/343710",
+     "datum": "2024-07-18",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-372209-15-4",
+     "soort": "eis",
+     "titel": "Exitstrategie in de overeenkomst",
+     "tekst": "In de overeenkomst met de Leverancier moet een exit-strategie te zijn opgenomen waarbij zowel een aantal bepalingen over exit zijn opgenomen, als condities die aanleiding kunnen geven tot een exit.",
+     "opdrachtgever": "Omgevingsdienst Noord-Holland Noord",
+     "aanbesteding": "Zaak- en VTH applicatie op basis van open source software",
+     "document": "Bijlage 16 - Zaak- en VTH applicatie - Security vereisten.pdf",
+     "artikel": "15.4",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/372209",
+     "datum": "2025-03-27",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-426720-01",
+     "soort": "eis",
+     "titel": "Exitstrategie in het contract",
+     "tekst": "Voor het systeem is een exit-strategie uitgewerkt in het contract met de leverancier",
+     "opdrachtgever": "Gemeenschappelijke Gezondheidsdienst Hollands Noorden",
+     "aanbesteding": "Levering Standaardprogrammatuur t.b.v. GGD HN",
+     "document": "Bijlage 7.3 Requirements informatiesystemen GGD HN 20260519-1.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/426720",
+     "datum": "2026-05-29",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-342423-T-E40",
+     "soort": "eis",
+     "titel": "Exitplan als voorwaarde voor acceptatie",
+     "tekst": "Als onderdeel van de Implementatie stelt Leverancier een exitplan op. Het aanleveren van dit exitplan is een voorwaarde voor Acceptatie. In dit plan wordt ten minste beschreven: • Op welke wijze, bij (reguliere of onverwachte) beëindiging van het contract, de (meta)data wordt overdragen aan een andere partij (bijvoorbeeld de eerstvolgende partij bij de aanbesteding); • Op welke wijze de betreffende (meta)data vervolgens wordt verwijderd en vernietigd.",
+     "opdrachtgever": "Gemeente Hoeksche Waard",
+     "aanbesteding": "Control- en Procesmodelleringsapplicatie",
+     "document": "Bijlage 3- Programma van eisen en wensen Control- en Procesmodelleringsapplicatie d.d. 7-11-23 versie definitief.pdf",
+     "artikel": "T-E40",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/342423",
+     "datum": "2024-07-09",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-342423-9-1",
+     "soort": "contractclausule",
+     "titel": "Exit-plan",
+     "tekst": "Leverancier verplicht zich een exit-plan als bedoeld in bijlage 3- Programma van eisen en wensen en artikel 22 GIBIT 2020 op te stellen. Het exit-plan is nader uitgewerkt in het implementatieplan van Leverancier.",
+     "opdrachtgever": "Gemeente Hoeksche Waard",
+     "aanbesteding": "Control- en Procesmodelleringsapplicatie",
+     "document": "Bijlage 4- Conceptovereenkomst Control- en Procesmodelleringsapplicatie d.d. 7-11-23 versie definitief.pdf",
+     "artikel": "9.1",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/342423",
+     "datum": "2024-07-09",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-342423-11-5",
+     "soort": "contractclausule",
+     "titel": "Exit-plan zonder aanvullende vergoeding",
+     "tekst": "Het exit-plan maakt onderdeel uit van het implementatieplan en daardoor van de dienstverlening, daarom is er geen aanvullende vergoeding verschuldigd.",
+     "opdrachtgever": "Gemeente Hoeksche Waard",
+     "aanbesteding": "Control- en Procesmodelleringsapplicatie",
+     "document": "Bijlage 4- Conceptovereenkomst Control- en Procesmodelleringsapplicatie d.d. 7-11-23 versie definitief.pdf",
+     "artikel": "11.5",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/342423",
+     "datum": "2024-07-09",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-ARBIT-32-1",
+     "soort": "contractclausule",
+     "titel": "Exitclausule",
+     "tekst": "Indien de Overeenkomst om welke reden ook (tussentijds) eindigt, doet Wederpartij op eerste verzoek van Opdrachtgever datgene wat redelijkerwijs nodig is om er voor te zorgen dat een nieuwe wederpartij (transitie), of Opdrachtgever zelf (re-transitie), zonder belemmeringen het uitvoeren van de Overeenkomst kan overnemen en/of een soortgelijke Prestatie ten behoeve van Opdrachtgever kan verrichten. Zo nodig neemt Wederpartij op verzoek van Opdrachtgever deel aan overleg met een opvolgende wederpartij.",
+     "opdrachtgever": "ARBIT-2022",
+     "aanbesteding": "",
+     "document": "ARBIT-2022",
+     "artikel": "32.1",
+     "url": "https://wetten.overheid.nl/BWBR0047124/2022-09-10",
+     "datum": "2022-09-10",
+     "model": true,
+     "let_op": null
+    },
+    {
+     "id": "VW-ARBIT-32-2",
+     "soort": "contractclausule",
+     "titel": "Exitclausule",
+     "tekst": "Anders dan in geval van ontbinding van de Overeenkomst krachtens het bepaalde in artikel 30 leden 1 of 3, verricht Wederpartij de in artikel 32.1 bedoelde diensten tegen de in de Overeenkomst bepaalde tarieven en condities of, bij gebreke daarvan, tegen de in het algemeen door Wederpartij gehanteerde tarieven en nader overeen te komen condities. De kosten van de in artikel 32.1 bedoelde diensten zijn voor rekening van Wederpartij indien sprake is van een toerekenbaar tekortschieten door Wederpartij, waaronder begrepen de situatie bedoeld in de laatste volzin van artikel 30.4.",
+     "opdrachtgever": "ARBIT-2022",
+     "aanbesteding": "",
+     "document": "ARBIT-2022",
+     "artikel": "32.2",
+     "url": "https://wetten.overheid.nl/BWBR0047124/2022-09-10",
+     "datum": "2022-09-10",
+     "model": true,
+     "let_op": null
+    }
    ]
   },
   "B-OVERSTAP-DATAACT": {
@@ -2598,7 +3753,8 @@ window.DATA = {
      "locator": "art. 25 lid 1 en lid 2 onder d, e en g",
      "nagelezen": true
     }
-   ]
+   ],
+   "praktijk": []
   },
   "B-EXIT-CONTINUITEIT": {
    "titel": "Dienst blijft draaien tijdens de exit",
@@ -2644,6 +3800,36 @@ window.DATA = {
      "source": "dora",
      "locator": "art. 30 lid 3 onder f",
      "nagelezen": false
+    }
+   ],
+   "praktijk": [
+    {
+     "id": "VW-TN-410389-06",
+     "soort": "eis",
+     "titel": "",
+     "tekst": "De opdrachtnemer is verantwoordelijk voor een ongestoorde dienstverlening. Deze eindigt op het moment dat de opdrachtgever expliciet aangeeft dat de dienstverlening overgenomen en geaccepteerd is volgens de opgestelde acceptatiecriteria in het exitplan.",
+     "opdrachtgever": "Gemeente Purmerend",
+     "aanbesteding": "SaaS BAG applicatie gemeente Purmerend",
+     "document": "Bijlage 1B BAG voorziening - ICT inkoopvereisten 921380.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/410389",
+     "datum": "2026-02-01",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-ARBIT-32-5",
+     "soort": "contractclausule",
+     "titel": "Exitclausule",
+     "tekst": "Gedurende de transitie of re-transitie garandeert Wederpartij de in lid 4 bedoelde gegevens beschikbaar te houden voor een onbelemmerde inzage door Opdrachtgever tot het moment dat deze gegevens zijn geretourneerd aan Opdrachtgever, dan wel na afstemming met Opdrachtgever zijn gewist.",
+     "opdrachtgever": "ARBIT-2022",
+     "aanbesteding": "",
+     "document": "ARBIT-2022",
+     "artikel": "32.5",
+     "url": "https://wetten.overheid.nl/BWBR0047124/2022-09-10",
+     "datum": "2022-09-10",
+     "model": true,
+     "let_op": null
     }
    ]
   },
@@ -2730,7 +3916,8 @@ window.DATA = {
      "locator": "§2, SOV-4",
      "nagelezen": false
     }
-   ]
+   ],
+   "praktijk": []
   },
   "B-ESCROW": {
    "titel": "Escrow of broncode bij faillissement of stoppen",
@@ -2837,6 +4024,120 @@ window.DATA = {
      "locator": "§2, SOV-7",
      "nagelezen": false
     }
+   ],
+   "praktijk": [
+    {
+     "id": "VW-TN-440652-E77",
+     "soort": "eis",
+     "titel": "SaaS-escrow",
+     "tekst": "Opdrachtnemer beschikt, uiterlijk bij Acceptatie, over een voorziening voor SaaS‐ escrow ten behoeve van de componenten die gehost worden aangeboden en sluit hiertoe een driepartijenovereenkomst met de hostingpartij en een onafhankelijke escrow-agent die zorgdraagt voor continuïteit van de beschikbaarheid van en toegang tot de Oplossing in geval van faillissement van de softwareleverancier.",
+     "opdrachtgever": "Gemeente Den Helder",
+     "aanbesteding": "Datafundament gemeente Den Helder",
+     "document": "Bijlage 6 Programma van Eisen Datafundament.pdf",
+     "artikel": "E77",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/440652",
+     "datum": "2026-09-20",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-440652-6-3",
+     "soort": "contractclausule",
+     "titel": "SaaS-escrow",
+     "tekst": "Opdrachtnemer beschikt uiterlijk bij Acceptatie over een werkende SaaS-escrow (driepartijenovereenkomst) voor minimaal de IaC, de opgeslagen data en de ETL-pipelines, ter borging van de continuïteit bij faillissement.",
+     "opdrachtgever": "Gemeente Den Helder",
+     "aanbesteding": "Datafundament gemeente Den Helder",
+     "document": "Bijlage 8 Concept Overeenkomst.docx",
+     "artikel": "6.3",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/440652",
+     "datum": "2026-09-20",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-ARBIT-47-1",
+     "soort": "contractclausule",
+     "titel": "Escrow",
+     "tekst": "Opdrachtgever heeft er te allen tijde aanspraak op dat Leverancier in Escrow voorziet, ook indien dat aanvankelijk niet is overeengekomen.",
+     "opdrachtgever": "ARBIT-2022",
+     "aanbesteding": "",
+     "document": "ARBIT-2022",
+     "artikel": "47.1",
+     "url": "https://wetten.overheid.nl/BWBR0047124/2022-09-10",
+     "datum": "2022-09-10",
+     "model": true,
+     "let_op": null
+    },
+    {
+     "id": "VW-ARBIT-47-2",
+     "soort": "contractclausule",
+     "titel": "Escrow",
+     "tekst": "Escrow omvat alle niet openbaargemaakte informatie die Opdrachtgever redelijkerwijs nodig heeft voor foutherstel, onderhoud en beheer van de Standaardprogrammatuur zodat hij daarvan het Overeengekomen gebruik kan blijven maken. Escrow voldoet aan hetgeen dienaangaande ten tijde van het afsluiten daarvan op de Nederlandse markt gebruikelijk is.",
+     "opdrachtgever": "ARBIT-2022",
+     "aanbesteding": "",
+     "document": "ARBIT-2022",
+     "artikel": "47.2",
+     "url": "https://wetten.overheid.nl/BWBR0047124/2022-09-10",
+     "datum": "2022-09-10",
+     "model": true,
+     "let_op": null
+    },
+    {
+     "id": "VW-ARBIT-47-3",
+     "soort": "contractclausule",
+     "titel": "Escrow",
+     "tekst": "Indien Escrow onderdeel van de Overeenkomst uitmaakt legt Leverancier aan Opdrachtgever bewijs over waaruit blijkt dat de Escrow voldoet aan hetgeen dienaangaande in de Overeenkomst is bepaald of zorgt Leverancier met bekwame spoed voor het treffen van een dergelijke voorziening.",
+     "opdrachtgever": "ARBIT-2022",
+     "aanbesteding": "",
+     "document": "ARBIT-2022",
+     "artikel": "47.3",
+     "url": "https://wetten.overheid.nl/BWBR0047124/2022-09-10",
+     "datum": "2022-09-10",
+     "model": true,
+     "let_op": null
+    },
+    {
+     "id": "VW-ARBIT-47-4",
+     "soort": "contractclausule",
+     "titel": "Escrow",
+     "tekst": "Indien Escrow geen onderdeel uitmaakt van de Overeenkomst heeft Opdrachtgever ook nadien het recht te verlangen dat een dergelijke regeling alsnog wordt aangegaan c.q. mag hij te allen tijde aansluiten bij een overeenkomst van Escrow als bedoeld in artikel 47.2. Daaraan verbonden redelijke kosten, zijn voor rekening van Opdrachtgever.",
+     "opdrachtgever": "ARBIT-2022",
+     "aanbesteding": "",
+     "document": "ARBIT-2022",
+     "artikel": "47.4",
+     "url": "https://wetten.overheid.nl/BWBR0047124/2022-09-10",
+     "datum": "2022-09-10",
+     "model": true,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-427069-01",
+     "soort": "eis",
+     "titel": "Continuïteitsregeling of escrow",
+     "tekst": "Opdrachtnemer beschikt over een continuïteitsregeling, waaronder escrow of een gelijkwaardige voorziening, zodat Opdrachtgever bij uitval of beëindiging toegang behoudt tot data, documentatie en noodzakelijke overdrachtsmiddelen.",
+     "opdrachtgever": "Gemeenschappelijke Regeling Belastingsamenwerking SaBeWa Zeeland",
+     "aanbesteding": "Beeldmateriaal  Sabewa Zeeland en deelnemende gemeenten",
+     "document": "Bijlage 06 Programma van Eisen.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/427069",
+     "datum": "2026-05-31",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-343710-05",
+     "soort": "eis",
+     "titel": "Escrow van data en systemen",
+     "tekst": "Dienstverlener stelt data en systemen op een gestructureerde wijze veilig zodat in geval van onvermogen van de Dienstverlener (zoals faillissement) Opdrachtgever deze zonder tussenkomst van derden ter beschikking heeft (Escrow)",
+     "opdrachtgever": "Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW)",
+     "aanbesteding": "Hosting, storage en kantoorinfrastructuur voor Belastingsamenwerking Gemeenten en Waterschappen (BsGW)",
+     "document": "Bijlage D3 -Programma van Eisen en Wensen - Onderdeel 3 Servicemanagement.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/343710",
+     "datum": "2024-07-18",
+     "model": false,
+     "let_op": null
+    }
    ]
   },
   "B-GEZAMENLIJK": {
@@ -2869,7 +4170,8 @@ window.DATA = {
      "locator": "bijlage 10, S01 en G07 (toegepast per deelnemer)",
      "nagelezen": true
     }
-   ]
+   ],
+   "praktijk": []
   },
   "B-APPARATEN": {
    "titel": "Gegevens van apparaten toegankelijk voor opdrachtgever",
@@ -2901,7 +4203,8 @@ window.DATA = {
      "locator": "art. 3 lid 1 en lid 2",
      "nagelezen": true
     }
-   ]
+   ],
+   "praktijk": []
   },
   "B-LOCKIN-GUNNING": {
    "titel": "Gunningscriterium: portabiliteit en lock-in",
@@ -2970,7 +4273,8 @@ window.DATA = {
      "locator": "Framework, §2 dimensie II",
      "nagelezen": false
     }
-   ]
+   ],
+   "praktijk": []
   },
   "B-SPREIDING": {
    "titel": "Vóór publicatie: spreiding over leveranciers of percelen overwegen",
@@ -3080,7 +4384,8 @@ window.DATA = {
      "locator": "Kernboodschappen",
      "nagelezen": false
     }
-   ]
+   ],
+   "praktijk": []
   },
   "B-UPDATES": {
    "titel": "Beveiligingsupdates gedurende een vaste ondersteuningstermijn",
@@ -3134,7 +4439,8 @@ window.DATA = {
      "locator": "bijlage I, deel II, punt 8",
      "nagelezen": false
     }
-   ]
+   ],
+   "praktijk": []
   },
   "B-OP-AFSTAND": {
    "titel": "Geen uitschakeling op afstand",
@@ -3196,7 +4502,8 @@ window.DATA = {
      "locator": "§2, SOV-1",
      "nagelezen": false
     }
-   ]
+   ],
+   "praktijk": []
   },
   "B-BACKUP": {
    "titel": "Back-up en herstel, ook zonder de leverancier",
@@ -3349,7 +4656,8 @@ window.DATA = {
      "locator": "Hoofdstuk over continuïteit",
      "nagelezen": false
     }
-   ]
+   ],
+   "praktijk": []
   },
   "B-UITWIJK": {
    "titel": "Uitwijk naar een tweede locatie",
@@ -3537,7 +4845,8 @@ window.DATA = {
      "locator": "art. 30 lid 3 onder c",
      "nagelezen": false
     }
-   ]
+   ],
+   "praktijk": []
   },
   "B-NOODSCENARIO": {
    "titel": "Noodscenario: de dienst valt plotseling weg (sanctie, stopzetting)",
@@ -3615,7 +4924,8 @@ window.DATA = {
      "source": "rijks-cloudbeleid",
      "locator": "§3.2 Exitplan: geplande exit en disruptieve onderbreking"
     }
-   ]
+   ],
+   "praktijk": []
   },
   "B-FAILLISSEMENT": {
    "titel": "Continuïteit bij faillissement of stoppen van de leverancier",
@@ -3661,6 +4971,64 @@ window.DATA = {
      "locator": "art. 30 lid 2 onder d",
      "nagelezen": false
     }
+   ],
+   "praktijk": [
+    {
+     "id": "VW-TN-343710-05",
+     "soort": "eis",
+     "titel": "Escrow van data en systemen",
+     "tekst": "Dienstverlener stelt data en systemen op een gestructureerde wijze veilig zodat in geval van onvermogen van de Dienstverlener (zoals faillissement) Opdrachtgever deze zonder tussenkomst van derden ter beschikking heeft (Escrow)",
+     "opdrachtgever": "Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW)",
+     "aanbesteding": "Hosting, storage en kantoorinfrastructuur voor Belastingsamenwerking Gemeenten en Waterschappen (BsGW)",
+     "document": "Bijlage D3 -Programma van Eisen en Wensen - Onderdeel 3 Servicemanagement.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/343710",
+     "datum": "2024-07-18",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-TN-427069-01",
+     "soort": "eis",
+     "titel": "Continuïteitsregeling of escrow",
+     "tekst": "Opdrachtnemer beschikt over een continuïteitsregeling, waaronder escrow of een gelijkwaardige voorziening, zodat Opdrachtgever bij uitval of beëindiging toegang behoudt tot data, documentatie en noodzakelijke overdrachtsmiddelen.",
+     "opdrachtgever": "Gemeenschappelijke Regeling Belastingsamenwerking SaBeWa Zeeland",
+     "aanbesteding": "Beeldmateriaal  Sabewa Zeeland en deelnemende gemeenten",
+     "document": "Bijlage 06 Programma van Eisen.xlsx",
+     "artikel": "",
+     "url": "https://www.tenderned.nl/aankondigingen/overzicht/427069",
+     "datum": "2026-05-31",
+     "model": false,
+     "let_op": null
+    },
+    {
+     "id": "VW-ARBIT-30-3",
+     "soort": "contractclausule",
+     "titel": "Ontbinding en opzegging",
+     "tekst": "Opdrachtgever kan zonder voorafgaande aanmaning of ingebrekestelling met onmiddellijke ingang buiten rechte de Overeenkomst schriftelijk ontbinden, indien Wederpartij (voorlopige) surseance van betaling aanvraagt, Wederpartij zijn faillissement aanvraagt of in staat van faillissement wordt verklaard, de onderneming van Wederpartij wordt ontbonden, Wederpartij zijn onderneming staakt, sprake is van een ingrijpende wijziging in de zeggenschap over de activiteiten van de onderneming van Wederpartij, op een aanmerkelijk deel van het vermogen van Wederpartij beslag wordt gelegd of Wederpartij anderszins niet langer in staat moet worden geacht de verplichtingen uit de Overeenkomst na te komen. Deze bevoegdheid geldt ook indien zich gedurende de looptijd van de Overeenkomst ten aanzien van Wederpartij uitsluitingsgronden voordoen als bedoeld in artikel 2.86 van de Aanbestedingswet 2012.",
+     "opdrachtgever": "ARBIT-2022",
+     "aanbesteding": "",
+     "document": "ARBIT-2022",
+     "artikel": "30.3",
+     "url": "https://wetten.overheid.nl/BWBR0047124/2022-09-10",
+     "datum": "2022-09-10",
+     "model": true,
+     "let_op": null
+    },
+    {
+     "id": "VW-ARVODI-21-3",
+     "soort": "contractclausule",
+     "titel": "Ontbinding en opzegging",
+     "tekst": "Opdrachtgever kan zonder voorafgaande aanmaning of ingebrekestelling met onmiddellijke ingang buiten rechte de Overeenkomst schriftelijk of per e-mail ontbinden, als: a. Opdrachtnemer (voorlopige) surseance van betaling aanvraagt of Opdrachtnemer (voorlopige) surseance van betaling wordt verleend, b. Opdrachtnemer faillissement aanvraagt of in staat van faillissement wordt verklaard, c. de onderneming van Opdrachtnemer wordt ontbonden, Opdrachtnemer diens onderneming staakt, of sprake is van een ingrijpende wijziging in de zeggenschap over de activiteiten van de onderneming van Opdrachtnemer, waaronder een fusie of splitsing, d. op een aanmerkelijk deel van het vermogen van Opdrachtnemer beslag wordt gelegd, of e. Opdrachtnemer door andere omstandigheden niet langer in staat wordt geacht de verplichtingen uit de Overeenkomst na te kunnen komen. Opdrachtgever hoeft in al die gevallen geen schadevergoeding te betalen. Deze bevoegdheid geldt ook als zich gedurende de looptijd van de Overeenkomst verplichte uitsluitingsgronden voordoen als bedoeld in de aanbestedingswet- en regelgeving. Dit geldt ook als er facultatieve uitsluitingsgronden in de aanbestedingsstukken van toepassing zijn verklaard.",
+     "opdrachtgever": "ARVODI-2025",
+     "aanbesteding": "",
+     "document": "ARVODI-2025",
+     "artikel": "21.3",
+     "url": "https://wetten.overheid.nl/BWBR0050901/2025-03-29",
+     "datum": "2025-03-29",
+     "model": true,
+     "let_op": null
+    }
    ]
   },
   "B-CONTINUITEIT-GUNNING": {
@@ -3701,7 +5069,8 @@ window.DATA = {
      "locator": "bijlage 11, EMVI1 Marktspreiding en afhankelijkheden",
      "nagelezen": false
     }
-   ]
+   ],
+   "praktijk": []
   },
   "B-BASISREGISTRATIE": {
    "titel": "Vóór publicatie: basisregistratie en publieke cloud afwegen",
@@ -3749,7 +5118,8 @@ window.DATA = {
      "locator": "§5.4 Basisregistraties",
      "nagelezen": false
     }
-   ]
+   ],
+   "praktijk": []
   },
   "B-WERKPLEK": {
    "titel": "Vóór publicatie: e-mail en documenten in de publieke cloud (rijksdienst)",
@@ -3784,7 +5154,8 @@ window.DATA = {
      "locator": "§4.5 Email en bestandsopslag",
      "nagelezen": false
     }
-   ]
+   ],
+   "praktijk": []
   }
  },
  "soevereiniteit": {

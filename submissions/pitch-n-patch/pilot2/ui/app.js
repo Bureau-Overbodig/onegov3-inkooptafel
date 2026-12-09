@@ -252,6 +252,20 @@
         ${bronNaam(p.source)}, ${esc(p.locator)}${p.titel ? `: <i>${esc(p.titel)}</i>` : ""} ${p.id ? `<span class="b id">${esc(p.id)}</span>` : ""}</li>`).join("")}</ul></details>`;
   }
 
+  function praktijkHTML(b) {
+    const ps = b.praktijk || [];
+    if (!ps.length) return "";
+    const rij = (x) => {
+      const plek = x.model ? `${esc(x.document)} art. ${esc(x.artikel)}` : `${esc(x.opdrachtgever)}${x.aanbesteding ? `, ${esc(x.aanbesteding)}` : ""}`;
+      return `<li><div class="small muted">${plek} · ${esc(x.soort)} · <a href="${esc(x.url)}" target="_blank" rel="noopener">bron</a> <span class="b id">${esc(x.id)}</span></div>
+        <blockquote class="tekst voorbeeld">${esc(x.tekst)}</blockquote>
+        ${x.let_op ? `<p class="small letop"><b>Let op:</b> ${esc(x.let_op)}</p>` : ""}</li>`;
+    };
+    return `<dt>Zo vragen anderen het</dt><dd><details class="meer"><summary>${meervoud(ps.length, "voorbeeld", "voorbeelden")} uit echte aanbestedingen en modelvoorwaarden</summary>
+      <p class="small muted">Ter inspiratie, geen norm: het advies rust niet op deze teksten. Neem over wat past, en pas het aan op jouw inkoop.</p>
+      <ul class="passages">${ps.map(rij).join("")}</ul></details></dd>`;
+  }
+
   function kaart(bid, bes, antw) {
     const b = D.bouwstenen[bid];
     const v = b.varianten[bes.variant];
@@ -265,6 +279,7 @@
           ? `De GIBIT is opgesteld voor gemeenten; de rijksdienst werkt met de ${bronNaam("arbit")} of de ${bronNaam("arvodi")}. Neem deze tekst op en kijk of je rijksvoorwaarden het al (deels) regelen. Ter vergelijking: de GIBIT noemt ${esc(b.gibit)}.`
           : `${esc(b.gibit)} regelt dit deels. Verklaar het van toepassing en vul aan met deze tekst.`}</dd>` : ""}
         <dt>Bronnen</dt><dd>${passagesHTML(b)}</dd>
+        ${praktijkHTML(b)}
       </dl>${beslistabel(b, bes)}</article>`;
   }
 

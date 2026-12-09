@@ -173,3 +173,5 @@ dialog dd { margin: 0; }
   details { display: block; }
   details > * { display: block; }
 }
+.tekst.voorbeeld { padding: 8px 12px; margin: 2px 0 6px; border-left-color: var(--line); background: #f7f7f7; font-size: 14px; }
+.letop { margin: 0 0 8px; padding-left: 12px; border-left: 3px solid #d9a400; }

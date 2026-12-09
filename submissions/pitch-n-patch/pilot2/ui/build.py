@@ -23,6 +23,7 @@ def build_data() -> dict:
     model = A.Model.laad()
     srcs = A.sources()
     per = A.dekking(model, A.bibliotheek())
+    prak = A.praktijk()["per"]
     gebruikt: set[str] = set()
 
     bouwstenen = {}
@@ -44,6 +45,7 @@ def build_data() -> dict:
             "gibit": b.get("gibit"),
         }
         bouwstenen[bid]["passages"] = passages
+        bouwstenen[bid]["praktijk"] = prak.get(bid, [])
 
     seal = A.load_yaml(A.HERE / "seal.yaml")
     gebruikt.add(seal["bron"]["source"])
@@ -105,7 +107,8 @@ def bronnenregister(model: A.Model, srcs: dict) -> dict:
 def render() -> str:
     return (
         "// Gegenereerd door ui/build.py uit vragen.yaml, bouwstenen.yaml, soevereiniteit.yaml, seal.yaml,\n"
-        "// bronnen.yaml, casussen/, aanvullingen/ en de bibliotheek van pilot 1. Niet met de hand wijzigen.\n"
+        "// bronnen.yaml, praktijk.yaml (+ data/voorwaarden.yaml), casussen/, aanvullingen/ en de bibliotheek van\n"
+        "// pilot 1. Niet met de hand wijzigen.\n"
         "window.DATA = " + json.dumps(build_data(), ensure_ascii=False, indent=1) + ";\n"
     )
 
