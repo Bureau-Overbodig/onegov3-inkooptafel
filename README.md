@@ -91,3 +91,20 @@ Submit on [Alkemio](https://alkem.io/onegov-hackathon) before **Thursday 10 Dece
 ## Disclaimer
 
 Tools and rules built during the hackathon are prototypes, not legal advice and not ready for use in real tenders without further substantive and legal review by the challenge owners.
+
+## Uitgangspunten:
+
+Scope voor nu beperkt tot Case Purmerend BAG systeem: https://github.com/govtechnl/onegov3-inkooptafel/blob/main/cases/tenderned-bag-purmerend.md
+We focussen ons op het deel van SEAL-niveau naar inkoopeisen ten behoeve van de marktconsultatie.
+Hierin houden we rekening met uitlegbaarheid. Dit moet op drie gebieden uitlegbaar zijn:
+  Juridisch kader (persona: juridische afdeling/inkoop)
+  IT/technisch-kader (persona: enterprise architect)
+  Procesmatige kader (persona: bestuurlijk)
+
+## Wat we leveren we op:
+Scope-classic en SEAL-level (input parameters)
+Aanbevolen voorwaarde (op basis van scope en SEAL-level)
+Repeatable: zelfde input parameters moeten dezelfde output parameters hebben.
+Criteria die nu gebruikt worden verzamelen uit openbare bronnen.
+  Zoveel mogelijk
+Advies met onderbouwing wetten/bronnen.
