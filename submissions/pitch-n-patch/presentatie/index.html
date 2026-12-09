@@ -57,6 +57,13 @@
   .step .n { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 20px; margin-bottom: 10px; }
   .tag { display: inline-block; font-size: 15px; font-weight: 650; border-radius: 6px; padding: 2px 9px; margin: 0 4px 4px 0; background: var(--accent-soft); color: var(--accent); }
   .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .krap li { font-size: 21px; margin-bottom: 8px; }
+  table.knoppen { border-collapse: collapse; width: 100%; font-size: 17px; }
+  table.knoppen td { padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  table.knoppen td:first-child { font-weight: 650; }
+  .st { display: inline-flex; gap: 3px; }
+  .st i, .st b { width: 16px; height: 9px; border-radius: 2px; background: var(--line); }
+  .st.s1 i { background: #2e7d4f; } .st.s2 i { background: #c9a227; } .st.s3 i { background: #b4632a; }
   .tag.ok { background: var(--ok-soft); color: var(--ok); }
   table { border-collapse: collapse; width: 100%; background: var(--card); border-radius: 12px; overflow: hidden; }
   td, th { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); font-size: 19px; vertical-align: top; }
@@ -79,7 +86,6 @@
 <body>
 <main class="deck" id="deck">
 
-  <!-- 1 -->
   <section class="slide title" aria-label="Titel">
     <div class="kicker">OneGov hackathon #3 · Inkooptafel · team Pitch-n-Patch</div>
     <h1>Soevereiniteit in je aanbesteding</h1>
@@ -87,7 +93,6 @@
     <p class="muted small" style="margin-top:28px">Eerst kort de context, dan de demo.</p>
   </section>
 
-  <!-- 2 -->
   <section class="slide" aria-label="Het probleem">
     <div class="kicker">Het probleem</div>
     <h2>Beleid genoeg. Maar wat zet je in déze aanbesteding?</h2>
@@ -107,31 +112,28 @@
     <div class="foot"><span>Pitch-n-Patch</span><span>2</span></div>
   </section>
 
-  <!-- 3 -->
   <section class="slide" aria-label="Het doel">
     <div class="kicker">Het doel, en daar toetsen we alles aan</div>
     <h2>Alleen op basis van een handvol vragen een compleet en juist advies</h2>
     <div class="quote">Wat moet een inkoper op het gebied van soevereiniteit opnemen in zijn aanbesteding, <b>puur op basis van de antwoorden op een aantal vragen</b>? Een bestaand document mag alleen antwoorden <b>voorstellen</b>; de inkoper beslist.</div>
     <div class="grid3" style="margin-top:28px">
       <div class="card"><h3>Alleen soevereiniteit</h3><p>Vijf vragen: wie kan erbij, onder welk recht, waar staan de gegevens, kun je weg, kun je doordraaien. Gewone beveiliging en privacy vallen erbuiten.</p></div>
-      <div class="card"><h3>Proportioneel</h3><p>Het SEAL-niveau ligt vooraf vast. De zwaardere variant komt alleen als een antwoord daar aanleiding toe geeft. Rijkskaders zijn verplicht voor het Rijk, referentie voor de rest.</p></div>
+      <div class="card"><h3>Proportioneel</h3><p>Het SEAL-niveau stellen we voor uit je antwoorden; jij legt het vast. De zwaardere variant komt alleen als een antwoord daar aanleiding toe geeft. Rijkskaders zijn verplicht voor het Rijk, referentie voor de rest.</p></div>
       <div class="card"><h3>Navolgbaar</h3><p>Bij elke tekst: waarom, welke antwoorden het bepaalden, de beslistabel en de bronnen met vindplaats.</p></div>
     </div>
     <div class="foot"><span>Pitch-n-Patch</span><span>3</span></div>
   </section>
 
-  <!-- 4 -->
   <section class="slide diag" aria-label="Hoe we aan de vragen kwamen">
     <div class="kicker">Hoe werkt het · 1</div>
     <h2>We begonnen bij wat erin kan staan, niet bij een vragenlijst</h2>
     <figure>
-      <img src="../pilot2/ui/diagrammen/vragen.svg" alt="Van 66 bronnen via 370 bronpassages, de toets of ze soevereiniteit raken, naar 39 bouwstenen met 47 teksten, en daaruit 18 vragen.">
+      <img src="../pilot2/ui/diagrammen/vragen.svg" alt="Van 66 bronnen via 370 bronpassages, de toets of ze soevereiniteit raken, naar 39 bouwstenen met 47 teksten, en daaruit 19 vragen.">
       <figcaption>Alle passages kregen een label: raakt het soevereiniteit of niet. Dezelfde eis uit vier bronnen wordt één bouwsteen. Per bouwsteen: wat moet je weten om te kiezen? Dat zijn de vragen.</figcaption>
     </figure>
     <div class="foot"><span>Pitch-n-Patch</span><span>4</span></div>
   </section>
 
-  <!-- 5 -->
   <section class="slide diag" aria-label="Van antwoorden naar advies">
     <div class="kicker">Hoe werkt het · 2</div>
     <h2>Per bouwsteen beslist een beslistabel</h2>
@@ -142,7 +144,6 @@
     <div class="foot"><span>Pitch-n-Patch</span><span>5</span></div>
   </section>
 
-  <!-- 6 -->
   <section class="slide diag" aria-label="Eén beslissing uitgewerkt">
     <div class="kicker">Hoe werkt het · 3</div>
     <h2>Eén beslissing uitgewerkt: het exitplan bij de BAG</h2>
@@ -153,7 +154,34 @@
     <div class="foot"><span>Pitch-n-Patch</span><span>6</span></div>
   </section>
 
-  <!-- 7 -->
+  <section class="slide" aria-label="Het SEAL-niveau volgt uit je antwoorden">
+    <div class="kicker">Hoe werkt het · 4</div>
+    <h2>Het SEAL-niveau volgt uit je antwoorden</h2>
+    <div class="grid2" style="grid-template-columns: 1fr 1.15fr">
+      <div>
+        <ul>
+          <li>Na de vragen stelt de tool een niveau voor. Jij legt het vast; wijk je af, dan noteer je waarom.</li>
+          <li>Zes stelknoppen van de SVB, elk vier standen. Stand 3 geeft profiel B, stand 4 profiel C; drie keer stand 2 ook B.</li>
+          <li>Profiel A past bij SEAL-2, B bij SEAL-3, C bij SEAL-4.</li>
+        </ul>
+        <p class="small muted">Vaste regels in YAML, geen taalmodel. Welke antwoorden welke stand geven, is een keuze van het team; dat staat erbij. Ligt het niveau al vast, bijvoorbeeld uit de DACC-tool, dan vul je het vooraf in.</p>
+      </div>
+      <div class="card" style="align-self:start">
+        <h3>GGD forensische zorg: voorgesteld SEAL-3</h3>
+        <table class="knoppen">
+          <tr><td>Gegevensgevoeligheid</td><td><span class="st s3"><i></i><i></i><i></i><b></b></span></td><td>bijzondere persoonsgegevens</td></tr>
+          <tr><td>Continuïteit bij verstoring</td><td><span class="st s3"><i></i><i></i><i></i><b></b></span></td><td>ernstige gevolgen bij uitval</td></tr>
+          <tr><td>Directe burgerimpact</td><td><span class="st s2"><i></i><i></i><b></b><b></b></span></td><td>inwoners merken het</td></tr>
+          <tr><td>Bedrijfskritikaliteit</td><td><span class="st s1"><i></i><b></b><b></b><b></b></span></td><td>geen verzwarende factor</td></tr>
+          <tr><td>Leveranciersafhankelijkheid</td><td><span class="st s2"><i></i><i></i><b></b><b></b></span></td><td>gegevens in een keten</td></tr>
+          <tr><td>Exit en uitwijk</td><td><span class="st s2"><i></i><i></i><b></b><b></b></span></td><td>weinig alternatieven</td></tr>
+        </table>
+        <p class="small muted" style="margin:10px 0 0">SEAL-4 vraagt meer dan SEAL-3: sleutels bij de organisatie, uitwijk naar een tweede locatie, back-up los van de leverancier (SVB-profiel C).</p>
+      </div>
+    </div>
+    <div class="foot"><span>Pitch-n-Patch</span><span>7</span></div>
+  </section>
+
   <section class="slide" aria-label="Hoe weten we dat het klopt">
     <div class="kicker">Hoe weten we dat het klopt</div>
     <h2>Het doel is een set tests</h2>
@@ -163,26 +191,25 @@
       <tr><td><b>Volledig</b></td><td>Elke bronpassage die soevereiniteit raakt, valt onder een bouwsteen; de rest staat er met reden buiten.</td></tr>
       <tr><td><b>Alle bronnen</b></td><td>Elke bron uit <code>data/sources.yaml</code> (66) staat in het register, met wat ermee is gedaan.</td></tr>
       <tr><td><b>Beslist en nodig</b></td><td>Elke combinatie van antwoorden beslist elke bouwsteen; elke vraag verandert ergens de uitkomst.</td></tr>
-      <tr><td><b>Juist</b></td><td>De gouden adviezen voor vijf casussen komen exact uit.</td></tr>
+      <tr><td><b>Juist</b></td><td>De gouden adviezen voor zes casussen komen exact uit.</td></tr>
+      <tr><td><b>Eén motor</b></td><td>Python en de browser geven hetzelfde advies en hetzelfde SEAL-voorstel, voor de casussen en 400 willekeurige antwoordsets.</td></tr>
       <tr><td><b>Netjes</b></td><td>Herkomst van de leverancier is nooit een eis; elke regel heeft een reden.</td></tr>
     </table>
-    <div class="foot"><span>Pitch-n-Patch</span><span>7</span></div>
+    <div class="foot"><span>Pitch-n-Patch</span><span>8</span></div>
   </section>
 
-  <!-- 8 -->
   <section class="slide" aria-label="Zo gebruik je het">
     <div class="kicker">Zo gebruik je het</div>
     <h2>Drie stappen</h2>
     <div class="steps">
-      <div class="card step"><div class="n">1</div><h3>Uitgangspunt</h3><p>Kies het SEAL-niveau (ligt vooraf vast). Optioneel: laat een casus of aankondiging antwoorden voorstellen. De eerste vraag: rijksdienst of decentrale overheid.</p></div>
-      <div class="card step"><div class="n">2</div><h3>Vragen</h3><p>Eén vraag tegelijk: ja, nee, een keuze of <b>weet ik niet</b>. Een antwoord brengt je naar de volgende vraag, en je ziet wat het deed. Alleen vragen die nog iets beslissen.</p><p class="muted small">Sneltoetsen: <kbd>1</kbd>–<kbd>9</kbd> en <kbd>?</kbd></p></div>
-      <div class="card step"><div class="n">3</div><h3>Advies</h3><p>Teksten per stuk: <span class="tag">Vóór publicatie</span><span class="tag">Programma van Eisen</span><span class="tag">Gunningscriteria</span><span class="tag">Overeenkomst</span>. Plus wat niet nodig is, met de reden.</p></div>
+      <div class="card step"><div class="n">1</div><h3>Uitgangspunt</h3><p>Niets verplicht. Optioneel: een SEAL-niveau dat al vastligt, of een casus die antwoorden voorstelt. De eerste vraag: rijksdienst of decentrale overheid.</p></div>
+      <div class="card step"><div class="n">2</div><h3>Vragen</h3><p>Eén vraag tegelijk: ja, nee, een keuze of <b>weet ik niet</b>. Een antwoord brengt je naar de volgende vraag, en je ziet wat het deed. Alleen vragen die nog iets beslissen. Aan het eind: het voorgestelde SEAL-niveau.</p><p class="muted small">Sneltoetsen: <kbd>1</kbd>–<kbd>9</kbd> en <kbd>?</kbd></p></div>
+      <div class="card step"><div class="n">3</div><h3>Advies</h3><p>Teksten per stuk: <span class="tag">Vóór publicatie</span><span class="tag">Programma van Eisen</span><span class="tag">Gunningscriteria</span><span class="tag">Overeenkomst</span>. Vóór publicatie als actiepunten met wie en wanneer. Plus wat niet nodig is, met de reden.</p></div>
     </div>
     <p class="small" style="margin-top:26px">Het advies leest als je aanbestedingsstuk; klik op een tekst en de kantlijn toont waarom, welke antwoorden het bepaalden, de bronnen en de beslistabel. <b>Hulp</b> legt elk label uit en toont de diagrammen. Kopiëren naar je aanbestedingsstukken met één klik.</p>
-    <div class="foot"><span>Pitch-n-Patch</span><span>8</span></div>
+    <div class="foot"><span>Pitch-n-Patch</span><span>9</span></div>
   </section>
 
-  <!-- 9 -->
   <section class="slide" aria-label="Demo">
     <div class="kicker">Demo</div>
     <h2>Vier inkopen, vier adviezen</h2>
@@ -193,26 +220,39 @@
       <div class="card stat"><div class="big">29</div><div class="lbl">adviespunten na 17 vragen</div><h3 style="margin-top:14px">Kantoorsuite voor een ministerie</h3><p>Rijksdienst: e-mail en documenten alleen onder drie voorwaarden in de publieke cloud, afwijken melden aan CIO Rijk.</p></div>
     </div>
     <p class="small" style="margin-top:24px">Open de tool: <a href="../pilot2/ui/index.html">pilot2/ui/index.html</a> (werkt offline).</p>
-    <div class="foot"><span>Pitch-n-Patch</span><span>9</span></div>
+    <div class="foot"><span>Pitch-n-Patch</span><span>10</span></div>
   </section>
 
-  <!-- 10 -->
+  <section class="slide" aria-label="Waarom je het advies durft over te nemen">
+    <div class="kicker">Waarom je het advies durft over te nemen</div>
+    <h2>Je ziet wat anderen doen, en wat de rechter zei</h2>
+    <div class="grid3 grid4">
+      <div class="card stat"><div class="big">11 <span style="font-size:28px">van 21</span></div><div class="lbl">teksten bij de BAG vragen andere overheden ook</div><p style="margin-top:12px">"Zo vragen anderen het": 88 voorwaarden uit 11 echte aanbestedingen en de rijksvoorwaarden, met opdrachtgever en artikel.</p></div>
+      <div class="card stat"><div class="big">4</div><div class="lbl">uitspraken bij de teksten</div><p style="margin-top:12px">Bijvoorbeeld: bedrijven uit landen zonder verdrag met de EU weer je per aanbesteding, niet met een algemene regel (Kolin, CRRC). Plus een zoeklink naar actuele uitspraken.</p></div>
+      <div class="card stat"><div class="big">40</div><div class="lbl">begrippen uitgelegd</div><p style="margin-top:12px">EER, BYOK, SBOM, escrow: een stippellijn onder het woord, klik voor de uitleg. Eén lijst voor de hele tool.</p></div>
+      <div class="card stat"><div class="big">1</div><div class="lbl">klik naar de verantwoording</div><p style="margin-top:12px">Per tekst: waarom, welke antwoorden, de beslistabel en de bron met vindplaats. Verander je een antwoord, dan zie je wat erbij kwam en wat verviel.</p></div>
+    </div>
+    <p class="small muted" style="margin-top:22px">De uitspraken zijn samengevat uit openbare commentaren en nog niet door een jurist nagelezen; dat staat er in de tool bij.</p>
+    <div class="foot"><span>Pitch-n-Patch</span><span>11</span></div>
+  </section>
+
   <section class="slide" aria-label="Eerlijk over de grenzen">
     <div class="kicker">Eerlijk over de grenzen</div>
     <h2>Wat nog moet</h2>
     <div class="grid2">
-      <ul>
+      <ul class="krap">
         <li><span class="tag warn">voorlopig</span> De gouden adviezen en de regels zijn door hetzelfde team (met AI) geschreven: laat een inkoper ze nalopen.</li>
         <li><span class="tag warn">concept</span> De bouwsteenteksten zijn concepten; de meeste bronpassages zijn ingelezen maar nog niet nagelezen.</li>
+        <li><span class="tag warn">te bespreken</span> Het SEAL-voorstel valt bij sommige casussen hoger uit dan het team aannam. De drempels zijn een eerste keuze; laat de SVB ernaar kijken.</li>
         <li><span class="tag warn">bewust anders</span> EuroStack en het CADA-voorstel willen herkomst als knock-out; wij maken er een gunningscriterium van (PIANOo).</li>
       </ul>
       <div class="card" style="align-self:start">
         <h3>Wat al staat</h3>
-        <p><span class="tag ok">39 bouwstenen</span><span class="tag ok">47 teksten</span><span class="tag ok">18 vragen</span><span class="tag ok">66 bronnen in het register</span><span class="tag ok">249 tests</span></p>
+        <p><span class="tag ok">39 bouwstenen</span><span class="tag ok">47 teksten</span><span class="tag ok">19 vragen</span><span class="tag ok">66 bronnen in het register</span><span class="tag ok">6 stelknoppen</span><span class="tag ok">279 tests</span></p>
         <p class="small muted">Alles staat in de repo onder <code>submissions/pitch-n-patch/</code>: model in YAML, motor in Python en JavaScript (getest op gelijkheid), UI zonder server.</p>
       </div>
     </div>
-    <div class="foot"><span>Pitch-n-Patch</span><span>10</span></div>
+    <div class="foot"><span>Pitch-n-Patch</span><span>12</span></div>
   </section>
 
 </main>
