@@ -1,0 +1,143 @@
+"""Tests voor de pilot: ze leggen de ideeën vast die we willen valideren."""
+
+from __future__ import annotations
+
+import copy
+import sys
+from pathlib import Path
+
+import pytest
+
+PILOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PILOT))
+
+import pilot  # noqa: E402
+
+BIB = pilot.load_yaml(PILOT / "bibliotheek.yaml")
+FEITDEFS = pilot.load_yaml(PILOT / "feiten.yaml")["feiten"]
+SOURCES = pilot.load_sources()
+BAG = pilot.load_yaml(PILOT / "casussen" / "bag-purmerend.yaml")
+
+
+def ids(items):
+    return {i["id"] for i in items}
+
+
+def run(seal="SEAL-2", **antwoorden):
+    feiten = {**BAG["feiten"], **antwoorden}
+    return pilot.selecteer(BIB, seal, feiten)
+
+
+def test_bibliotheek_heeft_geen_fouten():
+    fouten = [p for p in pilot.kwaliteitscheck(BIB, FEITDEFS, SOURCES) if p[0] == "FOUT"]
+    assert fouten == []
+
+
+def test_elke_eis_heeft_bron_en_vindplaats():
+    for eis in BIB["eisen"]:
+        assert eis["source"] in SOURCES, eis["id"]
+        assert eis["locator"], eis["id"]
+
+
+def test_wettelijke_eis_valt_nooit_weg_door_niveau():
+    bib = copy.deepcopy(BIB)
+    for eis in bib["eisen"]:
+        if eis["id"] == "WET-BAG-01":
+            eis["levels"] = ["SEAL-4"]  # zelfs met een 'fout' niveau
+    r = pilot.selecteer(bib, "SEAL-1", BAG["feiten"])
+    assert "WET-BAG-01" in ids(r.eisen)
+
+
+def test_onbekend_wordt_open_vraag():
+    r = run()
+    assert "persoonsgegevens" in r.open
+    assert {"WET-AVG-01", "WET-AVG-02"} <= ids(r.open["persoonsgegevens"])
+    assert "WET-AVG-01" not in ids(r.eisen)
+
+
+def test_antwoord_ja_maakt_er_een_eis_van():
+    r = run(persoonsgegevens=True)
+    assert "WET-AVG-01" in ids(r.eisen)
+    assert "persoonsgegevens" not in r.open
+
+
+def test_antwoord_nee_laat_weg_met_reden():
+    r = run(persoonsgegevens=False)
+    redenen = {e["id"]: reden for e, reden in r.weggelaten}
+    assert "persoonsgegevens = ja" in redenen["WET-AVG-01"]
+
+
+def test_harde_mismatch_gaat_voor_onbekend():
+    eis = {"basis": "baseline", "levels": ["SEAL-2"], "als": {"persoonsgegevens": True, "dienstmodel": "iaas"}}
+    u = pilot.beoordeel(eis, "SEAL-2", {"persoonsgegevens": "onbekend", "dienstmodel": "saas"})
+    assert u.status == "weggelaten"
+
+
+def test_gibit_regelt_contractafspraken():
+    zonder = run(gibit=False, persoonsgegevens=True)
+    met = run(gibit=True, persoonsgegevens=True)
+    assert "WET-AVG-01" in ids(zonder.eisen)
+    assert "WET-AVG-01" in ids(met.via_gibit) and "WET-AVG-01" not in ids(met.eisen)
+    assert len(met.eisen) < len(zonder.eisen)
+
+
+def test_data_act_termijnen_niet_via_gibit():
+    # GIBIT art. 29 noemt de termijnen uit Data Act art. 25 niet: de eis blijft staan.
+    assert "WET-DA-01" in ids(run(gibit=True).eisen)
+
+
+def test_saas_krijgt_geen_infra_eisen():
+    r = run()
+    redenen = {e["id"]: reden for e, reden in r.weggelaten}
+    assert "dienstmodel" in redenen["VNG-P01"]
+
+
+def test_gezamenlijke_inkoop_voegt_eis_toe():
+    assert "GEZ-01" in ids(run().eisen)
+    assert "GEZ-01" not in ids(run(gezamenlijke_inkoop=False).eisen)
+
+
+def test_scope_snijdt_ten_opzichte_van_alleen_niveau():
+    r = run(persoonsgegevens=False, gibit=True, hosting_door_derde=False)
+    passend = len(r.eisen) + len(r.via_gibit) + len(r.gunning) + len(r.aandacht)
+    assert passend < r.naief
+
+
+def test_hoger_niveau_geeft_meer_eisen():
+    assert len(run("SEAL-3").eisen) > len(run("SEAL-2").eisen)
+
+
+def test_herkomst_is_nooit_knockout():
+    r = run("SEAL-3")
+    assert "VNG-G16" in ids(r.aandacht)
+    assert "VNG-G16" not in ids(r.eisen)
+
+
+def test_proportionaliteit_omzet_en_referentie():
+    regels = pilot.proportionaliteit({"opdrachtwaarde": 200000})
+    tekst = " ".join(p["regel"] for p in regels)
+    assert "€ 600.000" in tekst and "€ 120.000" in tekst
+
+
+@pytest.mark.parametrize(
+    "wijziging,verwacht",
+    [
+        ({"source": "bestaat-niet"}, "niet in data/sources.yaml"),
+        ({"locator": ""}, "geen vindplaats"),
+        ({"als": {"kleur": "blauw"}}, "onbekend feit"),
+        ({"als": {"dienstmodel": "mainframe"}}, "geen optie"),
+        ({"type": "eis", "gevoelig": "herkomst"}, "herkomst als knock-out"),
+        ({"bewijs": "ISO 27001-certificaat", "alternatief_bewijs": None}, "zonder alternatief bewijs"),
+        ({"basis": "wet", "verified": False}, "niet nagelezen"),
+    ],
+)
+def test_kwaliteitscheck_vangt_fouten(wijziging, verwacht):
+    eis = copy.deepcopy(BIB["eisen"][0]) | wijziging
+    meldingen = pilot.kwaliteitscheck({"eisen": [eis]}, FEITDEFS, SOURCES)
+    assert any(verwacht in m for _, _, m in meldingen), meldingen
+
+
+def test_cli_rendert_casus(capsys):
+    assert pilot.main([str(PILOT / "casussen" / "bag-purmerend.yaml")]) == 0
+    out = capsys.readouterr().out
+    assert "## Eerst beantwoorden" in out and "## Weggelaten" in out and "Wet BAG" in out

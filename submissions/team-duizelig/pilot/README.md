@@ -1,0 +1,60 @@
+# Pilot: BAG-casus Purmerend
+
+Een eerste, bewust eenvoudige pilot om onze ideeën te valideren (zie [`../docs/uitwerking.md`](../docs/uitwerking.md)). Geen product, geen interface: scope-feiten erin, een passende en herleidbare eisenset eruit.
+
+```bash
+pip install pyyaml pytest
+python pilot.py casussen/bag-purmerend.yaml                         # zoals aangekondigd (3 open vragen)
+python pilot.py casussen/bag-purmerend.yaml --antwoord persoonsgegevens=ja --antwoord gibit=ja --antwoord hosting_door_derde=ja
+python pilot.py casussen/bag-purmerend.yaml --seal SEAL-3            # zelfde scope, hoger niveau
+python pilot.py --check                                              # kwaliteitscheck op de bibliotheek
+pytest tests
+```
+
+De uitvoer van deze drie runs staat in [`voorbeelden/`](voorbeelden/).
+
+## Opbouw
+
+| Bestand | Wat |
+|---|---|
+| [`feiten.yaml`](feiten.yaml) | 9 scope-vragen in gewone taal, elk met een "waarom". "onbekend" is altijd een geldig antwoord |
+| [`bibliotheek.yaml`](bibliotheek.yaml) | 26 handgekozen items: wet (Wet BAG, AVG, Data Act), VNG-handreiking cloud, GIBIT 2025, IBD PLC, SVB. Elk item heeft een bron uit `data/sources.yaml`, een vindplaats en de markering "nagelezen" |
+| [`casussen/bag-purmerend.yaml`](casussen/bag-purmerend.yaml) | De casus: alleen wat in de openbare aankondiging staat, de rest is "onbekend" |
+| [`pilot.py`](pilot.py) | Selectie, open vragen, GIBIT, proportionaliteit, kwaliteitscheck, Markdown-uitvoer (alleen PyYAML) |
+| [`tests/`](tests/) | 23 tests die de ideeën vastleggen |
+
+## Wat de pilot laat zien (BAG, SEAL-2)
+
+| | Zoals aangekondigd | Vragen beantwoord |
+|---|---|---|
+| Items op SEAL-2 als je de scope negeert | 18 | 18 |
+| Eisen | 12 | 11 |
+| Geregeld via GIBIT (activeren) | — | 4 |
+| Gunningscriteria | 1 | 1 |
+| Weggelaten, elk met een reden | 10 | 10 |
+| Open vragen | 3 | 0 |
+
+1. **De scope snijdt, en zegt waarom.** Geen AI, dus geen AI-eis. SaaS, dus geen Infrastructure as Code. Continuïteit is "midden", dus geen geo-redundantie. Elke weggelaten eis staat in de lijst met een reden.
+2. **"Weet ik niet" werkt als ontwerpkeuze.** De aankondiging zegt niets over persoonsgegevens, de GIBIT of de hoster. Daar maakt de tool drie vragen van, met per vraag de eisen die ervan afhangen. Dat helpt de inkoper meer dan 72 eisen om weg te strepen.
+3. **De wettelijke ondergrens maakt de casus concreet.** Wet BAG art. 31 (wijzigingen binnen een werkdag, via het voorgeschreven koppelvlak) is de echte kern van deze inkoop. Die eis valt op geen enkel niveau weg. De wet maakt ook "continuïteit = midden" verdedigbaar: dat is geen gevoel, het volgt uit de termijn van een werkdag.
+4. **Gezamenlijke inkoop levert een eigen eis op:** gegevens per gemeente gescheiden en apart over te dragen. Daarnaast een proportionaliteitsregel: motiveer waarom je niet in percelen opdeelt (Aw art. 1.5).
+5. **Proportionaliteit in bedragen.** Een omzeteis in beginsel niet, en anders hoogstens € 600.000. Een referentie hoogstens € 120.000. Een certificaat met "of gelijkwaardig" en ander bewijs toegestaan.
+6. **Herkomst is geen knock-out.** VNG-G16 komt op SEAL-3 als *aandachtspunt*, met een verwijzing naar PIANOo. De kwaliteitscheck blokkeert het als harde eis.
+
+## Wat we ervan leren (dit is het eigenlijke resultaat)
+
+- ⚠️ **"Geregeld in de GIBIT" moet je per bepaling controleren.** Eerst stond de overstapeis uit de Data Act op "via GIBIT art. 29". Bij het nalezen bleek dat art. 29 het exitplan en de overstap regelt, maar de termijnen uit Data Act art. 25 niet noemt (opzegtermijn hoogstens 2 maanden, minstens 30 dagen om gegevens op te vragen). → De bibliotheek heeft een veld **`gibit_dekking: volledig | deels`** nodig, en "deels" moet altijd als eis blijven staan.
+- ⚠️ **Contractafspraak of bewijs bij inschrijving: dat zijn twee dingen.** Informatiebeveiliging staat in de GIBIT (art. 32 en 38) als verplichting tijdens het contract. Het bewijs dat je bij de inschrijving vraagt (ISO 27001 of gelijkwaardig) hoort in het bestek. → De bibliotheek heeft een veld **`moment: inschrijving | contract | uitvoering`** nodig.
+- ⚠️ **De SEAL-niveaus per eis zijn nu een inschatting van ons team. Dat is de zwakste plek.** Bruikbare bronnen: de BBN-matrix van de VNG (vereist of gewenst per BBN, apart voor SaaS en PaaS/IaaS) en de SEAL-definities van de ECSF. Hoe BBN zich tot SEAL verhoudt, moeten we aan de challenge-owners vragen.
+- **Feiten kun je afleiden uit de wet.** Als `wettelijke_registratie = bag`, dan is continuïteit minstens "midden", vanwege Wet BAG art. 31. Zo'n afleidingsregel met bron is beter dan de inkoper ernaar te laten raden.
+- **Eis of wens hangt af van het niveau.** De VNG maakt een eis op een lager BBN tot een wens, in plaats van hem weg te laten. De pilot kent dat onderscheid nog niet.
+- **Nog niet gebouwd:**
+  - een motiveringstekst per weggelaten eis voor het aanbestedingsdossier;
+  - uitvoer naar een bestekformaat;
+  - een interface.
+
+## Grenzen
+
+- Het is een kleine bibliotheek van 26 items, handgekozen voor deze casus. De getallen hierboven zeggen iets over het mechanisme, niet over de omvang.
+- De bestekteksten zijn eigen formuleringen op basis van de bronnen, en geen juridisch advies.
+- De aannames uit de casus (SEAL-2, continuïteit "midden") staan in [`casussen/bag-purmerend.yaml`](casussen/bag-purmerend.yaml).

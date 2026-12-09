@@ -1,0 +1,334 @@
+"""Pilot: van SEAL-niveau + scope-feiten naar een passende, herleidbare eisenset.
+
+Doel: onze ideeën valideren, niet een product. Wat het laat zien:
+
+1. Alleen eisen die bij het niveau EN de scope passen; voor elke weggelaten eis een reden.
+2. "Weet ik niet" wordt een open vraag, met de eisen die van het antwoord afhangen.
+3. De wettelijke ondergrens valt nooit weg door het niveau.
+4. Wat de GIBIT al regelt, hoef je niet opnieuw te eisen: alleen activeren.
+5. Proportionaliteit uit de opdrachtwaarde (omzeteis, referentie-eis).
+6. Elke regel wijst naar een bron (data/sources.yaml) met vindplaats; een kwaliteitscheck bewaakt dat.
+
+    python pilot.py casussen/bag-purmerend.yaml
+    python pilot.py casussen/bag-purmerend.yaml --seal SEAL-3
+    python pilot.py casussen/bag-purmerend.yaml --antwoord persoonsgegevens=ja --antwoord gibit=ja
+    python pilot.py --check                    # alleen de kwaliteitscheck op de bibliotheek
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import yaml
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+SEALS = ["SEAL-1", "SEAL-2", "SEAL-3", "SEAL-4"]
+ONBEKEND = "onbekend"
+
+
+def load_yaml(path: Path) -> dict:
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def load_sources() -> dict[str, dict]:
+    return {s["id"]: s for s in load_yaml(REPO / "data" / "sources.yaml")["sources"]}
+
+
+# ---------------------------------------------------------------- evaluatie
+
+
+def is_onbekend(value) -> bool:
+    return value is None or value == ONBEKEND
+
+
+def matches(value, wanted) -> bool:
+    if isinstance(wanted, list):
+        return value in wanted
+    if isinstance(wanted, dict):
+        return ("min" not in wanted or value >= wanted["min"]) and ("max" not in wanted or value <= wanted["max"])
+    return value == wanted
+
+
+def describe(wanted) -> str:
+    if isinstance(wanted, list):
+        return " of ".join(str(w) for w in wanted)
+    if isinstance(wanted, dict):
+        return ", ".join(f"{k} {v}" for k, v in wanted.items())
+    if isinstance(wanted, bool):
+        return "ja" if wanted else "nee"
+    return str(wanted)
+
+
+@dataclass
+class Uitkomst:
+    status: str  # "eis" | "weggelaten" | "open"
+    reden: str = ""
+    open_feiten: list[str] = field(default_factory=list)
+
+
+def beoordeel(eis: dict, seal: str, feiten: dict) -> Uitkomst:
+    """Past deze eis bij het niveau en de scope? Een harde mismatch gaat voor 'onbekend'."""
+    if eis["basis"] != "wet" and seal not in eis["levels"]:
+        return Uitkomst("weggelaten", f"hoort niet bij {seal} (wel bij {', '.join(eis['levels'])})")
+    onbekend = []
+    for feit, wanted in (eis.get("als") or {}).items():
+        value = feiten.get(feit, ONBEKEND)
+        if is_onbekend(value):
+            onbekend.append(feit)
+        elif not matches(value, wanted):
+            return Uitkomst("weggelaten", f"geldt alleen als {feit} = {describe(wanted)} (hier: {describe(value)})")
+    if onbekend:
+        return Uitkomst("open", open_feiten=onbekend)
+    return Uitkomst("eis")
+
+
+@dataclass
+class Resultaat:
+    eisen: list[dict] = field(default_factory=list)
+    via_gibit: list[dict] = field(default_factory=list)
+    gunning: list[dict] = field(default_factory=list)
+    aandacht: list[dict] = field(default_factory=list)
+    weggelaten: list[tuple[dict, str]] = field(default_factory=list)
+    open: dict[str, list[dict]] = field(default_factory=dict)  # feit -> eisen die ervan afhangen
+    proportionaliteit: list[dict] = field(default_factory=list)
+    naief: int = 0  # aantal items op dit niveau als je de scope negeert
+
+
+def selecteer(bibliotheek: dict, seal: str, feiten: dict) -> Resultaat:
+    r = Resultaat()
+    gibit = feiten.get("gibit", ONBEKEND)
+    for eis in bibliotheek["eisen"]:
+        if eis["basis"] == "wet" or seal in eis["levels"]:
+            r.naief += 1
+        u = beoordeel(eis, seal, feiten)
+        if u.status == "weggelaten":
+            r.weggelaten.append((eis, u.reden))
+            continue
+        if u.status == "open":
+            for f in u.open_feiten:
+                r.open.setdefault(f, []).append(eis)
+            continue
+        if eis["type"] == "gunningscriterium":
+            r.gunning.append(eis)
+        elif eis["type"] == "aandachtspunt":
+            r.aandacht.append(eis)
+        elif eis.get("gibit") and gibit is True:
+            r.via_gibit.append(eis)
+        else:
+            if eis.get("gibit") and is_onbekend(gibit):
+                r.open.setdefault("gibit", []).append(eis)
+            r.eisen.append(eis)
+    r.proportionaliteit = proportionaliteit(feiten)
+    return r
+
+
+def euro(bedrag: float) -> str:
+    return "€ " + f"{bedrag:,.0f}".replace(",", ".")
+
+
+def proportionaliteit(feiten: dict) -> list[dict]:
+    regels = []
+    waarde = feiten.get("opdrachtwaarde")
+    if isinstance(waarde, (int, float)):
+        regels.append(
+            {
+                "regel": "Stel in beginsel geen omzeteis. Doe je het toch, motiveer dat dan zwaarwegend, "
+                f"en vraag ten hoogste driemaal de opdrachtwaarde: **{euro(3 * waarde)}**.",
+                "source": "aanbestedingswet",
+                "locator": "art. 2.90 lid 3 en lid 5",
+                "verified": True,
+            }
+        )
+        regels.append(
+            {
+                "regel": "Vraag hoogstens één referentie per kerncompetentie, met een omvang van ten hoogste 60% "
+                f"van de opdrachtwaarde: **{euro(0.6 * waarde)}**.",
+                "source": "gids-proportionaliteit",
+                "locator": "voorschrift 3.5 G",
+                "verified": True,
+            }
+        )
+    if feiten.get("gezamenlijke_inkoop") is True:
+        regels.append(
+            {
+                "regel": "Je voegt de behoefte van meerdere gemeenten samen. Motiveer in de aanbestedingsstukken "
+                "waarom je niet in percelen opdeelt (toegang voor het MKB).",
+                "source": "aanbestedingswet",
+                "locator": "art. 1.5 lid 2 en lid 3",
+                "verified": True,
+            }
+        )
+    return regels
+
+
+# ---------------------------------------------------------------- kwaliteitscheck
+
+
+def kwaliteitscheck(bibliotheek: dict, feitdefs: dict, sources: dict) -> list[tuple[str, str, str]]:
+    """Controleer de bibliotheek zelf. Geeft (niveau, id, melding); niveau is FOUT of LET OP."""
+    out: list[tuple[str, str, str]] = []
+    seen: set[str] = set()
+    for eis in bibliotheek["eisen"]:
+        i = eis.get("id", "?")
+        if i in seen:
+            out.append(("FOUT", i, "id komt dubbel voor"))
+        seen.add(i)
+        if eis.get("source") not in sources:
+            out.append(("FOUT", i, f"bron '{eis.get('source')}' staat niet in data/sources.yaml"))
+        if not eis.get("locator"):
+            out.append(("FOUT", i, "geen vindplaats (locator): niet herleidbaar"))
+        for lvl in eis.get("levels", []):
+            if lvl not in SEALS:
+                out.append(("FOUT", i, f"onbekend niveau '{lvl}'"))
+        for feit, wanted in (eis.get("als") or {}).items():
+            d = feitdefs.get(feit)
+            if d is None:
+                out.append(("FOUT", i, f"voorwaarde op onbekend feit '{feit}'"))
+            elif d["type"] == "keuze":
+                for w in wanted if isinstance(wanted, list) else [wanted]:
+                    if w not in d["opties"]:
+                        out.append(("FOUT", i, f"'{w}' is geen optie van '{feit}'"))
+        if eis.get("basis") == "wet" and not eis.get("verified"):
+            out.append(("LET OP", i, "wettelijke eis is niet nagelezen in de wettekst"))
+        if eis.get("basis") == "wet" and set(eis.get("levels", [])) != set(SEALS):
+            out.append(("LET OP", i, "wettelijke eis met beperkte niveaus; de wet geldt op elk niveau"))
+        if eis.get("gevoelig") == "herkomst" and eis.get("type") == "eis":
+            out.append(("FOUT", i, "eis over herkomst als knock-out: juridisch gevoelig (zie pianoo-derde-landen)"))
+        bewijs = (eis.get("bewijs") or "").lower()
+        if any(k in bewijs for k in ("iso", "certificaat", "soc 2")) and not eis.get("alternatief_bewijs"):
+            out.append(("LET OP", i, "vraagt een certificaat zonder alternatief bewijs ('of gelijkwaardig')"))
+    return out
+
+
+# ---------------------------------------------------------------- weergave
+
+
+def bron(item: dict, sources: dict) -> str:
+    s = sources.get(item["source"], {})
+    check = "✓ nagelezen" if item.get("verified") else "niet nagelezen"
+    basis = f" · basis: {item['basis']}" if item.get("basis") else ""
+    return f"_{s.get('name', item['source'])}, {item['locator']}{basis} · {check}_"
+
+
+def render(casus: dict, seal: str, feiten: dict, r: Resultaat, feitdefs: dict, sources: dict) -> str:
+    L = [f"# {casus.get('naam', 'Casus')}", ""]
+    L.append(f"**SEAL-niveau:** {seal} · **Scope:** " + ", ".join(f"{k} = {describe(v)}" for k, v in feiten.items()))
+    L.append("")
+    L.append(
+        f"> Op {seal} staan **{r.naief}** items in de bibliotheek. Passend bij deze scope: **{len(r.eisen)}** eisen, "
+        f"**{len(r.via_gibit)}** via GIBIT, **{len(r.gunning)}** gunningscriteria. "
+        f"**{len(r.weggelaten)}** weggelaten met reden, **{len(r.open)}** open vragen."
+    )
+    L.append("")
+
+    if r.open:
+        L += ["## Eerst beantwoorden", ""]
+        for f, eisen in r.open.items():
+            d = feitdefs.get(f, {})
+            L.append(f"**{d.get('vraag', f)}**  ")
+            L.append(f"Waarom: {d.get('waarom', '')}  ")
+            L.append("Hangt ervan af: " + ", ".join(f"`{e['id']}`" for e in eisen))
+            L.append("")
+
+    def blok(titel: str, items: list[dict], extra=None) -> None:
+        if not items:
+            return
+        L.extend([f"## {titel} ({len(items)})", ""])
+        for e in items:
+            L.append(f"### {e['id']} {e['titel']}")
+            L.append(f"*Aan: {e['adressaat']}*")
+            L.append("")
+            L.append(f"> {e['tekst']}")
+            L.append("")
+            regels = [f"Waarom: {e['uitleg']}", f"Bewijs: {e['bewijs']}"]
+            if e.get("alternatief_bewijs"):
+                regels.append(f"Ook goed: {e['alternatief_bewijs']}")
+            if extra and extra(e):
+                regels.append(extra(e))
+            regels.append(f"Bron: {bron(e, sources)}")
+            L.append("  \n".join(regels))
+            L.append("")
+
+    def extra_eis(e: dict) -> str:
+        delen = []
+        if e.get("kan_gunningscriterium"):
+            delen.append(f"Kan ook als gunningscriterium: {e['kan_gunningscriterium']}")
+        if e.get("gibit") and is_onbekend(feiten.get("gibit", ONBEKEND)):
+            delen.append(f"Geregeld in GIBIT {e['gibit']}, als je de GIBIT gebruikt")
+        return ". ".join(delen)
+
+    blok("Eisen", r.eisen, extra_eis)
+    if r.via_gibit:
+        L += [f"## Al geregeld in GIBIT 2025: activeren, niet opnieuw eisen ({len(r.via_gibit)})", ""]
+        for e in r.via_gibit:
+            L.append(f"- **{e['id']} {e['titel']}**: GIBIT {e['gibit']}. Bron van de eis: {bron(e, sources)}")
+        L.append("")
+    blok("Gunningscriteria", r.gunning)
+    blok("Let op", r.aandacht)
+
+    if r.proportionaliteit:
+        L += ["## Proportionaliteit", ""]
+        for p in r.proportionaliteit:
+            L.append(f"- {p['regel']} {bron(p, sources)}")
+        L.append("")
+
+    L += [f"## Weggelaten ({len(r.weggelaten)})", ""]
+    for e, reden in r.weggelaten:
+        L.append(f"- `{e['id']}` {e['titel']}: {reden}")
+    L.append("")
+    return "\n".join(L)
+
+
+# ---------------------------------------------------------------- cli
+
+
+def parse_antwoord(s: str):
+    key, _, raw = s.partition("=")
+    low = raw.strip().lower()
+    value = {"ja": True, "nee": False, "true": True, "false": False}.get(low, raw.strip())
+    if isinstance(value, str):
+        try:
+            value = int(value)
+        except ValueError:
+            pass
+    return key.strip(), value
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("casus", nargs="?", type=Path)
+    ap.add_argument("--seal", choices=SEALS, help="overschrijf het niveau uit de casus")
+    ap.add_argument("--antwoord", action="append", default=[], metavar="FEIT=WAARDE", help="beantwoord een vraag")
+    ap.add_argument("--check", action="store_true", help="alleen de kwaliteitscheck op de bibliotheek")
+    ap.add_argument("--bibliotheek", type=Path, default=HERE / "bibliotheek.yaml")
+    args = ap.parse_args(argv)
+
+    bibliotheek = load_yaml(args.bibliotheek)
+    feitdefs = load_yaml(HERE / "feiten.yaml")["feiten"]
+    sources = load_sources()
+
+    problemen = kwaliteitscheck(bibliotheek, feitdefs, sources)
+    if args.check or not args.casus:
+        for niveau, i, msg in problemen:
+            print(f"{niveau:7} {i}: {msg}")
+        print(f"{len(bibliotheek['eisen'])} items, {sum(p[0] == 'FOUT' for p in problemen)} fout(en)")
+        return 1 if any(p[0] == "FOUT" for p in problemen) else 0
+    if any(p[0] == "FOUT" for p in problemen):
+        for niveau, i, msg in problemen:
+            print(f"{niveau:7} {i}: {msg}", file=sys.stderr)
+        return 1
+
+    casus = load_yaml(args.casus)
+    feiten = dict(casus["feiten"])
+    feiten.update(parse_antwoord(a) for a in args.antwoord)
+    seal = args.seal or casus["seal"]
+    print(render(casus, seal, feiten, selecteer(bibliotheek, seal, feiten), feitdefs, sources))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,54 @@
+# Scope-feiten: wat de tool aan de inkoper vraagt.
+# Elke vraag is in gewone taal en heeft een "waarom": de inkoper moet zien wat het antwoord doet.
+# "onbekend" is altijd een geldig antwoord; de tool maakt er dan een open vraag van.
+
+feiten:
+  dienstmodel:
+    vraag: "Wat koop je: software die de leverancier voor je draait (SaaS), een platform of infrastructuur, of alleen licenties?"
+    type: keuze
+    opties: [saas, paas, iaas, licentie]
+    waarom: "Bepaalt welke eisen technisch zinvol zijn. Een SaaS-leverancier vraag je geen Infrastructure as Code."
+
+  persoonsgegevens:
+    vraag: "Verwerkt de dienst persoonsgegevens? Denk ook aan gebruikersaccounts, dossiers, notities en logbestanden."
+    type: ja_nee
+    waarom: "Bij persoonsgegevens is de leverancier verwerker. De AVG verplicht dan een verwerkersovereenkomst."
+
+  wettelijke_registratie:
+    vraag: "Houdt de gemeente met deze dienst een basisregistratie bij? Zo ja, welke?"
+    type: keuze
+    opties: [geen, bag, brp, woz, bgt]
+    waarom: "Voor een basisregistratie schrijft de wet voor hoe en hoe snel gegevens naar de landelijke voorziening gaan."
+
+  gezamenlijke_inkoop:
+    vraag: "Koop je samen met andere gemeenten in?"
+    type: ja_nee
+    waarom: "De gegevens van elke gemeente moeten dan gescheiden blijven, en elke gemeente moet zelfstandig kunnen uitstappen."
+
+  gibit:
+    vraag: "Neem je de GIBIT 2025 op als inkoopvoorwaarden?"
+    type: ja_nee
+    waarom: "Veel contractafspraken (exit, verwerkersovereenkomst, SBOM, overname) staan al in de GIBIT. Die hoef je niet opnieuw als eis te schrijven, alleen te activeren."
+
+  continuiteit:
+    vraag: "Hoe erg is het als de dienst een werkdag niet werkt?"
+    type: keuze
+    opties: [laag, midden, hoog]
+    toelichting: "laag = we merken het nauwelijks; midden = vervelend, een wettelijke termijn of dienstverlening komt in gevaar; hoog = burgers of ketens worden direct geraakt"
+    waarom: "Bepaalt of je uitwijk en geo-redundantie vraagt, of dat back-up en herstel volstaan."
+
+  ai:
+    vraag: "Zit er AI in de dienst (bijvoorbeeld een taalmodel of automatische classificatie)?"
+    type: ja_nee
+    waarom: "Bij AI vraag je naar training op jouw gegevens, de plek waar de AI draait, en de AI-verordening."
+
+  hosting_door_derde:
+    vraag: "Draait de leverancier de dienst in een eigen datacenter, of bij een ander bedrijf (bijvoorbeeld een grote cloudaanbieder)?"
+    type: ja_nee
+    toelichting: "ja = bij een ander bedrijf"
+    waarom: "Een eis aan 'de leverancier' raakt de hoster niet vanzelf. Je moet dan ook naar de keten vragen."
+
+  opdrachtwaarde:
+    vraag: "Wat is de geraamde opdrachtwaarde in euro's, exclusief btw, over de hele looptijd?"
+    type: getal
+    waarom: "Bepaalt wat je van een inschrijver mag vragen. Een omzeteis mag bijvoorbeeld niet hoger zijn dan driemaal de opdrachtwaarde."
