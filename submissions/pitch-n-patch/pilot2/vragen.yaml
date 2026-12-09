@@ -100,6 +100,18 @@ vragen:
     kort_opties: {laag: "laag", midden: "midden", hoog: "hoog"}
     waarom: "Bepaalt hoe zwaar back-up buiten de leverancier, uitwijk en een noodscenario moeten zijn."
 
+  burgerimpact:
+    kort: "Gevolgen voor inwoners"
+    vraag: "Hoe direct raakt deze dienst inwoners?"
+    type: keuze
+    opties:
+      laag: "Nauwelijks: het is een interne voorziening"
+      midden: "Inwoners merken het, of hun gegevens zitten erin"
+      hoog: "Direct: het gaat over hun rechten, geld of veiligheid, en de keuze moet je publiek kunnen uitleggen"
+    kort_opties: {laag: "nauwelijks", midden: "merkbaar", hoog: "direct"}
+    toelichting: "Denk aan een uitkering, vergunning, zorg of handhaving (direct) tegenover een roosterplanning (nauwelijks)."
+    waarom: "Eén van de zes stelknoppen waarmee we een SEAL-niveau voorstellen (SVB, Handreiking Soevereiniteitsprofielen §2.3). Alleen gevraagd als je het niveau niet vooraf hebt ingevuld."
+
   inrichting:
     kort: "Veel inrichting of maatwerk"
     vraag: "Wordt er veel ingericht, geconfigureerd of maatwerk gebouwd dat je bij een overstap zou kwijtraken?"

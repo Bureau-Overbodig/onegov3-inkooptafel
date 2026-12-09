@@ -6,7 +6,8 @@ advies. Een casus of een bestaand aanbestedingsstuk is uitsluitend een bron van 
 
     python advies.py casussen/bag-purmerend.yaml            # advies uit de (voorgestelde) antwoorden
     python advies.py casussen/bag-purmerend.yaml -i         # vraag voor vraag, met de casus als voorstel
-    python advies.py -i --seal SEAL-2                       # nieuwe inkoop, zonder voorstel
+    python advies.py -i                                     # nieuwe inkoop; SEAL-niveau voorgesteld aan het eind
+    python advies.py -i --seal SEAL-2                       # nieuwe inkoop met een vooraf vastgesteld niveau
     python advies.py --vragen                               # elke vraag en de bouwstenen die ervan afhangen
     python advies.py --check                                # volledigheid tegen de bronnen
 
@@ -49,6 +50,7 @@ class Model:
     afgeleid: dict
     bouwstenen: dict
     soevereiniteit: dict
+    seal_afleiding: dict = field(default_factory=dict)
 
     @classmethod
     def laad(cls) -> Model:
@@ -58,6 +60,7 @@ class Model:
             afgeleid=v.get("afgeleid") or {},
             bouwstenen=load_yaml(HERE / "bouwstenen.yaml")["bouwstenen"],
             soevereiniteit=load_yaml(HERE / "soevereiniteit.yaml"),
+            seal_afleiding=load_yaml(HERE / "seal-afleiding.yaml"),
         )
 
 
@@ -174,12 +177,45 @@ def advies(model: Model, antw: dict) -> dict[str, Beslissing]:
 
 
 def nog_nodig(model: Model, antw: dict, gevraagd: set[str] = frozenset()) -> list[str]:
-    """De vragen die nog iets beslissen, in vraagvolgorde. Wat al gevraagd is ('weet ik niet'), niet opnieuw."""
+    """De vragen die nog iets beslissen, in vraagvolgorde. Wat al gevraagd is ('weet ik niet'), niet opnieuw.
+    Zonder vooraf bepaald SEAL-niveau tellen ook de vragen mee die het SEAL-voorstel nog kunnen verhogen."""
     nodig: set[str] = set()
     for bes in advies(model, antw).values():
         if bes.status == "open":
             nodig |= bes.ontbreekt
+    if is_onbekend(antw.get("seal")):
+        nodig |= set(seal_voorstel(model, antw)["onzeker"])
     return [v for v in model.vragen if v in nodig and v not in gevraagd]
+
+
+def stelknop(model: Model, knop: dict, antw: dict) -> dict:
+    """De stand van één stelknop: de eerste regel (van hoog naar laag) die klopt. Een regel die open blijft door een
+    ontbrekend antwoord, maakt de stand onzeker: hij kan dan hoger uitkomen."""
+    onzeker: set[str] = set()
+    for i, r in enumerate(knop["standen"]):
+        w, o = voldoet(model, r["als"], antw)
+        if w is True:
+            return {"stand": r["stand"], "regel": i, "onzeker": sorted(onzeker)}
+        if w is None:
+            onzeker |= o
+    return {"stand": 1, "regel": None, "onzeker": sorted(onzeker)}
+
+
+def seal_voorstel(model: Model, antw: dict) -> dict:
+    """Een voorgesteld SEAL-niveau uit de antwoorden, via de zes stelknoppen van de SVB (seal-afleiding.yaml).
+    Hoogste stand 4 = profiel C, 3 = B; genoeg stelknoppen op stand 2 (samenloop) = B; anders A."""
+    sa = model.seal_afleiding
+    knoppen = {k: stelknop(model, kn, antw) for k, kn in sa["stelknoppen"].items()}
+    standen = [x["stand"] for x in knoppen.values()]
+    hoogst = max(standen)
+    if hoogst >= 4:
+        profiel = "C"
+    elif hoogst == 3 or standen.count(2) >= sa["samenloop"]:
+        profiel = "B"
+    else:
+        profiel = "A"
+    onzeker = sorted({v for x in knoppen.values() for v in x["onzeker"]})
+    return {"seal": sa["profielen"][profiel]["seal"], "profiel": profiel, "knoppen": knoppen, "onzeker": onzeker}
 
 
 def afhankelijk(model: Model, b: dict) -> set[str]:
@@ -286,8 +322,13 @@ def check(model: Model, items: list[dict], srcs: dict) -> list[tuple[str, str, s
     for q, d in model.vragen.items():
         if not d.get("kort"):
             out.append(("FOUT", q, "vraag zonder kort label (voor tabellen en uitleg)"))
-        if not any(q in afhankelijk(model, b) for b in model.bouwstenen.values()):
-            out.append(("FOUT", q, "vraag waar geen bouwsteen van afhangt"))
+        seal_deps = {
+            v
+            for kn in model.seal_afleiding["stelknoppen"].values()
+            for v in afhankelijk(model, {"regels": kn["standen"]})
+        }
+        if q not in seal_deps and not any(q in afhankelijk(model, b) for b in model.bouwstenen.values()):
+            out.append(("FOUT", q, "vraag waar geen bouwsteen en geen stelknop van afhangt"))
     return out
 
 
@@ -447,7 +488,24 @@ def interactief(model: Model, antw: dict, voorstel: dict, herkomst: dict) -> dic
         else:
             antw[q] = ONBEKEND
         gevraagd.add(q)
+    if is_onbekend(antw.get("seal")):
+        antw["seal"] = vraag_seal(model, antw)
     return antw
+
+
+def vraag_seal(model: Model, antw: dict) -> str:
+    """Het SEAL-voorstel uit de antwoorden; de inkoper legt het vast of kiest een ander niveau."""
+    v = seal_voorstel(model, antw)
+    sa = model.seal_afleiding
+    print(f"\nVoorgesteld SEAL-niveau: {v['seal']} (profiel {v['profiel']}, {sa['profielen'][v['profiel']]['titel']})")
+    for k, kn in sa["stelknoppen"].items():
+        st = v["knoppen"][k]
+        waarom = kn["standen"][st["regel"]]["waarom"] if st["regel"] is not None else "geen verzwarende factor"
+        print(f"  {kn['titel']}: stand {st['stand']} ({waarom})")
+    if v["onzeker"]:
+        print(f"  Kan hoger uitkomen: 'weet ik niet' bij {', '.join(v['onzeker'])}.")
+    keuze = input(f"  Niveau (Enter = {v['seal']}, of {'/'.join(SEALS)}): ").strip().upper()
+    return keuze if keuze in SEALS else v["seal"]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -479,8 +537,8 @@ def main(argv: list[str] | None = None) -> int:
             voorstel, herkomst = lees_antwoorden(model, args.casus)
             titel = data.get("naam", titel)
     seal = args.seal or voorstel.get("seal")
-    if not seal:
-        ap.error("geef een casus of --seal")
+    if not seal and not args.interactief:
+        ap.error("geef een casus, --seal, of -i (dan stellen we een niveau voor)")
     if args.interactief:
         antw = interactief(model, {"seal": seal}, voorstel, herkomst)
     else:

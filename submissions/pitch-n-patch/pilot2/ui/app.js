@@ -23,7 +23,7 @@
   // Het label van een variant, tenzij het al in de titel staat.
   const eigenLabel = (b, va) => (va.label && !b.titel.toLowerCase().includes(va.label.toLowerCase()) ? va.label : "");
 
-  const state = { view: "start", seal: null, casus: null, antwoorden: {}, huidig: null, effect: null, wijziging: null, begripEl: null, acties: {}, tab: null, sel: {}, lijstOpen: false };
+  const state = { view: "start", seal: null, casus: null, antwoorden: {}, huidig: null, effect: null, wijziging: null, begripEl: null, acties: {}, sealBron: null, sealReden: "", sealKeuze: null, tab: null, sel: {}, lijstOpen: false };
 
   // ---------------------------------------------------------------- teksten en labels
 
@@ -148,7 +148,7 @@
     for (const v of ["start", "vragen", "advies", "hoe"]) $(`#v-${v}`).classList.toggle("on", v === view);
     document.querySelectorAll(".steps button").forEach((b) => {
       b.classList.toggle("on", b.dataset.view === view);
-      b.disabled = b.dataset.view !== "start" && !state.seal;
+      b.disabled = b.dataset.view === "advies" && !state.seal && !Object.keys(state.antwoorden).length;
     });
     if (view === "start") renderStart();
     if (view === "vragen") renderVraag();
@@ -163,17 +163,16 @@
       `<button class="${state.seal === s ? "on" : ""}" data-seal="${s}" aria-pressed="${state.seal === s}"><b>${s}</b><span>${esc(n.titel)}</span></button>`).join("");
     const n = state.seal && D.seal.niveaus[state.seal];
     $("#seal-uitleg").innerHTML = n
-      ? `<b>${esc(n.titel)}.</b> ${esc(n.uitleg)} <button class="link" data-uitleg="seal">Meer over SEAL</button>`
-      : `Het niveau ligt vooraf vast: het volgt uit de classificatie van je proces en gegevens. <button class="link" data-uitleg="seal">Wat is SEAL?</button>`;
+      ? `<b>${esc(n.titel)}.</b> ${esc(n.uitleg)} <button class="link" data-seal="">Toch niet: stel een niveau voor</button>`
+      : `<button class="link" data-uitleg="seal">Wat is SEAL?</button>`;
+    if (state.seal && state.sealBron === "vooraf") $("#seal-vooraf").open = true;
     $("#casussen").innerHTML =
       `<button class="${!state.casus ? "on" : ""}" data-casus="" aria-pressed="${!state.casus}">Geen voorbeeld: ik beantwoord alles zelf</button>` +
       D.casussen.map((c) =>
-        `<button class="${state.casus === c.id ? "on" : ""}" data-casus="${c.id}" aria-pressed="${state.casus === c.id}">${esc(c.naam)}<span>${c.seal}, ${meervoud(Object.keys(c.antwoorden).length, "antwoord", "antwoorden")} voorgesteld</span></button>`).join("");
+        `<button class="${state.casus === c.id ? "on" : ""}" data-casus="${c.id}" aria-pressed="${state.casus === c.id}">${esc(c.naam)}<span>${meervoud(Object.keys(c.antwoorden).length, "antwoord", "antwoorden")} voorgesteld</span></button>`).join("");
     if (state.casus) $("#voorbeeld").open = true;
-    $("#start").disabled = !state.seal;
     const aantal = Object.keys(state.antwoorden).length;
-    $("#start-hint").textContent = !state.seal ? "Kies eerst een SEAL-niveau."
-      : aantal ? `Je ${aantal} antwoorden van de vorige keer zijn bewaard; je gaat verder waar je was.`
+    $("#start-hint").textContent = aantal ? `Je ${aantal} antwoorden van de vorige keer zijn bewaard; je gaat verder waar je was.`
       : "Je krijgt alleen de vragen die bij jouw inkoop iets uitmaken.";
   }
 
@@ -184,6 +183,7 @@
     if (!state.huidig || (!s.gesteld.includes(state.huidig) && state.huidig !== s.volgende)) state.huidig = s.volgende;
     const q = state.huidig;
     renderOnder(s);
+    if (!q && !state.seal) return renderSealStap(s);
     if (!q) {
       $("#bar").style.width = "100%";
       $("#qcard").innerHTML = `${state.effect ? effectKort(state.effect) : ""}<h2 class="qtext">Alle vragen die bij jouw inkoop iets uitmaken, zijn beantwoord.</h2>
@@ -225,6 +225,39 @@
       <div class="nav"><button class="ghost" data-actie="vorige" ${pos === 0 ? "disabled" : ""}>Vorige</button>
         ${gekozen !== undefined ? `<button class="primary" data-actie="volgende">${laatste ? "Bekijk het advies" : "Volgende vraag"}</button>` : ""}</div>
       <p class="verborgen" id="sneltoets">Sneltoetsen: 1 tot ${opties(q).length} kiest een antwoord, vraagteken is weet ik niet.</p>`;
+  }
+
+  // ---------------------------------------------------------------- SEAL-voorstel: de laatste stap
+  // Geen vooraf bepaald niveau: na de vragen een voorstel uit de antwoorden (seal-afleiding.yaml, via de zes stelknoppen
+  // van de SVB). De inkoper bevestigt het of kiest een ander niveau, met een reden.
+  function renderSealStap(s) {
+    const sa = D.seal_afleiding;
+    const v = E.sealVoorstel(s.antw);
+    const p = sa.profielen[v.profiel];
+    const keuze = state.sealKeuze || v.seal;
+    const casus = state.casus && CASUS[state.casus];
+    $("#bar").style.width = "100%";
+    const rij = ([k, kn]) => {
+      const st = v.knoppen[k];
+      const r = st.regel != null ? kn.standen[st.regel] : null;
+      return `<tr><th scope="row">${esc(kn.titel)}</th><td><span class="stand s${st.stand}" aria-label="stand ${st.stand} van 4">${[1, 2, 3, 4].map((i) => `<i class="${i <= st.stand ? "aan" : ""}"></i>`).join("")}</span></td>
+        <td>${r ? esc(r.waarom) : '<span class="muted">geen verzwarende factor</span>'}</td></tr>`;
+    };
+    $("#qcard").innerHTML = `<p class="qnum">Laatste stap</p>
+      <h2 class="qtext" id="vraagtekst">Voorgesteld: ${esc(v.seal)}</h2>
+      <p>Uit je antwoorden volgt profiel ${v.profiel} (${esc(p.titel.toLowerCase())}) van de SVB: ${esc(kleineLetter(p.uitleg))} Dat past bij ${esc(v.seal)}, ${esc(kleineLetter(D.seal.niveaus[v.seal].titel))}.</p>
+      <table class="stelknoppen"><caption class="verborgen">Stand per stelknop</caption>${Object.entries(sa.stelknoppen).map(rij).join("")}</table>
+      ${v.onzeker.length ? `<p class="vervolg"><b>Het kan hoger uitkomen.</b> Je antwoordde "weet ik niet" bij ${v.onzeker.map((q) => `"${esc(kleineLetter(labelVan(q)))}"`).join(", ")}. Zoek dat uit voordat je het niveau vastlegt.</p>` : ""}
+      ${casus ? `<p class="small muted">In het voorbeeld ging het team uit van ${esc(casus.seal)}.</p>` : ""}
+      <h3 class="stap">Welk niveau leg je vast?</h3>
+      <div class="schaal" role="group" aria-label="SEAL-niveau">${Object.entries(D.seal.niveaus).map(([n, d]) =>
+        `<button class="${keuze === n ? "on" : ""} ${n === v.seal ? "voorstel" : ""}" data-sealkeuze="${n}" aria-pressed="${keuze === n}"><b>${n}</b><span>${n === v.seal ? "voorstel" : esc(d.titel)}</span></button>`).join("")}</div>
+      ${keuze !== v.seal ? `<label class="reden">Waarom wijk je af van het voorstel? <span class="muted">(komt in je verantwoording)</span><input type="text" id="seal-reden" value="${esc(state.sealReden)}"></label>` : ""}
+      <div class="nav"><button class="ghost" data-actie="vorige">Vorige</button><button class="primary" data-actie="seal-bevestig">Leg ${esc(keuze)} vast en bekijk het advies</button></div>
+      <details class="waarom"><summary>Hoe komen we hierop?</summary>
+        <p>De SVB beoordeelt zes stelknoppen, elk op vier standen. Stand 3 betekent profiel B, stand 4 profiel C; staan ${sa.samenloop} of meer stelknoppen op stand 2, dan is het ook profiel B. Profiel A past bij SEAL-2, B bij SEAL-3, C selectief bij SEAL-4 (${bronNaam(sa.bron.source)}, ${esc(sa.bron.locator)}).</p>
+        <p class="small muted">Keuzes van het team, niet van de bron: welke antwoorden een stelknop op welke stand zetten, de drempel voor samenloop, en dat we SEAL-1 nooit voorstellen (de SVB koppelt er geen profiel aan). Het blijft een voorstel: het SEAL-niveau volgt niet automatisch uit een classificatie, het gaat om deze dienst.</p>
+      </details>`;
   }
 
   // Wat verandert er in het advies door dit antwoord?
@@ -289,7 +322,7 @@
     state.wijziging = nieuw.length ? { q, nieuw } : null;
     state.effect = effect;
     state.huidig = na.volgende;
-    if (!state.huidig) { $("#qcard").innerHTML = ""; toast("Antwoord gewijzigd, het advies is bijgewerkt"); return ga("advies"); }
+    if (!state.huidig) return naarEinde("Antwoord gewijzigd, het advies is bijgewerkt");
     renderVraag();
     window.scrollTo({ top: 0 });
   }
@@ -300,7 +333,7 @@
     if (state.wijziging) {
       state.effect = effect;
       if (!nogNieuw().length) state.wijziging = null;
-      if (!state.wijziging && !s.volgende) { $("#qcard").innerHTML = ""; toast("Je advies is weer compleet"); return ga("advies"); }
+      if (!state.wijziging && !s.volgende) return naarEinde("Je advies is weer compleet");
       state.huidig = s.volgende;
       renderVraag();
       return window.scrollTo({ top: 0 });
@@ -308,7 +341,16 @@
     const i = s.gesteld.indexOf(state.huidig);
     state.effect = effect;
     state.huidig = i >= 0 && i + 1 < s.gesteld.length ? s.gesteld[i + 1] : s.volgende;
-    if (!state.huidig) { $("#qcard").innerHTML = ""; ga("advies"); } else { renderVraag(); window.scrollTo({ top: 0 }); }
+    if (!state.huidig) naarEinde(); else { renderVraag(); window.scrollTo({ top: 0 }); }
+  }
+
+  // Na de laatste vraag: zonder vastgelegd SEAL-niveau eerst het voorstel, anders het advies.
+  function naarEinde(melding) {
+    state.huidig = null;
+    if (!state.seal) { renderVraag(); return window.scrollTo({ top: 0 }); }
+    $("#qcard").innerHTML = "";
+    if (melding) toast(melding);
+    ga("advies");
   }
 
   function vorige() {
@@ -434,7 +476,7 @@
     }).join("");
     const nietGevraagd = VRAGEN.filter((q) => !s.gesteld.includes(q) && q !== s.volgende);
     return `<h3 id="s-antwoorden">Je antwoorden</h3>
-      <p class="suitleg">Het advies rust uitsluitend op het SEAL-niveau (<b>${esc(state.seal)}</b>, vooraf bepaald) en deze antwoorden.</p>
+      <p class="suitleg">Het advies rust uitsluitend op het SEAL-niveau (<b>${esc(state.seal || "nog niet vastgelegd")}</b>${state.seal ? `, ${sealHerkomst()}${state.sealReden ? `; reden: ${esc(state.sealReden)}` : ""}` : ""}) en deze antwoorden.</p>
       <table class="tabel"><tr><th>Vraag</th><th>Antwoord</th><th>Waar komt het vandaan?</th><th></th></tr>${rijen}</table>
       ${nietGevraagd.length ? `<p class="small muted">Niet gevraagd, want bij jouw antwoorden maakt het niets uit: ${nietGevraagd.map((q) => esc(D.vragen[q].kort)).join(", ")}.</p>` : ""}`;
   }
@@ -476,10 +518,12 @@
     if (!tabs.some((x) => x.id === state.tab)) state.tab = (tabs.find((x) => x.id === "eis") || tabs[0]).id;
     const nTeksten = t.op - t.perVorm.voorbereiding;
     let html = `<div class="adkop"><div><h2>Je advies</h2>
-        <p class="lead">${meervoud(nTeksten, "tekst", "teksten")} voor je aanbestedingsstukken${t.perVorm.voorbereiding ? `, en ${meervoud(t.perVorm.voorbereiding, "punt", "punten")} om vóór publicatie zelf vast te leggen` : ""}. Op basis van ${esc(state.seal)} en ${meervoud(s.gesteld.length, "antwoord", "antwoorden")}. Klik op een tekst voor de verantwoording.</p></div>
+        <p class="lead">${meervoud(nTeksten, "tekst", "teksten")} voor je aanbestedingsstukken${t.perVorm.voorbereiding ? `, en ${meervoud(t.perVorm.voorbereiding, "punt", "punten")} om vóór publicatie zelf vast te leggen` : ""}. Op basis van ${state.seal ? `${esc(state.seal)} (${sealHerkomst()}, <button class="link" data-actie="seal-wijzig">wijzig</button>)` : "een nog niet vastgelegd SEAL-niveau"} en ${meervoud(s.gesteld.length, "antwoord", "antwoorden")}. Klik op een tekst voor de verantwoording.</p></div>
       ${praktijkGetal(perVorm)}
       <div class="acties"><button class="primary" data-actie="kopieer-alles">Kopieer alle teksten</button><button class="ghost" data-actie="print">Afdrukken</button><button class="ghost" data-actie="vragen">Antwoorden aanpassen</button></div></div>`;
-    if (s.volgende || t.open) {
+    if (!state.seal && !s.volgende) {
+      html += `<div class="waarschuwing"><b>Leg eerst het SEAL-niveau vast.</b> Een deel van het advies hangt ervan af. <button class="link" data-actie="seal-wijzig">Bekijk het voorstel</button>.</div>`;
+    } else if (s.volgende || t.open) {
       html += `<div class="waarschuwing"><b>Nog niet compleet.</b> ${meervoud(t.open, "onderdeel is", "onderdelen zijn")} nog niet besloten. <button class="link" data-tab="open">Bekijk wat je moet uitzoeken</button>${s.volgende ? ` of <button class="link" data-actie="verder">beantwoord ${(() => { const n = openVragen().length, nw = nogNieuw().length; return nw ? `de ${meervoud(nw, "nieuwe vraag", "nieuwe vragen")} door je wijziging` : `de ${meervoud(n, "vraag", "vragen")} die nog open ${n === 1 ? "staat" : "staan"}`; })()}</button>` : ""}.</div>`;
     }
     html += `<div class="tabs" role="tablist">${tabs.map((x) =>
@@ -511,7 +555,7 @@
         <ul class="lijst">${open.map((bid) => {
           const bes = res[bid];
           const b = D.bouwstenen[bid];
-          return `<li><b>${esc(b.titel)}</b><br>Hangt af van: ${bes.ontbreekt.map((q) => `${esc(D.vragen[q].kort)} <button class="link small" data-ga="${q}">beantwoord</button>`).join(", ")}.
+          return `<li><b>${esc(b.titel)}</b><br>Hangt af van: ${bes.ontbreekt.map((q) => q === "seal" ? `SEAL-niveau <button class="link small" data-actie="seal-wijzig">leg vast</button>` : `${esc(D.vragen[q].kort)} <button class="link small" data-ga="${q}">beantwoord</button>`).join(", ")}.
             Mogelijke uitkomst: ${bes.mogelijk.map((m) => variantHTML(b, m)).join(", ")}${bes.mogelijk.length ? ", of" : ""} niet nodig.${beslistabel(b, bes)}</li>`;
         }).join("")}</ul></article></div>`);
     }
@@ -524,6 +568,12 @@
   }
 
   // Hoeveel van je teksten vragen andere overheden ook? Telt alleen echte aanbestedingen, geen modelvoorwaarden.
+  function sealHerkomst() {
+    if (state.sealBron === "voorstel") return "voorgesteld uit je antwoorden, door jou vastgelegd";
+    if (state.sealBron === "afwijkend") return `door jou gekozen; het voorstel was ${esc(state.sealVoorstel || "anders")}`;
+    return "vooraf vastgesteld";
+  }
+
   function praktijkGetal(perVorm) {
     const teksten = D.vormen.filter((v) => v.id !== "voorbereiding").flatMap((v) => perVorm[v.id]);
     if (!teksten.length) return "";
@@ -586,7 +636,7 @@
       <p>Je beantwoordt alleen de vragen die bij jouw inkoop iets uitmaken. Elk antwoord zet <b>bouwstenen</b> aan of uit: onderdelen die een aanbesteding over soevereiniteit kan bevatten, zoals datalocatie of een exitplan. Per bouwsteen beslist een <b>beslistabel</b> of hij erin komt, en in welke <b>variant</b>. Het resultaat is een lijst met teksten per aanbestedingsstuk, elk met waarom, op basis van welke antwoorden, en uit welke bronnen. Er zit geen taalmodel in: dezelfde antwoorden geven altijd hetzelfde advies. <button class="link" data-view="hoe">Bekijk de diagrammen</button></p>
       <p class="small">Snel naar de <a href="#u-begrippen">begrippenlijst</a>, <a href="#u-rechtspraak">rechtspraak</a>, <a href="#u-seal">SEAL</a>, <a href="#u-v">V1 tot V5</a> of <a href="#u-open">open punten</a>.</p>
       <h3 id="u-seal">SEAL-niveau</h3>
-      <p>Sovereignty Effective Assurance Level, uit het ${bronNaam(D.seal.bron.source)}. Het ligt vooraf vast en bepaalt hoe zwaar de eisen zijn.</p>
+      <p>Sovereignty Effective Assurance Level, uit het ${bronNaam(D.seal.bron.source)}. Het bepaalt hoe zwaar de eisen zijn. Ligt het niveau nog niet vast, dan stellen we het na de vragen voor, via de zes stelknoppen van de SVB (${bronNaam(D.seal_afleiding.bron.source)}). Jij legt het vast; wijk je af, dan noteer je waarom.</p>
       <dl>${Object.entries(D.seal.niveaus).map(([s, n]) => `<dt>${s}</dt><dd><b>${esc(n.titel)}</b>: ${esc(n.uitleg)}${n.ook ? `<br><span class="muted small">Vergelijkbaar: ${esc(n.ook)}</span>` : ""}</dd>`).join("")}</dl>
       <p class="muted small">De vergelijking is alleen ter oriëntatie: het advies rekent met SEAL. ${D.seal.vergelijking.map((v) => `${esc(D.bronnen[v.source]?.name || v.source)}, ${esc(v.locator)}`).join("; ")}.</p>
       <h3 id="u-v">V1 tot V5: welke soevereiniteitsvraag</h3>
@@ -652,7 +702,7 @@
   function alleTeksten() {
     const s = stroom();
     const res = E.advies(s.antw);
-    const L = [`Soevereiniteit in de aanbesteding (${state.seal})`, ""];
+    const L = [`Soevereiniteit in de aanbesteding (${state.seal ? `${state.seal}, ${sealHerkomst()}${state.sealReden ? `; reden: ${state.sealReden}` : ""}` : "SEAL-niveau nog niet vastgelegd"})`, ""];
     for (const v of D.vormen) {
       const rij = Object.keys(res).filter((bid) => res[bid].status === "op" && D.bouwstenen[bid].varianten[res[bid].variant].vorm === v.id);
       if (!rij.length) continue;
@@ -669,19 +719,19 @@
       });
     }
     const open = Object.keys(res).filter((bid) => res[bid].status === "open");
-    if (open.length) L.push("NOG UITZOEKEN", "", ...open.map((bid) => `- ${D.bouwstenen[bid].titel}: ${res[bid].ontbreekt.map((q) => D.vragen[q].kort).join(", ")}`), "");
+    if (open.length) L.push("NOG UITZOEKEN", "", ...open.map((bid) => `- ${D.bouwstenen[bid].titel}: ${res[bid].ontbreekt.map((q) => labelVan(q)).join(", ")}`), "");
     return L.join("\n");
   }
 
   // ---------------------------------------------------------------- bewaren (alleen in deze browser)
   const SLEUTEL = "soevereiniteit-pilot2";
   function bewaar() {
-    try { localStorage.setItem(SLEUTEL, JSON.stringify({ seal: state.seal, casus: state.casus, antwoorden: state.antwoorden, acties: state.acties })); } catch { /* geen opslag: geen probleem */ }
+    try { localStorage.setItem(SLEUTEL, JSON.stringify({ seal: state.seal, sealBron: state.sealBron, sealReden: state.sealReden, sealVoorstel: state.sealVoorstel, casus: state.casus, antwoorden: state.antwoorden, acties: state.acties })); } catch { /* geen opslag: geen probleem */ }
   }
   function herstel() {
     try {
       const d = JSON.parse(localStorage.getItem(SLEUTEL) || "null");
-      if (d && d.seal) Object.assign(state, { seal: d.seal, casus: d.casus && CASUS[d.casus] ? d.casus : null, antwoorden: d.antwoorden || {}, acties: d.acties || {} });
+      if (d) Object.assign(state, { seal: d.seal || null, sealBron: d.sealBron || (d.seal ? "vooraf" : null), sealReden: d.sealReden || "", sealVoorstel: d.sealVoorstel || null, casus: d.casus && CASUS[d.casus] ? d.casus : null, antwoorden: d.antwoorden || {}, acties: d.acties || {} });
     } catch { /* negeren */ }
   }
 
@@ -701,18 +751,19 @@
   }, true);
 
   document.addEventListener("click", (ev) => {
-    const el = ev.target.closest("[data-view],[data-seal],[data-casus],[data-antw],[data-actie],[data-ga],[data-uitleg],[data-kopieer],[data-tab],[data-sel],[data-anderen]");
+    const el = ev.target.closest("[data-view],[data-seal],[data-casus],[data-antw],[data-actie],[data-ga],[data-uitleg],[data-kopieer],[data-tab],[data-sel],[data-anderen],[data-sealkeuze]");
     if (!el) return;
     const ds = el.dataset;
     if ("uitleg" in ds) { ev.preventDefault(); openUitleg(ds.uitleg); return; }
     if ("anderen" in ds) return openAnderen(ds.anderen);
     if ("view" in ds) { if ($("#uitleg").open) $("#uitleg").close(); return ga(ds.view); }
-    if ("seal" in ds) { state.seal = ds.seal; return renderStart(); }
-    if ("casus" in ds) {
-      state.casus = ds.casus || null;
-      if (state.casus) state.seal = CASUS[state.casus].seal;
+    if ("seal" in ds) {
+      const kies = ds.seal && state.seal !== ds.seal ? ds.seal : null;
+      Object.assign(state, { seal: kies, sealBron: kies ? "vooraf" : null, sealReden: "" });
       return renderStart();
     }
+    if ("sealkeuze" in ds) { state.sealKeuze = ds.sealkeuze; return renderVraag(); }
+    if ("casus" in ds) { state.casus = ds.casus || null; return renderStart(); }
     if ("antw" in ds) return state.huidig && beantwoord(state.huidig, ds.antw === "onb" ? ONBEKEND : opties(state.huidig)[+ds.antw][0]);
     if ("tab" in ds) return kiesTab(ds.tab);
     if ("sel" in ds) return kiesArtikel(ds.sel);
@@ -723,13 +774,25 @@
     }
     const actie = ds.actie;
     if (actie === "volgende") return volgende();
+    if (actie === "seal-bevestig") {
+      const v = E.sealVoorstel(stroom().antw);
+      const keuze = state.sealKeuze || v.seal;
+      const reden = $("#seal-reden") ? $("#seal-reden").value.trim() : "";
+      Object.assign(state, { seal: keuze, sealBron: keuze === v.seal ? "voorstel" : "afwijkend", sealReden: reden, sealVoorstel: v.seal, sealKeuze: null });
+      bewaar();
+      return ga("advies");
+    }
+    if (actie === "seal-wijzig") {
+      Object.assign(state, { sealKeuze: state.seal, seal: null, huidig: null, effect: null, wijziging: null });
+      return ga("vragen");
+    }
     if (actie === "vorige") return vorige();
     if (actie === "advies") return ga("advies");
     if (actie === "vragen" || actie === "verder") { state.huidig = actie === "verder" ? stroom().volgende : state.huidig; return ga("vragen"); }
     if (actie === "kopieer-alles") return kopieer(alleTeksten(), "Alle teksten gekopieerd");
     if (actie === "print") return window.print();
     if (actie === "opnieuw" && confirm("Alle antwoorden wissen en opnieuw beginnen?")) {
-      Object.assign(state, { seal: null, casus: null, antwoorden: {}, huidig: null, effect: null, wijziging: null, acties: {}, tab: null, sel: {} });
+      Object.assign(state, { seal: null, casus: null, antwoorden: {}, huidig: null, effect: null, wijziging: null, acties: {}, sealBron: null, sealReden: "", sealKeuze: null, tab: null, sel: {} });
       return ga("start");
     }
   });
@@ -746,6 +809,7 @@
   // Actiepunten: afvinken, wie en wanneer. Bewaren zonder opnieuw te tekenen, zodat je gewoon door kunt typen.
   document.addEventListener("input", (ev) => {
     const el = ev.target;
+    if (el.id === "seal-reden") state.sealReden = el.value;
     if (el.dataset.veld) { (state.acties[el.dataset.bid] ||= {})[el.dataset.veld] = el.value; bewaar(); }
   });
   document.addEventListener("change", (ev) => {

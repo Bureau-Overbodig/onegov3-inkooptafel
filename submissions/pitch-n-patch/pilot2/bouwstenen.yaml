@@ -177,9 +177,10 @@ bouwstenen:
         tekst: "Gunningscriterium: wie beheert de sleutels? Schaal: leverancier (0), eigen sleutel aangeleverd (BYOK), sleutel in eigen HSM, sleutel volledig bij opdrachtgever (HYOK) (DICTU 5.2.2)."
     regels:
       - {als: {gegevens_bij_leverancier: true, gerubriceerd: true}, dan: eis, waarom: "Gerubriceerde gegevens: de ABRO vraagt sleutels bij de opdrachtgever."}
+      - {als: {gegevens_bij_leverancier: true, seal: SEAL-4}, dan: eis, waarom: "SEAL-4 (SVB-profiel C): de regie op sleutelbeheer ligt bij de organisatie (SVB C-DS-02)."}
       - {als: {gegevens_bij_leverancier: true, hoog_risico: true}, dan: gunning, waarom: "Het rijksbeleid zegt 'bij voorkeur' sleutels bij de klant: dat maakt het een gunningscriterium, geen eis."}
-    anders: "Zonder hoog risico of gerubriceerde gegevens is sleutelbeheer bij de leverancier aanvaardbaar."
-    dekt: [KEY-01, ABRO-02, ECSF-SOV3-SLEUTELS, GEMMA-S2-SLEUTELS, RCB-4.6-SLEUTELS, ES-IV-DATA]
+    anders: "Zonder hoog risico, gerubriceerde gegevens of SEAL-4 is sleutelbeheer bij de leverancier aanvaardbaar."
+    dekt: [KEY-01, ABRO-02, ECSF-SOV3-SLEUTELS, GEMMA-S2-SLEUTELS, RCB-4.6-SLEUTELS, ES-IV-DATA, SVB-C-DS-02]
     themas: ["Sleutelbeheer bij de klant"]
 
   B-AUDIT:
@@ -452,8 +453,9 @@ bouwstenen:
         wanneer: "Vóór publicatie: de keuze voor percelen en de motivering staan in de aanbestedingsstukken"
     regels:
       - {als: {kritiek_proces: true, vervangbaarheid: false}, dan: afweging, waarom: "Kritiek proces en weinig alternatieven: een concentratierisico dat je vooraf moet afwegen (IT-sourcing C-2.7)."}
-    anders: "Geen kritiek proces met weinig alternatieven."
-    dekt: [GEMMA-S3-SPREIDING, TZ-OVERSTAP, TZ-GEZAMENLIJK, VNG-PP-OPEN]
+      - {als: {gegevens_bij_leverancier: true, seal: SEAL-4}, dan: afweging, waarom: "SEAL-4 (SVB-profiel C): kritieke afhankelijkheden liggen niet volledig bij één partij (SVB C-OS-17)."}
+    anders: "Geen kritiek proces met weinig alternatieven, en geen SEAL-4."
+    dekt: [GEMMA-S3-SPREIDING, TZ-OVERSTAP, TZ-GEZAMENLIJK, VNG-PP-OPEN, SVB-C-OS-17]
     themas: ["Multi-vendor en concentratie"]
 
   # ================================================================ V5 Kun je doordraaien?
@@ -500,9 +502,10 @@ bouwstenen:
     regels:
       - {als: {gegevens_bij_leverancier: true, continuiteit: hoog}, dan: onafhankelijk, waarom: "Ernstige gevolgen bij uitval: je moet kunnen herstellen ook als de leverancier (of zijn jurisdictie) wegvalt (rijksbeleid §3.2; VNG G35)."}
       - {als: {gegevens_bij_leverancier: true, kritiek_proces: true}, dan: onafhankelijk, waarom: "Kritiek proces: herstel mag niet afhangen van één leverancier."}
+      - {als: {gegevens_bij_leverancier: true, seal: SEAL-4}, dan: onafhankelijk, waarom: "SEAL-4 (SVB-profiel C): hersteldata niet volledig afhankelijk van één leverancier (SVB C-TS-13)."}
       - {als: {gegevens_bij_leverancier: true, continuiteit: midden}, dan: inzicht, waarom: "Merkbare gevolgen: je wilt weten dat herstel werkt (VNG G32)."}
-    anders: "Bij lage gevolgen van uitval, of zonder gegevens bij de leverancier, volstaan de gewone afspraken."
-    dekt: [VNG-G32, VNG-G35, GEMMA-S1-HERSTEL, DORA-30-3C, TZ-BACKUP]
+    anders: "Bij lage gevolgen van uitval onder SEAL-4, of zonder gegevens bij de leverancier, volstaan de gewone afspraken."
+    dekt: [VNG-G32, VNG-G35, GEMMA-S1-HERSTEL, DORA-30-3C, TZ-BACKUP, SVB-C-TS-13]
     themas: ["Back-up en onafhankelijk herstel"]
 
   B-UITWIJK:
@@ -515,8 +518,9 @@ bouwstenen:
     regels:
       - {als: {gegevens_bij_leverancier: true, continuiteit: hoog}, dan: eis, waarom: "Ernstige gevolgen bij uitval (VNG G29)."}
       - {als: {gegevens_bij_leverancier: true, kritiek_proces: true}, dan: eis, waarom: "Kritiek proces."}
-    anders: "Uitwijk alleen bij hoge gevolgen of een kritiek proces (proportionaliteit)."
-    dekt: [VNG-G29, DORA-30-3C]
+      - {als: {gegevens_bij_leverancier: true, seal: SEAL-4}, dan: eis, waarom: "SEAL-4 (SVB-profiel C): een aantoonbaar alternatief landingspad en een uitvoerbaar uitwijkpad (SVB C-TS-04, C-TS-12)."}
+    anders: "Uitwijk alleen bij hoge gevolgen, een kritiek proces of SEAL-4 (proportionaliteit)."
+    dekt: [VNG-G29, DORA-30-3C, SVB-C-TS-04, SVB-C-TS-12]
     themas: ["Geo-redundantie en uitwijk", "Continuïteit en incidentrespons"]
 
   B-NOODSCENARIO:

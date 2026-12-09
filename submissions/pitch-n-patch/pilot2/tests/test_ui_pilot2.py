@@ -32,7 +32,7 @@ require(process.argv[1] + "/data.js");
 const Motor = require(process.argv[1] + "/engine.js");
 const E = Motor.maak(window.DATA);
 const sets = JSON.parse(require("fs").readFileSync(0, "utf8"));
-const out = sets.map((antw) => ({ advies: E.advies(antw), nodig: E.nogNodig(antw) }));
+const out = sets.map((antw) => ({ advies: E.advies(antw), nodig: E.nogNodig(antw), seal: E.sealVoorstel(antw) }));
 process.stdout.write(JSON.stringify(out));
 """
 
@@ -45,7 +45,8 @@ def antwoordsets() -> list[dict]:
         sets += [dict(antw), {**antw, **d["aannames"]}]
     rnd = random.Random(20261209)
     for _ in range(400):
-        antw = {"seal": rnd.choice(A.SEALS)}
+        # Een kwart zonder SEAL-niveau: dan stelt de tool er een voor.
+        antw = {"seal": rnd.choice(A.SEALS)} if rnd.random() < 0.75 else {}
         for q, d in M.vragen.items():
             r = rnd.random()
             if r < 0.15:
@@ -70,6 +71,7 @@ def python_uitkomst(antw: dict) -> dict:
             for bid, b in A.advies(M, antw).items()
         },
         "nodig": A.nog_nodig(M, antw),
+        "seal": A.seal_voorstel(M, antw),
     }
 
 

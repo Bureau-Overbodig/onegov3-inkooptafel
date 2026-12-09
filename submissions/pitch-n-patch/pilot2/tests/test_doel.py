@@ -101,6 +101,14 @@ def test_elke_vraag_verandert_ergens_de_uitkomst(q):
             uitkomsten = {A.beslis(M, b, {**antw, q: w}).variant for w in domein(q)}
             if len(uitkomsten) > 1:
                 return
+    # Of hij verandert het SEAL-voorstel (alleen gevraagd als het niveau niet vooraf vastligt).
+    for kn in M.seal_afleiding["stelknoppen"].values():
+        deps = A.afhankelijk(M, {"regels": kn["standen"]})
+        if q not in deps:
+            continue
+        for antw in combinaties(deps - {q}):
+            if len({A.stelknop(M, kn, {**antw, q: w})["stand"] for w in domein(q)}) > 1:
+                return
     pytest.fail(f"vraag {q} verandert geen enkele uitkomst")
 
 
