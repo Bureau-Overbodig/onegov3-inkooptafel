@@ -37,6 +37,7 @@ Notable changes to the team submission. Format: [Keep a Changelog](https://keepa
 - Case validation (`controleer_casus`) and property-based tests over all cases.
 
 ### Fixed
+- Pilot 2 UI: after changing an earlier answer, the line above the next question listed everything that became open again as "removed from the advice", in green. It now counts only real changes (added, other variant, no longer needed), shows the numbers when there are more than three, and is set in grey.
 - Pilot 2 UI: "Previous" did nothing on a question that had not been answered yet.
 - `README.md` still said no third-party documents are in the repo; since `bronnen/documenten/` it says which ones are and why.
 - `pilot2/bouwstenen.yaml` (B-ESCROW) and the GGD golden advice cited GIBIT art. 39 as covering source-code escrow. Art. 39.2 only names data escrow (plus a third-party guarantee and a step-in arrangement), and art. 29.5 excludes handing over source code; the reasons now say so and the building block notes that it supplements the GIBIT. Same correction as for pilot 1.

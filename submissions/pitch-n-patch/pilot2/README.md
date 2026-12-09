@@ -148,7 +148,7 @@ Uitgangspunt: **rust**. Per scherm staat één ding voorop (de vraag, of de teks
 
 Wat de gebruiker ziet:
 - **Start:** het SEAL-niveau als schaal van 1 tot 4, met alleen de uitleg van het gekozen niveau. Een voorbeeld laden is optioneel en zit achter een uitklapper.
-- **Per vraag:** alleen de vraag en de antwoorden, plus "Weet ik niet". Een antwoord brengt je meteen naar de volgende vraag. Verandert een antwoord het advies, dan staat bovenaan de volgende vraag wat erbij of eraf ging ("Toegevoegd aan het advies: Keten"). Onder **Waarom vragen we dit?**: waar je het antwoord vindt, waarom we het vragen en over welke onderdelen het mee beslist. Bij een voorstel uit een casus staat de zin waarop het rust. Je antwoorden (met "wijzig") en de tussenstand staan onderaan.
+- **Per vraag:** alleen de vraag en de antwoorden, plus "Weet ik niet". Een antwoord brengt je meteen naar de volgende vraag. Verandert een antwoord het advies, dan staat bovenaan de volgende vraag wat erbij kwam of niet meer nodig is ("Erbij in het advies: Keten"); bij meer dan drie wijzigingen alleen de aantallen. Wat open komt te staan omdat er een vervolgvraag nodig is, telt niet als weg. Onder **Waarom vragen we dit?**: waar je het antwoord vindt, waarom we het vragen en over welke onderdelen het mee beslist. Bij een voorstel uit een casus staat de zin waarop het rust. Je antwoorden (met "wijzig") en de tussenstand staan onderaan.
 - **Het advies als document:** per stuk een tab (Vóór publicatie, Programma van Eisen, Gunningscriteria, Overeenkomst, Nog uitzoeken, Niet nodig). De teksten staan als genummerde artikelen, gezet als contracttekst. Klik op een artikel en de **kantlijn** toont:
   - de soort en de soevereiniteitsvraag (V1–V5);
   - **waarom**;

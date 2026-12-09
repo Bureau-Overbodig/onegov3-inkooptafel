@@ -173,22 +173,29 @@
     const erbij = [], eraf = [], anders = [];
     for (const bid of Object.keys(D.bouwstenen)) {
       const a = oud[bid], b = nieuw[bid];
+      // Alleen echte wijzigingen: wat open komt te staan (omdat een vervolgvraag nu nodig is), is niet "eruit".
       if (b.status === "op" && a.status !== "op") erbij.push(bid);
-      else if (a.status === "op" && b.status !== "op") eraf.push(bid);
+      else if (a.status === "op" && b.status === "niet") eraf.push(bid);
       else if (a.status === "op" && b.status === "op" && a.variant !== b.variant) anders.push(bid);
     }
     return { q, waarde: state.antwoorden[q], erbij, eraf, anders, onbekend: isOnbekend(state.antwoorden[q]) };
   }
 
-  // Eén regel bovenaan de volgende vraag, alleen als het vorige antwoord het advies veranderde. Het antwoord zelf
-  // herhalen we niet: dat staat onder "Je antwoorden".
+  // Eén korte regel bovenaan de volgende vraag, alleen als het vorige antwoord het advies veranderde. Het antwoord zelf
+  // herhalen we niet (dat staat onder "Je antwoorden"). Bij meer dan drie wijzigingen alleen de aantallen.
   function effectKort(e) {
-    const titels = (ids) => ids.map((b) => esc(D.bouwstenen[b].titel)).join(", ");
+    const n = e.erbij.length + e.anders.length + e.eraf.length;
+    if (!n) return "";
+    if (n > 3) {
+      const delen = [e.erbij.length && `${e.erbij.length} erbij`, e.anders.length && `${e.anders.length} in een andere variant`, e.eraf.length && `${e.eraf.length} niet meer nodig`].filter(Boolean);
+      return `<p class="effect" role="status">Het advies is veranderd: ${delen.join(", ")}. <button class="link" data-actie="advies">Bekijk</button></p>`;
+    }
+    const titels = (ids) => ids.map((b) => esc(kortTitel(D.bouwstenen[b].titel))).join(", ");
     const delen = [];
-    if (e.erbij.length) delen.push(`Toegevoegd aan het advies: ${titels(e.erbij)}.`);
+    if (e.erbij.length) delen.push(`Erbij in het advies: ${titels(e.erbij)}.`);
     if (e.anders.length) delen.push(`Andere variant: ${titels(e.anders)}.`);
-    if (e.eraf.length) delen.push(`Uit het advies: ${titels(e.eraf)}.`);
-    return delen.length ? `<p class="effect" role="status">${delen.join(" ")}</p>` : "";
+    if (e.eraf.length) delen.push(`Niet meer nodig: ${titels(e.eraf)}.`);
+    return `<p class="effect" role="status">${delen.join(" ")}</p>`;
   }
 
   // Onder de vraag: je antwoorden (ingeklapt) en hoeveel er tot nu toe in het advies staat.
