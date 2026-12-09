@@ -15,7 +15,7 @@
   <h1>Soevereiniteit in je aanbesteding</h1>
   <nav class="steps" aria-label="Stappen">
     <button data-view="start" class="on">Uitgangspunt</button>
-    <button data-view="vragen" disabled>Vragen</button>
+    <button data-view="vragen">Vragen</button>
     <button data-view="advies" disabled>Advies</button>
   </nav>
   <button class="hulp" data-uitleg="top" aria-haspopup="dialog">Hulp</button>
@@ -26,9 +26,12 @@
     <h2 id="start-kop">Wat neem je over soevereiniteit op in je aanbesteding?</h2>
     <p class="lead">Beantwoord een handvol vragen. Je krijgt de teksten voor je aanbestedingsstukken, met bij elke tekst waarom. <button class="link" data-view="hoe">Zo werkt het</button></p>
 
-    <h3 class="stap">Welk SEAL-niveau geldt voor deze inkoop?</h3>
-    <div class="schaal" id="seals" role="group" aria-label="SEAL-niveau"></div>
-    <p class="seal-uitleg" id="seal-uitleg">Het niveau ligt vooraf vast: het volgt uit de classificatie van je proces en gegevens. <button class="link" data-uitleg="seal">Wat is SEAL?</button></p>
+    <details class="voorbeeld" id="seal-vooraf">
+      <summary>Ligt het SEAL-niveau al vast? <span class="muted">(optioneel)</span></summary>
+      <p class="muted small">Bijvoorbeeld uit de DACC-tool. Zo niet, dan stellen we aan het eind een niveau voor op basis van je antwoorden.</p>
+      <div class="schaal" id="seals" role="group" aria-label="SEAL-niveau"></div>
+      <p class="seal-uitleg" id="seal-uitleg"></p>
+    </details>
 
     <details class="voorbeeld" id="voorbeeld">
       <summary>Antwoorden laten voorstellen uit een voorbeeld <span class="muted">(optioneel)</span></summary>
@@ -36,8 +39,8 @@
       <div class="lijstkeuze" id="casussen"></div>
     </details>
 
-    <p class="startrij"><button class="primary" id="start" disabled>Start de vragen</button>
-      <span class="muted small" id="start-hint">Kies eerst een SEAL-niveau.</span></p>
+    <p class="startrij"><button class="primary" id="start">Start de vragen</button>
+      <span class="muted small" id="start-hint"></span></p>
   </section>
 
   <section class="view smal" id="v-vragen" aria-label="Vragen">

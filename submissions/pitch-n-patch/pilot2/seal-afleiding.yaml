@@ -1,0 +1,60 @@
+# Een voorgesteld SEAL-niveau uit de antwoorden. Een voorstel, geen besluit: de inkoper bevestigt het of kiest een
+# ander niveau. Wie al een niveau heeft (bijvoorbeeld uit de DACC-tool), vult dat vooraf in en krijgt geen voorstel.
+#
+# Bron: SVB, Handreiking Soevereiniteitsprofielen (data/sources.yaml: svb-handreiking-profielen):
+#   §2.3   zes bestuurlijke stelknoppen, elk afzonderlijk beoordeeld en in samenhang gewogen;
+#   §2.4   vier standen per stelknop: 1 = profiel A, 2 = A of B "afhankelijk van samenloop", 3 = profiel B, 4 = profiel C;
+#   §2.4.1 profiel A sluit aan bij SEAL-2, B bij SEAL-3, C "selectief richting SEAL-4" (indicatief).
+# De classificatietoets (docs/classification-model.md) zegt: het SEAL-niveau volgt niet automatisch uit de BIV-score.
+# Daarom altijd bevestigen.
+#
+# Keuzes van het team (de bron maakt ze niet; ze staan in de UI bij het voorstel):
+#   - welke antwoorden een stelknop op welke stand zetten (hieronder per regel);
+#   - samenloop: drie of meer stelknoppen op stand 2 geeft profiel B (zie 'samenloop');
+#   - SEAL-1 stellen we nooit voor: de SVB koppelt geen profiel aan SEAL-1. Je kunt het zelf kiezen.
+#
+# Per stelknop: de standen van hoog naar laag. De eerste regel die klopt, bepaalt de stand; klopt er geen, dan is het
+# stand 1. Een regel die door "weet ik niet" open blijft, maakt het voorstel onzeker: het kan dan hoger uitkomen.
+# tests/test_seal_voorstel.py controleert de vorm en een casus per profiel.
+
+bron: {source: svb-handreiking-profielen, locator: "§2.3, §2.4 en §2.4.1"}
+samenloop: 3
+profielen:
+  A: {seal: SEAL-2, titel: "Basis", uitleg: "Reguliere borging is toereikend."}
+  B: {seal: SEAL-3, titel: "Versterkt", uitleg: "Aanvullende borging vanwege hogere gevoeligheid, impact of afhankelijkheid."}
+  C: {seal: SEAL-4, titel: "Maximaal of selectief gescheiden", uitleg: "Maximale of selectief gescheiden borging voor een zeer kritieke functie of zeer gevoelige gegevens."}
+
+stelknoppen:
+  gegevens:
+    titel: "Gegevensgevoeligheid en toegangsrisico"
+    standen:
+      - {stand: 4, als: {gerubriceerd: true}, waarom: "gerubriceerde informatie"}
+      - {stand: 3, als: {bijzondere_persoonsgegevens: true}, waarom: "bijzondere persoonsgegevens of BSN op grote schaal"}
+      - {stand: 2, als: {persoonsgegevens: true}, waarom: "persoonsgegevens"}
+  continuiteit:
+    titel: "Maatschappelijke en continuïteitsimpact bij verstoring"
+    standen:
+      - {stand: 4, als: {kritiek_proces: true, continuiteit: hoog}, waarom: "kritiek proces én ernstige gevolgen van een dag uitval"}
+      - {stand: 3, als: {continuiteit: hoog}, waarom: "ernstige gevolgen van een dag uitval"}
+      - {stand: 2, als: {continuiteit: midden}, waarom: "burgers of wettelijke termijnen merken een dag uitval"}
+  burgers:
+    titel: "Directe burgerimpact en publieke uitlegbaarheid"
+    standen:
+      - {stand: 3, als: {burgerimpact: hoog}, waarom: "raakt rechten, geld of veiligheid van inwoners direct"}
+      - {stand: 2, als: {burgerimpact: midden}, waarom: "inwoners merken het of hun gegevens zitten erin"}
+  kritikaliteit:
+    titel: "Bedrijfskritikaliteit van de voorziening"
+    standen:
+      - {stand: 3, als: {kritiek_proces: true}, waarom: "kritiek proces"}
+      - {stand: 2, als: {basisregistratie: true}, waarom: "basisregistratie: de hele overheid gebruikt de gegevens (de eisen daarvoor regelt het advies apart)"}
+  afhankelijkheid:
+    titel: "Leveranciers- en platformafhankelijkheid"
+    standen:
+      - {stand: 3, als: {gegevens_bij_leverancier: true, inrichting: true, vervangbaarheid: false}, waarom: "gegevens en veel inrichting bij de leverancier, en weinig alternatieven"}
+      - {stand: 2, als: {gegevens_bij_leverancier: true, keten_derde: true}, waarom: "gegevens bij de leverancier, en de dienst draait (deels) bij een derde"}
+      - {stand: 2, als: {gegevens_bij_leverancier: true, inrichting: true}, waarom: "gegevens en veel inrichting bij de leverancier"}
+  exit:
+    titel: "Exit-, uitwijk- en doorstartvermogen"
+    standen:
+      - {stand: 3, als: {vervangbaarheid: false, kritiek_proces: true}, waarom: "weinig alternatieven voor een kritiek proces"}
+      - {stand: 2, als: {vervangbaarheid: false}, waarom: "weinig alternatieven om over te stappen"}

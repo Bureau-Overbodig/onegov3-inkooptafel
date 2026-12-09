@@ -105,6 +105,23 @@ window.DATA = {
    },
    "waarom": "Bepaalt hoe zwaar back-up buiten de leverancier, uitwijk en een noodscenario moeten zijn."
   },
+  "burgerimpact": {
+   "kort": "Gevolgen voor inwoners",
+   "vraag": "Hoe direct raakt deze dienst inwoners?",
+   "type": "keuze",
+   "opties": {
+    "laag": "Nauwelijks: het is een interne voorziening",
+    "midden": "Inwoners merken het, of hun gegevens zitten erin",
+    "hoog": "Direct: het gaat over hun rechten, geld of veiligheid, en de keuze moet je publiek kunnen uitleggen"
+   },
+   "kort_opties": {
+    "laag": "nauwelijks",
+    "midden": "merkbaar",
+    "hoog": "direct"
+   },
+   "toelichting": "Denk aan een uitkering, vergunning, zorg of handhaving (direct) tegenover een roosterplanning (nauwelijks).",
+   "waarom": "Eén van de zes stelknoppen waarmee we een SEAL-niveau voorstellen (SVB, Handreiking Soevereiniteitsprofielen §2.3). Alleen gevraagd als je het niveau niet vooraf hebt ingevuld."
+  },
   "inrichting": {
    "kort": "Veel inrichting of maatwerk",
    "vraag": "Wordt er veel ingericht, geconfigureerd of maatwerk gebouwd dat je bij een overstap zou kwijtraken?",
@@ -199,6 +216,173 @@ window.DATA = {
      "gerubriceerd": true
     }
    ]
+  }
+ },
+ "seal_afleiding": {
+  "bron": {
+   "source": "svb-handreiking-profielen",
+   "locator": "§2.3, §2.4 en §2.4.1"
+  },
+  "samenloop": 3,
+  "profielen": {
+   "A": {
+    "seal": "SEAL-2",
+    "titel": "Basis",
+    "uitleg": "Reguliere borging is toereikend."
+   },
+   "B": {
+    "seal": "SEAL-3",
+    "titel": "Versterkt",
+    "uitleg": "Aanvullende borging vanwege hogere gevoeligheid, impact of afhankelijkheid."
+   },
+   "C": {
+    "seal": "SEAL-4",
+    "titel": "Maximaal of selectief gescheiden",
+    "uitleg": "Maximale of selectief gescheiden borging voor een zeer kritieke functie of zeer gevoelige gegevens."
+   }
+  },
+  "stelknoppen": {
+   "gegevens": {
+    "titel": "Gegevensgevoeligheid en toegangsrisico",
+    "standen": [
+     {
+      "stand": 4,
+      "als": {
+       "gerubriceerd": true
+      },
+      "waarom": "gerubriceerde informatie"
+     },
+     {
+      "stand": 3,
+      "als": {
+       "bijzondere_persoonsgegevens": true
+      },
+      "waarom": "bijzondere persoonsgegevens of BSN op grote schaal"
+     },
+     {
+      "stand": 2,
+      "als": {
+       "persoonsgegevens": true
+      },
+      "waarom": "persoonsgegevens"
+     }
+    ]
+   },
+   "continuiteit": {
+    "titel": "Maatschappelijke en continuïteitsimpact bij verstoring",
+    "standen": [
+     {
+      "stand": 4,
+      "als": {
+       "kritiek_proces": true,
+       "continuiteit": "hoog"
+      },
+      "waarom": "kritiek proces én ernstige gevolgen van een dag uitval"
+     },
+     {
+      "stand": 3,
+      "als": {
+       "continuiteit": "hoog"
+      },
+      "waarom": "ernstige gevolgen van een dag uitval"
+     },
+     {
+      "stand": 2,
+      "als": {
+       "continuiteit": "midden"
+      },
+      "waarom": "burgers of wettelijke termijnen merken een dag uitval"
+     }
+    ]
+   },
+   "burgers": {
+    "titel": "Directe burgerimpact en publieke uitlegbaarheid",
+    "standen": [
+     {
+      "stand": 3,
+      "als": {
+       "burgerimpact": "hoog"
+      },
+      "waarom": "raakt rechten, geld of veiligheid van inwoners direct"
+     },
+     {
+      "stand": 2,
+      "als": {
+       "burgerimpact": "midden"
+      },
+      "waarom": "inwoners merken het of hun gegevens zitten erin"
+     }
+    ]
+   },
+   "kritikaliteit": {
+    "titel": "Bedrijfskritikaliteit van de voorziening",
+    "standen": [
+     {
+      "stand": 3,
+      "als": {
+       "kritiek_proces": true
+      },
+      "waarom": "kritiek proces"
+     },
+     {
+      "stand": 2,
+      "als": {
+       "basisregistratie": true
+      },
+      "waarom": "basisregistratie: de hele overheid gebruikt de gegevens (de eisen daarvoor regelt het advies apart)"
+     }
+    ]
+   },
+   "afhankelijkheid": {
+    "titel": "Leveranciers- en platformafhankelijkheid",
+    "standen": [
+     {
+      "stand": 3,
+      "als": {
+       "gegevens_bij_leverancier": true,
+       "inrichting": true,
+       "vervangbaarheid": false
+      },
+      "waarom": "gegevens en veel inrichting bij de leverancier, en weinig alternatieven"
+     },
+     {
+      "stand": 2,
+      "als": {
+       "gegevens_bij_leverancier": true,
+       "keten_derde": true
+      },
+      "waarom": "gegevens bij de leverancier, en de dienst draait (deels) bij een derde"
+     },
+     {
+      "stand": 2,
+      "als": {
+       "gegevens_bij_leverancier": true,
+       "inrichting": true
+      },
+      "waarom": "gegevens en veel inrichting bij de leverancier"
+     }
+    ]
+   },
+   "exit": {
+    "titel": "Exit-, uitwijk- en doorstartvermogen",
+    "standen": [
+     {
+      "stand": 3,
+      "als": {
+       "vervangbaarheid": false,
+       "kritiek_proces": true
+      },
+      "waarom": "weinig alternatieven voor een kritiek proces"
+     },
+     {
+      "stand": 2,
+      "als": {
+       "vervangbaarheid": false
+      },
+      "waarom": "weinig alternatieven om over te stappen"
+     }
+    ]
+   }
   }
  },
  "bouwstenen": {
@@ -1537,13 +1721,21 @@ window.DATA = {
     {
      "als": {
       "gegevens_bij_leverancier": true,
+      "seal": "SEAL-4"
+     },
+     "dan": "eis",
+     "waarom": "SEAL-4 (SVB-profiel C): de regie op sleutelbeheer ligt bij de organisatie (SVB C-DS-02)."
+    },
+    {
+     "als": {
+      "gegevens_bij_leverancier": true,
       "hoog_risico": true
      },
      "dan": "gunning",
      "waarom": "Het rijksbeleid zegt 'bij voorkeur' sleutels bij de klant: dat maakt het een gunningscriterium, geen eis."
     }
    ],
-   "anders": "Zonder hoog risico of gerubriceerde gegevens is sleutelbeheer bij de leverancier aanvaardbaar.",
+   "anders": "Zonder hoog risico, gerubriceerde gegevens of SEAL-4 is sleutelbeheer bij de leverancier aanvaardbaar.",
    "gibit": null,
    "passages": [
     {
@@ -4303,9 +4495,17 @@ window.DATA = {
      },
      "dan": "afweging",
      "waarom": "Kritiek proces en weinig alternatieven: een concentratierisico dat je vooraf moet afwegen (IT-sourcing C-2.7)."
+    },
+    {
+     "als": {
+      "gegevens_bij_leverancier": true,
+      "seal": "SEAL-4"
+     },
+     "dan": "afweging",
+     "waarom": "SEAL-4 (SVB-profiel C): kritieke afhankelijkheden liggen niet volledig bij één partij (SVB C-OS-17)."
     }
    ],
-   "anders": "Geen kritiek proces met weinig alternatieven.",
+   "anders": "Geen kritiek proces met weinig alternatieven, en geen SEAL-4.",
    "gibit": null,
    "passages": [
     {
@@ -4550,13 +4750,21 @@ window.DATA = {
     {
      "als": {
       "gegevens_bij_leverancier": true,
+      "seal": "SEAL-4"
+     },
+     "dan": "onafhankelijk",
+     "waarom": "SEAL-4 (SVB-profiel C): hersteldata niet volledig afhankelijk van één leverancier (SVB C-TS-13)."
+    },
+    {
+     "als": {
+      "gegevens_bij_leverancier": true,
       "continuiteit": "midden"
      },
      "dan": "inzicht",
      "waarom": "Merkbare gevolgen: je wilt weten dat herstel werkt (VNG G32)."
     }
    ],
-   "anders": "Bij lage gevolgen van uitval, of zonder gegevens bij de leverancier, volstaan de gewone afspraken.",
+   "anders": "Bij lage gevolgen van uitval onder SEAL-4, of zonder gegevens bij de leverancier, volstaan de gewone afspraken.",
    "gibit": null,
    "passages": [
     {
@@ -4694,9 +4902,17 @@ window.DATA = {
      },
      "dan": "eis",
      "waarom": "Kritiek proces."
+    },
+    {
+     "als": {
+      "gegevens_bij_leverancier": true,
+      "seal": "SEAL-4"
+     },
+     "dan": "eis",
+     "waarom": "SEAL-4 (SVB-profiel C): een aantoonbaar alternatief landingspad en een uitvoerbaar uitwijkpad (SVB C-TS-04, C-TS-12)."
     }
    ],
-   "anders": "Uitwijk alleen bij hoge gevolgen of een kritiek proces (proportionaliteit).",
+   "anders": "Uitwijk alleen bij hoge gevolgen, een kritiek proces of SEAL-4 (proportionaliteit).",
    "gibit": null,
    "passages": [
     {

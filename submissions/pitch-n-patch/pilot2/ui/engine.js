@@ -58,10 +58,36 @@
     }
 
     // De vragen die nog iets beslissen, in vraagvolgorde; wat al gevraagd is ("weet ik niet") niet opnieuw.
+    // Zonder vooraf bepaald SEAL-niveau tellen ook de vragen mee die het SEAL-voorstel nog kunnen verhogen.
     function nogNodig(antw, gevraagd = new Set()) {
       const nodig = new Set();
       for (const bes of Object.values(advies(antw))) if (bes.status === "open") bes.ontbreekt.forEach((q) => nodig.add(q));
+      if (isOnbekend(antw.seal)) sealVoorstel(antw).onzeker.forEach((q) => nodig.add(q));
       return Object.keys(model.vragen).filter((q) => nodig.has(q) && !gevraagd.has(q));
+    }
+
+    // De stand van één stelknop: de eerste regel (van hoog naar laag) die klopt. Een regel die open blijft door een
+    // ontbrekend antwoord, maakt de stand onzeker: hij kan dan hoger uitkomen.
+    function stelknop(knop, antw) {
+      const onzeker = new Set();
+      for (let i = 0; i < knop.standen.length; i++) {
+        const r = knop.standen[i];
+        const [w, o] = voldoet(r.als, antw);
+        if (w === true) return { stand: r.stand, regel: i, onzeker: [...onzeker].sort() };
+        if (w === null) o.forEach((x) => onzeker.add(x));
+      }
+      return { stand: 1, regel: null, onzeker: [...onzeker].sort() };
+    }
+
+    // Een voorgesteld SEAL-niveau uit de antwoorden, via de zes stelknoppen van de SVB (seal-afleiding.yaml).
+    function sealVoorstel(antw) {
+      const sa = model.seal_afleiding;
+      const knoppen = Object.fromEntries(Object.entries(sa.stelknoppen).map(([k, kn]) => [k, stelknop(kn, antw)]));
+      const standen = Object.values(knoppen).map((x) => x.stand);
+      const hoogst = Math.max(...standen);
+      const profiel = hoogst >= 4 ? "C" : hoogst === 3 || standen.filter((x) => x === 2).length >= sa.samenloop ? "B" : "A";
+      const onzeker = [...new Set(Object.values(knoppen).flatMap((x) => x.onzeker))].sort();
+      return { seal: sa.profielen[profiel].seal, profiel, knoppen, onzeker };
     }
 
     // Alle vragen waar een bouwsteen (via afgeleide feiten) naar kijkt.
@@ -72,7 +98,7 @@
       return new Set(b.regels.flatMap((r) => Object.keys(r.als).flatMap(uit)));
     }
 
-    return { feit, voldoet, beslis, advies, nogNodig, afhankelijk };
+    return { feit, voldoet, beslis, advies, nogNodig, afhankelijk, stelknop, sealVoorstel };
   }
 
   const api = { ONBEKEND, isOnbekend, maak };

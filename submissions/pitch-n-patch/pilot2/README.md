@@ -4,10 +4,11 @@
 
 Alles hieronder is aan dat doel getoetst. Een casus of een bestaand aanbestedingsstuk is niets meer dan een bron van voorgestelde antwoorden, precies zoals een AI-voorstel later zou werken. Een mens bevestigt elk antwoord.
 
-**De UI:** open [`ui/index.html`](ui/index.html) met een dubbelklik (werkt offline). Je kiest het SEAL-niveau en eventueel een casus voor voorgestelde antwoorden. Daarna krijg je alleen de vragen die bij jouw inkoop iets uitmaken, en dan het advies.
+**De UI:** open [`ui/index.html`](ui/index.html) met een dubbelklik (werkt offline). Je krijgt alleen de vragen die bij jouw inkoop iets uitmaken. Ligt het SEAL-niveau nog niet vast, dan stelt de tool het daarna voor op basis van je antwoorden; jij legt het vast. Dan volgt het advies. Een casus kan antwoorden voorstellen.
 
 ```bash
-python advies.py -i --seal SEAL-2                      # nieuwe inkoop: vraag voor vraag
+python advies.py -i                                    # nieuwe inkoop: vraag voor vraag, SEAL-niveau voorgesteld aan het eind
+python advies.py -i --seal SEAL-2                      # nieuwe inkoop met een vooraf vastgesteld SEAL-niveau
 python advies.py casussen/bag-purmerend.yaml -i        # met de casus als voorstel per vraag
 python advies.py gouden/hent-amsterdam.yaml            # het advies bij een volledige set antwoorden
 python advies.py --vragen                              # elke vraag en wat ervan afhangt
@@ -104,7 +105,8 @@ Het aantal vragen hangt af van de antwoorden: bij licenties zonder toegang tot g
 
 ## Redenering bij de keuzes
 
-- **Het SEAL-niveau is invoer, geen vraag.** Het ligt vooraf vast (stap 02).
+- **Het SEAL-niveau stellen we voor; de inkoper legt het vast.** Ligt het niveau al vast (bijvoorbeeld uit de DACC-tool), dan vul je het vooraf in. Zo niet, dan volgt het voorstel uit de antwoorden via de zes stelknoppen van de SVB (`seal-afleiding.yaml`; Handreiking Soevereiniteitsprofielen §2.3–2.4.1): de hoogste stand bepaalt het profiel, profiel A past bij SEAL-2, B bij SEAL-3, C bij SEAL-4. Keuzes van het team (niet van de bron) staan in dat bestand: welke antwoorden welke stand geven, de drempel voor samenloop (drie stelknoppen op stand 2), en dat SEAL-1 nooit wordt voorgesteld. Een vraag erbij: de gevolgen voor inwoners, alleen gesteld zonder vooraf bepaald niveau. Wijk je af van het voorstel, dan noteer je waarom; dat komt in de verantwoording. `tests/test_seal_voorstel.py` legt per profiel een casus vast.
+- **SEAL-4 is strenger dan SEAL-3.** Uit de profiel-C-maatregelen van de SVB: sleutelbeheer bij de organisatie als eis (C-DS-02), uitwijk naar een tweede locatie (C-TS-04, C-TS-12), back-up onafhankelijk van de leverancier (C-TS-13), en vooraf afwegen hoe je afhankelijkheden spreidt (C-OS-17).
 - **Hoog risico** is een afgeleid feit: SEAL-3 of hoger, een kritiek proces, bijzondere persoonsgegevens of gerubriceerde gegevens. Alleen dan gelden de zware varianten: beheer vanuit de EER als eis, sleutels en jurisdictie als gunningscriterium, een getest exitplan. Zo blijft het advies proportioneel.
 - **Herkomst** (vestiging, nationaliteit, eigendom) is nooit een eis. De motor vraagt functionele maatregelen: de meld- en betwistplicht voor elke leverancier, beheer vanuit de EER onder EU-recht, en een gunningscriterium op afscherming. Zijn er aanbieders onder niet-EU-recht in de markt, dan legt de inkoper vóór publicatie vast welk restrisico hij accepteert. Gebaseerd op de herkomstladder in `../bronnen/regels-informatie-naar-eis.md` en PIANOo.
 - **"Bij voorkeur" in de bron wordt een gunningscriterium**, zoals sleutels bij de klant volgens het rijksbeleid. Alleen bij gerubriceerde gegevens wordt het een eis (ABRO).
@@ -125,7 +127,7 @@ Het aantal vragen hangt af van de antwoorden: bij licenties zonder toegang tot g
 
 - **De gouden adviezen zijn voorlopig.** Claude (AI) schreef ze, en ook de regels. De toets is dus niet onafhankelijk. Eén keer week het gouden advies af (escrow bij de GGD), en daarop is een regel aangepast. Laat een inkoper ze nalopen; zie [`gouden/README.md`](gouden/README.md).
 - **De bouwsteenteksten zijn concepten**, gebaseerd op de nagelezen kern van pilot 1. De passages die als "nog niet nagelezen" in het advies staan, komen uit de kandidaten.
-- **De BIV-classificatie en het SEAL-niveau zitten er niet in.** Die zijn invoer.
+- **De BIV-classificatie zit er niet in.** Het SEAL-voorstel gebruikt de vragen van dit model, niet de volledige classificatietoets.
 - **Niet uitgewerkt:** de lijst open standaarden van het Forum Standaardisatie (alleen genoemd). Zeven bronnen zijn niet te verwerken (niet openbaar, achter een login, of geen eisen); zie het register.
 - **Rijksdienst: niet alles uit het cloudbeleid zit erin.** De melding van materieel cloudgebruik aan CISO Rijk (§3.3) en de uitsluiting via de C2000-criteria (§4.2) zijn geen bouwsteen: het eerste is een interne stap na de gunning, het tweede is een herkomsteis, en die neemt dit model niet op. De rijksvoorwaarden (ARBIT-2022, ARVODI-2025) worden genoemd, maar hun artikelen zijn nog niet per bouwsteen gekoppeld zoals bij de GIBIT.
 - **De aanvullingen zijn samenvattingen door het team**, nog niet nagelezen door een inkoper. Waar we bewust van een bron afwijken (EuroStack en CADA willen herkomst als knock-out; GEMMA S3 wil spreiding verplicht), staat dat met reden in [`bronnen.yaml`](bronnen.yaml).
@@ -147,7 +149,8 @@ Uitgangspunt: **rust**. Per scherm staat één ding voorop (de vraag, of de teks
 | `ui/fonts/` | Atkinson Hyperlegible (interface) en Source Serif 4 (de teksten voor je aanbesteding), beide SIL Open Font License, meegeleverd zodat de UI offline werkt |
 
 Wat de gebruiker ziet:
-- **Start:** het SEAL-niveau als schaal van 1 tot 4, met alleen de uitleg van het gekozen niveau. Een voorbeeld laden is optioneel en zit achter een uitklapper.
+- **Start:** twee optionele uitklappers: een SEAL-niveau dat al vastligt, en een voorbeeld dat antwoorden voorstelt.
+- **SEAL-voorstel (laatste stap):** het voorgestelde niveau, per stelknop de stand en welk antwoord die bepaalde, een waarschuwing als "weet ik niet" het hoger kan maken, en een schaal om het niveau vast te leggen. Bij afwijken vraagt de tool waarom. In het advies staat bij het niveau waar het vandaan komt, met een link om het te wijzigen.
 - **Per vraag:** alleen de vraag en de antwoorden, plus "Weet ik niet". Een antwoord brengt je meteen naar de volgende vraag. Verandert een antwoord het advies, dan staat bovenaan de volgende vraag wat erbij kwam of niet meer nodig is ("Erbij in het advies: Keten"); bij meer dan drie wijzigingen alleen de aantallen. Wat open komt te staan omdat er een vervolgvraag nodig is, telt niet als weg. Onder **Waarom vragen we dit?**: waar je het antwoord vindt, waarom we het vragen en over welke onderdelen het mee beslist. Bij een voorstel uit een casus staat de zin waarop het rust. Je antwoorden (met "wijzig") en de tussenstand staan onderaan.
 - **Het advies als document:** per stuk een tab (Vóór publicatie, Programma van Eisen, Gunningscriteria, Overeenkomst, Nog uitzoeken, Niet nodig). De teksten staan als genummerde artikelen, gezet als contracttekst. Klik op een artikel en de **kantlijn** toont:
   - de soort en de soevereiniteitsvraag (V1–V5);
