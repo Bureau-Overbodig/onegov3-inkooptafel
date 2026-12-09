@@ -37,7 +37,7 @@ Pilot 1 begon bij de bronnen: alle eisen importeren en hopen dat de vragen eruit
 
 Pilot 2 begint bij het advies:
 
-1. **Bouwstenen** ([`bouwstenen.yaml`](bouwstenen.yaml)): 35 dingen die een aanbesteding over soevereiniteit kan bevatten, zoals datalocatie, de meld- en betwistplicht bij buitenlandse vorderingen, het exitplan en escrow. Per bouwsteen:
+1. **Bouwstenen** ([`bouwstenen.yaml`](bouwstenen.yaml)): 38 dingen die een aanbesteding over soevereiniteit kan bevatten, zoals datalocatie, de meld- en betwistplicht bij buitenlandse vorderingen, het exitplan en escrow. Per bouwsteen:
    - varianten (bijvoorbeeld exitplan "basis" of "getest");
    - een vorm: eis, gunningscriterium, contract of voorbereiding;
    - een concepttekst;
@@ -55,12 +55,24 @@ Pilot 2 begint bij het advies:
    | V4 | Kun je weg? |
    | V5 | Kun je doordraaien? |
 
+## Alle bronnen verwerkt ([`bronnen.yaml`](bronnen.yaml))
+
+Elke bron uit `data/sources.yaml` (47) staat in het register, met hoe hij is verwerkt:
+
+- **passages**: de bron levert passages aan de bibliotheek. Bronnen die pilot 1 nog niet had, staan in [`aanvullingen/`](aanvullingen/) (115 passages: ECSF, CADA, CRA, Woo, AI Act, GEMMA S1-S4, VNG EMVI1-5, BIO2, NORA, DORA, rijksbeleid, Model DPIA, EuroStack, toezichthouders, VNG position paper). Elke passage krijgt een label in [`soevereiniteit.yaml`](soevereiniteit.yaml) en valt onder een bouwsteen, of staat met reden buiten soevereiniteit (bijvoorbeeld economische criteria, duurzaamheid, certificering).
+- **regels**: de bron bepaalt hoe het model beslist, met een verwijzing naar de plek (SEAL, een vraag, een toets).
+- **via**: de inhoud komt via een andere bron binnen (NIS2 via de Cbw, het VNG-bestek is hetzelfde document als de handreiking).
+- **casus** en **niet** (met de reden: niet openbaar, achter een login, of niet van toepassing).
+
+De verwerking leverde drie nieuwe bouwstenen op: **softwarestuklijst (SBOM)** (ECSF SOV-5, CRA, CADA), **ondersteuningstermijn voor beveiligingsupdates** (CRA art. 13 lid 8, VNG EMVI4) en **geen uitschakeling op afstand** (ECSF SOV-1, CADA bijlage II). Bestaande teksten zijn aangevuld, bijvoorbeeld melding vooraf van een wijziging van locatie (DORA art. 30) en uitsluiting van de algemene voorwaarden van de leverancier (BIO2 5.20.02). De UI toont het register onder "Hoe werkt het?".
+
 ## Het doel als tests ([`tests/test_doel.py`](tests/test_doel.py))
 
 | Onderdeel van het doel | Test |
 |---|---|
 | **Alleen de vragen** | `advies()` krijgt alleen antwoorden. Een casus bevat alleen antwoorden, elk met de plek in de casusbeschrijving waar het vandaan komt. |
-| **Volledig** | Elke bronpassage uit pilot 1 die soevereiniteit raakt (kern en kandidaten uit VNG, SVB, IBD, DICTU, GIBIT en wetten) valt onder een bouwsteen. Elke passage heeft een label: V1–V5 of bewust erbuiten. |
+| **Volledig** | Elke bronpassage die soevereiniteit raakt, valt onder een bouwsteen: die van pilot 1 (VNG, SVB, IBD, DICTU, GIBIT, wetten) en de aanvullingen van pilot 2 (ECSF, CADA, CRA, Woo, GEMMA, BIO2, NORA, DORA, rijksbeleid, toezichthouders, EuroStack, ...). Elke passage heeft een label: V1–V5, of bewust erbuiten met de reden. |
+| **Alle bronnen** | Elke bron uit `data/sources.yaml` staat in [`bronnen.yaml`](bronnen.yaml) met wat ermee is gedaan, en elke verwijzing daar klopt ([`tests/test_bronnen.py`](tests/test_bronnen.py)). |
 | **Beslist** | Voor elke combinatie van antwoorden heeft elke bouwsteen precies één uitkomst. "Open" bestaat alleen bij "weet ik niet". |
 | **Nodig** | Elke vraag verandert voor minstens één combinatie de uitkomst. Vraag-voor-vraag stelt de wizard alleen wat nog nodig is, en geeft hetzelfde advies als alles invullen. |
 | **Juist** | De gouden adviezen ([`gouden/`](gouden/)) komen exact uit. |
@@ -70,11 +82,11 @@ Pilot 2 begint bij het advies:
 
 | Casus | Vragen gesteld | Opnemen | Niet nodig |
 |---|---|---|---|
-| BAG Purmerend (SEAL-2) | 15 | 21 | 14 |
-| GGD forensisch (SEAL-3) | 14 | 26 | 9 |
-| HenT Amsterdam (SEAL-3) | 14 | 31 | 4 |
-| Reseller, licenties (SEAL-2) | 8 | 5 | 30 |
-| Reseller, maar een kantoorsuite als SaaS (SEAL-2) | 15 | 25 | 10 |
+| BAG Purmerend (SEAL-2) | 15 | 21 | 17 |
+| GGD forensisch (SEAL-3) | 14 | 27 | 11 |
+| HenT Amsterdam (SEAL-3) | 14 | 32 | 6 |
+| Reseller, licenties (SEAL-2) | 10 | 8 | 30 |
+| Reseller, maar een kantoorsuite als SaaS (SEAL-2) | 15 | 26 | 12 |
 
 Het aantal vragen hangt af van de antwoorden: bij licenties zonder toegang tot gegevens vervallen de meeste. De volledige adviezen staan in [`voorbeelden/`](voorbeelden/).
 
@@ -97,7 +109,8 @@ Het aantal vragen hangt af van de antwoorden: bij licenties zonder toegang tot g
 - **De gouden adviezen zijn voorlopig.** Claude (AI) schreef ze, en ook de regels. De toets is dus niet onafhankelijk. Eén keer week het gouden advies af (escrow bij de GGD), en daarop is een regel aangepast. Laat een inkoper ze nalopen; zie [`gouden/README.md`](gouden/README.md).
 - **De bouwsteenteksten zijn concepten**, gebaseerd op de nagelezen kern van pilot 1. De passages die als "nog niet nagelezen" in het advies staan, komen uit de kandidaten.
 - **De BIV-classificatie en het SEAL-niveau zitten er niet in.** Die zijn invoer.
-- **Niet uitgewerkt:** AI Act, CRA en Woo, en de lijst open standaarden van het Forum Standaardisatie (alleen genoemd).
+- **Niet uitgewerkt:** de lijst open standaarden van het Forum Standaardisatie (alleen genoemd). Zeven bronnen zijn niet te verwerken (niet openbaar, achter een login, of geen eisen); zie het register.
+- **De aanvullingen zijn samenvattingen door het team**, nog niet nagelezen door een inkoper. Waar we bewust van een bron afwijken (EuroStack en CADA willen herkomst als knock-out; GEMMA S3 wil spreiding verplicht), staat dat met reden in [`bronnen.yaml`](bronnen.yaml).
 
 ## De UI: alles navolgbaar
 

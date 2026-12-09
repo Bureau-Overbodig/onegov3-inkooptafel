@@ -62,11 +62,15 @@ class Model:
 
 
 def bibliotheek() -> list[dict]:
-    """De bronpassages uit pilot 1 (kern + kandidaten): de toets voor volledigheid, en de vindplaatsen."""
+    """De bronpassages: die van pilot 1 (kern + kandidaten) plus aanvullingen/*.yaml (bronnen die pilot 1 nog niet
+    had: ECSF, CADA, CRA, GEMMA, BIO2, DORA, ...). Samen de toets voor volledigheid, en de vindplaatsen."""
     sys.path.insert(0, str(PILOT1))
     import pilot  # noqa: PLC0415
 
-    return pilot.load_bibliotheek()["eisen"]
+    items = pilot.load_bibliotheek()["eisen"]
+    for p in sorted((HERE / "aanvullingen").glob("*.yaml")):
+        items += load_yaml(p).get("eisen") or []
+    return items
 
 
 def sources() -> dict[str, dict]:

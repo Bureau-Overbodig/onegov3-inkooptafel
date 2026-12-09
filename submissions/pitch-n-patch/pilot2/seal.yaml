@@ -1,8 +1,14 @@
 # Het SEAL-niveau ligt vooraf vast (stap 02 van de challenge). De UI toont deze uitleg bij de keuze.
 # Bron: European Cloud Sovereignty Framework (data/sources.yaml: ecsf), definitie van de SEAL-niveaus.
 bron: {source: ecsf, locator: "SEAL-niveaus (Sovereignty Effective Assurance Levels)"}
+# 'ook' vergelijkt met andere indelingen, alleen ter oriëntatie: het advies rekent met SEAL.
+#   SVB-profiel: de SVB noemt de aansluiting zelf indicatief (Handreiking soevereiniteitsprofielen §2.4.1).
+#   GEMMA S1-S4 (VNG Handreiking cloud, bijlage 8): de koppeling aan SEAL is onze inschatting, de bron maakt hem niet.
+vergelijking:
+  - {source: svb-handreiking-profielen, locator: "§2.4.1 Relatie met SEAL (indicatief)"}
+  - {source: gemma, locator: "S1-S4 (VNG Handreiking cloud, bijlage 8); koppeling aan SEAL door het team"}
 niveaus:
-  SEAL-1: {titel: "Juridische soevereiniteit", uitleg: "EU-recht is formeel van toepassing, maar beperkt afdwingbaar."}
-  SEAL-2: {titel: "Datasoevereiniteit", uitleg: "EU-recht geldt en is afdwingbaar; er blijven wezenlijke afhankelijkheden buiten de EU."}
-  SEAL-3: {titel: "Digitale weerbaarheid", uitleg: "Wezenlijke invloed vanuit de EU; zeggenschap van buiten de EU is marginaal."}
-  SEAL-4: {titel: "Volledige digitale soevereiniteit", uitleg: "Technologie en beheer volledig onder EU-zeggenschap, alleen onder EU-recht."}
+  SEAL-1: {titel: "Juridische soevereiniteit", uitleg: "EU-recht is formeel van toepassing, maar beperkt afdwingbaar.", ook: "GEMMA S4 (marktcloud)"}
+  SEAL-2: {titel: "Datasoevereiniteit", uitleg: "EU-recht geldt en is afdwingbaar; er blijven wezenlijke afhankelijkheden buiten de EU.", ook: "SVB-profiel A; GEMMA S3 (EU/NL-cloud met eisen)"}
+  SEAL-3: {titel: "Digitale weerbaarheid", uitleg: "Wezenlijke invloed vanuit de EU; zeggenschap van buiten de EU is marginaal.", ook: "SVB-profiel B; GEMMA S2 (soevereine overheidscloud)"}
+  SEAL-4: {titel: "Volledige digitale soevereiniteit", uitleg: "Technologie en beheer volledig onder EU-zeggenschap, alleen onder EU-recht.", ook: "SVB-profiel C (selectief); GEMMA S1 (hoog geclassificeerd)"}

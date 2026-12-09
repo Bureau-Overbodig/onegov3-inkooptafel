@@ -91,30 +91,17 @@ def svg(w, h, aria, inhoud) -> str:
 
 # ---------------------------------------------------------------- feiten uit het model
 
-KORT = {
-    "handreiking-cloud": "VNG Handreiking cloud",
-    "svb-maatregelenbibliotheek": "SVB-maatregelen",
-    "svb-checklists": "SVB-checklists",
-    "ibd-plc": "IBD Contracteisen PLC",
-    "dictu-toetsingsinstrument": "DICTU-toetsingsinstrument",
-    "gibit": "GIBIT 2025",
-    "rijks-cloudbeleid": "rijksbeleid",
-    "abro": "ABRO",
-}
-
 
 def cijfers(model: A.Model) -> dict:
     items = A.bibliotheek()
     labels = [A.v_label(model, it) for it in items]
     soev = [it for it, lab in zip(items, labels, strict=True) if lab]
-    bronnen = sorted({it["source"] for it in soev})
     return {
         "passages": len(items),
         "kern": sum(1 for it in items if not it.get("kandidaat")),
         "kandidaat": sum(1 for it in items if it.get("kandidaat")),
         "soev": len(soev),
         "buiten": sum(1 for lab in labels if lab == []),
-        "bronnen": bronnen,
         "bouwstenen": len(model.bouwstenen),
         "varianten": sum(len(b["varianten"]) for b in model.bouwstenen.values()),
         "vragen": len(model.vragen),
@@ -144,20 +131,16 @@ def voorwaarde(model: A.Model, naam: str, gewenst) -> str:
 
 def diagram_vragen(model: A.Model) -> str:
     c = cijfers(model)
-    namen = sorted({KORT.get(b, "wetten") for b in c["bronnen"]}, key=lambda n: (n == "wetten", n))
-    namen = [n if n != "wetten" else "wetten (AVG, Data Act, Cbw …)" for n in namen]
-    bronregels, huidig = [], ""
-    for n in namen:
-        if huidig and len(huidig) + 3 + len(n) > 62:
-            bronregels.append(huidig)
-            huidig = n
-        else:
-            huidig = f"{huidig} · {n}" if huidig else n
-    bronregels.append(huidig)
+    reg = A.load_yaml(A.HERE / "bronnen.yaml")["bronnen"]
+    tel = {r: sum(1 for x in reg.values() if r in x["rol"]) for r in ("passages", "regels", "via", "casus", "niet")}
+    bronregels = [
+        f"{tel['passages']} leveren passages · {tel['regels']} bepalen regels · {tel['via']} komen via een andere bron",
+        f"· {tel['niet']} niet te verwerken, met reden; een bron kan meer rollen hebben",
+    ]
     X, W, H, G = 40, 440, 96, 44
     ys = [30 + i * (H + G) for i in range(5)]
     stappen = [
-        (f"{len(c['bronnen'])} bronnen", bronregels),
+        (f"{len(reg)} bronnen (data/sources.yaml)", bronregels),
         (
             f"{c['passages']} bronpassages",
             [
@@ -252,7 +235,7 @@ def diagram_vragen(model: A.Model) -> str:
     return svg(
         880,
         hoogte,
-        f"Hoe we aan de vragen kwamen: {len(c['bronnen'])} bronnen, {c['passages']} passages, "
+        f"Hoe we aan de vragen kwamen: {len(reg)} bronnen, {c['passages']} passages, "
         f"{c['soev']} over soevereiniteit, gebundeld in {c['bouwstenen']} bouwstenen, waaruit {c['vragen']} vragen volgen.",
         "\n".join(out),
     )

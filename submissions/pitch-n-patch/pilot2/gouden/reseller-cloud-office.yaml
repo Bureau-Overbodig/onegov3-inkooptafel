@@ -51,9 +51,15 @@ verwacht:
   B-FAILLISSEMENT: contract
   B-CONTINUITEIT-GUNNING: niet
   B-BASISREGISTRATIE: niet
+  B-SBOM: eis
+  B-UPDATES: niet
+  B-OP-AFSTAND: niet
 redenering: |
   Hetzelfde raamcontract, maar nu heeft de aanbieder alle e-mail en documenten, inclusief gezondheidsgegevens, en
   vallen de grote aanbieders onder niet-Europees recht. Het advies slaat om: van zes naar ruim twintig bouwstenen.
   Door de bijzondere persoonsgegevens geldt de zwaardere variant: beheer vanuit de EER als eis, sleutels en
   jurisdictie als gunningscriterium, een getest exitplan (weinig alternatieven), heroverweging bij verlenging. De AI-
   assistent vraagt een eis over training. De reseller blijft verantwoordelijk om dit bij de aanbieder te beleggen.
+
+  Na de verwerking van alle bronnen: een SBOM als eis vanwege het hoge risico (ECSF SOV-5). Het is een clouddienst,
+  dus updates en uitschakeling op afstand vallen onder de dienstafspraken, het noodscenario en de exit.
