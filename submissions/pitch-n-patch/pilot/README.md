@@ -1,6 +1,21 @@
 # Pilot: BAG-casus Purmerend
 
-Een eerste, bewust eenvoudige pilot om onze ideeën te valideren (zie [`../docs/uitwerking.md`](../docs/uitwerking.md)). Geen product, geen interface: scope-feiten erin, een passende en herleidbare eisenset eruit.
+Een eerste, bewust eenvoudige pilot om onze ideeën te valideren (zie [`../docs/uitwerking.md`](../docs/uitwerking.md)). Geen product: scope-feiten erin, een passende en herleidbare eisenset eruit.
+
+## Demo (UI)
+
+Open **[`ui/index.html`](ui/index.html)** in een browser. Dubbelklikken volstaat: geen server, geen installatie, en het werkt offline.
+
+- Links: de scope-vragen in gewone taal, met "Weet ik niet" als volwaardig antwoord.
+- Rechts, live: hoeveel items het niveau alleen zou geven, tegenover wat bij deze scope past. Daaronder de eisen (klik voor bestektekst, bewijs en bron), wat via de GIBIT loopt, de gunningscriteria, proportionaliteit in euro's en wat weggelaten is, met reden.
+- Elk antwoord laat zien wat er verandert ("+2 eisen (WET-AVG-01, WET-AVG-02) · open vragen 3 → 2"). Dat is het demomoment.
+- Wissel van SEAL-niveau bovenaan; met "Afdrukken / PDF" maak je een uitdraai.
+
+Demoscript van 3 minuten: laad de BAG-casus → wijs op "18 → 12" en de 3 open vragen → beantwoord persoonsgegevens (de AVG-eisen komen erbij) → beantwoord de GIBIT (4 eisen worden "activeren") → open WET-BAG-01 (bron: Wet BAG art. 31, met link) → schakel naar SEAL-3 → laat "Weggelaten" zien.
+
+De UI gebruikt dezelfde YAML. `ui/build.py` zet die om naar `ui/data.js`, en een test controleert dat `ui/engine.js` exact dezelfde selectie maakt als `pilot.py`. Er is één bron van waarheid, en er draait geen LLM.
+
+## Commandoregel
 
 ```bash
 pip install pyyaml pytest
@@ -21,7 +36,8 @@ De uitvoer van deze drie runs staat in [`voorbeelden/`](voorbeelden/).
 | [`bibliotheek.yaml`](bibliotheek.yaml) | 26 handgekozen items: wet (Wet BAG, AVG, Data Act), VNG-handreiking cloud, GIBIT 2025, IBD PLC, SVB. Elk item heeft een bron uit `data/sources.yaml`, een vindplaats en de markering "nagelezen" |
 | [`casussen/bag-purmerend.yaml`](casussen/bag-purmerend.yaml) | De casus: alleen wat in de openbare aankondiging staat, de rest is "onbekend" |
 | [`pilot.py`](pilot.py) | Selectie, open vragen, GIBIT, proportionaliteit, kwaliteitscheck, Markdown-uitvoer (alleen PyYAML) |
-| [`tests/`](tests/) | 23 tests die de ideeën vastleggen |
+| [`ui/`](ui/) | De demo: `index.html` + `engine.js` (dezelfde logica in JavaScript) + `data.js` (gegenereerd door `build.py`) |
+| [`tests/`](tests/) | 25 tests: de ideeën, de kwaliteitscheck, en of de UI en Python precies hetzelfde uitkomen |
 
 ## Wat de pilot laat zien (BAG, SEAL-2)
 
@@ -50,11 +66,16 @@ De uitvoer van deze drie runs staat in [`voorbeelden/`](voorbeelden/).
 - **Eis of wens hangt af van het niveau.** De VNG maakt een eis op een lager BBN tot een wens, in plaats van hem weg te laten. De pilot kent dat onderscheid nog niet.
 - **Nog niet gebouwd:**
   - een motiveringstekst per weggelaten eis voor het aanbestedingsdossier;
-  - uitvoer naar een bestekformaat;
-  - een interface.
+  - uitvoer naar een bestekformaat.
 
 ## Grenzen
 
 - Het is een kleine bibliotheek van 26 items, handgekozen voor deze casus. De getallen hierboven zeggen iets over het mechanisme, niet over de omvang.
 - De bestekteksten zijn eigen formuleringen op basis van de bronnen, en geen juridisch advies.
 - De aannames uit de casus (SEAL-2, continuïteit "midden") staan in [`casussen/bag-purmerend.yaml`](casussen/bag-purmerend.yaml).
+
+## Herhaalbaar, zonder LLM
+
+Dezelfde antwoorden geven altijd dezelfde eisen, met dezelfde redenen. De selectie is pure regelgeving uit YAML (`als`-voorwaarden, niveaus, basis), en er draait geen taalmodel. Dat is bewust: de challenge vraagt dat beslissingen leesbaar en testbaar zijn ("no decision hidden in a prompt"), en een inkoper moet een uitkomst kunnen verdedigen.
+
+Een LLM heeft alleen geholpen bij het **opstellen** van de bibliotheek: bronnen samenvatten en eisteksten formuleren (Claude, via Claude Code). Elke eis is daarna nagelezen in de brontekst (`verified: true`, met vindplaats). Een LLM zou later kunnen helpen bij het voorstellen van nieuwe eisen of het invullen van scope-vragen uit een aankondiging, maar altijd als voorstel dat een mens controleert, nooit bij de selectie zelf.

@@ -1,0 +1,105 @@
+// Selectielogica van de pilot, gelijk aan pilot.py (een test bewaakt dat beide hetzelfde uitkomen).
+// Werkt in de browser (window.PilotEngine) en in Node (module.exports).
+(function (root) {
+  "use strict";
+  const ONBEKEND = "onbekend";
+  const SEALS = ["SEAL-1", "SEAL-2", "SEAL-3", "SEAL-4"];
+
+  const isOnbekend = (v) => v === undefined || v === null || v === ONBEKEND;
+
+  function matches(value, wanted) {
+    if (Array.isArray(wanted)) return wanted.includes(value);
+    if (wanted !== null && typeof wanted === "object") {
+      return (!("min" in wanted) || value >= wanted.min) && (!("max" in wanted) || value <= wanted.max);
+    }
+    return value === wanted;
+  }
+
+  function describe(w) {
+    if (Array.isArray(w)) return w.map(String).join(" of ");
+    if (w !== null && typeof w === "object") return Object.entries(w).map(([k, v]) => `${k} ${v}`).join(", ");
+    if (typeof w === "boolean") return w ? "ja" : "nee";
+    return String(w);
+  }
+
+  function beoordeel(eis, seal, feiten) {
+    if (eis.basis !== "wet" && !eis.levels.includes(seal)) {
+      return { status: "weggelaten", reden: `hoort niet bij ${seal} (wel bij ${eis.levels.join(", ")})`, open: [] };
+    }
+    const open = [];
+    for (const [feit, wanted] of Object.entries(eis.als || {})) {
+      const value = feit in feiten ? feiten[feit] : ONBEKEND;
+      if (isOnbekend(value)) open.push(feit);
+      else if (!matches(value, wanted)) {
+        return {
+          status: "weggelaten",
+          reden: `geldt alleen als ${feit} = ${describe(wanted)} (hier: ${describe(value)})`,
+          open: [],
+        };
+      }
+    }
+    if (open.length) return { status: "open", reden: "", open };
+    return { status: "eis", reden: "", open: [] };
+  }
+
+  const euro = (n) => "€ " + Math.round(n).toLocaleString("nl-NL").replace(/ /g, " ").replace(/,/g, ".");
+
+  function proportionaliteit(feiten) {
+    const regels = [];
+    const w = feiten.opdrachtwaarde;
+    if (typeof w === "number") {
+      regels.push({
+        regel: `Stel in beginsel geen omzeteis. Doe je het toch, motiveer dat dan zwaarwegend, en vraag ten hoogste driemaal de opdrachtwaarde: **${euro(3 * w)}**.`,
+        source: "aanbestedingswet",
+        locator: "art. 2.90 lid 3 en lid 5",
+        verified: true,
+      });
+      regels.push({
+        regel: `Vraag hoogstens één referentie per kerncompetentie, met een omvang van ten hoogste 60% van de opdrachtwaarde: **${euro(0.6 * w)}**.`,
+        source: "gids-proportionaliteit",
+        locator: "voorschrift 3.5 G",
+        verified: true,
+      });
+    }
+    if (feiten.gezamenlijke_inkoop === true) {
+      regels.push({
+        regel:
+          "Je voegt de behoefte van meerdere gemeenten samen. Motiveer in de aanbestedingsstukken waarom je niet in percelen opdeelt (toegang voor het MKB).",
+        source: "aanbestedingswet",
+        locator: "art. 1.5 lid 2 en lid 3",
+        verified: true,
+      });
+    }
+    return regels;
+  }
+
+  function selecteer(eisen, seal, feiten) {
+    const r = { eisen: [], via_gibit: [], gunning: [], aandacht: [], weggelaten: [], open: {}, proportionaliteit: [], naief: 0 };
+    const gibit = "gibit" in feiten ? feiten.gibit : ONBEKEND;
+    for (const eis of eisen) {
+      if (eis.basis === "wet" || eis.levels.includes(seal)) r.naief += 1;
+      const u = beoordeel(eis, seal, feiten);
+      if (u.status === "weggelaten") {
+        r.weggelaten.push({ eis, reden: u.reden });
+        continue;
+      }
+      if (u.status === "open") {
+        for (const f of u.open) (r.open[f] = r.open[f] || []).push(eis);
+        continue;
+      }
+      if (eis.type === "gunningscriterium") r.gunning.push(eis);
+      else if (eis.type === "aandachtspunt") r.aandacht.push(eis);
+      else if (eis.gibit && gibit === true) r.via_gibit.push(eis);
+      else {
+        if (eis.gibit && isOnbekend(gibit)) (r.open.gibit = r.open.gibit || []).push(eis);
+        r.eisen.push(eis);
+      }
+    }
+    r.proportionaliteit = proportionaliteit(feiten);
+    return r;
+  }
+
+  const api = { ONBEKEND, SEALS, isOnbekend, matches, describe, beoordeel, selecteer, proportionaliteit, euro };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.PilotEngine = api;
+})(typeof window !== "undefined" ? window : globalThis);

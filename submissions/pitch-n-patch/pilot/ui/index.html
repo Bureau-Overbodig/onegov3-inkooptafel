@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkooptafel · pilot</title>
+<style>
+  :root {
+    --ink: #1b2430; --muted: #5b6573; --line: #e3e6ea; --bg: #f6f7f9; --card: #fff;
+    --accent: #154273; --accent-soft: #e8eef6; --ok: #1e7b4f; --ok-soft: #e6f4ec;
+    --warn: #9a5b00; --warn-soft: #fdf3e2; --law: #7a1f2b; --law-soft: #f8e9eb;
+    --contract: #5b3a8c; --contract-soft: #efe9f7; --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: var(--accent); color: #fff; padding: 14px 28px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0; font-weight: 650; letter-spacing: .2px; }
+  header p { margin: 0; opacity: .8; font-size: 13px; }
+  header .spacer { flex: 1; }
+  header label { font-size: 13px; opacity: .85; margin-right: 6px; }
+  header select, header button { font: inherit; font-size: 13px; border-radius: 6px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff; padding: 6px 10px; cursor: pointer; }
+  header select option { color: var(--ink); }
+  .seg { display: inline-flex; border: 1px solid rgba(255,255,255,.35); border-radius: 6px; overflow: hidden; }
+  .seg button { border: 0; border-radius: 0; background: transparent; padding: 6px 10px; }
+  .seg button.on { background: #fff; color: var(--accent); font-weight: 600; }
+  main { display: grid; grid-template-columns: 380px 1fr; gap: 24px; padding: 24px 28px; max-width: 1400px; margin: 0 auto; }
+  aside, section.results { min-width: 0; }
+  aside { position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); overflow: auto; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .panel h2 { font-size: 15px; margin: 0 0 4px; }
+  .panel .sub { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+  .q { padding: 12px 0; border-top: 1px solid var(--line); }
+  .q:first-of-type { border-top: 0; }
+  .q .vraag { font-weight: 560; font-size: 14px; }
+  .q .waarom { color: var(--muted); font-size: 12.5px; margin: 4px 0 8px; }
+  .q.unknown .vraag::before { content: "?"; display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 6px; border-radius: 50%; background: var(--warn-soft); color: var(--warn); font-size: 12px; font-weight: 700; }
+  .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .opts button { font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); }
+  .opts button:hover { border-color: var(--accent); }
+  .opts button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .opts button.on.onb { background: var(--warn-soft); border-color: #e8c98f; color: var(--warn); }
+  .opts input { font: inherit; font-size: 13px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; width: 140px; }
+  .flash { animation: flash 1.4s ease-out; }
+  @keyframes flash { from { box-shadow: 0 0 0 3px #f4c84a; } to { box-shadow: 0 0 0 0 transparent; } }
+
+  .summary { display: flex; align-items: stretch; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; min-width: 110px; }
+  .stat b { display: block; font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 12.5px; color: var(--muted); }
+  .stat.naief { background: transparent; border-style: dashed; }
+  .stat.naief b { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 2px; }
+  .arrow { align-self: center; color: var(--muted); font-size: 22px; }
+  .stat.eisen b { color: var(--accent); }
+  .stat.open b { color: var(--warn); }
+  .delta { font-size: 13px; color: var(--muted); min-height: 20px; margin: -6px 0 12px; }
+  .delta em { font-style: normal; font-weight: 600; color: var(--ink); }
+
+  details.sec { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 14px; }
+  details.sec > summary { list-style: none; cursor: pointer; padding: 14px 18px; font-weight: 620; display: flex; gap: 10px; align-items: center; }
+  details.sec > summary::-webkit-details-marker { display: none; }
+  details.sec > summary::before { content: "▸"; color: var(--muted); transition: transform .15s; }
+  details.sec[open] > summary::before { transform: rotate(90deg); }
+  details.sec > summary .n { color: var(--muted); font-weight: 500; }
+  details.sec > summary .hint { color: var(--muted); font-weight: 400; font-size: 13px; margin-left: auto; }
+  .sec-body { padding: 0 18px 14px; }
+  details.sec.vragen { border-color: #e8c98f; background: var(--warn-soft); }
+
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; background: #fff; }
+  .card .top { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; cursor: pointer; }
+  .card .id { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
+  .card .titel { font-weight: 600; }
+  .badges { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+  .b { font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+  .b.wet { background: var(--law-soft); color: var(--law); font-weight: 600; }
+  .b.contract { background: var(--contract-soft); color: var(--contract); }
+  .b.referentie { background: #eef0f2; color: var(--muted); }
+  .b.ok { background: var(--ok-soft); color: var(--ok); }
+  .b.adr { background: #fff; border: 1px solid var(--line); color: var(--muted); }
+  .card .body { display: none; margin-top: 10px; font-size: 14px; }
+  .card.open .body { display: block; }
+  .card blockquote { margin: 0 0 10px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 6px 6px 0; }
+  .card dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 12px; margin: 0; }
+  .card dt { color: var(--muted); font-size: 13px; }
+  .card dd { margin: 0; }
+  .card a { color: var(--accent); }
+  .gibit-note { color: var(--contract); }
+  .vq { background: #fff; border: 1px solid #ecd6a8; border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; }
+  .vq .dep { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .vq code, .weg code { font: 12px ui-monospace, Menlo, monospace; background: #f1f2f4; padding: 0 4px; border-radius: 4px; }
+  ul.weg { margin: 0; padding-left: 18px; }
+  ul.weg li { margin: 4px 0; }
+  ul.weg .r { color: var(--muted); }
+  ul.prop li { margin: 6px 0; }
+  .src { color: var(--muted); font-size: 12.5px; }
+  footer { color: var(--muted); font-size: 12px; padding: 0 28px 28px; max-width: 1400px; margin: 0 auto; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } aside { position: static; max-height: none; } }
+  @media print {
+    header .spacer ~ *, aside, .delta, footer { display: none !important; }
+    main { display: block; padding: 0; } details.sec { break-inside: avoid; } .card .body { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Inkooptafel · pilot</h1>
+    <p>Van SEAL-niveau en scope naar passende, herleidbare eisen</p>
+  </div>
+  <div class="spacer"></div>
+  <div><label for="casus">Casus</label><select id="casus"></select></div>
+  <div><label>Niveau</label><span class="seg" id="seal"></span></div>
+  <button id="alles">Alles uitklappen</button>
+  <button id="print">Afdrukken / PDF</button>
+</header>
+
+<main>
+  <aside>
+    <div class="panel">
+      <h2>Wat koop je?</h2>
+      <p class="sub">Beantwoord wat je weet. "Weet ik niet" is een goed antwoord: de tool maakt er een open vraag van.</p>
+      <div id="vragen"></div>
+    </div>
+  </aside>
+
+  <section class="results">
+    <div class="summary" id="summary"></div>
+    <div class="delta" id="delta"></div>
+    <div id="secties"></div>
+  </section>
+</main>
+
+<footer>
+  Pilot van pitch-n-patch, OneGov #3. Kleine bibliotheek, handgekozen voor de BAG-casus. De SEAL-niveaus per eis zijn een inschatting van het team. Geen juridisch advies.
+  Bronnen: <code>data/sources.yaml</code>. Logica: <code>pilot.py</code> en <code>ui/engine.js</code> (een test bewaakt dat beide hetzelfde uitkomen).
+</footer>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script>
+(function () {
+  "use strict";
+  const D = window.PILOT_DATA, E = window.PilotEngine;
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  const LABELS = { saas: "SaaS", paas: "PaaS", iaas: "IaaS", licentie: "Licenties", geen: "Geen", bag: "BAG", brp: "BRP", woz: "WOZ", bgt: "BGT", laag: "Laag", midden: "Midden", hoog: "Hoog" };
+  const BASIS = { wet: "wet", baseline: "baseline", contract: "contract", referentie: "referentie", verzwarend: "verzwarend" };
+
+  let state = { casus: null, seal: "SEAL-2", feiten: {} };
+  let vorige = null;
+  const openCards = new Set();
+
+  // ---------- casus & niveau ----------
+  const casusSel = $("#casus");
+  for (const [k, c] of Object.entries(D.casussen)) casusSel.add(new Option(c.naam, k));
+  casusSel.add(new Option("Lege scope (alles onbekend)", "__leeg"));
+  function laadCasus(k) {
+    state.casus = k;
+    if (k === "__leeg") { state.feiten = {}; }
+    else { state.seal = D.casussen[k].seal; state.feiten = { ...D.casussen[k].feiten }; }
+    vorige = null;
+    render();
+  }
+  casusSel.onchange = () => laadCasus(casusSel.value);
+
+  const segEl = $("#seal");
+  for (const s of E.SEALS) {
+    const b = document.createElement("button");
+    b.textContent = s; b.dataset.seal = s;
+    b.onclick = () => { state.seal = s; render(); };
+    segEl.appendChild(b);
+  }
+
+  $("#print").onclick = () => window.print();
+  $("#alles").onclick = () => {
+    const alles = document.querySelectorAll(".card").length === openCards.size;
+    openCards.clear();
+    if (!alles) document.querySelectorAll(".card").forEach((c) => openCards.add(c.dataset.id));
+    render(true);
+  };
+
+  // ---------- vragen ----------
+  function zet(feit, waarde) { state.feiten[feit] = waarde; render(); }
+
+  function vraagHTML(feit, def, compact) {
+    const v = state.feiten[feit];
+    const onb = E.isOnbekend(v);
+    let opts = "";
+    if (def.type === "ja_nee") {
+      opts = [[true, "Ja"], [false, "Nee"]].map(([w, l]) =>
+        `<button data-f="${feit}" data-v="${w}" class="${v === w ? "on" : ""}">${l}</button>`).join("");
+    } else if (def.type === "keuze") {
+      opts = def.opties.map((o) =>
+        `<button data-f="${feit}" data-v="${esc(o)}" class="${v === o ? "on" : ""}">${esc(LABELS[o] || o)}</button>`).join("");
+    } else if (def.type === "getal") {
+      opts = `<input type="number" min="0" step="1000" data-f="${feit}" value="${onb ? "" : esc(v)}" placeholder="bedrag in €">`;
+    }
+    opts += `<button data-f="${feit}" data-v="__onb" class="${onb ? "on onb" : ""}">Weet ik niet</button>`;
+    return `<div class="q ${onb ? "unknown" : ""}" id="q-${compact ? "c-" : ""}${feit}">
+      <div class="vraag">${esc(def.vraag)}</div>
+      ${compact ? "" : `<div class="waarom">${esc(def.waarom)}${def.toelichting ? ` <br><i>${esc(def.toelichting)}</i>` : ""}</div>`}
+      <div class="opts">${opts}</div></div>`;
+  }
+
+  function koppel(root) {
+    root.querySelectorAll("button[data-f]").forEach((b) => {
+      b.onclick = () => {
+        const f = b.dataset.f, raw = b.dataset.v, def = D.feiten[f];
+        let w = raw === "__onb" ? E.ONBEKEND : raw;
+        if (def.type === "ja_nee" && raw !== "__onb") w = raw === "true";
+        zet(f, w);
+      };
+    });
+    root.querySelectorAll("input[data-f]").forEach((i) => {
+      i.onchange = () => zet(i.dataset.f, i.value === "" ? E.ONBEKEND : Number(i.value));
+    });
+  }
+
+  // ---------- resultaat ----------
+  function bron(item) {
+    const s = D.bronnen[item.source] || { name: item.source };
+    const naam = s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name);
+    return `${naam}, ${esc(item.locator)}${item.verified ? ' <span class="b ok">✓ nagelezen</span>' : ""}`;
+  }
+
+  function kaart(e, gibitOnbekend) {
+    const open = openCards.has(e.id) ? "open" : "";
+    const rows = [
+      ["Waarom", esc(e.uitleg)],
+      ["Bewijs", esc(e.bewijs)],
+      e.alternatief_bewijs && ["Ook goed", esc(e.alternatief_bewijs)],
+      e.kan_gunningscriterium && ["Gunning", `Kan ook als gunningscriterium: ${esc(e.kan_gunningscriterium)}`],
+      e.gibit && gibitOnbekend && ["GIBIT", `<span class="gibit-note">Geregeld in GIBIT ${esc(e.gibit)}, als je de GIBIT gebruikt</span>`],
+      ["Bron", bron(e)],
+    ].filter(Boolean);
+    return `<div class="card ${open}" data-id="${e.id}">
+      <div class="top"><span class="id">${e.id}</span><span class="titel">${esc(e.titel)}</span>
+        <span class="badges"><span class="b ${BASIS[e.basis] || ""}">${esc(e.basis)}</span><span class="b adr">aan: ${esc(e.adressaat)}</span></span></div>
+      <div class="body"><blockquote>${esc(e.tekst)}</blockquote>
+        <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div></div>`;
+  }
+
+  function sectie(cls, titel, n, inner, hint, open = true) {
+    return `<details class="sec ${cls}" ${open ? "open" : ""}><summary>${titel} <span class="n">${n}</span>${hint ? `<span class="hint">${hint}</span>` : ""}</summary><div class="sec-body">${inner}</div></details>`;
+  }
+
+  function render(keepScroll) {
+    casusSel.value = state.casus;
+    segEl.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.seal === state.seal));
+
+    const vragenEl = $("#vragen");
+    vragenEl.innerHTML = Object.entries(D.feiten).map(([f, d]) => vraagHTML(f, d, false)).join("");
+    koppel(vragenEl);
+
+    const r = E.selecteer(D.eisen, state.seal, state.feiten);
+    const gibitOnb = E.isOnbekend(state.feiten.gibit);
+    const nOpen = Object.keys(r.open).length;
+
+    $("#summary").innerHTML = `
+      <div class="stat naief"><b>${r.naief}</b><span>items op ${state.seal}<br>als je alleen naar het niveau kijkt</span></div>
+      <div class="arrow">→</div>
+      <div class="stat eisen"><b>${r.eisen.length}</b><span>eisen</span></div>
+      <div class="stat"><b>${r.via_gibit.length}</b><span>via GIBIT</span></div>
+      <div class="stat"><b>${r.gunning.length}</b><span>gunnings&shy;criteria</span></div>
+      <div class="stat"><b>${r.weggelaten.length}</b><span>weggelaten,<br>met reden</span></div>
+      <div class="stat open"><b>${nOpen}</b><span>open vragen</span></div>`;
+
+    // delta t.o.v. vorige stand
+    const ids = (a) => new Set(a.map((e) => e.id));
+    const nu = { eisen: ids(r.eisen), gibit: ids(r.via_gibit), open: nOpen };
+    let nieuw = new Set();
+    if (vorige) {
+      const d = [];
+      const plus = [...nu.eisen].filter((i) => !vorige.eisen.has(i)), min = [...vorige.eisen].filter((i) => !nu.eisen.has(i));
+      if (plus.length) d.push(`<em>+${plus.length}</em> eis${plus.length > 1 ? "en" : ""} (${plus.join(", ")})`);
+      if (min.length) d.push(`<em>−${min.length}</em> eis${min.length > 1 ? "en" : ""} (${min.join(", ")})`);
+      const gp = [...nu.gibit].filter((i) => !vorige.gibit.has(i));
+      if (gp.length) d.push(`<em>${gp.length}</em> naar GIBIT`);
+      if (nu.open !== vorige.open) d.push(`open vragen <em>${vorige.open} → ${nu.open}</em>`);
+      $("#delta").innerHTML = d.length ? "Laatste wijziging: " + d.join(" · ") : "";
+      nieuw = new Set(plus.concat(gp));
+    } else $("#delta").innerHTML = "";
+    vorige = nu;
+
+    let html = "";
+    if (nOpen) {
+      const inner = Object.entries(r.open).map(([f, eisen]) => {
+        const def = D.feiten[f] || { vraag: f, type: "ja_nee" };
+        return `<div class="vq">${vraagHTML(f, def, true)}<div class="waarom src">${esc(def.waarom || "")}</div>
+          <div class="dep">Hangt ervan af: ${eisen.map((e) => `<code>${e.id}</code> ${esc(e.titel)}`).join(" · ")}</div></div>`;
+      }).join("");
+      html += sectie("vragen", "Eerst beantwoorden", nOpen, inner, "beantwoord hier of links");
+    }
+    html += sectie("", "Eisen", r.eisen.length, r.eisen.map((e) => kaart(e, gibitOnb)).join("") || "<p class='src'>Geen.</p>", "klik voor tekst, bewijs en bron");
+    if (r.via_gibit.length) {
+      html += sectie("", "Al geregeld in GIBIT 2025: activeren, niet opnieuw eisen", r.via_gibit.length,
+        `<ul class="weg">${r.via_gibit.map((e) => `<li><code>${e.id}</code> <b>${esc(e.titel)}</b>: GIBIT ${esc(e.gibit)}<br><span class="src">Bron van de eis: ${bron(e)}</span></li>`).join("")}</ul>`);
+    }
+    if (r.gunning.length) html += sectie("", "Gunningscriteria", r.gunning.length, r.gunning.map((e) => kaart(e, gibitOnb)).join(""));
+    if (r.aandacht.length) html += sectie("", "Let op", r.aandacht.length, r.aandacht.map((e) => kaart(e, gibitOnb)).join(""));
+    if (r.proportionaliteit.length) {
+      html += sectie("", "Proportionaliteit", r.proportionaliteit.length,
+        `<ul class="prop">${r.proportionaliteit.map((p) => `<li>${md(p.regel)}<br><span class="src">${bron(p)}</span></li>`).join("")}</ul>`);
+    }
+    html += sectie("", "Weggelaten", r.weggelaten.length,
+      `<ul class="weg">${r.weggelaten.map(({ eis, reden }) => `<li><code>${eis.id}</code> ${esc(eis.titel)} <span class="r">— ${esc(reden)}</span></li>`).join("")}</ul>`,
+      "waarom deze niet nodig zijn", false);
+
+    const y = window.scrollY;
+    const sec = $("#secties");
+    const dichte = new Set([...sec.querySelectorAll("details.sec:not([open]) > summary")].map((s) => s.firstChild.textContent.trim()));
+    const opene = new Set([...sec.querySelectorAll("details.sec[open] > summary")].map((s) => s.firstChild.textContent.trim()));
+    sec.innerHTML = html;
+    sec.querySelectorAll("details.sec > summary").forEach((s) => {
+      const t = s.firstChild.textContent.trim();
+      if (dichte.has(t)) s.parentElement.open = false;
+      if (opene.has(t)) s.parentElement.open = true;
+    });
+    koppel(sec);
+    sec.querySelectorAll(".card .top").forEach((t) => {
+      t.onclick = () => {
+        const c = t.parentElement, id = c.dataset.id;
+        c.classList.toggle("open");
+        c.classList.contains("open") ? openCards.add(id) : openCards.delete(id);
+      };
+    });
+    sec.querySelectorAll(".card").forEach((c) => { if (nieuw.has(c.dataset.id)) c.classList.add("flash"); });
+    if (keepScroll !== false) window.scrollTo(0, y);
+  }
+
+  laadCasus(Object.keys(D.casussen)[0]);
+})();
+</script>
+</body>
+</html>

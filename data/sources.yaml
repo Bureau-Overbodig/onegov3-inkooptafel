@@ -107,7 +107,7 @@ sources:
     url: https://www.kcbr.nl/sites/default/files/2026-08/088_T1_20260818%20Model%20DPIA%20Rijksdienst.pdf
     notes: "Model DPIA Rijksdienst (KCBR), newest file on kcbr.nl (August 2026, version not stated in the document).\
   \ Previous: v3.0 (2023), https://www.kcbr.nl/sites/default/files/2023-09/Model%20DPIA%20Rijksdienst%20v3.0.pdf.\
-  \ Link added by team-duizelig; check with the challenge owners that this is the framework meant."
+  \ Link added by pitch-n-patch; check with the challenge owners that this is the framework meant."
   - id: ibd-plc
     name: "Proportioneel Leveranciers- en Contractmanagement (PLC), IBD"
     category: framework
@@ -246,7 +246,7 @@ sources:
     url: https://www.dictu.nl/sites/default/files/bestanden/website/DICTU%20Toetsingsinstrument%20Soevereiniteit%20Clouddiensten%20v1.0.1.pdf
     notes: Instrument to score cloud services on digital sovereignty, for use in tenders.
 
-  # Added by team-duizelig (see submissions/team-duizelig/bronnen/manifest.yaml)
+  # Added by pitch-n-patch (see submissions/pitch-n-patch/bronnen/manifest.yaml)
   - id: aanbestedingswet
     name: Aanbestedingswet 2012 and Aanbestedingsbesluit
     category: nl-law

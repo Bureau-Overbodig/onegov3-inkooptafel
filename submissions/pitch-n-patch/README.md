@@ -1,4 +1,4 @@
-# Team Duizelig: challenge 2 "Van beleid naar inkooptafel"
+# Team Pitch-n-Patch: challenge 2 "Van beleid naar inkooptafel"
 
 Werk in uitvoering tijdens OneGov #3 (9-10 december 2026).
 

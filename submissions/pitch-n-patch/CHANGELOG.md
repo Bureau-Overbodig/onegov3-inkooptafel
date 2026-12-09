@@ -5,6 +5,10 @@ Notable changes to the team submission. Format: [Keep a Changelog](https://keepa
 ## [Unreleased]
 
 ### Added
+- `pilot/ui/`: offline demo page (`index.html`) with the same selection logic in JavaScript (`engine.js`), data generated from the YAML (`build.py` → `data.js`), live delta per answer, print/PDF; a parity test checks that UI and `pilot.py` give identical results.
+
+### Changed
+- Team folder renamed to `submissions/pitch-n-patch/`.
 - `pilot/`: first pilot on the BAG case (Purmerend). Scope facts with "onbekend" as open questions, a 26-item library (Wet BAG, AVG, Data Act, VNG, GIBIT, IBD PLC, SVB) with source and locator, statutory floor that never drops, GIBIT activation, proportionality amounts, a quality check on the library, 23 tests and example outputs.
 - `data/sources.yaml`: `wet-bag`; `bronnen/manifest.yaml`: Wet BAG (BWBR0023466).
 - `docs/uitwerking.md`: our reading of challenge 2 (scope, user flow, traceability, proportionality, data model per requirement).

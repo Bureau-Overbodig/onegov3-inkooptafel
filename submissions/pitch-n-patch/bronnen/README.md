@@ -21,8 +21,8 @@ Documenten van derden staan **niet** in deze repo (CONTRIBUTING: *link to them; 
 
 ```bash
 pip install pyyaml          # of: cd tooling && pip install -e .
-python submissions/team-duizelig/bronnen/fetch.py           # ophalen + tekst maken
-python submissions/team-duizelig/bronnen/fetch.py --check   # is de versie bij de uitgever nog dezelfde?
+python submissions/pitch-n-patch/bronnen/fetch.py           # ophalen + tekst maken
+python submissions/pitch-n-patch/bronnen/fetch.py --check   # is de versie bij de uitgever nog dezelfde?
 ```
 
 Vereist `curl` en `pdftotext` (poppler). De BIO2 moet je met de hand downloaden, omdat bio-overheid.nl automatische clients weigert; het script zegt waar het bestand moet komen. `--check` meldt `CHANGED` als een uitgever een document stilletjes heeft vervangen. Dat is meteen een signaal voor de kwaliteitscheck van de bibliotheek.
