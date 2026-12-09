@@ -5,6 +5,8 @@ Notable changes to the team submission. Format: [Keep a Changelog](https://keepa
 ## [Unreleased]
 
 ### Added
+- Candidate requirements from all sources: VNG bijlage 10 (46), SVB measures (109), DICTU (15), IBD Contracteisen PLC (29) and laws (Data Act art. 32, AVG art. 44, Cbw, Archiefwet). Marked `kandidaat`/not verified; shown per theme below the reviewed core.
+- `bronnen.yaml`: role of every source in `data/sources.yaml`; "Bronnen van dit advies" in CLI and UI; `pilot.py --bronnen` overview. Quality check fails when a source has no role.
 - Advice is organised by tender document: before publication, selection, Programme of Requirements, award criteria, contract (incl. which GIBIT articles to apply), and justification for the file. Each requirement has an `onderdeel` (pve/overeenkomst) in the library; `indeling()` in both `pilot.py` and `engine.js`, covered by the parity test. Copy-as-text in the UI.
 - Guided UI: start (case and SEAL level) → one question at a time, grouped by sovereignty theme, with the effect of each answer, skipping questions that no longer matter, and confirmation of answers taken from a case → advice with "your answers" and edit links. Themes are defined in `feiten.yaml`.
 - Every scope question is traceable to sources: `pilot.herkomst()` derives which requirements and rules depend on it; questions without a source fail the quality check; `--vragen` prints the question list with provenance (`voorbeelden/vragenlijst.md`); the UI shows it under each question.

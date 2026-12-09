@@ -1,0 +1,154 @@
+# Wat de tool met elke bron doet. Elke bron uit data/sources.yaml staat hier, ook als hij geen eisen oplevert:
+# zo is zichtbaar wat is geraadpleegd en waarom iets (nog) niet als eis terugkomt. De aantallen eisen per bron
+# rekent de tool zelf uit de bibliotheek; hier staat alleen de rol en de toelichting.
+#
+# rol: eisen          = levert eisen of gunningscriteria in de bibliotheek
+#      wet            = wettelijke ondergrens in de bibliotheek
+#      regels         = levert beslisregels (proportionaliteit, niveaus, kwaliteitscheck)
+#      contract       = contractvoorwaarden waarin eisen al geregeld zijn (activeren)
+#      onderliggend   = komt terug via een andere bron (meestal de SVB-maatregelen)
+#      achtergrond    = beleid of context; geen eisen
+#      niet           = niet gebruikt, met reden
+
+bronnen:
+  handreiking-cloud:
+    rol: eisen
+    toelichting: "Bijlage 10 (59 eisen, met BBN-selectie per niveau) en bijlage 11 (EMVI). De belangrijkste bron voor gemeenten."
+  svb-maatregelenbibliotheek:
+    rol: eisen
+    toelichting: "113 maatregelen per profiel A/B/C, via data/svb-maatregelen.yaml; 4 organisatiespecifieke overgeslagen."
+  svb-handreiking-profielen:
+    rol: regels
+    toelichting: "Koppeling profiel A/B/C aan SEAL-2/3/4 (§2.4.1, indicatief), stelknoppen en workloadfamilies."
+  svb-checklists:
+    rol: onderliggend
+    toelichting: "De checklistcriteria overlappen met de maatregelen; de structuur kern/verdieping/signaal is nog niet als regel gebruikt."
+  svb-kadernota:
+    rol: niet
+    toelichting: "Alleen gedeeld via Alkemio; mag niet in de repository of de tool."
+  atlas-svb:
+    rol: onderliggend
+    toelichting: "Bron van data/svb-maatregelen.yaml."
+  ibd-plc:
+    rol: eisen
+    toelichting: "Contracteisen PLC: normatieve basisset (§4.1) en borgingsniveau 1-3 (§6); ketenpositie (classificatieproces §2.2)."
+  ibd-bio2-kritieke-processen:
+    rol: achtergrond
+    toelichting: "Lijst van kritieke processen met RTO/RPO: bruikbaar om de vraag naar continuïteit te onderbouwen; nog niet als vraag uitgewerkt."
+  gibit:
+    rol: contract
+    toelichting: "Bij elke eis staat welk GIBIT-artikel hem al regelt; met de GIBIT activeer je die in plaats van ze opnieuw te eisen."
+  dictu-toetsingsinstrument:
+    rol: eisen
+    toelichting: "15 criteria met schaal 1-5: functionele criteria als eis (SEAL-4) of wens; herkomstcriteria alleen als gunningscriterium."
+  ecsf:
+    rol: regels
+    toelichting: "Definitie van SEAL-0 t/m 4 en de soevereiniteitsdoelen SOV-1 t/m 8; geeft geen eisteksten. Onderliggend bij SVB-maatregelen."
+  avg:
+    rol: wet
+    toelichting: "Art. 28 (verwerker), art. 35 (DPIA), art. 44 (doorgifte)."
+  uavg:
+    rol: achtergrond
+    toelichting: "Geen aanvullende eis voor de inkoop gevonden boven op de AVG."
+  data-act:
+    rol: wet
+    toelichting: "Art. 25 (overstapvoorwaarden) en art. 32 (internationale overheidstoegang)."
+  wet-bag:
+    rol: wet
+    toelichting: "Art. 31 jo. 17: aansluiting op de landelijke voorziening, termijn van een werkdag."
+  archiefwet:
+    rol: wet
+    toelichting: "Art. 3: archiefbescheiden goed, geordend en toegankelijk bewaren."
+  cbw:
+    rol: wet
+    toelichting: "Gemeenten zijn essentiële entiteit (art. 8 onder h); zorgplicht voor de toeleveringsketen (art. 21). Ook onderliggend bij SVB- en IBD-eisen."
+  nis2:
+    rol: onderliggend
+    toelichting: "Omgezet in de Cbw; via de Cbw toegepast."
+  wwke:
+    rol: onderliggend
+    toelichting: "Geldt alleen voor aangewezen kritieke entiteiten; via SVB-maatregelen (wettelijk/anticiperend)."
+  cer-richtlijn:
+    rol: onderliggend
+    toelichting: "Omgezet in de Wwke."
+  bio2:
+    rol: onderliggend
+    toelichting: "Onderliggend bij SVB- en IBD-eisen (o.a. 5.14, 5.17, 8.08, 8.13, 8.15). Het document zelf moet handmatig worden gedownload."
+  handreikingen-ict-sourcing:
+    rol: onderliggend
+    toelichting: "Onderliggend bij 15 SVB-maatregelen; de leveringsvormen staan in bronnen/dimensies.md. Nog niet direct als eisen opgenomen."
+  abro:
+    rol: onderliggend
+    toelichting: "Onderliggend bij 15 SVB-maatregelen. De ABRO geldt voor rijksopdrachten, niet direct voor gemeenten."
+  eurostack-buy-european:
+    rol: onderliggend
+    toelichting: "Onderliggend bij SVB-maatregelen (verzwarend) en de basis van het DICTU-instrument."
+  aanbestedingswet:
+    rol: regels
+    toelichting: "Proportionaliteit: art. 2.90 (omzeteis), art. 1.5 (percelen)."
+  aanbestedingsrichtlijn-2014-24:
+    rol: achtergrond
+    toelichting: "Omgezet in de Aanbestedingswet 2012."
+  gids-proportionaliteit:
+    rol: regels
+    toelichting: "Voorschrift 3.5 G (referentie maximaal 60%), certificaten met 'of gelijkwaardig' (kwaliteitscheck)."
+  pianoo-derde-landen:
+    rol: regels
+    toelichting: "Herkomst van de leverancier nooit als knock-out: de kwaliteitscheck weigert zo'n eis."
+  ai-act:
+    rol: niet
+    toelichting: "Nog niet uitgewerkt; de AI-vraag gebruikt nu een SVB-maatregel."
+  cra:
+    rol: niet
+    toelichting: "Nog niet uitgewerkt; de verplichtingen gelden gefaseerd. SBOM en CVD komen nu via de IBD en de GIBIT."
+  dora:
+    rol: niet
+    toelichting: "Geldt voor de financiële sector, niet voor gemeenten."
+  woo:
+    rol: niet
+    toelichting: "Nog niet uitgewerkt."
+  cada:
+    rol: niet
+    toelichting: "Voorstel van de Commissie, nog geen geldend recht."
+  rijks-cloudbeleid:
+    rol: achtergrond
+    toelichting: "Rijksbeleid; geen eisen voor gemeenten."
+  toezichthouders-digitale-autonomie:
+    rol: achtergrond
+    toelichting: "Visie van toezichthouders; geen eisen."
+  vng-position-paper-digitale-autonomie:
+    rol: achtergrond
+    toelichting: "Positie van de VNG; geen eisen."
+  handreiking-exit:
+    rol: niet
+    toelichting: "Niet openbaar gevonden; exit komt nu via VNG, IBD, GIBIT en Data Act."
+  vng-bestek-cloud:
+    rol: niet
+    toelichting: "Nog niet uitgewerkt; overlapt naar verwachting met de Handreiking cloud."
+  dpia-framework:
+    rol: achtergrond
+    toelichting: "Model DPIA Rijksdienst: genoemd bij de DPIA-eis (WET-AVG-03)."
+  gemma:
+    rol: achtergrond
+    toelichting: "Architectuur; de S1-S4-indeling staat in de samenvatting van de Handreiking cloud."
+  nora:
+    rol: niet
+    toelichting: "Architectuurkader; geen eisen voor deze tool."
+  dacc-volwassenheidsmodel:
+    rol: niet
+    toelichting: "Bonusvraag van de challenge; niet uitgewerkt."
+  quickscan-soevereiniteit:
+    rol: niet
+    toelichting: "Niet uitgewerkt."
+  bzk-referentiekader:
+    rol: niet
+    toelichting: "Niet uitgewerkt."
+  ams-inkooptool-lijst:
+    rol: niet
+    toelichting: "Lijst van tools; geen eisen."
+  hent-amsterdam:
+    rol: achtergrond
+    toelichting: "Casus (TenderNed); gebruikt als testcasus."
+  pianoo:
+    rol: achtergrond
+    toelichting: "Algemene inkoopkennis."

@@ -1,6 +1,6 @@
 # Soevereiniteit in de aanbesteding: SaaS BAG-applicatie, Purmerend (met Oostzaan, Waterland en Wormerland)
 
-**SEAL-3** · 15 eisen in plaats van 30 op dit niveau, 6 via de GIBIT, 2 gunningscriteria, 0 open vragen.
+**SEAL-3** · 17 nagelezen eisen en gunningscriteria, plus 127 kandidaten uit de bronnen (van 194 op dit niveau); 17 via de GIBIT, 0 open vragen.
 
 ## 1. Vóór publicatie: zelf regelen
 
@@ -14,6 +14,12 @@ Waarom: Een eis over de herkomst van de leverancier is juridisch gevoelig. Onder
 Aan: gemeente · Bron: _Handreiking Cloud, bijlage 10, G16 · basis: baseline · ✓ nagelezen_
 
 - Je voegt de behoefte van meerdere gemeenten samen. Motiveer in de aanbestedingsstukken waarom je niet in percelen opdeelt (toegang voor het MKB). _Aanbestedingswet 2012 and Aanbestedingsbesluit, art. 1.5 lid 2 en lid 3 · ✓ nagelezen_
+
+**Aanvullende kandidaat-eisen uit de bronnen (2, nog niet nagelezen)**
+
+- _Eigen organisatie (geen eis aan de leverancier)_
+  - `IBD-B13` Leveranciersregister en risicoanalyse bijhouden (Proportioneel Leveranciers- en Contractmanagement (PLC), IBD)
+  - `WET-CBW-01` Leverancier past in je zorgplicht voor de toeleveringsketen (Cyberbeveiligingswet (Cbw, Dutch implementation of NIS2))
 
 ## 2. Selectieleidraad: geschiktheid van de inschrijver
 
@@ -102,6 +108,121 @@ Bewijs bij inschrijving: Beschrijving van het toegangsmodel en de logging.
 Waarom: Wie beheertoegang heeft, kan bij de gegevens. Dat moet uitzondering zijn, niet regel.  
 Aan: dienstverlener · Bron: _Handreiking Cloud, bijlage 10, S04 · basis: baseline · ✓ nagelezen_
 
+**Aanvullende kandidaat-eisen uit de bronnen (86, nog niet nagelezen)**
+
+- _Auditrecht_
+  - `VNG-G22` Audit door onafhankelijke partijen (Handreiking Cloud)
+  - `VNG-G24` Geen beperkingen op toezicht door derden (Handreiking Cloud)
+- _Back-up en onafhankelijk herstel_
+  - `SVB-A-TS-02` Back-up en herstelbeleid ingericht (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `VNG-G33` Back-up en herstel niet afhankelijk van één leverancier (Handreiking Cloud)
+  - `VNG-G34` Back-up gescheiden van productie (Handreiking Cloud)
+  - `VNG-G36` Data shattering (gescheiden opslag) (Handreiking Cloud)
+  - `VNG-G37` Herstel zonder de oorspronkelijke leverancier (Handreiking Cloud)
+  - `VNG-G38` Herstel getest buiten de leveranciersomgeving (Handreiking Cloud)
+- _Beveiliging (basis)_
+  - `IBD-B04` Toegangsbeheer: unieke accounts, logging en MFA (Proportioneel Leveranciers- en Contractmanagement (PLC), IBD)
+  - `IBD-B06` Beleid voor het melden van kwetsbaarheden (CVD) (Proportioneel Leveranciers- en Contractmanagement (PLC), IBD)
+  - `IBD-B10` Internet-facing systemen volgens de open standaarden (Proportioneel Leveranciers- en Contractmanagement (PLC), IBD)
+- _Certificering (ISO 27001, SOC 2)_
+  - `SVB-B-OS-02` SOC 2 Type II of gelijkwaardig, plus CSA CCM-implementatie (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+- _Continuïteit en incidentrespons_
+  - `SVB-A-OS-02` Incidentafhandelingsproces ingericht (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-A-OS-04` Incidentafhandeling, logging en monitoring basisniveau (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-OS-20` Ernstige verstoringen geïdentificeerd voor continuïteitskritieke voorzieningen (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-OS-21` Verstoringsscenario's vertaald naar herstel- en escalatieprocedures (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `VNG-G28` Tijdige informatie bij verstoringen (Handreiking Cloud)
+  - `VNG-G31` Crisis- en escalatieprocedures (Handreiking Cloud)
+- _Control plane in de EU_
+  - `VNG-G25` Beheer kan onafhankelijk van de leverancier (gescheiden control-plane) (Handreiking Cloud)
+- _Data-eigendom bij de gemeente_
+  - `VNG-G13` Alle data blijft eigendom van de gemeente (Handreiking Cloud)
+- _Data-export en portabiliteit_
+  - `SVB-A-DS-05` Lifecycle-controls voor data (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `VNG-G08` Toegang tot configuraties, scripts en technische documentatie (Handreiking Cloud)
+  - `VNG-S01` Data logisch gescheiden van de applicatie (Handreiking Cloud)
+  - `VNG-S02` Data blijft bruikbaar na export (Handreiking Cloud)
+  - `VNG-S08` Data te hergebruiken zonder de applicatie (Handreiking Cloud)
+  - `WET-ARCH-01` Gegevens blijven toegankelijk en duurzaam te bewaren (Archiefwet)
+- _Datalocatie EU/EER_
+  - `SVB-B-DS-08` Klantdata exclusief binnen EU — technisch verifieerbaar (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+- _Datavorderingen betwisten en melden_
+  - `VNG-G14` Leverancier betwist externe datavorderingen juridisch en informeert de gemeente (Handreiking Cloud)
+- _Eigen organisatie (geen eis aan de leverancier)_
+  - `SVB-A-DS-07` BIA en PIA als onderdeel risicoanalyse (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-A-OS-10` Dreigingsinformatie beoordeeld en gedocumenteerd (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+- _Eigendom, zeggenschap, change of control_
+  - `SVB-A-OS-06` Eigendom en zeggenschap leverancier inzichtelijk (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-TS-05` Aanvullende governance bij change of control (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `VNG-G12` Inzicht in eigendom en zeggenschap (Handreiking Cloud)
+- _Escrow en continuïteit bij faillissement_
+  - `VNG-S10` Escrow of een vergelijkbare regeling bij faillissement (Handreiking Cloud)
+- _Exit en migratieplan_
+  - `SVB-A-TS-04` Minimaal exitplan aanwezig (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-A-TS-07` Formeel exit-plan en uitwijkmogelijkheden bij uitbesteding (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-TS-02` Leverancier ondersteunt exit- en retransitiestrategie (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `VNG-G20` Toetsbaar en uitvoerbaar migratieplan (Handreiking Cloud)
+  - `VNG-S06` Gemeente houdt toegang tot data tijdens migratie (Handreiking Cloud)
+- _Financiële gezondheid leverancier_
+  - `SVB-A-OS-08` Financiële status leveranciers periodiek gecontroleerd (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+- _Geo-redundantie en uitwijk_
+  - `SVB-B-TS-12` Herstel- en doorstartcomponenten benoemd voor continuïteitskritieke voorzieningen (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `VNG-G27` Herstel en uitwijk periodiek getest (Handreiking Cloud)
+  - `VNG-G30` Spreiding over gescheiden regio's (binnen de EU, volgens H6) (Handreiking Cloud)
+- _Logging en monitoring voor de klant_
+  - `SVB-A-DS-02` Basislogging ingericht (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-DS-03` Logintegriteit geborgd (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-OS-04` Verzwaarde monitoring en logging met herleidbare detectie (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `VNG-G23` Logging en processen volledig inzichtelijk (Handreiking Cloud)
+- _Multi-vendor en concentratie_
+  - `SVB-B-OS-14` Leveranciersconcentratie en financiële gezondheid bewaakt (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-TS-08` Modulaire sourcing en multi-leverancier-aanpak (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `VNG-G02` Meerdere leveranciers gelijktijdig in te zetten (Handreiking Cloud)
+  - `VNG-G04` Kritieke workloads technisch te spreiden over omgevingen (Handreiking Cloud)
+  - `VNG-G05` Verkaveling over logisch gescheiden omgevingen (tegen cascade failures) (Handreiking Cloud)
+- _Open standaarden en interoperabiliteit_
+  - `SVB-B-TS-07` Open standaarden en open-source ter beperking lock-in (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `VNG-G06` Open standaarden (Handreiking Cloud)
+  - `VNG-G10` Geen afhankelijkheid van leveranciersspecifieke componenten (Handreiking Cloud)
+- _Privileged access en personeel_
+  - `IBD-N2-02` Phishing-resistente authenticatie voor beheerders (Proportioneel Leveranciers- en Contractmanagement (PLC), IBD)
+  - `SVB-A-DS-06` Privileged access op data beperkt en gelogd (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-OS-03` Privileged access via PAM, herleidbaar naar individuen (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-OS-07` Netwerktoegang externe leveranciers risicogestuurd en tijdelijk (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+- _Sleutelbeheer bij de klant_
+  - `SVB-B-DS-04` Cryptografiebeleid met sleutelbeheerverantwoordelijkheid (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+- _Subverwerkers en keten_
+  - `SVB-B-OS-09` Service delivery chain aantoonbaar inzichtelijk (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `VNG-G03` Volledig inzicht in infrastructuur, subverwerkers en afhankelijkheden (Handreiking Cloud)
+- _Overig_
+  - `VNG-G15` EU-by-design als uitgangspunt bij architectuurkeuzes (Handreiking Cloud)
+  - `VNG-G21` Niet-EU-oplossing expliciet tijdelijk, periodiek heroverwogen ⚠️ (Handreiking Cloud)
+- _Overig (data)_
+  - `SVB-A-DS-01` Informatiebeveiliging en toegangsbeperking (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-A-DS-04` Inzicht in verwerkte gegevenscategorieën (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-A-DS-09` Risicoanalyse, classificatie en cryptografie vastgesteld (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-DS-06` Aanvullende datacontroles waar risico dat vereist (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-DS-10` Classificatie en cryptografie gekoppeld aan workload-risicoanalyse (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+- _Overig (operationeel)_
+  - `SVB-A-OS-03` Rollen, verantwoordelijkheden en escalatiepaden vastgelegd (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-A-OS-07` Sourcing-leveringsvorm sluit aan op regieorganisatie (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-A-OS-09` Incidentbehandeling schriftelijk vastgelegd (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-OS-01` Risicoanalyse inclusief statelijke dreigingen (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-OS-08` Extra governance op changes, incidenten en noodwijzigingen (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-OS-11` Security operations onder voldoende organisatie/EU-regie (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-OS-13` Operationele soevereiniteitseisen in inkoopcriteria (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-OS-18` Beveiligingseisen toegepast bij verwerving en onderhoud (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-OS-19` Doeltreffendheid maatregelen periodiek geëvalueerd (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+- _Overig (technologisch)_
+  - `SVB-A-TS-03` Kritieke koppelingen en platformafhankelijkheden in kaart (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-A-TS-05` Leveranciersspecifieke afhankelijkheden zichtbaar gemaakt (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-A-TS-08` Bedrijfscontinuïteitsbeleid en herstelafspraken vastgesteld (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-A-TS-09` Toegangsbeleid en assetbeheer vastgelegd (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-TS-03` CSP-beleid voor clouddienstenselectie en -beëindiging (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-TS-04` Hoog-risico kwetsbaarheden versneld gemitigeerd (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-TS-10` MFA en beveiligde communicatie op beheer- en supportkanalen (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-TS-11` Herstel- en continuïteitsmaatregelen aantoonbaar verbeterd (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+
 ## 4. Gunningscriteria
 
 _Hier kunnen inschrijvers zich onderscheiden. Je beoordeelt een plan of beschrijving; het is geen knock-out._
@@ -119,6 +240,40 @@ Aan: dienstverlener · Bron: _Handreiking Cloud, bijlage 11, EMVI2 · basis: bas
 
 Waarom: Laat leveranciers laten zien hoe goed ze herstel geregeld hebben, in plaats van één oplossing voor te schrijven.  
 Aan: dienstverlener · Bron: _Handreiking Cloud, bijlage 11, EMVI6 · basis: baseline · ✓ nagelezen_
+
+**Aanvullende kandidaat-eisen uit de bronnen (18, nog niet nagelezen)**
+
+- _Control plane in de EU_
+  - `DICTU-5.4.1` EU-infrastructuur en control plane (operationeel) (Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU))
+- _Data-export en portabiliteit_
+  - `DICTU-5.3.1` Interoperabiliteit en portabiliteit (technologie) (Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU))
+- _Datalocatie EU/EER_
+  - `DICTU-5.2.1` Data residency (data en ai) (Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU))
+- _Datavorderingen betwisten en melden_
+  - `DICTU-5.2.3` Juridische toegangsbeveiliging (data en ai) (Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU))
+- _Eigendom, zeggenschap, change of control_
+  - `DICTU-5.1.1` Vestiging (juridisch) (Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU))
+  - `DICTU-5.1.2` Zeggen- en eigenaarschap (juridisch) (Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU))
+- _Escrow en continuïteit bij faillissement_
+  - `DICTU-5.3.3` Softwaretransparantie (technologie) (Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU))
+- _Exit en migratieplan_
+  - `DICTU-5.3.4` Operationele omkeerbaarheid (technologie) (Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU))
+- _Lifecycle en roadmap_
+  - `VNG-S07` Inzicht in roadmap en lifecycle (Handreiking Cloud)
+- _Open source en broncode_
+  - `DICTU-5.3.2` Open source (technologie) (Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU))
+- _Privileged access en personeel_
+  - `DICTU-5.4.2` Exclusief Europees personeel (operationeel) (Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU))
+  - `DICTU-5.5.1` Training, certificering en screening (mens) (Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU))
+- _Sleutelbeheer bij de klant_
+  - `DICTU-5.2.2` Technische toegangsbeveiliging (data en ai) (Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU))
+- _Subverwerkers en keten_
+  - `DICTU-5.4.3` Supply chain resilience (operationeel) (Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU))
+- _Overig_
+  - `DICTU-5.1.3` Toepasselijk recht (juridisch) (Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU))
+  - `DICTU-5.5.2` Capaciteit en vaardigheden (mens) (Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU))
+  - `VNG-G18` Recht op periodieke heroverweging (Handreiking Cloud)
+  - `VNG-G19` Leverancier levert informatie om alternatieven te vergelijken (Handreiking Cloud)
 
 ## 5. Overeenkomst
 
@@ -179,6 +334,61 @@ Aan: dienstverlener · Bron: _Handreiking Cloud, bijlage 10, G35 · basis: basel
 
 - **GIBIT 2025 art. 26 (Overname van onderneming)** van toepassing verklaren: Overname van de leverancier. Bron: _GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), GIBIT 2025, art. 26.1 · basis: contract · ✓ nagelezen_
 
+**Aanvullende kandidaat-eisen uit de bronnen (34, nog niet nagelezen)**
+
+- _AI: datagebruik en modellen_
+  - `SVB-B-DS-07` AI-diensten: datagebruik contractueel en technisch beheerst (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+- _Auditrecht_
+  - `IBD-N2-05` Jaarlijks auditrecht, ook zonder aanleiding (Proportioneel Leveranciers- en Contractmanagement (PLC), IBD)
+  - `SVB-A-OS-01` Jaarlijkse leverancierscontrole en auditrecht (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-OS-06` Jaarlijkse leveranciersbeoordeling op IB-eisen (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `IBD-B12` Recht op een externe audit (Proportioneel Leveranciers- en Contractmanagement (PLC), IBD)
+- _Back-up en onafhankelijk herstel_
+  - `IBD-B11` Back-up met bescherming tegen ransomware, jaarlijks hersteltest (Proportioneel Leveranciers- en Contractmanagement (PLC), IBD)
+- _Beveiliging (basis)_
+  - `IBD-B01` Schriftelijke beveiligingsafspraken en GIBIT van toepassing (Proportioneel Leveranciers- en Contractmanagement (PLC), IBD)
+  - `IBD-B07` Kwetsbaarheidsbeheer en patchen (Proportioneel Leveranciers- en Contractmanagement (PLC), IBD)
+  - `IBD-N2-03` Versleuteling in rust en transport, netwerksegmentatie (Proportioneel Leveranciers- en Contractmanagement (PLC), IBD)
+- _Certificering (ISO 27001, SOC 2)_
+  - `IBD-N2-01` ISO 27001 die de dienst dekt, maximaal 3 jaar oud (Proportioneel Leveranciers- en Contractmanagement (PLC), IBD)
+- _Continuïteit en incidentrespons_
+  - `SVB-B-OS-22` Ketenafspraken over escalatie en herstelondersteuning (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `IBD-B08` Incidenten binnen 24 uur melden (Proportioneel Leveranciers- en Contractmanagement (PLC), IBD)
+  - `IBD-N2-04` Getest BCP en DRP, RTO maximaal 24 uur, 99,5% beschikbaar (Proportioneel Leveranciers- en Contractmanagement (PLC), IBD)
+- _Datalocatie EU/EER_
+  - `SVB-A-DS-03` Verwerking en datalocatie contractueel herleidbaar (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-DS-01` Data inclusief metadata binnen EER — contractueel en technisch (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `WET-AVG-04` Doorgifte buiten de EU alleen onder de voorwaarden van de AVG (Algemene verordening gegevensbescherming (AVG / GDPR))
+- _Datavorderingen betwisten en melden_
+  - `WET-DA-02` Maatregelen tegen toegang door overheden van derde landen (Data Act (EU))
+- _Eigen organisatie (geen eis aan de leverancier)_
+  - `SVB-A-DS-08` Monitoring opslag overheidsdata door externe leveranciers (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+- _Eigendom, zeggenschap, change of control_
+  - `IBD-N2-06` Melden van een wijziging in eigendom of zeggenschap (Proportioneel Leveranciers- en Contractmanagement (PLC), IBD)
+- _Exit en migratieplan_
+  - `SVB-A-TS-01` Exit-strategie vastgelegd in contract (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-TS-09` Lock-in actief beperkt via portabiliteit en overdraagbaarheid (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `VNG-G17` Geen contractuele blokkades voor overstap (Handreiking Cloud)
+  - `IBD-B09` Data retour in open formaat en bevestigde vernietiging (Proportioneel Leveranciers- en Contractmanagement (PLC), IBD)
+- _Multi-vendor en concentratie_
+  - `VNG-G01` Contract laat andere leveranciers toe, geen afhankelijkheid van één partij (Handreiking Cloud)
+- _Open standaarden en interoperabiliteit_
+  - `SVB-A-TS-06` Gebruik van standaarden en interoperabiliteit geborgd (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+- _Privileged access en personeel_
+  - `IBD-B05` Screening van personeel met toegang (Proportioneel Leveranciers- en Contractmanagement (PLC), IBD)
+- _Sleutelbeheer bij de klant_
+  - `SVB-B-DS-02` Sleutelbeheer onder regie organisatie of goedgekeurde derde (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+- _Subverwerkers en keten_
+  - `SVB-B-OS-05` Ketentransparantie toeleveranciers verplicht (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-OS-17` Toeleveranciersbeveiliging aantoonbaar beoordeeld (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `IBD-B02` SBOM bijgehouden en kosteloos beschikbaar (Proportioneel Leveranciers- en Contractmanagement (PLC), IBD)
+  - `IBD-B03` Ketentransparantie: subverwerkers, cloudketen en datalocatie (Proportioneel Leveranciers- en Contractmanagement (PLC), IBD)
+- _Overig (data)_
+  - `SVB-B-DS-05` Aanvullende transparantie bij support- en beheerdata-toegang (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+  - `SVB-B-DS-09` Aanvullende contracteisen bij vitale diensten of bijzondere gegevens (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+- _Overig (operationeel)_
+  - `SVB-A-OS-05` Jurisdictionele context beoordeeld (Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie))
+
 ## 6. Verantwoording voor het aanbestedingsdossier
 
 _Wat je bewust niet vraagt, en waarom. Daarmee onderbouw je dat je eisen proportioneel zijn._
@@ -194,6 +404,50 @@ _Wat je bewust niet vraagt, en waarom. Daarmee onderbouw je dat je eisen proport
 - `AI-01` Geen training op gegevens van de gemeente: geldt alleen als ai = ja (hier: nee)
 
 - `VNG-P01` Infrastructure as Code: geldt alleen als dienstmodel = paas of iaas (hier: saas)
+
+- 63 kandidaat-eisen uit de bronnen passen niet bij dit niveau of deze scope.
+
+## Bronnen van dit advies
+
+- **Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)**: 66 kandidaat
+- **Handreiking Cloud**: 14 nagelezen, 36 kandidaat
+- **GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT)**: 4 nagelezen, 17 via een GIBIT-artikel
+- **Proportioneel Leveranciers- en Contractmanagement (PLC), IBD**: 1 nagelezen, 19 kandidaat
+- **European Cloud Sovereignty Framework (SEAL levels)**: onderliggend bij 16
+- **Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU)**: 15 kandidaat
+- **Baseline Informatiebeveiliging Overheid 2 (BIO2)**: onderliggend bij 13
+- **Cyberbeveiligingswet (Cbw, Dutch implementation of NIS2)**: 1 kandidaat, onderliggend bij 11
+- **Rijksbrede handreiking IT-sourcing (BZK)**: onderliggend bij 10
+- **Algemene Beveiligingseisen voor Rijksoverheidsopdrachten (ABRO 2026)**: onderliggend bij 7
+- **Wet weerbaarheid kritieke entiteiten (Wwke, Dutch implementation of the EU CER directive)**: onderliggend bij 4
+- **EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement**: onderliggend bij 3
+- **Algemene verordening gegevensbescherming (AVG / GDPR)**: 2 nagelezen, 1 kandidaat
+- **Wet basisregistratie adressen en gebouwen (Wet BAG)**: 2 nagelezen
+- **Data Act (EU)**: 1 nagelezen, 1 kandidaat
+- **Aanbestedingswet 2012 and Aanbestedingsbesluit**: 2 regel(s)
+- **Archiefwet**: 1 kandidaat
+- **Gids Proportionaliteit, 3e herziening**: 1 regel(s)
+
+Ook geraadpleegd, zonder bijdrage aan dit advies:
+
+- Handreiking Soevereiniteitsprofielen (SVB, hackathonversie) (regels): Koppeling profiel A/B/C aan SEAL-2/3/4 (§2.4.1, indicatief), stelknoppen en workloadfamilies.
+- Checklists soevereiniteit Profiel A, B en C (SVB, concept) (onderliggend): De checklistcriteria overlappen met de maatregelen; de structuur kern/verdieping/signaal is nog niet als regel gebruikt.
+- ATLAS (Assessment Tool voor Leveranciers, Autonomie en Soevereiniteit), SVB (onderliggend): Bron van data/svb-maatregelen.yaml.
+- BIO2 kritieke processen gemeenten (IBD) (achtergrond): Lijst van kritieke processen met RTO/RPO: bruikbaar om de vraag naar continuïteit te onderbouwen; nog niet als vraag uitgewerkt.
+- Uitvoeringswet Algemene verordening gegevensbescherming (UAVG) (achtergrond): Geen aanvullende eis voor de inkoop gevonden boven op de AVG.
+- NIS2 directive (EU) 2022/2555 (onderliggend): Omgezet in de Cbw; via de Cbw toegepast.
+- Critical Entities Resilience directive (EU) 2022/2557 (onderliggend): Omgezet in de Wwke.
+- Directive 2014/24/EU on public procurement (achtergrond): Omgezet in de Aanbestedingswet 2012.
+- PIANOo: Aanbesteden en derde landen (regels): Herkomst van de leverancier nooit als knock-out: de kwaliteitscheck weigert zo'n eis.
+- Rijksbreed cloudbeleid (revision of 3 July 2026) (achtergrond): Rijksbeleid; geen eisen voor gemeenten.
+- De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI) (achtergrond): Visie van toezichthouders; geen eisen.
+- VNG position paper Digitale autonomie (achtergrond): Positie van de VNG; geen eisen.
+- DPIA framework (achtergrond): Model DPIA Rijksdienst: genoemd bij de DPIA-eis (WET-AVG-03).
+- GEMMA (Gemeentelijke Model Architectuur) (achtergrond): Architectuur; de S1-S4-indeling staat in de samenvatting van de Handreiking cloud.
+- HenT tender (Hosting en Technisch applicatiebeheer), gemeente Amsterdam (achtergrond): Casus (TenderNed); gebruikt als testcasus.
+- PIANOo Expertisecentrum Aanbesteden (achtergrond): Algemene inkoopkennis.
+
+Niet gebruikt: Kadernota bestuurlijke bandbreedtes digitale voorzieningenplaatsing (SVB, concept) (Alleen gedeeld via Alkemio; mag niet in de repository of de tool.); AI Act (EU) (Nog niet uitgewerkt; de AI-vraag gebruikt nu een SVB-maatregel.); Cyber Resilience Act (EU) (Nog niet uitgewerkt; de verplichtingen gelden gefaseerd. SBOM en CVD komen nu via de IBD en de GIBIT.); Digital Operational Resilience Act (DORA) (Geldt voor de financiële sector, niet voor gemeenten.); Wet open overheid (Woo) (Nog niet uitgewerkt.); Cloud and AI Development Act (CADA, EU proposal) (Voorstel van de Commissie, nog geen geldend recht.); Handreiking exitstrategie en tijdlijnen / technologierisico's (Niet openbaar gevonden; exit komt nu via VNG, IBD, GIBIT en Data Act.); VNG handreiking Eisen aan gemeentelijke cloudvoorzieningen (with PvE and award criteria, incl. PaaS / IaaS) (Nog niet uitgewerkt; overlapt naar verwachting met de Handreiking cloud.); NORA (Nederlandse Overheid Referentie Architectuur) (Architectuurkader; geen eisen voor deze tool.); Volwassenheidsmodel Digitale Autonomie (DACC) (Bonusvraag van de challenge; niet uitgewerkt.); Quick scan soevereiniteit (Gemeente Venlo / VNG) (Niet uitgewerkt.); Referentiekader digitale autonomie (BZK) (Niet uitgewerkt.); Requirement library of the DACC procurement-requirements tool (Lijst van tools; geen eisen.)
 
 ## Antwoorden waarop dit advies rust
 

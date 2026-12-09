@@ -46,7 +46,9 @@ De uitvoer van deze drie runs staat in [`voorbeelden/`](voorbeelden/).
 | [`casussen/bag-purmerend.yaml`](casussen/bag-purmerend.yaml) | De casus: alleen wat in de openbare aankondiging staat, de rest is "onbekend" |
 | [`pilot.py`](pilot.py) | Selectie, open vragen, GIBIT, proportionaliteit, kwaliteitscheck, Markdown-uitvoer (alleen PyYAML) |
 | [`ui/`](ui/) | De demo: `index.html` + `engine.js` (dezelfde logica in JavaScript) + `data.js` (gegenereerd door `build.py`) |
-| [`tests/`](tests/) | 51 tests: de ideeën, de kwaliteitscheck, en of de UI en Python precies hetzelfde uitkomen |
+| [`bibliotheek/`](bibliotheek/) | Kandidaat-eisen uit alle bronnen (VNG, SVB, IBD, DICTU, wetten), nog na te lezen; `importeer.py` maakt de VNG-, SVB- en DICTU-bestanden opnieuw |
+| [`bronnen.yaml`](bronnen.yaml) | Per bron wat de tool ermee doet (ook als hij geen eisen oplevert) |
+| [`tests/`](tests/) | 56 tests: de ideeën, de kwaliteitscheck, en of de UI en Python precies hetzelfde uitkomen |
 
 ## Wat de pilot laat zien (BAG, SEAL-2)
 
@@ -126,3 +128,27 @@ Er staat geen vraag in de lijst "omdat het handig is". Een vraag bestaat alleen 
 - In de UI staat onder elke vraag "Bepaalt 2 eisen · AVG". Klik erop voor de eisen, de artikelen en de links.
 
 Zo loopt de keten van vraag naar antwoord, naar eis, naar bron, en elke schakel is te controleren.
+
+## Alle bronnen, niet alleen een handvol
+
+De bibliotheek bestaat uit twee lagen:
+- **De kern** (`bibliotheek.yaml`, 30 items): met de hand gekozen en nagelezen tegen de bron.
+- **Kandidaten** (`bibliotheek/*.yaml`, ~200 items) uit alle bronnen:
+
+  | Bestand | Bron | Hoe |
+  |---|---|---|
+  | `vng-bijlage10.yaml` | VNG Handreiking cloud, bijlage 10 | Geïmporteerd uit onze samenvatting, met de BBN-selectie: *vereist* op een niveau wordt een eis, *gewenst* een wens (gunningscriterium) |
+  | `svb-maatregelen.yaml` | SVB-maatregelenbibliotheek | Geïmporteerd uit `data/svb-maatregelen.yaml` (profiel A/B/C ≈ SEAL-2/3/4, volgens de SVB) |
+  | `dictu.yaml` | DICTU-toetsingsinstrument | Functionele criteria als eis op SEAL-4 en als wens daaronder; herkomstcriteria alleen als gunningscriterium |
+  | `ibd-plc.yaml` | IBD Contracteisen PLC | Met de hand uit §4.1 en §6: de basisset op elk niveau, borgingsniveau 2 en 3 gekoppeld aan continuïteit (aanname) |
+  | `wetten.yaml` | Data Act, AVG, Cbw, Archiefwet | Artikeltekst gelezen; de vertaling naar een eis is van het team |
+
+Een kandidaat heeft `kandidaat: true` en `verified: false`. In het advies staan de kern-eisen volledig; de kandidaten staan per thema eronder, als "nog niet nagelezen". Na het nalezen verhuist een kandidaat naar de kern.
+
+**Welke bronnen zijn gebruikt?** Elk advies eindigt met "Bronnen van dit advies": welke bronnen het dragen en hoeveel (nagelezen, kandidaat, via GIBIT, onderliggend). Daarna volgt wat wel geraadpleegd is maar hier niets opleverde, en wat niet gebruikt is, met de reden. `python pilot.py --bronnen` geeft het overzicht over alle bronnen: [`voorbeelden/bronnen.md`](voorbeelden/bronnen.md). De kwaliteitscheck faalt als een bron uit `data/sources.yaml` daar ontbreekt.
+
+**Aannames bij de import** (na te lopen):
+- BBN1/2/3 ≈ SEAL-1/2/3 (en SEAL-4 = BBN3);
+- IBD-borgingsniveau 2/3 ≈ continuïteit midden/hoog;
+- het onderdeel (Programma van Eisen of overeenkomst) is afgeleid uit het gevraagde bewijs;
+- de scope (SaaS of hosting) is afgeleid uit trefwoorden.

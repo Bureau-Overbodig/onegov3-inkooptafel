@@ -18,6 +18,7 @@ Doel: onze ideeën valideren, niet een product. Wat het laat zien:
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -252,6 +253,77 @@ def item_sleutel(item: dict) -> str:
     return f"{item['soort']}:{item['eis']['id']}"
 
 
+# ---------------------------------------------------------------- bronnen: wat gebruikt de tool, en dit advies?
+
+# Labels in de SVB-maatregelen ("onderliggend: BIO2 | ...") naar source-ids.
+ONDERLIGGEND = {
+    "BIO2": "bio2",
+    "Rijksbrede Handreiking IT-sourcing": "handreikingen-ict-sourcing",
+    "Cbw/Cbb": "cbw",
+    "Cbw": "cbw",
+    "ABRO": "abro",
+    "Wwke/CER": "wwke",
+    "EuroStack": "eurostack-buy-european",
+    "EU": "ecsf",
+}
+
+
+def onderliggende_bron(eis: dict) -> str | None:
+    m = re.search(r"onderliggend:\s*([^|]+)", eis.get("locator", ""))
+    return ONDERLIGGEND.get(m.group(1).strip()) if m else None
+
+
+def load_bronrollen() -> dict:
+    return load_yaml(HERE / "bronnen.yaml")["bronnen"]
+
+
+def tel_bronnen(eisen: list[dict], regels: list[dict] = ()) -> dict[str, dict[str, int]]:
+    """Per bron: hoeveel items rechtstreeks, als kandidaat, via een GIBIT-artikel en als onderliggende bron."""
+    tel: dict[str, dict[str, int]] = {}
+
+    def plus(bron: str, soort: str) -> None:
+        tel.setdefault(bron, {"kern": 0, "kandidaat": 0, "gibit": 0, "onderliggend": 0, "regels": 0})[soort] += 1
+
+    for e in eisen:
+        plus(e["source"], "kandidaat" if e.get("kandidaat") else "kern")
+        if e.get("gibit"):
+            plus("gibit", "gibit")
+        if o := onderliggende_bron(e):
+            plus(o, "onderliggend")
+    for r in regels:
+        plus(r["source"], "regels")
+    return tel
+
+
+def bronnen_van_advies(r: Resultaat) -> dict[str, dict[str, int]]:
+    return tel_bronnen(r.eisen + r.gunning + r.aandacht + r.via_gibit, r.proportionaliteit)
+
+
+def bronnenoverzicht(bibliotheek: dict, feitdefs: dict, sources: dict, rollen: dict) -> str:
+    regels = [r for d in feitdefs.values() for r in d.get("regels") or []]
+    tel = tel_bronnen(bibliotheek["eisen"], regels)
+    L = [
+        "# Bronnen: wat de tool ermee doet",
+        "",
+        "Gegenereerd door `pilot.py --bronnen`. Aantallen komen uit de bibliotheek; rol en toelichting uit "
+        "`bronnen.yaml`.",
+        "",
+        "| Bron | Rol | Eisen (nagelezen / kandidaat) | Via GIBIT | Onderliggend | Regels | Toelichting |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    volgorde = ["eisen", "wet", "contract", "regels", "onderliggend", "achtergrond", "niet"]
+    for sid in sorted(rollen, key=lambda i: (volgorde.index(rollen[i]["rol"]), i)):
+        t = tel.get(sid, {})
+        naam = sources.get(sid, {}).get("name", sid)
+        url = sources.get(sid, {}).get("url")
+        n = f"[{naam}]({url})" if url else naam
+        L.append(
+            f"| {n} | {rollen[sid]['rol']} | {t.get('kern', 0)} / {t.get('kandidaat', 0)} | {t.get('gibit', 0)} | "
+            f"{t.get('onderliggend', 0)} | {t.get('regels', 0)} | {rollen[sid]['toelichting']} |"
+        )
+    return "\n".join(L) + "\n"
+
+
 # ---------------------------------------------------------------- herkomst van de vragen
 
 
@@ -456,6 +528,28 @@ def render(casus: dict, seal: str, feiten: dict, r: Resultaat, feitdefs: dict, s
                     naam = sources.get(e["source"], {}).get("name", e["source"])
                     L.append(f"  - `{e['id']}` {e['titel']} ({naam})")
             L.append("")
+    L += ["## Bronnen van dit advies", ""]
+    tel = bronnen_van_advies(r)
+    rollen = load_bronrollen()
+
+    def naam(sid: str) -> str:
+        return sources.get(sid, {}).get("name", sid)
+
+    for sid, t in sorted(tel.items(), key=lambda kv: -sum(kv[1].values())):
+        delen = [
+            f"{t['kern']} nagelezen" if t["kern"] else "",
+            f"{t['kandidaat']} kandidaat" if t["kandidaat"] else "",
+            f"{t['gibit']} via een GIBIT-artikel" if t["gibit"] else "",
+            f"onderliggend bij {t['onderliggend']}" if t["onderliggend"] else "",
+            f"{t['regels']} regel(s)" if t["regels"] else "",
+        ]
+        L.append(f"- **{naam(sid)}**: " + ", ".join(d for d in delen if d))
+    overig = [sid for sid in rollen if sid not in tel and rollen[sid]["rol"] != "niet"]
+    if overig:
+        L += ["", "Ook geraadpleegd, zonder bijdrage aan dit advies:", ""]
+        L += [f"- {naam(sid)} ({rollen[sid]['rol']}): {rollen[sid]['toelichting']}" for sid in overig]
+    niet = [sid for sid in rollen if rollen[sid]["rol"] == "niet"]
+    L += ["", "Niet gebruikt: " + "; ".join(f"{naam(sid)} ({rollen[sid]['toelichting']})" for sid in niet), ""]
     L += ["## Antwoorden waarop dit advies rust", ""]
     for feit, d in feitdefs.items():
         L.append(f"- {d['vraag']} **{describe(feiten.get(feit, ONBEKEND))}**")
@@ -485,6 +579,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--antwoord", action="append", default=[], metavar="FEIT=WAARDE", help="beantwoord een vraag")
     ap.add_argument("--check", action="store_true", help="alleen de kwaliteitscheck op de bibliotheek")
     ap.add_argument("--bibliotheek", type=Path, default=HERE / "bibliotheek.yaml")
+    ap.add_argument("--bronnen", action="store_true", help="toon per bron wat de tool ermee doet")
     ap.add_argument("--vragen", action="store_true", help="toon alle vragen met hun herkomst (bron en vindplaats)")
     args = ap.parse_args(argv)
 
@@ -493,6 +588,9 @@ def main(argv: list[str] | None = None) -> int:
     sources = load_sources()
 
     problemen = kwaliteitscheck(bibliotheek, feitdefs, sources, load_yaml(HERE / "feiten.yaml").get("themas"))
+    if args.bronnen:
+        print(bronnenoverzicht(bibliotheek, feitdefs, sources, load_bronrollen()))
+        return 0
     if args.vragen:
         print(vragenlijst(bibliotheek, feitdefs, sources))
         return 0

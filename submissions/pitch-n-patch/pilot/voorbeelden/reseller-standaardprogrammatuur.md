@@ -1,13 +1,13 @@
 # Soevereiniteit in de aanbesteding: Standaardprogrammatuur via een reseller, GGD Hollands Noorden
 
-**SEAL-2** · 1 eisen in plaats van 21 op dit niveau, 0 via de GIBIT, 0 gunningscriteria, 4 open vragen.
+**SEAL-2** · 1 nagelezen eisen en gunningscriteria, plus 0 kandidaten uit de bronnen (van 127 op dit niveau); 0 via de GIBIT, 4 open vragen.
 
 ## 1. Vóór publicatie: zelf regelen
 
 _Wat de organisatie zelf moet uitzoeken of vastleggen voordat de aanbesteding de markt op gaat._
 
 - **Uitzoeken:** Verwerkt de dienst persoonsgegevens? Denk ook aan gebruikersaccounts, dossiers, notities en logbestanden.  
-  Bij persoonsgegevens is de leverancier verwerker. De AVG verplicht dan een verwerkersovereenkomst. Hangt ervan af: `WET-AVG-01`, `WET-AVG-02`
+  Bij persoonsgegevens is de leverancier verwerker. De AVG verplicht dan een verwerkersovereenkomst. Hangt ervan af: `WET-AVG-01`, `WET-AVG-02`, `WET-AVG-04`
 
 - **Uitzoeken:** Gaat het om gevoelige persoonsgegevens: medische gegevens, strafrechtelijke gegevens, of andere bijzondere categorieën?  
   Bij grootschalige verwerking daarvan is een DPIA verplicht, en vraag je de leverancier daaraan mee te werken. Hangt ervan af: `WET-AVG-03`
@@ -24,6 +24,11 @@ _Wat de organisatie zelf moet uitzoeken of vastleggen voordat de aanbesteding de
 
 Waarom: Een reseller verkoopt licenties en draait niets. Eisen over data, locatie, back-up en exit raken hem niet. De IBD noemt dit de ketenpositie.  
 Aan: gemeente · Bron: _Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Classificatieproces PLC, §2.2 Ketenpositie · basis: referentie · ✓ nagelezen_
+
+**Aanvullende kandidaat-eisen uit de bronnen (1, nog niet nagelezen)**
+
+- _Eigen organisatie (geen eis aan de leverancier)_
+  - `WET-CBW-01` Leverancier past in je zorgplicht voor de toeleveringsketen (Cyberbeveiligingswet (Cbw, Dutch implementation of NIS2))
 
 ## 2. Selectieleidraad: geschiktheid van de inschrijver
 
@@ -95,6 +100,50 @@ _Wat je bewust niet vraagt, en waarom. Daarmee onderbouw je dat je eisen proport
 - `EMVI-6` Gunningscriterium: continuïteit en herstel: hoort niet bij SEAL-2 (wel bij SEAL-3, SEAL-4)
 
 - `VNG-P01` Infrastructure as Code: geldt alleen als dienstmodel = paas of iaas (hier: licentie)
+
+- 201 kandidaat-eisen uit de bronnen passen niet bij dit niveau of deze scope.
+
+## Bronnen van dit advies
+
+- **GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT)**: 1 nagelezen
+- **Proportioneel Leveranciers- en Contractmanagement (PLC), IBD**: 1 nagelezen
+- **Cyberbeveiligingswet (Cbw, Dutch implementation of NIS2)**: 1 kandidaat
+- **Aanbestedingswet 2012 and Aanbestedingsbesluit**: 1 regel(s)
+- **Gids Proportionaliteit, 3e herziening**: 1 regel(s)
+
+Ook geraadpleegd, zonder bijdrage aan dit advies:
+
+- Handreiking Cloud (eisen): Bijlage 10 (59 eisen, met BBN-selectie per niveau) en bijlage 11 (EMVI). De belangrijkste bron voor gemeenten.
+- Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie) (eisen): 113 maatregelen per profiel A/B/C, via data/svb-maatregelen.yaml; 4 organisatiespecifieke overgeslagen.
+- Handreiking Soevereiniteitsprofielen (SVB, hackathonversie) (regels): Koppeling profiel A/B/C aan SEAL-2/3/4 (§2.4.1, indicatief), stelknoppen en workloadfamilies.
+- Checklists soevereiniteit Profiel A, B en C (SVB, concept) (onderliggend): De checklistcriteria overlappen met de maatregelen; de structuur kern/verdieping/signaal is nog niet als regel gebruikt.
+- ATLAS (Assessment Tool voor Leveranciers, Autonomie en Soevereiniteit), SVB (onderliggend): Bron van data/svb-maatregelen.yaml.
+- BIO2 kritieke processen gemeenten (IBD) (achtergrond): Lijst van kritieke processen met RTO/RPO: bruikbaar om de vraag naar continuïteit te onderbouwen; nog niet als vraag uitgewerkt.
+- Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU) (eisen): 15 criteria met schaal 1-5: functionele criteria als eis (SEAL-4) of wens; herkomstcriteria alleen als gunningscriterium.
+- European Cloud Sovereignty Framework (SEAL levels) (regels): Definitie van SEAL-0 t/m 4 en de soevereiniteitsdoelen SOV-1 t/m 8; geeft geen eisteksten. Onderliggend bij SVB-maatregelen.
+- Algemene verordening gegevensbescherming (AVG / GDPR) (wet): Art. 28 (verwerker), art. 35 (DPIA), art. 44 (doorgifte).
+- Uitvoeringswet Algemene verordening gegevensbescherming (UAVG) (achtergrond): Geen aanvullende eis voor de inkoop gevonden boven op de AVG.
+- Data Act (EU) (wet): Art. 25 (overstapvoorwaarden) en art. 32 (internationale overheidstoegang).
+- Wet basisregistratie adressen en gebouwen (Wet BAG) (wet): Art. 31 jo. 17: aansluiting op de landelijke voorziening, termijn van een werkdag.
+- Archiefwet (wet): Art. 3: archiefbescheiden goed, geordend en toegankelijk bewaren.
+- NIS2 directive (EU) 2022/2555 (onderliggend): Omgezet in de Cbw; via de Cbw toegepast.
+- Wet weerbaarheid kritieke entiteiten (Wwke, Dutch implementation of the EU CER directive) (onderliggend): Geldt alleen voor aangewezen kritieke entiteiten; via SVB-maatregelen (wettelijk/anticiperend).
+- Critical Entities Resilience directive (EU) 2022/2557 (onderliggend): Omgezet in de Wwke.
+- Baseline Informatiebeveiliging Overheid 2 (BIO2) (onderliggend): Onderliggend bij SVB- en IBD-eisen (o.a. 5.14, 5.17, 8.08, 8.13, 8.15). Het document zelf moet handmatig worden gedownload.
+- Rijksbrede handreiking IT-sourcing (BZK) (onderliggend): Onderliggend bij 15 SVB-maatregelen; de leveringsvormen staan in bronnen/dimensies.md. Nog niet direct als eisen opgenomen.
+- Algemene Beveiligingseisen voor Rijksoverheidsopdrachten (ABRO 2026) (onderliggend): Onderliggend bij 15 SVB-maatregelen. De ABRO geldt voor rijksopdrachten, niet direct voor gemeenten.
+- EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement (onderliggend): Onderliggend bij SVB-maatregelen (verzwarend) en de basis van het DICTU-instrument.
+- Directive 2014/24/EU on public procurement (achtergrond): Omgezet in de Aanbestedingswet 2012.
+- PIANOo: Aanbesteden en derde landen (regels): Herkomst van de leverancier nooit als knock-out: de kwaliteitscheck weigert zo'n eis.
+- Rijksbreed cloudbeleid (revision of 3 July 2026) (achtergrond): Rijksbeleid; geen eisen voor gemeenten.
+- De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI) (achtergrond): Visie van toezichthouders; geen eisen.
+- VNG position paper Digitale autonomie (achtergrond): Positie van de VNG; geen eisen.
+- DPIA framework (achtergrond): Model DPIA Rijksdienst: genoemd bij de DPIA-eis (WET-AVG-03).
+- GEMMA (Gemeentelijke Model Architectuur) (achtergrond): Architectuur; de S1-S4-indeling staat in de samenvatting van de Handreiking cloud.
+- HenT tender (Hosting en Technisch applicatiebeheer), gemeente Amsterdam (achtergrond): Casus (TenderNed); gebruikt als testcasus.
+- PIANOo Expertisecentrum Aanbesteden (achtergrond): Algemene inkoopkennis.
+
+Niet gebruikt: Kadernota bestuurlijke bandbreedtes digitale voorzieningenplaatsing (SVB, concept) (Alleen gedeeld via Alkemio; mag niet in de repository of de tool.); AI Act (EU) (Nog niet uitgewerkt; de AI-vraag gebruikt nu een SVB-maatregel.); Cyber Resilience Act (EU) (Nog niet uitgewerkt; de verplichtingen gelden gefaseerd. SBOM en CVD komen nu via de IBD en de GIBIT.); Digital Operational Resilience Act (DORA) (Geldt voor de financiële sector, niet voor gemeenten.); Wet open overheid (Woo) (Nog niet uitgewerkt.); Cloud and AI Development Act (CADA, EU proposal) (Voorstel van de Commissie, nog geen geldend recht.); Handreiking exitstrategie en tijdlijnen / technologierisico's (Niet openbaar gevonden; exit komt nu via VNG, IBD, GIBIT en Data Act.); VNG handreiking Eisen aan gemeentelijke cloudvoorzieningen (with PvE and award criteria, incl. PaaS / IaaS) (Nog niet uitgewerkt; overlapt naar verwachting met de Handreiking cloud.); NORA (Nederlandse Overheid Referentie Architectuur) (Architectuurkader; geen eisen voor deze tool.); Volwassenheidsmodel Digitale Autonomie (DACC) (Bonusvraag van de challenge; niet uitgewerkt.); Quick scan soevereiniteit (Gemeente Venlo / VNG) (Niet uitgewerkt.); Referentiekader digitale autonomie (BZK) (Niet uitgewerkt.); Requirement library of the DACC procurement-requirements tool (Lijst van tools; geen eisen.)
 
 ## Antwoorden waarop dit advies rust
 

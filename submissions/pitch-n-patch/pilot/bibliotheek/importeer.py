@@ -180,6 +180,52 @@ def svb(koppeling: dict[str, str], bestaand: set[str]) -> tuple[list[dict], list
     return uit, overgeslagen
 
 
+# ------------------------------------------------------------------ DICTU toetsingsinstrument
+
+# Herkomstcriteria: alleen als gunningscriterium (PIANOo, derde landen; Gids Proportionaliteit).
+DICTU_HERKOMST = {"5.1.1", "5.1.2", "5.1.3", "5.4.2", "5.5.2"}
+# Schalen zonder duidelijke ondergrens: alleen als gunningscriterium.
+DICTU_GUNNING = {"5.3.2", "5.3.3"}
+
+
+def dictu(koppeling: dict[str, str]) -> list[dict]:
+    uit = []
+    for regel in (BRONNEN / "dictu-toetsingsinstrument.md").read_text(encoding="utf-8").splitlines():
+        m = re.match(r"\|\s*(5\.\d\.\d)\s*\|(.+)\|\s*$", regel)
+        if not m:
+            continue
+        nr = m.group(1)
+        dimensie, criterium, vraag, hoog = [k.strip() for k in m.group(2).split("|")]
+        hoog = hoog.replace("**", "")
+        eid = f"DICTU-{nr}"
+        item = {
+            "id": eid,
+            "titel": f"{criterium} ({dimensie.lower()})",
+            "adressaat": "dienstverlener",
+            "als": {"dienstmodel": DIENSTEN},
+            "basis": "referentie",
+            "source": "dictu-toetsingsinstrument",
+            "locator": f"H5, criterium {nr}",
+            "thema": koppeling.get(eid, "Overig"),
+            "verified": False,
+            "kandidaat": True,
+            "tekst": f"{vraag} Beoordeel op de schaal 1-5 van DICTU; niveau 4-5: {hoog}.",
+            "uitleg": "Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). "
+            "DICTU geeft schalen, geen eisteksten.",
+            "bewijs": "Beantwoording van de leidende vraag met onderbouwing.",
+        }
+        if nr in DICTU_HERKOMST:
+            item.update(type="gunningscriterium", levels=["SEAL-3", "SEAL-4"], gevoelig="herkomst")
+            item["uitleg"] += " Dit criterium gaat over de herkomst van de onderneming of het personeel: alleen als "
+            item["uitleg"] += "gunningscriterium, of functioneel formuleren (zie pianoo-derde-landen)."
+        elif nr in DICTU_GUNNING:
+            item.update(type="gunningscriterium", levels=["SEAL-2", "SEAL-3", "SEAL-4"])
+        else:  # functioneel: eis op niveau 4 bij SEAL-4, daaronder een wens (gunning)
+            item.update(type="eis", onderdeel="pve", levels=["SEAL-4"], wens=["SEAL-2", "SEAL-3"])
+        uit.append(item)
+    return uit
+
+
 # ------------------------------------------------------------------ schrijven
 
 
@@ -208,6 +254,9 @@ def main() -> None:
         + "\n"
     )
     schrijf("svb-maatregelen.yaml", kop_svb, eisen)
+    schrijf(
+        "dictu.yaml", kop + "# Bron: bronnen/dictu-toetsingsinstrument.md (samenvatting van H5).\n", dictu(koppeling)
+    )
 
 
 if __name__ == "__main__":

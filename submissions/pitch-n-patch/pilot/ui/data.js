@@ -170,6 +170,270 @@ window.PILOT_DATA = {
      "locator": "bijlage 10, P01"
     },
     {
+     "id": "DICTU-5.1.1",
+     "titel": "Vestiging (juridisch)",
+     "source": "dictu-toetsingsinstrument",
+     "locator": "H5, criterium 5.1.1"
+    },
+    {
+     "id": "DICTU-5.1.2",
+     "titel": "Zeggen- en eigenaarschap (juridisch)",
+     "source": "dictu-toetsingsinstrument",
+     "locator": "H5, criterium 5.1.2"
+    },
+    {
+     "id": "DICTU-5.1.3",
+     "titel": "Toepasselijk recht (juridisch)",
+     "source": "dictu-toetsingsinstrument",
+     "locator": "H5, criterium 5.1.3"
+    },
+    {
+     "id": "DICTU-5.2.1",
+     "titel": "Data residency (data en ai)",
+     "source": "dictu-toetsingsinstrument",
+     "locator": "H5, criterium 5.2.1"
+    },
+    {
+     "id": "DICTU-5.2.2",
+     "titel": "Technische toegangsbeveiliging (data en ai)",
+     "source": "dictu-toetsingsinstrument",
+     "locator": "H5, criterium 5.2.2"
+    },
+    {
+     "id": "DICTU-5.2.3",
+     "titel": "Juridische toegangsbeveiliging (data en ai)",
+     "source": "dictu-toetsingsinstrument",
+     "locator": "H5, criterium 5.2.3"
+    },
+    {
+     "id": "DICTU-5.3.1",
+     "titel": "Interoperabiliteit en portabiliteit (technologie)",
+     "source": "dictu-toetsingsinstrument",
+     "locator": "H5, criterium 5.3.1"
+    },
+    {
+     "id": "DICTU-5.3.2",
+     "titel": "Open source (technologie)",
+     "source": "dictu-toetsingsinstrument",
+     "locator": "H5, criterium 5.3.2"
+    },
+    {
+     "id": "DICTU-5.3.3",
+     "titel": "Softwaretransparantie (technologie)",
+     "source": "dictu-toetsingsinstrument",
+     "locator": "H5, criterium 5.3.3"
+    },
+    {
+     "id": "DICTU-5.3.4",
+     "titel": "Operationele omkeerbaarheid (technologie)",
+     "source": "dictu-toetsingsinstrument",
+     "locator": "H5, criterium 5.3.4"
+    },
+    {
+     "id": "DICTU-5.4.1",
+     "titel": "EU-infrastructuur en control plane (operationeel)",
+     "source": "dictu-toetsingsinstrument",
+     "locator": "H5, criterium 5.4.1"
+    },
+    {
+     "id": "DICTU-5.4.2",
+     "titel": "Exclusief Europees personeel (operationeel)",
+     "source": "dictu-toetsingsinstrument",
+     "locator": "H5, criterium 5.4.2"
+    },
+    {
+     "id": "DICTU-5.4.3",
+     "titel": "Supply chain resilience (operationeel)",
+     "source": "dictu-toetsingsinstrument",
+     "locator": "H5, criterium 5.4.3"
+    },
+    {
+     "id": "DICTU-5.5.1",
+     "titel": "Training, certificering en screening (mens)",
+     "source": "dictu-toetsingsinstrument",
+     "locator": "H5, criterium 5.5.1"
+    },
+    {
+     "id": "DICTU-5.5.2",
+     "titel": "Capaciteit en vaardigheden (mens)",
+     "source": "dictu-toetsingsinstrument",
+     "locator": "H5, criterium 5.5.2"
+    },
+    {
+     "id": "IBD-B01",
+     "titel": "Schriftelijke beveiligingsafspraken en GIBIT van toepassing",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Contractuele basis"
+    },
+    {
+     "id": "IBD-B02",
+     "titel": "SBOM bijgehouden en kosteloos beschikbaar",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein SBOM"
+    },
+    {
+     "id": "IBD-B03",
+     "titel": "Ketentransparantie: subverwerkers, cloudketen en datalocatie",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Ketentransparantie"
+    },
+    {
+     "id": "IBD-B04",
+     "titel": "Toegangsbeheer: unieke accounts, logging en MFA",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Toegangsbeheer (BIO2 5.17.01)"
+    },
+    {
+     "id": "IBD-B05",
+     "titel": "Screening van personeel met toegang",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Personele screening"
+    },
+    {
+     "id": "IBD-B06",
+     "titel": "Beleid voor het melden van kwetsbaarheden (CVD)",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Kwetsbaarhedenmelding (CVD)"
+    },
+    {
+     "id": "IBD-B07",
+     "titel": "Kwetsbaarheidsbeheer en patchen",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Kwetsbaarheidsbeheer (BIO2 8.08.04/8.08.05)"
+    },
+    {
+     "id": "IBD-B08",
+     "titel": "Incidenten binnen 24 uur melden",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Incidentmeldplicht"
+    },
+    {
+     "id": "IBD-B09",
+     "titel": "Data retour in open formaat en bevestigde vernietiging",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Exit en dataretour"
+    },
+    {
+     "id": "IBD-B10",
+     "titel": "Internet-facing systemen volgens de open standaarden",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Internetfacing-beveiliging (BIO2 5.14.01/5.14.02)"
+    },
+    {
+     "id": "IBD-B11",
+     "titel": "Back-up met bescherming tegen ransomware, jaarlijks hersteltest",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Back-up en herstel (BIO2 8.13.01-8.13.04)"
+    },
+    {
+     "id": "IBD-B12",
+     "titel": "Recht op een externe audit",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Auditrecht (BIO2 5.20.04)"
+    },
+    {
+     "id": "IBD-B13",
+     "titel": "Leveranciersregister en risicoanalyse bijhouden",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Aantoonbaarheid (Cbw art. 21 lid 3 sub d; Cbb art. 10); §6.1, tabel 6"
+    },
+    {
+     "id": "IBD-N2-01",
+     "titel": "ISO 27001 die de dienst dekt, maximaal 3 jaar oud",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.2, tabel 7"
+    },
+    {
+     "id": "IBD-N2-02",
+     "titel": "Phishing-resistente authenticatie voor beheerders",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.2, tabel 7"
+    },
+    {
+     "id": "IBD-N2-03",
+     "titel": "Versleuteling in rust en transport, netwerksegmentatie",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.2, tabel 7"
+    },
+    {
+     "id": "IBD-N2-04",
+     "titel": "Getest BCP en DRP, RTO maximaal 24 uur, 99,5% beschikbaar",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.2, tabel 7"
+    },
+    {
+     "id": "IBD-N2-05",
+     "titel": "Jaarlijks auditrecht, ook zonder aanleiding",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.2, tabel 7; bijlage A.3"
+    },
+    {
+     "id": "IBD-N2-06",
+     "titel": "Melden van een wijziging in eigendom of zeggenschap",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.2, tabel 7; bijlage A.6"
+    },
+    {
+     "id": "IBD-N3-01",
+     "titel": "Derdenverklaring (TPM) naast ISO 27001",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8"
+    },
+    {
+     "id": "IBD-N3-02",
+     "titel": "Exit-plan uitgewerkt en jaarlijks getest",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8; bijlage A.2"
+    },
+    {
+     "id": "IBD-N3-03",
+     "titel": "Escrow voor broncode en encryptiesleutels",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8"
+    },
+    {
+     "id": "IBD-N3-04",
+     "titel": "Alle verwerking binnen de EER, ook back-ups, beheer en sleutels",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8; bijlage A.5"
+    },
+    {
+     "id": "IBD-N3-05",
+     "titel": "Zeggenschapswijziging 90 dagen vooraf, met ontbindingsrecht",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8; bijlage A.6"
+    },
+    {
+     "id": "IBD-N3-06",
+     "titel": "SOC 24/7 en SIEM-koppeling met de gemeente",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8"
+    },
+    {
+     "id": "IBD-N3-07",
+     "titel": "Jaarlijkse onafhankelijke whitebox-pentest",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8"
+    },
+    {
+     "id": "IBD-N3-08",
+     "titel": "RTO maximaal 4 uur, geo-redundant, 99,9% beschikbaar",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8"
+    },
+    {
+     "id": "IBD-N3-09",
+     "titel": "Auditrecht per kwartaal",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8; bijlage A.3"
+    },
+    {
+     "id": "IBD-N3-10",
+     "titel": "Bestuurlijk bekrachtigen en jaarlijks rapporteren",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8"
+    },
+    {
      "id": "SVB-A-DS-01",
      "titel": "Informatiebeveiliging en toegangsbeperking",
      "source": "svb-maatregelenbibliotheek",
@@ -1098,6 +1362,18 @@ window.PILOT_DATA = {
      "titel": "Parallelle multi-stack voor directe failover",
      "source": "handreiking-cloud",
      "locator": "bijlage 10, P11 (risico R6); selectie per BBN §4.3"
+    },
+    {
+     "id": "WET-DA-02",
+     "titel": "Maatregelen tegen toegang door overheden van derde landen",
+     "source": "data-act",
+     "locator": "art. 32 lid 1 en lid 5"
+    },
+    {
+     "id": "WET-ARCH-01",
+     "titel": "Gegevens blijven toegankelijk en duurzaam te bewaren",
+     "source": "archiefwet",
+     "locator": "art. 3"
     }
    ]
   },
@@ -1118,6 +1394,12 @@ window.PILOT_DATA = {
      "titel": "Subverwerkers alleen met toestemming",
      "source": "avg",
      "locator": "art. 28 lid 2"
+    },
+    {
+     "id": "WET-AVG-04",
+     "titel": "Doorgifte buiten de EU alleen onder de voorwaarden van de AVG",
+     "source": "avg",
+     "locator": "art. 44 (algemeen beginsel inzake doorgiften)"
     }
    ]
   },
@@ -1164,6 +1446,30 @@ window.PILOT_DATA = {
      "titel": "Bij een reseller liggen de eisen bij de softwaremaker en de hoster",
      "source": "ibd-plc",
      "locator": "Classificatieproces PLC, §2.2 Ketenpositie"
+    },
+    {
+     "id": "IBD-B01",
+     "titel": "Schriftelijke beveiligingsafspraken en GIBIT van toepassing",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Contractuele basis"
+    },
+    {
+     "id": "IBD-B02",
+     "titel": "SBOM bijgehouden en kosteloos beschikbaar",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein SBOM"
+    },
+    {
+     "id": "IBD-B06",
+     "titel": "Beleid voor het melden van kwetsbaarheden (CVD)",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Kwetsbaarhedenmelding (CVD)"
+    },
+    {
+     "id": "IBD-B07",
+     "titel": "Kwetsbaarheidsbeheer en patchen",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Kwetsbaarheidsbeheer (BIO2 8.08.04/8.08.05)"
     }
    ]
   },
@@ -1293,6 +1599,90 @@ window.PILOT_DATA = {
      "titel": "Overname van de leverancier (activeren via GIBIT)",
      "source": "gibit",
      "locator": "art. 26 (Overname van onderneming)"
+    },
+    {
+     "id": "IBD-B01",
+     "titel": "Schriftelijke beveiligingsafspraken en GIBIT van toepassing (activeren via GIBIT)",
+     "source": "gibit",
+     "locator": "art. 2 (toepasselijkheid), art. 31 en art. 32"
+    },
+    {
+     "id": "IBD-B02",
+     "titel": "SBOM bijgehouden en kosteloos beschikbaar (activeren via GIBIT)",
+     "source": "gibit",
+     "locator": "art. 25 (SBOM)"
+    },
+    {
+     "id": "IBD-B03",
+     "titel": "Ketentransparantie: subverwerkers, cloudketen en datalocatie (activeren via GIBIT)",
+     "source": "gibit",
+     "locator": "art. 7 (derde partijen), alleen als grondslag"
+    },
+    {
+     "id": "IBD-B07",
+     "titel": "Kwetsbaarheidsbeheer en patchen (activeren via GIBIT)",
+     "source": "gibit",
+     "locator": "art. 10.14 (NCSC-adviezen opvolgen), deels"
+    },
+    {
+     "id": "IBD-B08",
+     "titel": "Incidenten binnen 24 uur melden (activeren via GIBIT)",
+     "source": "gibit",
+     "locator": "art. 32.7, alleen voor significante incidenten"
+    },
+    {
+     "id": "IBD-B09",
+     "titel": "Data retour in open formaat en bevestigde vernietiging (activeren via GIBIT)",
+     "source": "gibit",
+     "locator": "art. 29 (exit-plan op verzoek), art. 22 (toegang tot data)"
+    },
+    {
+     "id": "IBD-B11",
+     "titel": "Back-up met bescherming tegen ransomware, jaarlijks hersteltest (activeren via GIBIT)",
+     "source": "gibit",
+     "locator": "art. 32.5, alleen RPO/RTO voor SaaS"
+    },
+    {
+     "id": "IBD-B12",
+     "titel": "Recht op een externe audit (activeren via GIBIT)",
+     "source": "gibit",
+     "locator": "art. 28 (auditrecht bij gegronde twijfel)"
+    },
+    {
+     "id": "IBD-N2-01",
+     "titel": "ISO 27001 die de dienst dekt, maximaal 3 jaar oud (activeren via GIBIT)",
+     "source": "gibit",
+     "locator": "art. 38 (TPM of ISO 27001 bij SaaS)"
+    },
+    {
+     "id": "IBD-N2-03",
+     "titel": "Versleuteling in rust en transport, netwerksegmentatie (activeren via GIBIT)",
+     "source": "gibit",
+     "locator": "art. 32.1 (kwaliteitsnormen), specificeren"
+    },
+    {
+     "id": "IBD-N2-04",
+     "titel": "Getest BCP en DRP, RTO maximaal 24 uur, 99,5% beschikbaar (activeren via GIBIT)",
+     "source": "gibit",
+     "locator": "art. 32.5 (standaard RTO 16 uur bij SaaS)"
+    },
+    {
+     "id": "IBD-N3-02",
+     "titel": "Exit-plan uitgewerkt en jaarlijks getest (activeren via GIBIT)",
+     "source": "gibit",
+     "locator": "art. 29 (grondslag; test expliciet bedingen)"
+    },
+    {
+     "id": "IBD-N3-03",
+     "titel": "Escrow voor broncode en encryptiesleutels (activeren via GIBIT)",
+     "source": "gibit",
+     "locator": "art. 39.2 (grondslag)"
+    },
+    {
+     "id": "IBD-N3-08",
+     "titel": "RTO maximaal 4 uur, geo-redundant, 99,9% beschikbaar (activeren via GIBIT)",
+     "source": "gibit",
+     "locator": "art. 32.5 (standaard RTO 16 uur: onvoldoende)"
     }
    ]
   },
@@ -1325,6 +1715,102 @@ window.PILOT_DATA = {
      "titel": "Gunningscriterium: continuïteit en herstel",
      "source": "handreiking-cloud",
      "locator": "bijlage 11, EMVI6"
+    },
+    {
+     "id": "IBD-N2-01",
+     "titel": "ISO 27001 die de dienst dekt, maximaal 3 jaar oud",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.2, tabel 7"
+    },
+    {
+     "id": "IBD-N2-02",
+     "titel": "Phishing-resistente authenticatie voor beheerders",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.2, tabel 7"
+    },
+    {
+     "id": "IBD-N2-03",
+     "titel": "Versleuteling in rust en transport, netwerksegmentatie",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.2, tabel 7"
+    },
+    {
+     "id": "IBD-N2-04",
+     "titel": "Getest BCP en DRP, RTO maximaal 24 uur, 99,5% beschikbaar",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.2, tabel 7"
+    },
+    {
+     "id": "IBD-N2-05",
+     "titel": "Jaarlijks auditrecht, ook zonder aanleiding",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.2, tabel 7; bijlage A.3"
+    },
+    {
+     "id": "IBD-N2-06",
+     "titel": "Melden van een wijziging in eigendom of zeggenschap",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.2, tabel 7; bijlage A.6"
+    },
+    {
+     "id": "IBD-N3-01",
+     "titel": "Derdenverklaring (TPM) naast ISO 27001",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8"
+    },
+    {
+     "id": "IBD-N3-02",
+     "titel": "Exit-plan uitgewerkt en jaarlijks getest",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8; bijlage A.2"
+    },
+    {
+     "id": "IBD-N3-03",
+     "titel": "Escrow voor broncode en encryptiesleutels",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8"
+    },
+    {
+     "id": "IBD-N3-04",
+     "titel": "Alle verwerking binnen de EER, ook back-ups, beheer en sleutels",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8; bijlage A.5"
+    },
+    {
+     "id": "IBD-N3-05",
+     "titel": "Zeggenschapswijziging 90 dagen vooraf, met ontbindingsrecht",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8; bijlage A.6"
+    },
+    {
+     "id": "IBD-N3-06",
+     "titel": "SOC 24/7 en SIEM-koppeling met de gemeente",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8"
+    },
+    {
+     "id": "IBD-N3-07",
+     "titel": "Jaarlijkse onafhankelijke whitebox-pentest",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8"
+    },
+    {
+     "id": "IBD-N3-08",
+     "titel": "RTO maximaal 4 uur, geo-redundant, 99,9% beschikbaar",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8"
+    },
+    {
+     "id": "IBD-N3-09",
+     "titel": "Auditrecht per kwartaal",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8; bijlage A.3"
+    },
+    {
+     "id": "IBD-N3-10",
+     "titel": "Bestuurlijk bekrachtigen en jaarlijks rapporteren",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8"
     }
    ]
   },
@@ -2114,6 +2600,1317 @@ window.PILOT_DATA = {
    "tekst": "De infrastructuur is beschreven als code en kan daarmee opnieuw worden opgebouwd, ook bij een andere aanbieder.",
    "uitleg": "Alleen zinvol als je zelf een platform of infrastructuur afneemt.",
    "bewijs": "Voorbeeld van de IaC."
+  },
+  {
+   "id": "DICTU-5.1.1",
+   "titel": "Vestiging (juridisch)",
+   "adressaat": "dienstverlener",
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "dictu-toetsingsinstrument",
+   "locator": "H5, criterium 5.1.1",
+   "thema": "Eigendom, zeggenschap, change of control",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Zit de uiteindelijke moedermaatschappij juridisch in de EU/EER/EFTA, met het hoofdkantoor daar? Beoordeel op de schaal 1-5 van DICTU; niveau 4-5: 4: moeder en hoofdkantoor in de EU; 5: idem plus een vestiging in NL.",
+   "uitleg": "Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen, geen eisteksten. Dit criterium gaat over de herkomst van de onderneming of het personeel: alleen als gunningscriterium, of functioneel formuleren (zie pianoo-derde-landen).",
+   "bewijs": "Beantwoording van de leidende vraag met onderbouwing.",
+   "type": "gunningscriterium",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "gevoelig": "herkomst"
+  },
+  {
+   "id": "DICTU-5.1.2",
+   "titel": "Zeggen- en eigenaarschap (juridisch)",
+   "adressaat": "dienstverlener",
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "dictu-toetsingsinstrument",
+   "locator": "H5, criterium 5.1.2",
+   "thema": "Eigendom, zeggenschap, change of control",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Is de aanbieder de jure én de facto vrij van niet-EU-controle? Beoordeel op de schaal 1-5 van DICTU; niveau 4-5: 4: meerderheid EU; 5: volledig EU.",
+   "uitleg": "Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen, geen eisteksten. Dit criterium gaat over de herkomst van de onderneming of het personeel: alleen als gunningscriterium, of functioneel formuleren (zie pianoo-derde-landen).",
+   "bewijs": "Beantwoording van de leidende vraag met onderbouwing.",
+   "type": "gunningscriterium",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "gevoelig": "herkomst"
+  },
+  {
+   "id": "DICTU-5.1.3",
+   "titel": "Toepasselijk recht (juridisch)",
+   "adressaat": "dienstverlener",
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "dictu-toetsingsinstrument",
+   "locator": "H5, criterium 5.1.3",
+   "thema": "Overig",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Beschermd tegen extraterritoriale wetgeving (CLOUD Act, FISA 702)? Beoordeel op de schaal 1-5 van DICTU; niveau 4-5: Binair: 1 of 5. Een \"harde randvoorwaarde\".",
+   "uitleg": "Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen, geen eisteksten. Dit criterium gaat over de herkomst van de onderneming of het personeel: alleen als gunningscriterium, of functioneel formuleren (zie pianoo-derde-landen).",
+   "bewijs": "Beantwoording van de leidende vraag met onderbouwing.",
+   "type": "gunningscriterium",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "gevoelig": "herkomst"
+  },
+  {
+   "id": "DICTU-5.2.1",
+   "titel": "Data residency (data en ai)",
+   "adressaat": "dienstverlener",
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "dictu-toetsingsinstrument",
+   "locator": "H5, criterium 5.2.1",
+   "thema": "Datalocatie EU/EER",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Alle klantdata, inclusief back-ups, metadata en logs, alleen in de EU? Beoordeel op de schaal 1-5 van DICTU; niveau 4-5: 4: alles in de EU, ook geen transfer voor analytics of training; 5: idem plus de keuze voor lokale opslag.",
+   "uitleg": "Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen, geen eisteksten.",
+   "bewijs": "Beantwoording van de leidende vraag met onderbouwing.",
+   "type": "eis",
+   "onderdeel": "pve",
+   "levels": [
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-2",
+    "SEAL-3"
+   ]
+  },
+  {
+   "id": "DICTU-5.2.2",
+   "titel": "Technische toegangsbeveiliging (data en ai)",
+   "adressaat": "dienstverlener",
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "dictu-toetsingsinstrument",
+   "locator": "H5, criterium 5.2.2",
+   "thema": "Sleutelbeheer bij de klant",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Is onversleutelde data technisch voor niemand toegankelijk, ook niet voor de aanbieder? Beoordeel op de schaal 1-5 van DICTU; niveau 4-5: 3: BYOK/CMK; 4: externe HSM onder klantcontrole; 5: HYOK plus confidential computing.",
+   "uitleg": "Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen, geen eisteksten.",
+   "bewijs": "Beantwoording van de leidende vraag met onderbouwing.",
+   "type": "eis",
+   "onderdeel": "pve",
+   "levels": [
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-2",
+    "SEAL-3"
+   ]
+  },
+  {
+   "id": "DICTU-5.2.3",
+   "titel": "Juridische toegangsbeveiliging (data en ai)",
+   "adressaat": "dienstverlener",
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "dictu-toetsingsinstrument",
+   "locator": "H5, criterium 5.2.3",
+   "thema": "Datavorderingen betwisten en melden",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Is de aanbieder verplicht niet-EU-verzoeken aan te vechten en te melden? Beoordeel op de schaal 1-5 van DICTU; niveau 4-5: 3: verplicht melden; 4: melden en weigeren; 5: idem plus doorverwijzen naar MLAT.",
+   "uitleg": "Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen, geen eisteksten.",
+   "bewijs": "Beantwoording van de leidende vraag met onderbouwing.",
+   "type": "eis",
+   "onderdeel": "pve",
+   "levels": [
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-2",
+    "SEAL-3"
+   ]
+  },
+  {
+   "id": "DICTU-5.3.1",
+   "titel": "Interoperabiliteit en portabiliteit (technologie)",
+   "adressaat": "dienstverlener",
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "dictu-toetsingsinstrument",
+   "locator": "H5, criterium 5.3.1",
+   "thema": "Data-export en portabiliteit",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Gebouwd op open standaarden, zodat je kunt wisselen of meerdere aanbieders gebruiken? Beoordeel op de schaal 1-5 van DICTU; niveau 4-5: 4: alles open standaarden; 5: de meest gangbare.",
+   "uitleg": "Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen, geen eisteksten.",
+   "bewijs": "Beantwoording van de leidende vraag met onderbouwing.",
+   "type": "eis",
+   "onderdeel": "pve",
+   "levels": [
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-2",
+    "SEAL-3"
+   ]
+  },
+  {
+   "id": "DICTU-5.3.2",
+   "titel": "Open source (technologie)",
+   "adressaat": "dienstverlener",
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "dictu-toetsingsinstrument",
+   "locator": "H5, criterium 5.3.2",
+   "thema": "Open source en broncode",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Zijn de kerncomponenten open source? Beoordeel op de schaal 1-5 van DICTU; niveau 4-5: 4: volledig open source met actieve communities; 5: idem plus grote bijdrager.",
+   "uitleg": "Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen, geen eisteksten.",
+   "bewijs": "Beantwoording van de leidende vraag met onderbouwing.",
+   "type": "gunningscriterium",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ]
+  },
+  {
+   "id": "DICTU-5.3.3",
+   "titel": "Softwaretransparantie (technologie)",
+   "adressaat": "dienstverlener",
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "dictu-toetsingsinstrument",
+   "locator": "H5, criterium 5.3.3",
+   "thema": "Escrow en continuïteit bij faillissement",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Broncode van de kerntechnologie in te zien (publiek of via escrow)? Uitlegbaarheid van AI Beoordeel op de schaal 1-5 van DICTU; niveau 4-5: 3: broncode in te zien; 4: plus de supply chain traceerbaar; 5: plus reproduceerbaar en periodiek geaudit.",
+   "uitleg": "Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen, geen eisteksten.",
+   "bewijs": "Beantwoording van de leidende vraag met onderbouwing.",
+   "type": "gunningscriterium",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ]
+  },
+  {
+   "id": "DICTU-5.3.4",
+   "titel": "Operationele omkeerbaarheid (technologie)",
+   "adressaat": "dienstverlener",
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "dictu-toetsingsinstrument",
+   "locator": "H5, criterium 5.3.4",
+   "thema": "Exit en migratieplan",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Kan een derde de dienst overnemen op basis van documentatie en ontwerp? Beoordeel op de schaal 1-5 van DICTU; niveau 4-5: 4: volledig overdraagbaar; 5: idem en getest.",
+   "uitleg": "Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen, geen eisteksten.",
+   "bewijs": "Beantwoording van de leidende vraag met onderbouwing.",
+   "type": "eis",
+   "onderdeel": "pve",
+   "levels": [
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-2",
+    "SEAL-3"
+   ]
+  },
+  {
+   "id": "DICTU-5.4.1",
+   "titel": "EU-infrastructuur en control plane (operationeel)",
+   "adressaat": "dienstverlener",
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "dictu-toetsingsinstrument",
+   "locator": "H5, criterium 5.4.1",
+   "thema": "Control plane in de EU",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Datacenters, netwerk én control plane fysiek in de EU? Beoordeel op de schaal 1-5 van DICTU; niveau 4-5: 4: gegarandeerd volledig in de EU; 5: idem plus periodieke audit.",
+   "uitleg": "Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen, geen eisteksten.",
+   "bewijs": "Beantwoording van de leidende vraag met onderbouwing.",
+   "type": "eis",
+   "onderdeel": "pve",
+   "levels": [
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-2",
+    "SEAL-3"
+   ]
+  },
+  {
+   "id": "DICTU-5.4.2",
+   "titel": "Exclusief Europees personeel (operationeel)",
+   "adressaat": "dienstverlener",
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "dictu-toetsingsinstrument",
+   "locator": "H5, criterium 5.4.2",
+   "thema": "Privileged access en personeel",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Al het beheer met privileged access door EU-burgers en -ingezetenen, in dienst van een EU-entiteit, werkend vanuit Europa? Beoordeel op de schaal 1-5 van DICTU; niveau 4-5: 3–4: 100% (uitzondering bij kritieke storingen); 5: idem plus audit.",
+   "uitleg": "Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen, geen eisteksten. Dit criterium gaat over de herkomst van de onderneming of het personeel: alleen als gunningscriterium, of functioneel formuleren (zie pianoo-derde-landen).",
+   "bewijs": "Beantwoording van de leidende vraag met onderbouwing.",
+   "type": "gunningscriterium",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "gevoelig": "herkomst"
+  },
+  {
+   "id": "DICTU-5.4.3",
+   "titel": "Supply chain resilience (operationeel)",
+   "adressaat": "dienstverlener",
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "dictu-toetsingsinstrument",
+   "locator": "H5, criterium 5.4.3",
+   "thema": "Subverwerkers en keten",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Aantoonbare strategie tegen afhankelijkheid van niet-EU-hardware en -software? Beoordeel op de schaal 1-5 van DICTU; niveau 4-5: 4: gedocumenteerd en geaudit; 5: plus continuïteit voor een afgesproken termijn.",
+   "uitleg": "Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen, geen eisteksten.",
+   "bewijs": "Beantwoording van de leidende vraag met onderbouwing.",
+   "type": "eis",
+   "onderdeel": "pve",
+   "levels": [
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-2",
+    "SEAL-3"
+   ]
+  },
+  {
+   "id": "DICTU-5.5.1",
+   "titel": "Training, certificering en screening (mens)",
+   "adressaat": "dienstverlener",
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "dictu-toetsingsinstrument",
+   "locator": "H5, criterium 5.5.1",
+   "thema": "Privileged access en personeel",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Is personeel met toegang tot kritieke systemen gescreend, gecertificeerd en getraind? Beoordeel op de schaal 1-5 van DICTU; niveau 4-5: 4: auditeerbaar; 5: periodiek geaudit.",
+   "uitleg": "Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen, geen eisteksten.",
+   "bewijs": "Beantwoording van de leidende vraag met onderbouwing.",
+   "type": "eis",
+   "onderdeel": "pve",
+   "levels": [
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-2",
+    "SEAL-3"
+   ]
+  },
+  {
+   "id": "DICTU-5.5.2",
+   "titel": "Capaciteit en vaardigheden (mens)",
+   "adressaat": "dienstverlener",
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "dictu-toetsingsinstrument",
+   "locator": "H5, criterium 5.5.2",
+   "thema": "Overig",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Genoeg EU-capaciteit om zelf te bouwen, beheren en door te ontwikkelen? Beoordeel op de schaal 1-5 van DICTU; niveau 4-5: 4: een volwaardig EU-team; 5: plus lokale (NL) capaciteit.",
+   "uitleg": "Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen, geen eisteksten. Dit criterium gaat over de herkomst van de onderneming of het personeel: alleen als gunningscriterium, of functioneel formuleren (zie pianoo-derde-landen).",
+   "bewijs": "Beantwoording van de leidende vraag met onderbouwing.",
+   "type": "gunningscriterium",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "gevoelig": "herkomst"
+  },
+  {
+   "id": "IBD-B01",
+   "titel": "Schriftelijke beveiligingsafspraken en GIBIT van toepassing",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas",
+     "licentie"
+    ],
+    "rol_leverancier": [
+     "dienstverlener",
+     "softwaremaker"
+    ]
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Contractuele basis",
+   "thema": "Beveiliging (basis)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "De GIBIT is van toepassing verklaard, beveiligingsafspraken zijn schriftelijk vastgelegd, en bij verwerking van persoonsgegevens is een verwerkersovereenkomst van toepassing.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Normatieve basisset: de wettelijke ondergrens (Cbw, BIO2, AVG, GIBIT) voor elke leverancier.",
+   "bewijs": "Getekende overeenkomst met de verklaarde voorwaarden.",
+   "gibit": "art. 2 (toepasselijkheid), art. 31 en art. 32"
+  },
+  {
+   "id": "IBD-B02",
+   "titel": "SBOM bijgehouden en kosteloos beschikbaar",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "softwaremaker",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas",
+     "licentie"
+    ],
+    "rol_leverancier": [
+     "dienstverlener",
+     "softwaremaker"
+    ]
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein SBOM",
+   "thema": "Subverwerkers en keten",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "De leverancier houdt een Software Bill of Materials bij en stelt die kosteloos beschikbaar; bij een incident direct aan de gemeente of het CSIRT.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Normatieve basisset: de wettelijke ondergrens (Cbw, BIO2, AVG, GIBIT) voor elke leverancier. Vraag de SBOM actief op.",
+   "bewijs": "Voorbeeld-SBOM en de afspraak over levering bij incidenten.",
+   "gibit": "art. 25 (SBOM)"
+  },
+  {
+   "id": "IBD-B03",
+   "titel": "Ketentransparantie: subverwerkers, cloudketen en datalocatie",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Ketentransparantie",
+   "thema": "Subverwerkers en keten",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "De leverancier geeft een lijst van subverwerkers en cloudketens, toont de locatie van de dataverwerking aan, en meldt wijzigingen in subverwerkers.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Normatieve basisset: de wettelijke ondergrens (Cbw, BIO2, AVG, GIBIT) voor elke leverancier. Datalocatie in de EER staat niet standaard in de GIBIT en moet je expliciet opnemen.",
+   "bewijs": "Subverwerkersoverzicht met locaties.",
+   "gibit": "art. 7 (derde partijen), alleen als grondslag"
+  },
+  {
+   "id": "IBD-B04",
+   "titel": "Toegangsbeheer: unieke accounts, logging en MFA",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Toegangsbeheer (BIO2 5.17.01)",
+   "thema": "Beveiliging (basis)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Accounts zijn uniek en persoonsgebonden, logging wordt minimaal een jaar bewaard, is exporteerbaar en beschermd tegen wijziging, en MFA is verplicht voor beheerders en voor accounts op via internet bereikbare voorzieningen.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Normatieve basisset: de wettelijke ondergrens (Cbw, BIO2, AVG, GIBIT) voor elke leverancier. MFA staat niet in de GIBIT: altijd expliciet opnemen.",
+   "bewijs": "Beschrijving van het toegangsbeheer en de logging; MFA aantoonbaar (bijv. testaccount)."
+  },
+  {
+   "id": "IBD-B05",
+   "titel": "Screening van personeel met toegang",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Personele screening",
+   "thema": "Privileged access en personeel",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Medewerkers en ingehuurde derden met toegang tot systemen of gegevens van de gemeente hebben een VOG of gelijkwaardige screening; zwaarder bij verhoogde bevoegdheden.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Normatieve basisset: de wettelijke ondergrens (Cbw, BIO2, AVG, GIBIT) voor elke leverancier. Geen GIBIT-artikel: altijd expliciet opnemen.",
+   "bewijs": "Screeningsbeleid van de leverancier."
+  },
+  {
+   "id": "IBD-B06",
+   "titel": "Beleid voor het melden van kwetsbaarheden (CVD)",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "softwaremaker",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas",
+     "licentie"
+    ],
+    "rol_leverancier": [
+     "dienstverlener",
+     "softwaremaker"
+    ]
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Kwetsbaarhedenmelding (CVD)",
+   "thema": "Beveiliging (basis)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "De leverancier heeft een Coordinated Vulnerability Disclosure-beleid met een vast, bereikbaar meldpunt.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Normatieve basisset: de wettelijke ondergrens (Cbw, BIO2, AVG, GIBIT) voor elke leverancier.",
+   "bewijs": "Gepubliceerd CVD-beleid en meldpunt."
+  },
+  {
+   "id": "IBD-B07",
+   "titel": "Kwetsbaarheidsbeheer en patchen",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas",
+     "licentie"
+    ],
+    "rol_leverancier": [
+     "dienstverlener",
+     "softwaremaker"
+    ]
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Kwetsbaarheidsbeheer (BIO2 8.08.04/8.08.05)",
+   "thema": "Beveiliging (basis)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "De leverancier heeft een gedocumenteerd patchproces, scant minimaal jaarlijks op kwetsbaarheden, test internet-facing systemen bij elke release, en volgt NCSC-adviezen op. Hoog-risicobevindingen die niet te mitigeren zijn, gaan niet in productie.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Normatieve basisset: de wettelijke ondergrens (Cbw, BIO2, AVG, GIBIT) voor elke leverancier.",
+   "bewijs": "Patchbeleid, scanrapportage.",
+   "gibit": "art. 10.14 (NCSC-adviezen opvolgen), deels"
+  },
+  {
+   "id": "IBD-B08",
+   "titel": "Incidenten binnen 24 uur melden",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Incidentmeldplicht",
+   "thema": "Continuïteit en incidentrespons",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "De leverancier meldt een beveiligingsincident binnen 24 uur na ontdekking aan de CISO van de gemeente; datalekken onverwijld, zodat de gemeente binnen 72 uur kan melden.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Normatieve basisset: de wettelijke ondergrens (Cbw, BIO2, AVG, GIBIT) voor elke leverancier. Vul aan: ook melden bij niet-significante incidenten met impact op de gemeente.",
+   "bewijs": "Incidentproces met meldtermijnen.",
+   "gibit": "art. 32.7, alleen voor significante incidenten"
+  },
+  {
+   "id": "IBD-B09",
+   "titel": "Data retour in open formaat en bevestigde vernietiging",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Exit en dataretour",
+   "thema": "Exit en migratieplan",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Bij beëindiging levert de leverancier de data terug in een gestructureerd, open formaat en bevestigt schriftelijk dat resterende kopieën vernietigd zijn.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Normatieve basisset: de wettelijke ondergrens (Cbw, BIO2, AVG, GIBIT) voor elke leverancier. Het exit-plan bestaat 'op verzoek': vraag het actief op.",
+   "bewijs": "Exit-paragraaf met termijn en formaat.",
+   "gibit": "art. 29 (exit-plan op verzoek), art. 22 (toegang tot data)"
+  },
+  {
+   "id": "IBD-B10",
+   "titel": "Internet-facing systemen volgens de open standaarden",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Internetfacing-beveiliging (BIO2 5.14.01/5.14.02)",
+   "thema": "Beveiliging (basis)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Internet-facing systemen waarmee de dienst geleverd wordt, voldoen aantoonbaar aan de standaarden van het Forum Standaardisatie (o.a. DNSSEC, HTTPS, STARTTLS); bij gevoelige gegevens minimaal OV- of PKIoverheid-certificaten.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Normatieve basisset: de wettelijke ondergrens (Cbw, BIO2, AVG, GIBIT) voor elke leverancier.",
+   "bewijs": "Score op internet.nl."
+  },
+  {
+   "id": "IBD-B11",
+   "titel": "Back-up met bescherming tegen ransomware, jaarlijks hersteltest",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Back-up en herstel (BIO2 8.13.01-8.13.04)",
+   "thema": "Back-up en onafhankelijk herstel",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Er is een back-upbeleid met bescherming tegen ransomware, vastgestelde RPO en RTO, opslag gescheiden van productie, en een hersteltest minimaal jaarlijks of na een grote wijziging.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Normatieve basisset: de wettelijke ondergrens (Cbw, BIO2, AVG, GIBIT) voor elke leverancier.",
+   "bewijs": "Back-upbeleid en verslag van de laatste hersteltest.",
+   "gibit": "art. 32.5, alleen RPO/RTO voor SaaS"
+  },
+  {
+   "id": "IBD-B12",
+   "titel": "Recht op een externe audit",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Auditrecht (BIO2 5.20.04)",
+   "thema": "Auditrecht",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "De gemeente kan een externe audit laten uitvoeren om de rapportages van de leverancier te valideren.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Normatieve basisset: de wettelijke ondergrens (Cbw, BIO2, AVG, GIBIT) voor elke leverancier.",
+   "bewijs": "Auditclausule.",
+   "gibit": "art. 28 (auditrecht bij gegronde twijfel)"
+  },
+  {
+   "id": "IBD-B13",
+   "titel": "Leveranciersregister en risicoanalyse bijhouden",
+   "type": "aandachtspunt",
+   "adressaat": "gemeente",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Aantoonbaarheid (Cbw art. 21 lid 3 sub d; Cbb art. 10); §6.1, tabel 6",
+   "thema": "Eigen organisatie (geen eis aan de leverancier)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Leg de leverancier vast in het leveranciersregister (contactpersoon informatiebeveiliging, borgingsniveau, classificatiedatum) met een onderbouwde risicoanalyse, en plan een review: tweejaarlijks, of jaarlijks bij dienstkritiek midden of hoog.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). De bewijslast ligt bij de gemeente.",
+   "bewijs": "n.v.t."
+  },
+  {
+   "id": "IBD-N2-01",
+   "titel": "ISO 27001 die de dienst dekt, maximaal 3 jaar oud",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ],
+    "continuiteit": [
+     "midden",
+     "hoog"
+    ]
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.2, tabel 7",
+   "thema": "Certificering (ISO 27001, SOC 2)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "De leverancier heeft een ISO 27001-certificaat waarvan de scope de gecontracteerde dienst dekt, niet ouder dan drie jaar.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Borgingsniveau 2 (verhoogde borging). Wij koppelen dat aan continuïteit midden of hoog en SEAL-2 of hoger: een aanname van het team; de IBD bepaalt het niveau met dienstkritiek, ketenpositie en digitale autonomie (§4.2).",
+   "bewijs": "Certificaat met scopeverklaring.",
+   "gibit": "art. 38 (TPM of ISO 27001 bij SaaS)",
+   "alternatief_bewijs": "Tijdelijk: CYRA-IT Intermediate, volwassenheid 3, gevalideerd door een CCV-erkende instelling, met een tijdpad naar certificering."
+  },
+  {
+   "id": "IBD-N2-02",
+   "titel": "Phishing-resistente authenticatie voor beheerders",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ],
+    "continuiteit": [
+     "midden",
+     "hoog"
+    ]
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.2, tabel 7",
+   "thema": "Privileged access en personeel",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Beheerders gebruiken phishing-resistente authenticatie (FIDO2/passkeys of gelijkwaardig), eindgebruikers MFA, en verhoogde rechten worden just-in-time toegekend.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Borgingsniveau 2 (verhoogde borging). Wij koppelen dat aan continuïteit midden of hoog en SEAL-2 of hoger: een aanname van het team; de IBD bepaalt het niveau met dienstkritiek, ketenpositie en digitale autonomie (§4.2). Niet in de GIBIT.",
+   "bewijs": "Beschrijving van het authenticatiemodel."
+  },
+  {
+   "id": "IBD-N2-03",
+   "titel": "Versleuteling in rust en transport, netwerksegmentatie",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ],
+    "continuiteit": [
+     "midden",
+     "hoog"
+    ]
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.2, tabel 7",
+   "thema": "Beveiliging (basis)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Gegevens zijn versleuteld in rust en tijdens transport en het netwerk is aantoonbaar gesegmenteerd.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Borgingsniveau 2 (verhoogde borging). Wij koppelen dat aan continuïteit midden of hoog en SEAL-2 of hoger: een aanname van het team; de IBD bepaalt het niveau met dienstkritiek, ketenpositie en digitale autonomie (§4.2).",
+   "bewijs": "Beveiligingsbeschrijving.",
+   "gibit": "art. 32.1 (kwaliteitsnormen), specificeren"
+  },
+  {
+   "id": "IBD-N2-04",
+   "titel": "Getest BCP en DRP, RTO maximaal 24 uur, 99,5% beschikbaar",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ],
+    "continuiteit": [
+     "midden",
+     "hoog"
+    ]
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.2, tabel 7",
+   "thema": "Continuïteit en incidentrespons",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "De leverancier heeft een getest bedrijfscontinuïteits- en noodherstelplan, een hersteltijd van maximaal 24 uur, en een beschikbaarheid van minimaal 99,5% per jaar.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Borgingsniveau 2 (verhoogde borging). Wij koppelen dat aan continuïteit midden of hoog en SEAL-2 of hoger: een aanname van het team; de IBD bepaalt het niveau met dienstkritiek, ketenpositie en digitale autonomie (§4.2).",
+   "bewijs": "BCP/DRP en testverslag; SLA.",
+   "gibit": "art. 32.5 (standaard RTO 16 uur bij SaaS)"
+  },
+  {
+   "id": "IBD-N2-05",
+   "titel": "Jaarlijks auditrecht, ook zonder aanleiding",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ],
+    "continuiteit": [
+     "midden",
+     "hoog"
+    ]
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.2, tabel 7; bijlage A.3",
+   "thema": "Auditrecht",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "De gemeente mag jaarlijks een audit laten uitvoeren, ook zonder gegronde twijfel.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Borgingsniveau 2 (verhoogde borging). Wij koppelen dat aan continuïteit midden of hoog en SEAL-2 of hoger: een aanname van het team; de IBD bepaalt het niveau met dienstkritiek, ketenpositie en digitale autonomie (§4.2). GIBIT art. 28 vraagt 'gegronde twijfel': aanvullende clausule nodig.",
+   "bewijs": "Auditclausule."
+  },
+  {
+   "id": "IBD-N2-06",
+   "titel": "Melden van een wijziging in eigendom of zeggenschap",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ],
+    "continuiteit": [
+     "midden",
+     "hoog"
+    ]
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.2, tabel 7; bijlage A.6",
+   "thema": "Eigendom, zeggenschap, change of control",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "De leverancier meldt een wijziging in eigendom of zeggenschap.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Borgingsniveau 2 (verhoogde borging). Wij koppelen dat aan continuïteit midden of hoog en SEAL-2 of hoger: een aanname van het team; de IBD bepaalt het niveau met dienstkritiek, ketenpositie en digitale autonomie (§4.2). Niet in de GIBIT: altijd expliciet opnemen.",
+   "bewijs": "Clausule zeggenschapswijziging."
+  },
+  {
+   "id": "IBD-N3-01",
+   "titel": "Derdenverklaring (TPM) naast ISO 27001",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ],
+    "continuiteit": "hoog"
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8",
+   "thema": "Certificering (ISO 27001, SOC 2)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "De leverancier levert jaarlijks een derdenverklaring (TPM) naast het ISO 27001-certificaat.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Borgingsniveau 3 (maximale borging). Wij koppelen dat aan continuïteit hoog en SEAL-3 of hoger: een aanname van het team (zie §4.2 van de bron).",
+   "bewijs": "TPM-rapport."
+  },
+  {
+   "id": "IBD-N3-02",
+   "titel": "Exit-plan uitgewerkt en jaarlijks getest",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ],
+    "continuiteit": "hoog"
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8; bijlage A.2",
+   "thema": "Exit en migratieplan",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Er is een uitgewerkt exit-plan inclusief datamigratie, dat jaarlijks wordt bijgewerkt en getest (simulatie of echt).",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Borgingsniveau 3 (maximale borging). Wij koppelen dat aan continuïteit hoog en SEAL-3 of hoger: een aanname van het team (zie §4.2 van de bron).",
+   "bewijs": "Exit-plan en testverslag.",
+   "gibit": "art. 29 (grondslag; test expliciet bedingen)"
+  },
+  {
+   "id": "IBD-N3-03",
+   "titel": "Escrow voor broncode en encryptiesleutels",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ],
+    "continuiteit": "hoog"
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8",
+   "thema": "Escrow en continuïteit bij faillissement",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Er is een escrow-regeling voor broncode en encryptiesleutels.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Borgingsniveau 3 (maximale borging). Wij koppelen dat aan continuïteit hoog en SEAL-3 of hoger: een aanname van het team (zie §4.2 van de bron).",
+   "bewijs": "Escrowovereenkomst.",
+   "gibit": "art. 39.2 (grondslag)"
+  },
+  {
+   "id": "IBD-N3-04",
+   "titel": "Alle verwerking binnen de EER, ook back-ups, beheer en sleutels",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ],
+    "continuiteit": "hoog"
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8; bijlage A.5",
+   "thema": "Datalocatie EU/EER",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Alle verwerking vindt plaats binnen de EER, inclusief back-ups, DR-kopieën, beheer, onderhoud en sleutelbeheer.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Borgingsniveau 3 (maximale borging). Wij koppelen dat aan continuïteit hoog en SEAL-3 of hoger: een aanname van het team (zie §4.2 van de bron). Niet in de GIBIT. Afwijken alleen na een gemotiveerd collegebesluit.",
+   "bewijs": "Overzicht van locaties en beheerlocaties."
+  },
+  {
+   "id": "IBD-N3-05",
+   "titel": "Zeggenschapswijziging 90 dagen vooraf, met ontbindingsrecht",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ],
+    "continuiteit": "hoog"
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8; bijlage A.6",
+   "thema": "Eigendom, zeggenschap, change of control",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "De leverancier meldt een wijziging in zeggenschap negentig dagen vooraf; de gemeente krijgt recht op een aanvullende risicobeoordeling of kosteloze ontbinding.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Borgingsniveau 3 (maximale borging). Wij koppelen dat aan continuïteit hoog en SEAL-3 of hoger: een aanname van het team (zie §4.2 van de bron).",
+   "bewijs": "Clausule zeggenschapswijziging."
+  },
+  {
+   "id": "IBD-N3-06",
+   "titel": "SOC 24/7 en SIEM-koppeling met de gemeente",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ],
+    "continuiteit": "hoog"
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8",
+   "thema": "Logging en monitoring voor de klant",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "De leverancier monitort 24/7 vanuit een SOC en koppelt de SIEM met de gemeentelijke omgeving.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Borgingsniveau 3 (maximale borging). Wij koppelen dat aan continuïteit hoog en SEAL-3 of hoger: een aanname van het team (zie §4.2 van de bron).",
+   "bewijs": "SLA-bepaling en beschrijving van de koppeling."
+  },
+  {
+   "id": "IBD-N3-07",
+   "titel": "Jaarlijkse onafhankelijke whitebox-pentest",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ],
+    "continuiteit": "hoog"
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8",
+   "thema": "Beveiliging (basis)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Jaarlijks voert een partij met het CCV-keurmerk Pentesten een whitebox-pentest uit op de applicatie en de onderliggende infrastructuur.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Borgingsniveau 3 (maximale borging). Wij koppelen dat aan continuïteit hoog en SEAL-3 of hoger: een aanname van het team (zie §4.2 van de bron).",
+   "bewijs": "Pentestrapport."
+  },
+  {
+   "id": "IBD-N3-08",
+   "titel": "RTO maximaal 4 uur, geo-redundant, 99,9% beschikbaar",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ],
+    "continuiteit": "hoog"
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8",
+   "thema": "Geo-redundantie en uitwijk",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "De hersteltijd is maximaal 4 uur, de dienst draait op geografisch redundante datacenters, met minimaal 99,9% beschikbaarheid per jaar.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Borgingsniveau 3 (maximale borging). Wij koppelen dat aan continuïteit hoog en SEAL-3 of hoger: een aanname van het team (zie §4.2 van de bron).",
+   "bewijs": "SLA en architectuurbeschrijving.",
+   "gibit": "art. 32.5 (standaard RTO 16 uur: onvoldoende)"
+  },
+  {
+   "id": "IBD-N3-09",
+   "titel": "Auditrecht per kwartaal",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ],
+    "continuiteit": "hoog"
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8; bijlage A.3",
+   "thema": "Auditrecht",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "De gemeente mag elk kwartaal een audit laten uitvoeren, ook zonder aanleiding.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Borgingsniveau 3 (maximale borging). Wij koppelen dat aan continuïteit hoog en SEAL-3 of hoger: een aanname van het team (zie §4.2 van de bron).",
+   "bewijs": "Auditclausule."
+  },
+  {
+   "id": "IBD-N3-10",
+   "titel": "Bestuurlijk bekrachtigen en jaarlijks rapporteren",
+   "type": "aandachtspunt",
+   "adressaat": "gemeente",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ],
+    "continuiteit": "hoog"
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC v1.0 (28-09-2026), §6.3, tabel 8",
+   "thema": "Eigen organisatie (geen eis aan de leverancier)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Laat het college de classificatie bekrachtigen en rapporteer jaarlijks over de leverancier.",
+   "uitleg": "Kandidaat uit de IBD-contracteisen (samengevat door het team). Borgingsniveau 3 (maximale borging). Wij koppelen dat aan continuïteit hoog en SEAL-3 of hoger: een aanname van het team (zie §4.2 van de bron).",
+   "bewijs": "n.v.t."
   },
   {
    "id": "SVB-A-DS-01",
@@ -6466,49 +8263,406 @@ window.PILOT_DATA = {
    "tekst": "Parallelle multi-stack voor directe failover.",
    "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
    "bewijs": "Architectuurbeschrijving"
+  },
+  {
+   "id": "WET-DA-02",
+   "titel": "Maatregelen tegen toegang door overheden van derde landen",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "wet",
+   "source": "data-act",
+   "locator": "art. 32 lid 1 en lid 5",
+   "thema": "Datavorderingen betwisten en melden",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "De leverancier neemt adequate technische, organisatorische en juridische maatregelen om toegang door overheden van derde landen tot niet-persoonsgebonden gegevens van de gemeente te voorkomen als die in strijd is met het Unierecht, en informeert de gemeente over een verzoek voordat hij eraan voldoet (tenzij dat voor rechtshandhaving niet mag).",
+   "uitleg": "De Data Act legt dit op aan aanbieders van dataverwerkingsdiensten. Neem het op zodat je het kunt toetsen en handhaven. Artikeltekst gelezen op 9 dec 2026 (bronnen/cache/txt); de vertaling naar een eis is van het team en moet nog worden bevestigd.",
+   "bewijs": "Beschrijving van de maatregelen en van de procedure bij verzoeken van autoriteiten."
+  },
+  {
+   "id": "WET-AVG-04",
+   "titel": "Doorgifte buiten de EU alleen onder de voorwaarden van de AVG",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "persoonsgegevens": true
+   },
+   "basis": "wet",
+   "source": "avg",
+   "locator": "art. 44 (algemeen beginsel inzake doorgiften)",
+   "thema": "Datalocatie EU/EER",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Persoonsgegevens worden alleen naar een land buiten de EU/EER of een internationale organisatie doorgegeven als aan de voorwaarden van hoofdstuk V AVG is voldaan (adequaatheidsbesluit of passende waarborgen), ook bij verdere doorgifte door subverwerkers.",
+   "uitleg": "Doorgifte is alleen toegestaan onder de voorwaarden van hoofdstuk V; de gemeente blijft daarvoor verantwoordelijk. Artikeltekst gelezen op 9 dec 2026 (bronnen/cache/txt); de vertaling naar een eis is van het team en moet nog worden bevestigd.",
+   "bewijs": "Overzicht van doorgiften met de grondslag per doorgifte."
+  },
+  {
+   "id": "WET-CBW-01",
+   "titel": "Leverancier past in je zorgplicht voor de toeleveringsketen",
+   "type": "aandachtspunt",
+   "adressaat": "gemeente",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {},
+   "basis": "wet",
+   "source": "cbw",
+   "locator": "art. 8 onder h (gemeenten essentiële entiteit) jo. art. 21 lid 3 onder d (toeleveringsketen)",
+   "thema": "Eigen organisatie (geen eis aan de leverancier)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Leg vast welke beveiligingsrisico's deze leverancier meebrengt en welke maatregelen je afspreekt. Gemeenten zijn essentiële entiteit onder de Cbw; de zorgplicht omvat de beveiliging van de toeleveringsketen.",
+   "uitleg": "Dit is een plicht van de gemeente zelf, geen eis aan de leverancier. De IBD-contracteisen werken uit wat je daarvoor bedingt. Artikeltekst gelezen op 9 dec 2026 (bronnen/cache/txt); de vertaling naar een eis is van het team en moet nog worden bevestigd.",
+   "bewijs": "n.v.t."
+  },
+  {
+   "id": "WET-ARCH-01",
+   "titel": "Gegevens blijven toegankelijk en duurzaam te bewaren",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "wet",
+   "source": "archiefwet",
+   "locator": "art. 3",
+   "thema": "Data-export en portabiliteit",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "De dienst maakt het mogelijk dat archiefbescheiden van de gemeente in goede, geordende en toegankelijke staat worden bewaard, inclusief metadata, en dat vernietiging volgens de geldende selectielijst kan plaatsvinden.",
+   "uitleg": "De Archiefwet verplicht de gemeente haar archiefbescheiden goed, geordend en toegankelijk te bewaren. Dat geldt ook als die bij een leverancier staan. Artikeltekst gelezen op 9 dec 2026 (bronnen/cache/txt); de vertaling naar een eis is van het team en moet nog worden bevestigd.",
+   "bewijs": "Beschrijving van bewaren, exporteren met metadata en vernietigen."
   }
  ],
  "bronnen": {
+  "aanbestedingsrichtlijn-2014-24": {
+   "name": "Directive 2014/24/EU on public procurement",
+   "url": "https://eur-lex.europa.eu/eli/dir/2014/24/oj",
+   "rol": "achtergrond",
+   "toelichting": "Omgezet in de Aanbestedingswet 2012."
+  },
   "aanbestedingswet": {
    "name": "Aanbestedingswet 2012 and Aanbestedingsbesluit",
-   "url": "https://wetten.overheid.nl/BWBR0032203"
+   "url": "https://wetten.overheid.nl/BWBR0032203",
+   "rol": "regels",
+   "toelichting": "Proportionaliteit: art. 2.90 (omzeteis), art. 1.5 (percelen)."
+  },
+  "abro": {
+   "name": "Algemene Beveiligingseisen voor Rijksoverheidsopdrachten (ABRO 2026)",
+   "url": "https://open.overheid.nl/details/a13699d9-fcf4-43ef-b282-ece9519e9b81",
+   "rol": "onderliggend",
+   "toelichting": "Onderliggend bij 15 SVB-maatregelen. De ABRO geldt voor rijksopdrachten, niet direct voor gemeenten."
+  },
+  "ai-act": {
+   "name": "AI Act (EU)",
+   "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+   "rol": "niet",
+   "toelichting": "Nog niet uitgewerkt; de AI-vraag gebruikt nu een SVB-maatregel."
+  },
+  "ams-inkooptool-lijst": {
+   "name": "Requirement library of the DACC procurement-requirements tool",
+   "url": null,
+   "rol": "niet",
+   "toelichting": "Lijst van tools; geen eisen."
+  },
+  "archiefwet": {
+   "name": "Archiefwet",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-149.html",
+   "rol": "wet",
+   "toelichting": "Art. 3: archiefbescheiden goed, geordend en toegankelijk bewaren."
+  },
+  "atlas-svb": {
+   "name": "ATLAS (Assessment Tool voor Leveranciers, Autonomie en Soevereiniteit), SVB",
+   "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/ATLAS_v0.7.html",
+   "rol": "onderliggend",
+   "toelichting": "Bron van data/svb-maatregelen.yaml."
   },
   "avg": {
    "name": "Algemene verordening gegevensbescherming (AVG / GDPR)",
-   "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+   "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+   "rol": "wet",
+   "toelichting": "Art. 28 (verwerker), art. 35 (DPIA), art. 44 (doorgifte)."
+  },
+  "bio2": {
+   "name": "Baseline Informatiebeveiliging Overheid 2 (BIO2)",
+   "url": "https://www.bio-overheid.nl",
+   "rol": "onderliggend",
+   "toelichting": "Onderliggend bij SVB- en IBD-eisen (o.a. 5.14, 5.17, 8.08, 8.13, 8.15). Het document zelf moet handmatig worden gedownload."
+  },
+  "bzk-referentiekader": {
+   "name": "Referentiekader digitale autonomie (BZK)",
+   "url": null,
+   "rol": "niet",
+   "toelichting": "Niet uitgewerkt."
+  },
+  "cada": {
+   "name": "Cloud and AI Development Act (CADA, EU proposal)",
+   "url": "https://digital-strategy.ec.europa.eu/en/library/proposal-cloud-and-ai-development-act-cada",
+   "rol": "niet",
+   "toelichting": "Voorstel van de Commissie, nog geen geldend recht."
+  },
+  "cbw": {
+   "name": "Cyberbeveiligingswet (Cbw, Dutch implementation of NIS2)",
+   "url": "https://www.eerstekamer.nl/wetsvoorstel/36764_cyberbeveiligingswet",
+   "rol": "wet",
+   "toelichting": "Gemeenten zijn essentiële entiteit (art. 8 onder h); zorgplicht voor de toeleveringsketen (art. 21). Ook onderliggend bij SVB- en IBD-eisen."
+  },
+  "cer-richtlijn": {
+   "name": "Critical Entities Resilience directive (EU) 2022/2557",
+   "url": "https://eur-lex.europa.eu/eli/dir/2022/2557/oj",
+   "rol": "onderliggend",
+   "toelichting": "Omgezet in de Wwke."
+  },
+  "cra": {
+   "name": "Cyber Resilience Act (EU)",
+   "url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
+   "rol": "niet",
+   "toelichting": "Nog niet uitgewerkt; de verplichtingen gelden gefaseerd. SBOM en CVD komen nu via de IBD en de GIBIT."
+  },
+  "dacc-volwassenheidsmodel": {
+   "name": "Volwassenheidsmodel Digitale Autonomie (DACC)",
+   "url": "https://vng.nl/nieuws/nieuw-model-geeft-gemeenten-meer-grip-op-digitale-autonomie",
+   "rol": "niet",
+   "toelichting": "Bonusvraag van de challenge; niet uitgewerkt."
   },
   "data-act": {
    "name": "Data Act (EU)",
-   "url": "https://eur-lex.europa.eu/eli/reg/2023/2854/oj"
+   "url": "https://eur-lex.europa.eu/eli/reg/2023/2854/oj",
+   "rol": "wet",
+   "toelichting": "Art. 25 (overstapvoorwaarden) en art. 32 (internationale overheidstoegang)."
+  },
+  "dictu-toetsingsinstrument": {
+   "name": "Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU)",
+   "url": "https://www.dictu.nl/sites/default/files/bestanden/website/DICTU%20Toetsingsinstrument%20Soevereiniteit%20Clouddiensten%20v1.0.1.pdf",
+   "rol": "eisen",
+   "toelichting": "15 criteria met schaal 1-5: functionele criteria als eis (SEAL-4) of wens; herkomstcriteria alleen als gunningscriterium."
+  },
+  "dora": {
+   "name": "Digital Operational Resilience Act (DORA)",
+   "url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj",
+   "rol": "niet",
+   "toelichting": "Geldt voor de financiële sector, niet voor gemeenten."
+  },
+  "dpia-framework": {
+   "name": "DPIA framework",
+   "url": "https://www.kcbr.nl/sites/default/files/2026-08/088_T1_20260818%20Model%20DPIA%20Rijksdienst.pdf",
+   "rol": "achtergrond",
+   "toelichting": "Model DPIA Rijksdienst: genoemd bij de DPIA-eis (WET-AVG-03)."
+  },
+  "ecsf": {
+   "name": "European Cloud Sovereignty Framework (SEAL levels)",
+   "url": "https://commission.europa.eu/document/download/09579818-64a6-4dd5-9577-446ab6219113_en?filename=Cloud-Sovereignty-Framework.pdf",
+   "rol": "regels",
+   "toelichting": "Definitie van SEAL-0 t/m 4 en de soevereiniteitsdoelen SOV-1 t/m 8; geeft geen eisteksten. Onderliggend bij SVB-maatregelen."
+  },
+  "eurostack-buy-european": {
+   "name": "EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement",
+   "url": "https://eurostack.eu/wp-content/uploads/2025/09/a-proposed-framework-for-a-buy-european-regulation-of-strategic-digital-procurement-29-09-25.pdf",
+   "rol": "onderliggend",
+   "toelichting": "Onderliggend bij SVB-maatregelen (verzwarend) en de basis van het DICTU-instrument."
+  },
+  "gemma": {
+   "name": "GEMMA (Gemeentelijke Model Architectuur)",
+   "url": "https://www.gemmaonline.nl",
+   "rol": "achtergrond",
+   "toelichting": "Architectuur; de S1-S4-indeling staat in de samenvatting van de Handreiking cloud."
   },
   "gibit": {
    "name": "GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT)",
-   "url": "https://vng.nl/artikelen/gebruik-vng-model-algemene-inkoopvoorwaarden-of-gibit"
+   "url": "https://vng.nl/artikelen/gebruik-vng-model-algemene-inkoopvoorwaarden-of-gibit",
+   "rol": "contract",
+   "toelichting": "Bij elke eis staat welk GIBIT-artikel hem al regelt; met de GIBIT activeer je die in plaats van ze opnieuw te eisen."
   },
   "gids-proportionaliteit": {
    "name": "Gids Proportionaliteit, 3e herziening",
-   "url": "https://www.pianoo.nl/sites/default/files/media/documents/2021-10/gids_proportionaliteit_3e_herziening-januari2022.pdf"
+   "url": "https://www.pianoo.nl/sites/default/files/media/documents/2021-10/gids_proportionaliteit_3e_herziening-januari2022.pdf",
+   "rol": "regels",
+   "toelichting": "Voorschrift 3.5 G (referentie maximaal 60%), certificaten met 'of gelijkwaardig' (kwaliteitscheck)."
   },
   "handreiking-cloud": {
    "name": "Handreiking Cloud",
-   "url": "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf"
+   "url": "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf",
+   "rol": "eisen",
+   "toelichting": "Bijlage 10 (59 eisen, met BBN-selectie per niveau) en bijlage 11 (EMVI). De belangrijkste bron voor gemeenten."
+  },
+  "handreiking-exit": {
+   "name": "Handreiking exitstrategie en tijdlijnen / technologierisico's",
+   "url": null,
+   "rol": "niet",
+   "toelichting": "Niet openbaar gevonden; exit komt nu via VNG, IBD, GIBIT en Data Act."
+  },
+  "handreikingen-ict-sourcing": {
+   "name": "Rijksbrede handreiking IT-sourcing (BZK)",
+   "url": "https://www.digitaleoverheid.nl/wp-content/uploads/sites/8/2026/02/85096-BZK-Rijksbrede-Handreiking-IT-sourcing-TG.pdf",
+   "rol": "onderliggend",
+   "toelichting": "Onderliggend bij 15 SVB-maatregelen; de leveringsvormen staan in bronnen/dimensies.md. Nog niet direct als eisen opgenomen."
+  },
+  "hent-amsterdam": {
+   "name": "HenT tender (Hosting en Technisch applicatiebeheer), gemeente Amsterdam",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/391737",
+   "rol": "achtergrond",
+   "toelichting": "Casus (TenderNed); gebruikt als testcasus."
+  },
+  "ibd-bio2-kritieke-processen": {
+   "name": "BIO2 kritieke processen gemeenten (IBD)",
+   "url": "https://www.informatiebeveiligingsdienst.nl/product/bio2-kritieke-processen-gemeenten/",
+   "rol": "achtergrond",
+   "toelichting": "Lijst van kritieke processen met RTO/RPO: bruikbaar om de vraag naar continuïteit te onderbouwen; nog niet als vraag uitgewerkt."
   },
   "ibd-plc": {
    "name": "Proportioneel Leveranciers- en Contractmanagement (PLC), IBD",
-   "url": "https://www.informatiebeveiligingsdienst.nl/plc-proportioneel-leveranciers-en-contractmanagement/"
+   "url": "https://www.informatiebeveiligingsdienst.nl/plc-proportioneel-leveranciers-en-contractmanagement/",
+   "rol": "eisen",
+   "toelichting": "Contracteisen PLC: normatieve basisset (§4.1) en borgingsniveau 1-3 (§6); ketenpositie (classificatieproces §2.2)."
+  },
+  "nis2": {
+   "name": "NIS2 directive (EU) 2022/2555",
+   "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
+   "rol": "onderliggend",
+   "toelichting": "Omgezet in de Cbw; via de Cbw toegepast."
+  },
+  "nora": {
+   "name": "NORA (Nederlandse Overheid Referentie Architectuur)",
+   "url": "https://www.noraonline.nl",
+   "rol": "niet",
+   "toelichting": "Architectuurkader; geen eisen voor deze tool."
+  },
+  "pianoo": {
+   "name": "PIANOo Expertisecentrum Aanbesteden",
+   "url": "https://www.pianoo.nl/",
+   "rol": "achtergrond",
+   "toelichting": "Algemene inkoopkennis."
+  },
+  "pianoo-derde-landen": {
+   "name": "PIANOo: Aanbesteden en derde landen",
+   "url": "https://www.pianoo.nl/nl/inkoopproces/fase-1-voorbereiden/inkoopstrategie/aanbesteden-en-derde-landen",
+   "rol": "regels",
+   "toelichting": "Herkomst van de leverancier nooit als knock-out: de kwaliteitscheck weigert zo'n eis."
+  },
+  "quickscan-soevereiniteit": {
+   "name": "Quick scan soevereiniteit (Gemeente Venlo / VNG)",
+   "url": "https://vng.nl/artikelen/digitale-autonomie-wat-kunnen-gemeenten-nu-al-doen",
+   "rol": "niet",
+   "toelichting": "Niet uitgewerkt."
+  },
+  "rijks-cloudbeleid": {
+   "name": "Rijksbreed cloudbeleid (revision of 3 July 2026)",
+   "url": "https://www.tweedekamer.nl/downloads/document?id=2026D35295",
+   "rol": "achtergrond",
+   "toelichting": "Rijksbeleid; geen eisen voor gemeenten."
   },
   "svb-checklists": {
    "name": "Checklists soevereiniteit Profiel A, B en C (SVB, concept)",
-   "url": "https://github.com/govtechnl/onegov3-inkooptafel/tree/main/resources/svb"
+   "url": "https://github.com/govtechnl/onegov3-inkooptafel/tree/main/resources/svb",
+   "rol": "onderliggend",
+   "toelichting": "De checklistcriteria overlappen met de maatregelen; de structuur kern/verdieping/signaal is nog niet als regel gebruikt."
+  },
+  "svb-handreiking-profielen": {
+   "name": "Handreiking Soevereiniteitsprofielen (SVB, hackathonversie)",
+   "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Soevereiniteitsprofielen.pdf",
+   "rol": "regels",
+   "toelichting": "Koppeling profiel A/B/C aan SEAL-2/3/4 (§2.4.1, indicatief), stelknoppen en workloadfamilies."
+  },
+  "svb-kadernota": {
+   "name": "Kadernota bestuurlijke bandbreedtes digitale voorzieningenplaatsing (SVB, concept)",
+   "url": null,
+   "rol": "niet",
+   "toelichting": "Alleen gedeeld via Alkemio; mag niet in de repository of de tool."
   },
   "svb-maatregelenbibliotheek": {
    "name": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
-   "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf"
+   "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf",
+   "rol": "eisen",
+   "toelichting": "113 maatregelen per profiel A/B/C, via data/svb-maatregelen.yaml; 4 organisatiespecifieke overgeslagen."
+  },
+  "toezichthouders-digitale-autonomie": {
+   "name": "De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI)",
+   "url": "https://www.acm.nl/system/files/documents/de-route-naar-digitale-autonomie.pdf",
+   "rol": "achtergrond",
+   "toelichting": "Visie van toezichthouders; geen eisen."
+  },
+  "uavg": {
+   "name": "Uitvoeringswet Algemene verordening gegevensbescherming (UAVG)",
+   "url": "https://wetten.overheid.nl/BWBR0040940",
+   "rol": "achtergrond",
+   "toelichting": "Geen aanvullende eis voor de inkoop gevonden boven op de AVG."
+  },
+  "vng-bestek-cloud": {
+   "name": "VNG handreiking Eisen aan gemeentelijke cloudvoorzieningen (with PvE and award criteria, incl. PaaS / IaaS)",
+   "url": "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf",
+   "rol": "niet",
+   "toelichting": "Nog niet uitgewerkt; overlapt naar verwachting met de Handreiking cloud."
+  },
+  "vng-position-paper-digitale-autonomie": {
+   "name": "VNG position paper Digitale autonomie",
+   "url": "https://vng.nl/sites/default/files/2025-10/position-paper-digitale-autonomie.pdf",
+   "rol": "achtergrond",
+   "toelichting": "Positie van de VNG; geen eisen."
   },
   "wet-bag": {
    "name": "Wet basisregistratie adressen en gebouwen (Wet BAG)",
-   "url": "https://wetten.overheid.nl/BWBR0023466"
+   "url": "https://wetten.overheid.nl/BWBR0023466",
+   "rol": "wet",
+   "toelichting": "Art. 31 jo. 17: aansluiting op de landelijke voorziening, termijn van een werkdag."
+  },
+  "woo": {
+   "name": "Wet open overheid (Woo)",
+   "url": "https://wetten.overheid.nl/BWBR0045754",
+   "rol": "niet",
+   "toelichting": "Nog niet uitgewerkt."
+  },
+  "wwke": {
+   "name": "Wet weerbaarheid kritieke entiteiten (Wwke, Dutch implementation of the EU CER directive)",
+   "url": "https://zoek.officielebekendmakingen.nl/kst-36765-3.html",
+   "rol": "onderliggend",
+   "toelichting": "Geldt alleen voor aangewezen kritieke entiteiten; via SVB-maatregelen (wettelijk/anticiperend)."
   }
+ },
+ "onderliggend": {
+  "BIO2": "bio2",
+  "Rijksbrede Handreiking IT-sourcing": "handreikingen-ict-sourcing",
+  "Cbw/Cbb": "cbw",
+  "Cbw": "cbw",
+  "ABRO": "abro",
+  "Wwke/CER": "wwke",
+  "EuroStack": "eurostack-buy-european",
+  "EU": "ecsf"
  },
  "casussen": {
   "bag-purmerend": {

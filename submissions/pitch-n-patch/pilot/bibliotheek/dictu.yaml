@@ -1,0 +1,344 @@
+# GEGENEREERD door bibliotheek/importeer.py. Niet met de hand wijzigen: pas het script aan.
+# Bron: bronnen/dictu-toetsingsinstrument.md (samenvatting van H5).
+eisen:
+- id: DICTU-5.1.1
+  titel: Vestiging (juridisch)
+  adressaat: dienstverlener
+  als:
+    dienstmodel: &id001
+    - saas
+    - paas
+    - iaas
+  basis: referentie
+  source: dictu-toetsingsinstrument
+  locator: H5, criterium 5.1.1
+  thema: Eigendom, zeggenschap, change of control
+  verified: false
+  kandidaat: true
+  tekst: 'Zit de uiteindelijke moedermaatschappij juridisch in de EU/EER/EFTA, met het hoofdkantoor daar? Beoordeel op de
+    schaal 1-5 van DICTU; niveau 4-5: 4: moeder en hoofdkantoor in de EU; 5: idem plus een vestiging in NL.'
+  uitleg: 'Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen,
+    geen eisteksten. Dit criterium gaat over de herkomst van de onderneming of het personeel: alleen als gunningscriterium,
+    of functioneel formuleren (zie pianoo-derde-landen).'
+  bewijs: Beantwoording van de leidende vraag met onderbouwing.
+  type: gunningscriterium
+  levels:
+  - SEAL-3
+  - SEAL-4
+  gevoelig: herkomst
+- id: DICTU-5.1.2
+  titel: Zeggen- en eigenaarschap (juridisch)
+  adressaat: dienstverlener
+  als:
+    dienstmodel: *id001
+  basis: referentie
+  source: dictu-toetsingsinstrument
+  locator: H5, criterium 5.1.2
+  thema: Eigendom, zeggenschap, change of control
+  verified: false
+  kandidaat: true
+  tekst: 'Is de aanbieder de jure én de facto vrij van niet-EU-controle? Beoordeel op de schaal 1-5 van DICTU; niveau 4-5:
+    4: meerderheid EU; 5: volledig EU.'
+  uitleg: 'Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen,
+    geen eisteksten. Dit criterium gaat over de herkomst van de onderneming of het personeel: alleen als gunningscriterium,
+    of functioneel formuleren (zie pianoo-derde-landen).'
+  bewijs: Beantwoording van de leidende vraag met onderbouwing.
+  type: gunningscriterium
+  levels:
+  - SEAL-3
+  - SEAL-4
+  gevoelig: herkomst
+- id: DICTU-5.1.3
+  titel: Toepasselijk recht (juridisch)
+  adressaat: dienstverlener
+  als:
+    dienstmodel: *id001
+  basis: referentie
+  source: dictu-toetsingsinstrument
+  locator: H5, criterium 5.1.3
+  thema: Overig
+  verified: false
+  kandidaat: true
+  tekst: 'Beschermd tegen extraterritoriale wetgeving (CLOUD Act, FISA 702)? Beoordeel op de schaal 1-5 van DICTU; niveau
+    4-5: Binair: 1 of 5. Een "harde randvoorwaarde".'
+  uitleg: 'Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen,
+    geen eisteksten. Dit criterium gaat over de herkomst van de onderneming of het personeel: alleen als gunningscriterium,
+    of functioneel formuleren (zie pianoo-derde-landen).'
+  bewijs: Beantwoording van de leidende vraag met onderbouwing.
+  type: gunningscriterium
+  levels:
+  - SEAL-3
+  - SEAL-4
+  gevoelig: herkomst
+- id: DICTU-5.2.1
+  titel: Data residency (data en ai)
+  adressaat: dienstverlener
+  als:
+    dienstmodel: *id001
+  basis: referentie
+  source: dictu-toetsingsinstrument
+  locator: H5, criterium 5.2.1
+  thema: Datalocatie EU/EER
+  verified: false
+  kandidaat: true
+  tekst: 'Alle klantdata, inclusief back-ups, metadata en logs, alleen in de EU? Beoordeel op de schaal 1-5 van DICTU; niveau
+    4-5: 4: alles in de EU, ook geen transfer voor analytics of training; 5: idem plus de keuze voor lokale opslag.'
+  uitleg: Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen,
+    geen eisteksten.
+  bewijs: Beantwoording van de leidende vraag met onderbouwing.
+  type: eis
+  onderdeel: pve
+  levels:
+  - SEAL-4
+  wens:
+  - SEAL-2
+  - SEAL-3
+- id: DICTU-5.2.2
+  titel: Technische toegangsbeveiliging (data en ai)
+  adressaat: dienstverlener
+  als:
+    dienstmodel: *id001
+  basis: referentie
+  source: dictu-toetsingsinstrument
+  locator: H5, criterium 5.2.2
+  thema: Sleutelbeheer bij de klant
+  verified: false
+  kandidaat: true
+  tekst: 'Is onversleutelde data technisch voor niemand toegankelijk, ook niet voor de aanbieder? Beoordeel op de schaal 1-5
+    van DICTU; niveau 4-5: 3: BYOK/CMK; 4: externe HSM onder klantcontrole; 5: HYOK plus confidential computing.'
+  uitleg: Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen,
+    geen eisteksten.
+  bewijs: Beantwoording van de leidende vraag met onderbouwing.
+  type: eis
+  onderdeel: pve
+  levels:
+  - SEAL-4
+  wens:
+  - SEAL-2
+  - SEAL-3
+- id: DICTU-5.2.3
+  titel: Juridische toegangsbeveiliging (data en ai)
+  adressaat: dienstverlener
+  als:
+    dienstmodel: *id001
+  basis: referentie
+  source: dictu-toetsingsinstrument
+  locator: H5, criterium 5.2.3
+  thema: Datavorderingen betwisten en melden
+  verified: false
+  kandidaat: true
+  tekst: 'Is de aanbieder verplicht niet-EU-verzoeken aan te vechten en te melden? Beoordeel op de schaal 1-5 van DICTU; niveau
+    4-5: 3: verplicht melden; 4: melden en weigeren; 5: idem plus doorverwijzen naar MLAT.'
+  uitleg: Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen,
+    geen eisteksten.
+  bewijs: Beantwoording van de leidende vraag met onderbouwing.
+  type: eis
+  onderdeel: pve
+  levels:
+  - SEAL-4
+  wens:
+  - SEAL-2
+  - SEAL-3
+- id: DICTU-5.3.1
+  titel: Interoperabiliteit en portabiliteit (technologie)
+  adressaat: dienstverlener
+  als:
+    dienstmodel: *id001
+  basis: referentie
+  source: dictu-toetsingsinstrument
+  locator: H5, criterium 5.3.1
+  thema: Data-export en portabiliteit
+  verified: false
+  kandidaat: true
+  tekst: 'Gebouwd op open standaarden, zodat je kunt wisselen of meerdere aanbieders gebruiken? Beoordeel op de schaal 1-5
+    van DICTU; niveau 4-5: 4: alles open standaarden; 5: de meest gangbare.'
+  uitleg: Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen,
+    geen eisteksten.
+  bewijs: Beantwoording van de leidende vraag met onderbouwing.
+  type: eis
+  onderdeel: pve
+  levels:
+  - SEAL-4
+  wens:
+  - SEAL-2
+  - SEAL-3
+- id: DICTU-5.3.2
+  titel: Open source (technologie)
+  adressaat: dienstverlener
+  als:
+    dienstmodel: *id001
+  basis: referentie
+  source: dictu-toetsingsinstrument
+  locator: H5, criterium 5.3.2
+  thema: Open source en broncode
+  verified: false
+  kandidaat: true
+  tekst: 'Zijn de kerncomponenten open source? Beoordeel op de schaal 1-5 van DICTU; niveau 4-5: 4: volledig open source met
+    actieve communities; 5: idem plus grote bijdrager.'
+  uitleg: Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen,
+    geen eisteksten.
+  bewijs: Beantwoording van de leidende vraag met onderbouwing.
+  type: gunningscriterium
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+- id: DICTU-5.3.3
+  titel: Softwaretransparantie (technologie)
+  adressaat: dienstverlener
+  als:
+    dienstmodel: *id001
+  basis: referentie
+  source: dictu-toetsingsinstrument
+  locator: H5, criterium 5.3.3
+  thema: Escrow en continuïteit bij faillissement
+  verified: false
+  kandidaat: true
+  tekst: 'Broncode van de kerntechnologie in te zien (publiek of via escrow)? Uitlegbaarheid van AI Beoordeel op de schaal
+    1-5 van DICTU; niveau 4-5: 3: broncode in te zien; 4: plus de supply chain traceerbaar; 5: plus reproduceerbaar en periodiek
+    geaudit.'
+  uitleg: Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen,
+    geen eisteksten.
+  bewijs: Beantwoording van de leidende vraag met onderbouwing.
+  type: gunningscriterium
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+- id: DICTU-5.3.4
+  titel: Operationele omkeerbaarheid (technologie)
+  adressaat: dienstverlener
+  als:
+    dienstmodel: *id001
+  basis: referentie
+  source: dictu-toetsingsinstrument
+  locator: H5, criterium 5.3.4
+  thema: Exit en migratieplan
+  verified: false
+  kandidaat: true
+  tekst: 'Kan een derde de dienst overnemen op basis van documentatie en ontwerp? Beoordeel op de schaal 1-5 van DICTU; niveau
+    4-5: 4: volledig overdraagbaar; 5: idem en getest.'
+  uitleg: Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen,
+    geen eisteksten.
+  bewijs: Beantwoording van de leidende vraag met onderbouwing.
+  type: eis
+  onderdeel: pve
+  levels:
+  - SEAL-4
+  wens:
+  - SEAL-2
+  - SEAL-3
+- id: DICTU-5.4.1
+  titel: EU-infrastructuur en control plane (operationeel)
+  adressaat: dienstverlener
+  als:
+    dienstmodel: *id001
+  basis: referentie
+  source: dictu-toetsingsinstrument
+  locator: H5, criterium 5.4.1
+  thema: Control plane in de EU
+  verified: false
+  kandidaat: true
+  tekst: 'Datacenters, netwerk én control plane fysiek in de EU? Beoordeel op de schaal 1-5 van DICTU; niveau 4-5: 4: gegarandeerd
+    volledig in de EU; 5: idem plus periodieke audit.'
+  uitleg: Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen,
+    geen eisteksten.
+  bewijs: Beantwoording van de leidende vraag met onderbouwing.
+  type: eis
+  onderdeel: pve
+  levels:
+  - SEAL-4
+  wens:
+  - SEAL-2
+  - SEAL-3
+- id: DICTU-5.4.2
+  titel: Exclusief Europees personeel (operationeel)
+  adressaat: dienstverlener
+  als:
+    dienstmodel: *id001
+  basis: referentie
+  source: dictu-toetsingsinstrument
+  locator: H5, criterium 5.4.2
+  thema: Privileged access en personeel
+  verified: false
+  kandidaat: true
+  tekst: 'Al het beheer met privileged access door EU-burgers en -ingezetenen, in dienst van een EU-entiteit, werkend vanuit
+    Europa? Beoordeel op de schaal 1-5 van DICTU; niveau 4-5: 3–4: 100% (uitzondering bij kritieke storingen); 5: idem plus
+    audit.'
+  uitleg: 'Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen,
+    geen eisteksten. Dit criterium gaat over de herkomst van de onderneming of het personeel: alleen als gunningscriterium,
+    of functioneel formuleren (zie pianoo-derde-landen).'
+  bewijs: Beantwoording van de leidende vraag met onderbouwing.
+  type: gunningscriterium
+  levels:
+  - SEAL-3
+  - SEAL-4
+  gevoelig: herkomst
+- id: DICTU-5.4.3
+  titel: Supply chain resilience (operationeel)
+  adressaat: dienstverlener
+  als:
+    dienstmodel: *id001
+  basis: referentie
+  source: dictu-toetsingsinstrument
+  locator: H5, criterium 5.4.3
+  thema: Subverwerkers en keten
+  verified: false
+  kandidaat: true
+  tekst: 'Aantoonbare strategie tegen afhankelijkheid van niet-EU-hardware en -software? Beoordeel op de schaal 1-5 van DICTU;
+    niveau 4-5: 4: gedocumenteerd en geaudit; 5: plus continuïteit voor een afgesproken termijn.'
+  uitleg: Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen,
+    geen eisteksten.
+  bewijs: Beantwoording van de leidende vraag met onderbouwing.
+  type: eis
+  onderdeel: pve
+  levels:
+  - SEAL-4
+  wens:
+  - SEAL-2
+  - SEAL-3
+- id: DICTU-5.5.1
+  titel: Training, certificering en screening (mens)
+  adressaat: dienstverlener
+  als:
+    dienstmodel: *id001
+  basis: referentie
+  source: dictu-toetsingsinstrument
+  locator: H5, criterium 5.5.1
+  thema: Privileged access en personeel
+  verified: false
+  kandidaat: true
+  tekst: 'Is personeel met toegang tot kritieke systemen gescreend, gecertificeerd en getraind? Beoordeel op de schaal 1-5
+    van DICTU; niveau 4-5: 4: auditeerbaar; 5: periodiek geaudit.'
+  uitleg: Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen,
+    geen eisteksten.
+  bewijs: Beantwoording van de leidende vraag met onderbouwing.
+  type: eis
+  onderdeel: pve
+  levels:
+  - SEAL-4
+  wens:
+  - SEAL-2
+  - SEAL-3
+- id: DICTU-5.5.2
+  titel: Capaciteit en vaardigheden (mens)
+  adressaat: dienstverlener
+  als:
+    dienstmodel: *id001
+  basis: referentie
+  source: dictu-toetsingsinstrument
+  locator: H5, criterium 5.5.2
+  thema: Overig
+  verified: false
+  kandidaat: true
+  tekst: 'Genoeg EU-capaciteit om zelf te bouwen, beheren en door te ontwikkelen? Beoordeel op de schaal 1-5 van DICTU; niveau
+    4-5: 4: een volwaardig EU-team; 5: plus lokale (NL) capaciteit.'
+  uitleg: 'Kandidaat uit het DICTU-toetsingsinstrument (rijksinstrument voor clouddiensten, samengevat). DICTU geeft schalen,
+    geen eisteksten. Dit criterium gaat over de herkomst van de onderneming of het personeel: alleen als gunningscriterium,
+    of functioneel formuleren (zie pianoo-derde-landen).'
+  bewijs: Beantwoording van de leidende vraag met onderbouwing.
+  type: gunningscriterium
+  levels:
+  - SEAL-3
+  - SEAL-4
+  gevoelig: herkomst

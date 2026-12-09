@@ -25,9 +25,11 @@ def build_data() -> dict:
     alle_bronnen = pilot.load_sources()
     for feit in feiten:
         feiten[feit]["herkomst"] = pilot.herkomst(feit, bibliotheek, feiten)
-    gebruikt = {h["source"] for d in feiten.values() for h in d["herkomst"]}
-    gebruikt |= {e["source"] for e in bibliotheek["eisen"]} | {"aanbestedingswet", "gids-proportionaliteit"}
-    bronnen = {i: {"name": alle_bronnen[i]["name"], "url": alle_bronnen[i].get("url")} for i in sorted(gebruikt)}
+    rollen = pilot.load_bronrollen()
+    bronnen = {
+        i: {"name": b["name"], "url": b.get("url"), **rollen.get(i, {"rol": "niet", "toelichting": ""})}
+        for i, b in sorted(alle_bronnen.items())
+    }
     casussen = {p.stem: pilot.load_yaml(p) for p in sorted((pilot.HERE / "casussen").glob("*.yaml"))}
     onderdelen = {k: {"titel": t, "uitleg": u} for k, (t, u) in pilot.ONDERDELEN.items()}
     return {
@@ -36,6 +38,7 @@ def build_data() -> dict:
         "feiten": feiten,
         "eisen": bibliotheek["eisen"],
         "bronnen": bronnen,
+        "onderliggend": pilot.ONDERLIGGEND,
         "casussen": casussen,
     }
 

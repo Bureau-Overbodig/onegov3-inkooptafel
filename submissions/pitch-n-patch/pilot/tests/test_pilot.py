@@ -168,3 +168,52 @@ def test_proportionaliteit_gebruikt_alleen_gedeclareerde_bronnen():
         feiten = {"opdrachtwaarde": 500000, "raamovereenkomst": raam, "gezamenlijke_inkoop": True}
         for r in pilot.proportionaliteit(feiten):
             assert any(r["source"] == s and loc in r["locator"] for s, loc in gedeclareerd), r["locator"]
+
+
+# ---------------------------------------------------------------- uitgebreide bibliotheek
+
+
+def test_wens_op_een_niveau_wordt_gunningscriterium():
+    eis = {
+        "id": "X",
+        "type": "eis",
+        "onderdeel": "pve",
+        "levels": ["SEAL-3"],
+        "wens": ["SEAL-2"],
+        "basis": "baseline",
+        "source": "handreiking-cloud",
+        "locator": "x",
+        "titel": "x",
+        "als": {},
+    }
+    r2 = pilot.selecteer({"eisen": [eis]}, "SEAL-2", {})
+    r3 = pilot.selecteer({"eisen": [eis]}, "SEAL-3", {})
+    r1 = pilot.selecteer({"eisen": [eis]}, "SEAL-1", {})
+    assert [e["id"] for e in r2.gunning] == ["X"] and not r2.eisen
+    assert [e["id"] for e in r3.eisen] == ["X"] and not r3.gunning
+    assert r1.weggelaten
+
+
+def test_kandidaten_zijn_herkenbaar_en_niet_nagelezen():
+    kandidaten = [e for e in BIB["eisen"] if e.get("kandidaat")]
+    assert len(kandidaten) > 150
+    assert all(not e.get("verified") for e in kandidaten)
+
+
+def test_herkomstcriteria_nooit_knock_out():
+    for e in BIB["eisen"]:
+        if e.get("gevoelig") == "herkomst":
+            assert e["type"] != "eis", e["id"]
+
+
+def test_elke_bron_heeft_een_rol():
+    rollen = pilot.load_bronrollen()
+    assert set(SOURCES) == set(rollen)
+
+
+def test_bronnen_van_advies_telt_onderliggende_bronnen():
+    r = pilot.selecteer(BIB, "SEAL-3", {**BAG["feiten"], "persoonsgegevens": True, "gibit": True})
+    tel = pilot.bronnen_van_advies(r)
+    assert tel["handreiking-cloud"]["kern"] > 0
+    assert tel["gibit"]["gibit"] > 0
+    assert tel["bio2"]["onderliggend"] > 0

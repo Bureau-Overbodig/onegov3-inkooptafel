@@ -559,6 +559,35 @@
     return regels.join("\n");
   }
 
+  // Welke bronnen dragen dit advies, en welke zijn wel geraadpleegd maar leverden hier niets?
+  function bronnenHTML(r) {
+    const tel = {};
+    const plus = (b, k) => { (tel[b] = tel[b] || { kern: 0, kandidaat: 0, gibit: 0, onderliggend: 0, regels: 0 })[k]++; };
+    for (const e of r.eisen.concat(r.gunning, r.aandacht, r.via_gibit)) {
+      plus(e.source, e.kandidaat ? "kandidaat" : "kern");
+      if (e.gibit) plus("gibit", "gibit");
+      const m = /onderliggend:\s*([^|]+)/.exec(e.locator || "");
+      if (m && D.onderliggend[m[1].trim()]) plus(D.onderliggend[m[1].trim()], "onderliggend");
+    }
+    for (const p of r.proportionaliteit) plus(p.source, "regels");
+    const naam = (id) => { const b = D.bronnen[id] || { name: id }; return b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.name)}</a>` : esc(b.name); };
+    const rijen = Object.entries(tel).sort((a, b) => Object.values(b[1]).reduce((x, y) => x + y) - Object.values(a[1]).reduce((x, y) => x + y)).map(([id, t]) => {
+      const d = [t.kern && `${t.kern} nagelezen`, t.kandidaat && `${t.kandidaat} kandidaat`, t.gibit && `${t.gibit} via een GIBIT-artikel`,
+        t.onderliggend && `onderliggend bij ${t.onderliggend}`, t.regels && `${t.regels} ${t.regels === 1 ? "regel" : "regels"}`].filter(Boolean).join(", ");
+      return `<tr><td>${naam(id)}</td><td>${d}</td></tr>`;
+    }).join("");
+    const overig = Object.entries(D.bronnen).filter(([id, b]) => !tel[id] && b.rol !== "niet");
+    const niet = Object.entries(D.bronnen).filter(([id, b]) => !tel[id] && b.rol === "niet");
+    return `<section class="onderdeel" id="o-bronnen"><h3><span class="nr">·</span>Bronnen van dit advies</h3>
+      <p class="ouitleg">Elke eis en regel hierboven verwijst naar één van deze bronnen, met de vindplaats. ${Object.keys(tel).length} bronnen dragen dit advies; ${overig.length} zijn geraadpleegd zonder bijdrage aan deze inkoop.</p>
+      <table class="antw">${rijen}</table>
+      <details class="thema"><summary>Ook geraadpleegd, zonder bijdrage aan dit advies (${overig.length})</summary>
+        <table class="antw">${overig.map(([id, b]) => `<tr><td>${naam(id)}</td><td>${esc(b.rol)}: ${esc(b.toelichting)}</td></tr>`).join("")}</table></details>
+      <details class="thema"><summary>Niet gebruikt, met reden (${niet.length})</summary>
+        <table class="antw">${niet.map(([id, b]) => `<tr><td>${naam(id)}</td><td>${esc(b.toelichting)}</td></tr>`).join("")}</table></details>
+    </section>`;
+  }
+
   const adviesNaam = () => (state.casus && state.casus !== "__leeg" ? D.casussen[state.casus].naam : "nieuwe inkoop");
 
   function renderAdvies() {
@@ -584,10 +613,12 @@
       const inner = onderdeelHTML(k, items, gibitOnb);
       html += `<section class="onderdeel ${k}" id="o-${k}"><h3><span class="nr">${nr}</span>${esc(o.titel)}</h3><p class="ouitleg">${esc(o.uitleg)}</p>${inner}</section>`;
     }
+    html += bronnenHTML(r);
     html += `<section class="onderdeel" id="o-antwoorden"><h3><span class="nr">·</span>Antwoorden waarop dit advies rust</h3>
       <table class="antw">${VOLGORDE.map((f) => `<tr><td>${esc(D.feiten[f].vraag)}</td><td><b>${esc(relevant(f) ? waardeTekst(f, state.feiten[f]) : "niet nodig")}</b>
         ${state.uitCasus.has(f) ? ' <span class="b casus">uit casus, niet bevestigd</span>' : ""}</td>
         <td>${relevant(f) ? `<button class="link" data-ga="${f}">wijzig</button>` : ""}</td></tr>`).join("")}</table></section>`;
+    toc.push(`<a href="#o-bronnen">Bronnen</a>`, `<a href="#o-antwoorden">Antwoorden</a>`);
     $("#toc").innerHTML = toc.join("");
     const sec = $("#secties");
     sec.innerHTML = html;
