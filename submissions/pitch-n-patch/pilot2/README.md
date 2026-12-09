@@ -140,26 +140,28 @@ Het aantal vragen hangt af van de antwoorden: bij licenties zonder toegang tot g
 | `ui/engine.js` | De beslismotor, regel voor regel gelijk aan `advies.py`. `tests/test_ui_pilot2.py` vergelijkt beide op de gouden casussen en 400 willekeurige antwoordsets |
 | `ui/data.js` | Gegenereerd door `python ui/build.py` uit de YAML. Een test faalt als hij niet actueel is |
 
-Wat de gebruiker ziet:
-- **Per vraag:**
-  - waar je het antwoord vindt;
-  - waarom we het vragen;
-  - over welke onderdelen het mee beslist;
-  - bij een voorstel uit een casus: de zin waarop het voorstel rust.
+Uitgangspunt: **rust**. Per scherm staat één ding voorop (de vraag, of de tekst voor je aanbesteding); alle verantwoording zit één klik verder. Er gaat niets verloren: alles wat hieronder staat, is er nog.
 
-  Na elk antwoord zie je wat er in het advies verandert.
-- **Per tekst in het advies:**
-  - de soort (eis, gunningscriterium, overeenkomst, vóór publicatie);
-  - de soevereiniteitsvraag (V1–V5);
+| Bestand | Rol |
+|---|---|
+| `ui/fonts/` | Atkinson Hyperlegible (interface) en Source Serif 4 (de teksten voor je aanbesteding), beide SIL Open Font License, meegeleverd zodat de UI offline werkt |
+
+Wat de gebruiker ziet:
+- **Start:** het SEAL-niveau als schaal van 1 tot 4, met alleen de uitleg van het gekozen niveau. Een voorbeeld laden is optioneel en zit achter een uitklapper.
+- **Per vraag:** alleen de vraag en de antwoorden, plus "Weet ik niet". Een antwoord brengt je meteen naar de volgende vraag. Verandert een antwoord het advies, dan staat bovenaan de volgende vraag wat erbij of eraf ging ("Toegevoegd aan het advies: Keten"). Onder **Waarom vragen we dit?**: waar je het antwoord vindt, waarom we het vragen en over welke onderdelen het mee beslist. Bij een voorstel uit een casus staat de zin waarop het rust. Je antwoorden (met "wijzig") en de tussenstand staan onderaan.
+- **Het advies als document:** per stuk een tab (Vóór publicatie, Programma van Eisen, Gunningscriteria, Overeenkomst, Nog uitzoeken, Niet nodig). De teksten staan als genummerde artikelen, gezet als contracttekst. Klik op een artikel en de **kantlijn** toont:
+  - de soort en de soevereiniteitsvraag (V1–V5);
   - **waarom**;
   - **bepaald door**: welke antwoorden de doorslag gaven, met een link om ze te wijzigen;
-  - de hele **beslistabel**, met de regel die bij jou gold gemarkeerd;
-  - de **bronpassages**, met vindplaats en of ze nagelezen zijn.
-- **Overwogen en niet nodig:** elk onderdeel met de reden, voor je dossier.
-- **Je antwoorden:** per antwoord of het van jou komt of een bevestigd voorstel is. Ook staat erbij welke vragen niet gesteld zijn, en waarom.
-- **"Wat betekent wat?":** elk label (SEAL, V1–V5, soort tekst, nagelezen, open punt, afgeleid feit, GIBIT) opent de uitleg op de juiste plek.
+  - de GIBIT (of voor de rijksdienst de ARBIT/ARVODI);
+  - de **bronpassages**, met vindplaats en of ze nagelezen zijn;
+  - voorbeelden uit echte aanbestedingen;
+  - de hele **beslistabel**, met de regel die bij jou gold gemarkeerd.
+- **Niet nodig:** elk onderdeel met de reden, voor je dossier.
+- **Je antwoorden en bronnen:** per antwoord of het van jou komt of een bevestigd voorstel is, welke vragen niet gesteld zijn, en op welke bronnen het advies rust.
+- **Hulp:** elk label (SEAL, V1–V5, soort tekst, nagelezen, open punt, afgeleid feit, GIBIT) opent de uitleg op de juiste plek; vandaar ook naar "Hoe werkt het?" met de diagrammen en het bronnenregister.
 - **Overig:**
-  - sneltoetsen (1–4, ? en Enter);
+  - sneltoetsen (1–4 en ?), voor schermlezers aangekondigd;
   - kopiëren per tekst of alles;
-  - afdrukken;
-  - je antwoorden blijven bewaard in je browser.
+  - afdrukken geeft alle stukken achter elkaar, zonder kantlijn;
+  - werkt tot op een telefoonscherm; je antwoorden blijven bewaard in je browser.
