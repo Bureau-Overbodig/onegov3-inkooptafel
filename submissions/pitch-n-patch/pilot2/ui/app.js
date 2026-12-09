@@ -23,7 +23,7 @@
   // Het label van een variant, tenzij het al in de titel staat.
   const eigenLabel = (b, va) => (va.label && !b.titel.toLowerCase().includes(va.label.toLowerCase()) ? va.label : "");
 
-  const state = { view: "start", seal: null, casus: null, antwoorden: {}, huidig: null, effect: null, wijziging: null, begripEl: null, acties: {}, sealBron: null, sealReden: "", sealKeuze: null, tab: null, sel: {}, lijstOpen: false };
+  const state = { view: "start", seal: null, casus: null, antwoorden: {}, huidig: null, effect: null, wijziging: null, begripEl: null, acties: {}, sealBron: null, sealReden: "", sealKeuze: null, toets: [], tab: null, sel: {}, lijstOpen: false };
 
   // ---------------------------------------------------------------- teksten en labels
 
@@ -129,10 +129,15 @@
   // Na een gewijzigd antwoord: welke vragen zijn daardoor nieuw en staan nog open?
   const nogNieuw = () => (state.wijziging ? state.wijziging.nieuw.filter((q) => !(q in state.antwoorden) && openVragen().includes(q)) : []);
 
+  // Voorgestelde antwoorden: eerst uit de classificatietoets (per proces, het zwaarste), dan uit een voorbeeld.
+  const toetsVoorstel = () => (state.toets.length ? E.toetsVoorstel(state.toets) : null);
   const voorstel = (q) => {
+    const t = toetsVoorstel();
+    if (t && q in t.antwoorden) return { waarde: t.antwoorden[q], herkomst: t.herkomst[q].replace(/^classificatietoets(, |: )/, ""), bron: "de classificatietoets", toets: true };
     const c = state.casus && CASUS[state.casus];
-    return c && q in c.antwoorden && !isOnbekend(c.antwoorden[q]) ? { waarde: c.antwoorden[q], herkomst: c.herkomst[q] || "", casus: c } : null;
+    return c && q in c.antwoorden && !isOnbekend(c.antwoorden[q]) ? { waarde: c.antwoorden[q], herkomst: c.herkomst[q] || "", casus: c, bron: "het voorbeeld" } : null;
   };
+  const herkomstHTML = (v) => (!v.herkomst ? "" : v.toets ? ` (${esc(v.herkomst)})` : `, want <q>${esc(v.herkomst.replace(/^"|"$/g, ""))}</q>`);
 
   function telling(res) {
     const t = { open: 0, niet: 0, op: 0, perVorm: Object.fromEntries(D.vormen.map((v) => [v.id, 0])) };
@@ -171,9 +176,33 @@
       D.casussen.map((c) =>
         `<button class="${state.casus === c.id ? "on" : ""}" data-casus="${c.id}" aria-pressed="${state.casus === c.id}">${esc(c.naam)}<span>${meervoud(Object.keys(c.antwoorden).length, "antwoord", "antwoorden")} voorgesteld</span></button>`).join("");
     if (state.casus) $("#voorbeeld").open = true;
+    renderToets();
+    if (state.toets.length) $("#toets").open = true;
     const aantal = Object.keys(state.antwoorden).length;
     $("#start-hint").textContent = aantal ? `Je ${aantal} antwoorden van de vorige keer zijn bewaard; je gaat verder waar je was.`
       : "Je krijgt alleen de vragen die bij jouw inkoop iets uitmaken.";
+  }
+
+  // Uitslag van de classificatietoets, per proces dat deze dienst gebruikt (toets-naar-vragen.yaml).
+  function renderToets() {
+    const velden = Object.entries(D.toets.velden);
+    const opts = (v) => v.soort === "score" ? [1, 2, 3, 4, 5] : v.soort === "jnw" ? ["ja", "nee", "weet-ik-niet"] : v.opties || [];
+    const veld = (i, p, k, v) => v.soort === "tekst"
+      ? `<label>${esc(v.label)}<input type="text" data-ti="${i}" data-tveld="${k}" value="${esc(p[k] || "")}" placeholder="bijvoorbeeld Jeugdzorgdossiers"></label>`
+      : `<label>${esc(v.label)}<select data-ti="${i}" data-tveld="${k}"><option value="">niet ingevuld</option>${opts(v).map((o) =>
+        `<option value="${o}" ${String(p[k]) === String(o) ? "selected" : ""}>${esc(String(o).replace(/-/g, " "))}</option>`).join("")}</select></label>`;
+    $("#toets-processen").innerHTML = state.toets.map((p, i) => `<fieldset class="tproces"><legend>Proces ${i + 1}</legend>
+        <div class="tvelden">${velden.map(([k, v]) => veld(i, p, k, v)).join("")}</div>
+        <button class="link small" data-toetsweg="${i}">Verwijder dit proces</button></fieldset>`).join("") +
+      `<p><button class="ghost" data-toetserbij>${state.toets.length ? "Nog een proces toevoegen" : "Uitslag van een proces invullen"}</button></p>
+       <p class="small muted" id="toets-uitkomst">${toetsSamenvatting()}</p>`;
+  }
+  function toetsSamenvatting() {
+    const t = toetsVoorstel();
+    if (!t) return "";
+    const n = Object.keys(t.antwoorden).length;
+    if (!n) return "Nog geen voorstellen: vul per proces in wat uit de toets kwam.";
+    return `Stelt ${meervoud(n, "antwoord", "antwoorden")} voor${t.processen.length > 1 ? ", per vraag uit het zwaarste proces" : ""}. Je bevestigt elk antwoord bij de vragen.`;
   }
 
   // ---------------------------------------------------------------- stap 2: vragen
@@ -213,7 +242,7 @@
       <p class="qnum">${isNieuw ? "Nieuwe vraag" : `Vraag ${pos + 1}`}</p>
       <h2 class="qtext" id="vraagtekst">${metBegrippen(d.vraag, gezien)}</h2>
       ${d.niveau === "proces" && s.antw.processen_verschillend === true ? `<p class="proceshint">Beantwoord voor het zwaarste proces dat deze dienst gebruikt.</p>` : ""}
-      ${v ? `<p class="prefill">Voorstel uit het voorbeeld: <b>${esc(antwoordTekst(q, v.waarde, true))}</b>${v.herkomst ? `, want <q>${esc(v.herkomst.replace(/^"|"$/g, ""))}</q>` : ""}. Kies het om te bevestigen.</p>` : ""}
+      ${v ? `<p class="prefill">Voorstel uit ${v.bron}: <b>${esc(antwoordTekst(q, v.waarde, true))}</b>${herkomstHTML(v)}. Kies het om te bevestigen.</p>` : ""}
       <div class="answers" role="group" aria-labelledby="vraagtekst" aria-describedby="sneltoets">${knoppen}</div>
       <button class="onb ${gekozen === ONBEKEND ? "on" : ""}" data-antw="onb" aria-pressed="${gekozen === ONBEKEND}">Weet ik niet</button>
       <details class="waarom"><summary>Waarom vragen we dit?</summary>
@@ -249,6 +278,7 @@
       <p>Uit je antwoorden volgt profiel ${v.profiel} (${esc(p.titel.toLowerCase())}) van de SVB: ${esc(kleineLetter(p.uitleg))} Dat past bij ${esc(v.seal)}, ${esc(kleineLetter(D.seal.niveaus[v.seal].titel))}.</p>
       <table class="stelknoppen"><caption class="verborgen">Stand per stelknop</caption>${Object.entries(sa.stelknoppen).map(rij).join("")}</table>
       ${v.onzeker.length ? `<p class="vervolg"><b>Het kan hoger uitkomen.</b> Je antwoordde "weet ik niet" bij ${v.onzeker.map((q) => `"${esc(kleineLetter(labelVan(q)))}"`).join(", ")}. Zoek dat uit voordat je het niveau vastlegt.</p>` : ""}
+      ${perProcesHTML(s)}
       ${s.antw.processen_verschillend === true ? `<p class="proceshint">Dit niveau geldt voor het zwaarste proces. De lichtere processen kunnen een lager niveau hebben; in het advies staat hoe je daarmee omgaat.</p>` : ""}
       ${casus ? `<p class="small muted">In het voorbeeld ging het team uit van ${esc(casus.seal)}.</p>` : ""}
       <h3 class="stap">Welk niveau leg je vast?</h3>
@@ -260,6 +290,14 @@
         <p>De SVB beoordeelt zes stelknoppen, elk op vier standen. Stand 3 betekent profiel B, stand 4 profiel C; staan ${sa.samenloop} of meer stelknoppen op stand 2, dan is het ook profiel B. Profiel A past bij SEAL-2, B bij SEAL-3, C selectief bij SEAL-4 (${bronNaam(sa.bron.source)}, ${esc(sa.bron.locator)}).</p>
         <p class="small muted">Keuzes van het team, niet van de bron: welke antwoorden een stelknop op welke stand zetten, de drempel voor samenloop, en dat we SEAL-1 nooit voorstellen (de SVB koppelt er geen profiel aan). Het blijft een voorstel: het SEAL-niveau volgt niet automatisch uit een classificatie, het gaat om deze dienst.</p>
       </details>`;
+  }
+
+  // Uit de classificatietoets per proces: het voorstel als alleen dat proces de dienst gebruikte.
+  function perProcesHTML(s) {
+    const t = toetsVoorstel();
+    if (!t || t.processen.length < 2) return "";
+    const rij = t.processen.map((p) => `${esc(p.naam)}: <b>${esc(E.sealVoorstel({ ...s.antw, ...p.antwoorden }).seal)}</b>`).join(", ");
+    return `<p class="small">Per proces uit de classificatietoets: ${rij}. Het voorstel hierboven volgt het zwaarste.</p>`;
   }
 
   // Wat verandert er in het advies door dit antwoord?
@@ -472,7 +510,7 @@
       const a = state.antwoorden[q];
       let herkomst = "Jij";
       if (isOnbekend(a)) herkomst = "Jij: weet ik niet";
-      else if (v && v.waarde === a) herkomst = `Voorstel uit het voorbeeld, door jou bevestigd${v.herkomst ? ` <span class="muted small">(<q>${esc(v.herkomst.replace(/^"|"$/g, ""))}</q>)</span>` : ""}`;
+      else if (v && v.waarde === a) herkomst = `Voorstel uit ${v.bron}, door jou bevestigd${v.herkomst ? ` <span class="muted small">(${v.toets ? esc(v.herkomst) : `<q>${esc(v.herkomst.replace(/^"|"$/g, ""))}</q>`})</span>` : ""}`;
       else if (v) herkomst = `Jij (het voorstel was: ${esc(antwoordTekst(q, v.waarde))})`;
       return `<tr><td>${esc(D.vragen[q].vraag)}</td><td><b>${esc(antwoordTekst(q, a, true))}</b></td><td>${herkomst}</td><td><button class="link" data-ga="${q}">wijzig</button></td></tr>`;
     }).join("");
@@ -728,12 +766,12 @@
   // ---------------------------------------------------------------- bewaren (alleen in deze browser)
   const SLEUTEL = "soevereiniteit-pilot2";
   function bewaar() {
-    try { localStorage.setItem(SLEUTEL, JSON.stringify({ seal: state.seal, sealBron: state.sealBron, sealReden: state.sealReden, sealVoorstel: state.sealVoorstel, casus: state.casus, antwoorden: state.antwoorden, acties: state.acties })); } catch { /* geen opslag: geen probleem */ }
+    try { localStorage.setItem(SLEUTEL, JSON.stringify({ seal: state.seal, sealBron: state.sealBron, sealReden: state.sealReden, sealVoorstel: state.sealVoorstel, casus: state.casus, toets: state.toets, antwoorden: state.antwoorden, acties: state.acties })); } catch { /* geen opslag: geen probleem */ }
   }
   function herstel() {
     try {
       const d = JSON.parse(localStorage.getItem(SLEUTEL) || "null");
-      if (d) Object.assign(state, { seal: d.seal || null, sealBron: d.sealBron || (d.seal ? "vooraf" : null), sealReden: d.sealReden || "", sealVoorstel: d.sealVoorstel || null, casus: d.casus && CASUS[d.casus] ? d.casus : null, antwoorden: d.antwoorden || {}, acties: d.acties || {} });
+      if (d) Object.assign(state, { seal: d.seal || null, sealBron: d.sealBron || (d.seal ? "vooraf" : null), sealReden: d.sealReden || "", sealVoorstel: d.sealVoorstel || null, casus: d.casus && CASUS[d.casus] ? d.casus : null, toets: Array.isArray(d.toets) ? d.toets : [], antwoorden: d.antwoorden || {}, acties: d.acties || {} });
     } catch { /* negeren */ }
   }
 
@@ -753,7 +791,7 @@
   }, true);
 
   document.addEventListener("click", (ev) => {
-    const el = ev.target.closest("[data-view],[data-seal],[data-casus],[data-antw],[data-actie],[data-ga],[data-uitleg],[data-kopieer],[data-tab],[data-sel],[data-anderen],[data-sealkeuze]");
+    const el = ev.target.closest("[data-view],[data-seal],[data-casus],[data-antw],[data-actie],[data-ga],[data-uitleg],[data-kopieer],[data-tab],[data-sel],[data-anderen],[data-sealkeuze],[data-toetserbij],[data-toetsweg]");
     if (!el) return;
     const ds = el.dataset;
     if ("uitleg" in ds) { ev.preventDefault(); openUitleg(ds.uitleg); return; }
@@ -764,6 +802,8 @@
       Object.assign(state, { seal: kies, sealBron: kies ? "vooraf" : null, sealReden: "" });
       return renderStart();
     }
+    if ("toetserbij" in ds) { state.toets.push({}); bewaar(); return renderStart(); }
+    if ("toetsweg" in ds) { state.toets.splice(Number(ds.toetsweg), 1); bewaar(); return renderStart(); }
     if ("sealkeuze" in ds) { state.sealKeuze = ds.sealkeuze; return renderVraag(); }
     if ("casus" in ds) { state.casus = ds.casus || null; return renderStart(); }
     if ("antw" in ds) return state.huidig && beantwoord(state.huidig, ds.antw === "onb" ? ONBEKEND : opties(state.huidig)[+ds.antw][0]);
@@ -794,7 +834,7 @@
     if (actie === "kopieer-alles") return kopieer(alleTeksten(), "Alle teksten gekopieerd");
     if (actie === "print") return window.print();
     if (actie === "opnieuw" && confirm("Alle antwoorden wissen en opnieuw beginnen?")) {
-      Object.assign(state, { seal: null, casus: null, antwoorden: {}, huidig: null, effect: null, wijziging: null, acties: {}, sealBron: null, sealReden: "", sealKeuze: null, tab: null, sel: {} });
+      Object.assign(state, { seal: null, casus: null, antwoorden: {}, huidig: null, effect: null, wijziging: null, acties: {}, sealBron: null, sealReden: "", sealKeuze: null, toets: [], tab: null, sel: {} });
       return ga("start");
     }
   });
@@ -812,6 +852,12 @@
   document.addEventListener("input", (ev) => {
     const el = ev.target;
     if (el.id === "seal-reden") state.sealReden = el.value;
+    if (el.dataset.tveld) {
+      const p = state.toets[Number(el.dataset.ti)], k = el.dataset.tveld;
+      if (el.value === "") delete p[k]; else p[k] = D.toets.velden[k].soort === "score" ? Number(el.value) : el.value;
+      bewaar();
+      $("#toets-uitkomst").textContent = toetsSamenvatting();
+    }
     if (el.dataset.veld) { (state.acties[el.dataset.bid] ||= {})[el.dataset.veld] = el.value; bewaar(); }
   });
   document.addEventListener("change", (ev) => {

@@ -1,0 +1,20 @@
+# Fictief voorbeeld: de uitslag van de classificatietoets voor twee processen die hetzelfde zaaksysteem gebruiken.
+# Niet uit een echte gemeente; alleen om te laten zien hoe een uitslag antwoorden voorstelt.
+#   python advies.py --toets toets/voorbeeld-zaaksysteem.yaml -i
+processen:
+  - naam: Omgevingsvergunningen
+    proceskritikaliteit: kern
+    b: 3
+    b3: 3
+    v: vertrouwelijk
+    V3: nee
+    V5: ja
+    basisregistratie: ja
+  - naam: Jeugdzorgdossiers
+    proceskritikaliteit: kritiek
+    b: 4
+    b3: 4
+    v: geheim
+    V3: ja
+    V5: ja
+    basisregistratie: ja

@@ -251,3 +251,8 @@ dialog dd { margin: 0; }
 }
 
 .proceshint { display: inline-block; margin: 0 0 14px; padding: 6px 12px; border-radius: 6px; background: #eef3fa; color: var(--accent); font-size: 15px; font-weight: 600; }
+fieldset.tproces { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px 12px; margin: 0 0 10px; }
+fieldset.tproces legend { font-weight: 700; padding: 0 6px; }
+.tvelden { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px 14px; margin-bottom: 6px; }
+.tvelden label { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+.tvelden input, .tvelden select { font: inherit; font-size: 15px; color: var(--ink); padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }

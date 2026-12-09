@@ -51,6 +51,7 @@ class Model:
     bouwstenen: dict
     soevereiniteit: dict
     seal_afleiding: dict = field(default_factory=dict)
+    toets: dict = field(default_factory=dict)
 
     @classmethod
     def laad(cls) -> Model:
@@ -61,6 +62,7 @@ class Model:
             bouwstenen=load_yaml(HERE / "bouwstenen.yaml")["bouwstenen"],
             soevereiniteit=load_yaml(HERE / "soevereiniteit.yaml"),
             seal_afleiding=load_yaml(HERE / "seal-afleiding.yaml"),
+            toets=load_yaml(HERE / "toets-naar-vragen.yaml"),
         )
 
 
@@ -240,6 +242,59 @@ def lees_antwoorden(model: Model, path: Path) -> tuple[dict, dict]:
         raise SystemExit(f"{path}: " + "; ".join(fouten))
     antw = {"seal": data["seal"], **{k: v for k, v in (data.get("antwoorden") or {}).items()}}
     return antw, data.get("herkomst") or {}
+
+
+# ---------------------------------------------------------------- classificatietoets als bron van voorstellen
+# Een uitslag van de classificatietoets per proces stelt antwoorden voor op de procesvragen (toets-naar-vragen.yaml).
+# Net als een casus: alleen voorstellen, met herkomst. Bij meerdere processen per vraag het zwaarste antwoord.
+
+LEEG = (None, "", ONBEKEND, "weet-ik-niet")
+
+
+def _past(waarde, gewenst) -> bool:
+    if waarde in LEEG:
+        return False
+    return waarde in gewenst if isinstance(gewenst, list) else waarde == gewenst
+
+
+def _gewicht(model: Model, q: str, w) -> int:
+    d = model.vragen[q]
+    return int(w) if d["type"] == "ja_nee" else list(d["opties"]).index(w)
+
+
+def toets_voorstel(model: Model, uitslag: list[dict]) -> dict:
+    """{"antwoorden", "herkomst", "processen": [{"naam", "antwoorden", "herkomst"}]}"""
+    regels = model.toets["regels"]
+    processen = []
+    for i, p in enumerate(uitslag):
+        antw, herk = {}, {}
+        for q, rs in regels.items():
+            for r in rs:
+                if all(_past(p.get(k), w) for k, w in r["als"].items()):
+                    antw[q], herk[q] = r["dan"], r["waarom"]
+                    break
+        processen.append({"naam": p.get("naam") or f"proces {i + 1}", "antwoorden": antw, "herkomst": herk})
+    antw, herk = {}, {}
+    for q in regels:
+        kandidaten = [p for p in processen if q in p["antwoorden"]]
+        if not kandidaten:
+            continue
+        zwaarst = kandidaten[0]
+        for p in kandidaten[1:]:
+            if _gewicht(model, q, p["antwoorden"][q]) > _gewicht(model, q, zwaarst["antwoorden"][q]):
+                zwaarst = p
+        antw[q] = zwaarst["antwoorden"][q]
+        herk[q] = f"classificatietoets, {zwaarst['naam']}: {zwaarst['herkomst'][q]}"
+    if len(processen) > 1:
+        verschil = [q for q in regels if len({repr(p["antwoorden"][q]) for p in processen if q in p["antwoorden"]}) > 1]
+        antw["processen_verschillend"] = bool(verschil)
+        labels = ", ".join(model.vragen[q]["kort"].lower() for q in verschil)
+        herk["processen_verschillend"] = (
+            f"classificatietoets: de processen verschillen bij {labels}"
+            if verschil
+            else "classificatietoets: de processen scoren gelijk"
+        )
+    return {"antwoorden": antw, "herkomst": herk, "processen": processen}
 
 
 def controleer_antwoorden(model: Model, antw: dict, seal) -> list[str]:
@@ -515,6 +570,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("casus", nargs="?", type=Path, help="bestand met voorgestelde antwoorden")
     ap.add_argument("-i", "--interactief", action="store_true", help="vraag voor vraag")
     ap.add_argument("--seal", choices=SEALS)
+    ap.add_argument("--toets", type=Path, help="uitslag van de classificatietoets per proces (voorstellen)")
     ap.add_argument("--vragen", action="store_true")
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
@@ -538,6 +594,12 @@ def main(argv: list[str] | None = None) -> int:
         else:
             voorstel, herkomst = lees_antwoorden(model, args.casus)
             titel = data.get("naam", titel)
+    if args.toets:
+        tv = toets_voorstel(model, load_yaml(args.toets)["processen"])
+        voorstel.update(tv["antwoorden"])
+        herkomst.update(tv["herkomst"])
+        for p in tv["processen"]:
+            print(f"{p['naam']}: {', '.join(f'{q}={v}' for q, v in p['antwoorden'].items())}")
     seal = args.seal or voorstel.get("seal")
     if not seal and not args.interactief:
         ap.error("geef een casus, --seal, of -i (dan stellen we een niveau voor)")

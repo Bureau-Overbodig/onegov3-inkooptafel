@@ -399,6 +399,205 @@ window.DATA = {
    }
   }
  },
+ "toets": {
+  "bron": {
+   "bestand": "data/toets.yaml",
+   "naam": "Classificatietoets proces- en dataclassificatie (beta)"
+  },
+  "velden": {
+   "naam": {
+    "soort": "tekst",
+    "label": "Proces"
+   },
+   "proceskritikaliteit": {
+    "soort": "keuze",
+    "label": "Proceskritikaliteit",
+    "toets": "proceskritikaliteit.values",
+    "opties": [
+     "kritiek",
+     "kern",
+     "ondersteunend",
+     "onbekend"
+    ]
+   },
+   "b": {
+    "soort": "score",
+    "label": "B (beschikbaarheid, hoogste score)",
+    "toets": "biv.beschikbaarheid"
+   },
+   "b3": {
+    "soort": "score",
+    "label": "B3 dienstverlening aan inwoners",
+    "toets": "biv.beschikbaarheid.questions B3"
+   },
+   "v": {
+    "soort": "keuze",
+    "label": "V (vertrouwelijkheid)",
+    "toets": "biv.vertrouwelijkheid.levels",
+    "opties": [
+     "openbaar",
+     "vertrouwelijk",
+     "geheim",
+     "onbekend"
+    ]
+   },
+   "V3": {
+    "soort": "jnw",
+    "label": "V3 levensgevaar of onomkeerbare schade",
+    "toets": "biv.vertrouwelijkheid.questions V3"
+   },
+   "V5": {
+    "soort": "jnw",
+    "label": "V5 niet-openbare persoonsgegevens",
+    "toets": "biv.vertrouwelijkheid.questions V5"
+   },
+   "basisregistratie": {
+    "soort": "jnw",
+    "label": "Gebruikt data uit basisregistraties",
+    "toets": "steps 2"
+   }
+  },
+  "regels": {
+   "kritiek_proces": [
+    {
+     "als": {
+      "proceskritikaliteit": "kritiek"
+     },
+     "dan": true,
+     "waarom": "proceskritikaliteit Kritiek"
+    },
+    {
+     "als": {
+      "proceskritikaliteit": [
+       "kern",
+       "ondersteunend"
+      ]
+     },
+     "dan": false,
+     "waarom": "proceskritikaliteit Kern of Ondersteunend"
+    }
+   ],
+   "continuiteit": [
+    {
+     "als": {
+      "b": [
+       4,
+       5
+      ]
+     },
+     "dan": "hoog",
+     "waarom": "B-score 4 of 5: uitval is kritiek"
+    },
+    {
+     "als": {
+      "b": [
+       3
+      ]
+     },
+     "dan": "midden",
+     "waarom": "B-score 3: uitval is merkbaar"
+    },
+    {
+     "als": {
+      "b": [
+       1,
+       2
+      ]
+     },
+     "dan": "laag",
+     "waarom": "B-score 1 of 2: uitval is beperkt"
+    }
+   ],
+   "burgerimpact": [
+    {
+     "als": {
+      "b3": [
+       4,
+       5
+      ]
+     },
+     "dan": "hoog",
+     "waarom": "B3 4 of 5: dienstverlening aan inwoners hapert binnen een werkdag"
+    },
+    {
+     "als": {
+      "b3": [
+       3
+      ]
+     },
+     "dan": "midden",
+     "waarom": "B3 3: dienstverlening hapert binnen twee werkdagen"
+    },
+    {
+     "als": {
+      "b3": [
+       1,
+       2
+      ]
+     },
+     "dan": "laag",
+     "waarom": "B3 1 of 2: dienstverlening hapert pas na een week"
+    }
+   ],
+   "persoonsgegevens": [
+    {
+     "als": {
+      "V5": "ja"
+     },
+     "dan": true,
+     "waarom": "V5: niet-openbare persoonsgegevens"
+    },
+    {
+     "als": {
+      "v": "openbaar"
+     },
+     "dan": false,
+     "waarom": "V Openbaar: geen niet-openbare persoonsgegevens"
+    }
+   ],
+   "bijzondere_persoonsgegevens": [
+    {
+     "als": {
+      "V3": "ja"
+     },
+     "dan": true,
+     "waarom": "V3: openbaarmaking kan levensgevaar of onomkeerbare schade geven"
+    },
+    {
+     "als": {
+      "v": "openbaar"
+     },
+     "dan": false,
+     "waarom": "V Openbaar"
+    }
+   ],
+   "gerubriceerd": [
+    {
+     "als": {
+      "v": "openbaar"
+     },
+     "dan": false,
+     "waarom": "V Openbaar"
+    }
+   ],
+   "basisregistratie": [
+    {
+     "als": {
+      "basisregistratie": "ja"
+     },
+     "dan": true,
+     "waarom": "stap 2: het proces gebruikt data uit basisregistraties"
+    },
+    {
+     "als": {
+      "basisregistratie": "nee"
+     },
+     "dan": false,
+     "waarom": "stap 2: geen data uit basisregistraties"
+    }
+   ]
+  }
+ },
  "bouwstenen": {
   "B-LOCATIE": {
    "titel": "Datalocatie in de EER",
