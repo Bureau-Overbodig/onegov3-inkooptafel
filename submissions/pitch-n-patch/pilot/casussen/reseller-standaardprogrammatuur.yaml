@@ -1,0 +1,17 @@
+# Casus: standaardsoftware via een reseller, GGD Hollands Noorden (zie cases/tenderned-standaardprogrammatuur-ggd-hn.md).
+naam: "Standaardprogrammatuur via een reseller, GGD Hollands Noorden"
+seal: SEAL-2          # aanname
+feiten:
+  dienstmodel: licentie          # licenties, geen dienst
+  persoonsgegevens: onbekend     # hangt af van de producten
+  wettelijke_registratie: [geen]
+  gezamenlijke_inkoop: false
+  gibit: onbekend
+  continuiteit: midden
+  ai: onbekend
+  hosting_door_derde: onbekend
+  opdrachtwaarde: 14000000       # raamovereenkomst, 6 jaar
+  rol_leverancier: reseller
+  bijzondere_persoonsgegevens: onbekend
+  beheertoegang_leverancier: false
+  raamovereenkomst: true         # raamovereenkomst met nadere overeenkomsten

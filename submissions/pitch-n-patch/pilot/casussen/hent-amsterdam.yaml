@@ -1,0 +1,17 @@
+# Casus: Hosting en Technisch Applicatiebeheer, gemeente Amsterdam (zie cases/tenderned-hent-amsterdam.md).
+naam: "HenT: hosting en technisch applicatiebeheer, Amsterdam"
+seal: SEAL-3          # aanname: veel kritieke processen, gevoelige informatie
+feiten:
+  dienstmodel: iaas              # hosting + beheer; eigenlijk iaas/paas + managed service
+  persoonsgegevens: true
+  wettelijke_registratie: onbekend   # 126 applicaties: vrijwel zeker ook basisregistraties
+  gezamenlijke_inkoop: false
+  gibit: onbekend
+  continuiteit: hoog
+  ai: onbekend
+  hosting_door_derde: false      # eigen datacenter van de leverancier
+  opdrachtwaarde: 153400000
+  rol_leverancier: dienstverlener
+  bijzondere_persoonsgegevens: true   # "gevoelige informatie", vrijwel zeker bijzondere categorieën
+  beheertoegang_leverancier: true     # technisch applicatiebeheer
+  raamovereenkomst: onbekend

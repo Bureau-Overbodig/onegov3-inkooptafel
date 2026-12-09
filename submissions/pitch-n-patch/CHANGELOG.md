@@ -1,0 +1,36 @@
+# Changelog
+
+Notable changes to the team submission. Format: [Keep a Changelog](https://keepachangelog.com/).
+
+## [Unreleased]
+
+### Added
+- Candidate requirements from all sources: VNG bijlage 10 (46), SVB measures (109), DICTU (15), IBD Contracteisen PLC (29) and laws (Data Act art. 32, AVG art. 44, Cbw, Archiefwet). Marked `kandidaat`/not verified; shown per theme below the reviewed core.
+- `bronnen.yaml`: role of every source in `data/sources.yaml`; "Bronnen van dit advies" in CLI and UI; `pilot.py --bronnen` overview. Quality check fails when a source has no role.
+- Advice is organised by tender document: before publication, selection, Programme of Requirements, award criteria, contract (incl. which GIBIT articles to apply), and justification for the file. Each requirement has an `onderdeel` (pve/overeenkomst) in the library; `indeling()` in both `pilot.py` and `engine.js`, covered by the parity test. Copy-as-text in the UI.
+- Guided UI: start (case and SEAL level) → one question at a time, grouped by sovereignty theme, with the effect of each answer, skipping questions that no longer matter, and confirmation of answers taken from a case → advice with "your answers" and edit links. Themes are defined in `feiten.yaml`.
+- Every scope question is traceable to sources: `pilot.herkomst()` derives which requirements and rules depend on it; questions without a source fail the quality check; `--vragen` prints the question list with provenance (`voorbeelden/vragenlijst.md`); the UI shows it under each question.
+- `pilot/ui/`: offline demo page (`index.html`) with the same selection logic in JavaScript (`engine.js`), data generated from the YAML (`build.py` → `data.js`), live delta per answer, print/PDF; a parity test checks that UI and `pilot.py` give identical results.
+
+- Three more cases from `cases/` (GGD forensic, reseller standard software, HenT hosting) and an empty-scope option in the UI.
+- New scope questions: role of the supplier (reseller), special categories of personal data, supplier admin access, framework agreement; `wettelijke_registratie` is now multiple choice.
+- New library items: WET-AVG-03 (DPIA, AVG art. 35/28), RES-01 (reseller: requirements belong with the producer), VNG-S04 (supplier access), SVB-O2 (PAM); continuity items now only apply to services.
+- Case validation (`controleer_casus`) and property-based tests over all cases.
+
+### Changed
+- Proportionality: turnover cap for framework agreements follows Aw 2.90 lid 5 c/d.
+- Team folder renamed to `submissions/pitch-n-patch/`.
+- `pilot/`: first pilot on the BAG case (Purmerend). Scope facts with "onbekend" as open questions, a 26-item library (Wet BAG, AVG, Data Act, VNG, GIBIT, IBD PLC, SVB) with source and locator, statutory floor that never drops, GIBIT activation, proportionality amounts, a quality check on the library, 23 tests and example outputs.
+- `data/sources.yaml`: `wet-bag`; `bronnen/manifest.yaml`: Wet BAG (BWBR0023466).
+- `docs/uitwerking.md`: our reading of challenge 2 (scope, user flow, traceability, proportionality, data model per requirement).
+- `bronnen/`: summaries of VNG Handreiking cloud, ECSF 1.2.1, DICTU Toetsingsinstrument, Rijksbrede Handreiking IT-sourcing and Gids Proportionaliteit; a cross-reference table of 25 themes (`kruistabel.md`); purchase dimensions and the structure of the SVB checklists (`dimensies.md`).
+- `bronnen/manifest.yaml` and `bronnen/fetch.py`: reproducible download of 23 documents, 9 Dutch laws (BWB open data) and 8 EU acts (Cellar, Dutch), with sha256 to detect silently replaced publisher files; plain-text extraction to `cache/txt/`.
+- `data/sources.yaml`: ten sources with `origin: team` (aanbestedingswet, aanbestedingsrichtlijn-2014-24, nis2, cer-richtlijn, uavg, gids-proportionaliteit, pianoo-derde-landen, abro, eurostack-buy-european, vng-position-paper-digitale-autonomie).
+
+### Changed
+- `data/sources.yaml`: `dpia-framework` now links to the Model DPIA Rijksdienst (KCBR); `handreiking-exit` gets a note that it was not found online and where exit is covered instead.
+
+### Found
+- GIBIT 2025 art. 29 covers exit and switching but not the Data Act art. 25 minimum terms (≤ 2 months notice, ≥ 30 days data retrieval): a requirement cannot simply be marked "covered by GIBIT".
+- Cbw and Wwke have been in force since 15 August 2026; the SVB library still labels them "anticiperend".
+- vng.nl serves a newer GIBIT 2025 Artikelen (19 March 2026) than copies dated 23 February 2026.

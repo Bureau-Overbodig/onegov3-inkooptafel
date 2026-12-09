@@ -1,0 +1,22 @@
+# Team Pitch-n-Patch: challenge 2 "Van beleid naar inkooptafel"
+
+Werk in uitvoering tijdens OneGov #3 (9-10 december 2026).
+
+## Wat staat hier
+
+| Map | Inhoud |
+|---|---|
+| [`docs/uitwerking.md`](docs/uitwerking.md) | Onze lezing van de opdracht: wat gevraagd is, de inkoper centraal, herleidbaarheid, proportionaliteit, het datamodel per eis, de scope voor 2 dagen |
+| [`pilot/`](pilot/) | Eerste pilot op de BAG-casus: scope-feiten → passende, herleidbare eisen, open vragen, proportionaliteit, kwaliteitscheck. Met [lessen](pilot/README.md#wat-we-ervan-leren-dit-is-het-eigenlijke-resultaat) |
+| [`bronnen/`](bronnen/) | Samenvattingen van de bronnen, een [kruistabel](bronnen/kruistabel.md) van 25 thema's over alle bronnen heen, de [dimensies](bronnen/dimensies.md) (wat koop je, hoe zwaar weegt het), een [manifest](bronnen/manifest.yaml) en een [`fetch.py`](bronnen/fetch.py) die de documenten zelf ophaalt |
+
+## Afspraken
+
+- **Geen documenten van derden in de repo.** Die staan in het manifest met URL en sha256, en `fetch.py` haalt ze op naar `bronnen/cache/` (gitignored).
+- **Geen Alkemio-materiaal** (kadernota, DACC-demo) in de repo, in prompts of in het deck.
+- De samenvattingen zijn in eigen woorden geschreven, met korte citaten en verwijzingen. Waar een LLM heeft geholpen met samenvatten (Claude, via Claude Code), is het resultaat nagelezen tegen de brontekst. Eigen inschattingen staan erbij als zodanig.
+- De documentatie is in het Nederlands, omdat de bronnen en de doelgroep (inkopers) Nederlands zijn.
+
+## Licentie
+
+Volgt de repo: code Apache-2.0, documentatie en data CC BY 4.0. Bronnen van derden houden hun eigen voorwaarden.
