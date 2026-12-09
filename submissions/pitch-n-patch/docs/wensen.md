@@ -56,3 +56,43 @@ Een bouwsteen "Inloggen, sleutels en beheer loskoppelbaar" (V1 en V5). Bundelen 
 - Het SEAL-voorstel bewust niet zwaarder maken: dat valt nu al vaak hoger uit dan verwacht.
 
 Aanleiding: feedback tijdens de hackathon (9 december 2026).
+
+## Een register van ingevulde BIV-classificaties, om te hergebruiken
+
+### Wens
+
+Processen worden vaak één keer in kaart gebracht met de classificatietoets (proceskritikaliteit, B, I en V per kritiek gegeven). Bij de volgende aanbesteding voor hetzelfde proces begin je nu weer bij nul. Een register van ingevulde classificaties maakt de tweede keer sneller: de tool stelt de antwoorden voor uit het register, en de inkoper bevestigt of past aan, net zoals een casus nu antwoorden voorstelt.
+
+### Idee
+
+- Per proces één bestand (YAML, in het formaat van `data/toets.yaml`): proces en proceseigenaar, proceskritikaliteit, B, I en V met de antwoorden per vraag, de kritieke gegevens, de datum en wie het vaststelde.
+- Bij een nieuwe inkoop kies je het proces; de tool zet het om naar voorgestelde antwoorden (persoonsgegevens, kritiek proces, gevolgen van uitval, gerubriceerd) met "uit de classificatie van <datum>" als herkomst.
+- Een classificatie heeft een geldigheid: ouder dan bijvoorbeeld twee jaar, of het proces is gewijzigd, dan vraagt de tool om opnieuw te bevestigen.
+- Gedeeld tussen organisaties, voor veelvoorkomende toepassingsfamilies (BAG, zaaksysteem, werkplek), sluit het aan op bonuspunt C3 (gezamenlijke classificatie, samen inkopen). Samen met de SEAL-besluiten en restrisico's per aanbesteding is het een begin van C6 ("record once, account many times").
+
+### Te bedenken
+
+- Waar het register staat: in een eigen repository per organisatie, of gedeeld via VNG. Ingevulde classificaties kunnen gevoelig zijn (welke processen kritiek zijn), dus niet zomaar openbaar.
+- Hoe de mapping van de toets naar de vragen van pilot 2 expliciet en testbaar wordt (zie ook de review: integriteit en de vier waarden van proceskritikaliteit).
+
+Aanleiding: feedback tijdens de hackathon (9 december 2026).
+
+## GreenPT als kritische reviewer van de pilot
+
+### Wens
+
+Een taalmodel via GreenPT (Europese infrastructuur) loopt de pilot kritisch door aan de hand van de challenge briefing (`CHALLENGE.md`, `docs/judging-criteria.md`) en geeft een lijst met tekortkomingen: past een bouwsteen bij de bron, is een regel proportioneel, mist er iets uit de briefing, is een uitleg begrijpelijk voor een inkoper.
+
+### Grenzen
+
+- **Het model reviewt, het beslist niet.** De selectie, het SEAL-voorstel en de beslistabellen blijven vaste regels in YAML (M4, X1). Een bevinding wordt pas een wijziging als een mens die overneemt en een test erbij komt.
+- Alleen openbare stukken gaan naar de API: de repo zelf, de briefing en de bronnen. Geen aanbestedingsstukken of gegevens van een organisatie.
+- Reproduceerbaar: vast model en vaste prompt in de repo, en de uitvoer opgeslagen bij de commit die is gereviewd.
+
+### Idee
+
+- Een script (bijvoorbeeld `pilot2/review.py`) dat per onderdeel (bouwsteen, vraag, stelknop, gouden advies) de relevante YAML en briefingtekst naar GreenPT stuurt met een vaste vraag, en de bevindingen als Markdown wegschrijft.
+- Draaien als handmatige stap of in CI op een pull request, als commentaar en nooit als blokkerende check.
+- Zichtbaar in de README: waar en waarom het taalmodel wordt gebruikt, zoals `docs/integrations/greenpt-api.md` vraagt. Dit kan ook meedingen naar de bonusprijs van GreenPT.
+
+Aanleiding: feedback tijdens de hackathon (9 december 2026).
