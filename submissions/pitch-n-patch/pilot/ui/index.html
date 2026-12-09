@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inkooptafel · pilot</title>
+<meta name="claude:search" content="Een beslisboom voor inkopers: kies een aanbestedingscasus en een SEAL-niveau, beantwoord scope-vragen, en zie live welke soevereiniteitseisen passen, welke weggelaten worden en waarom. Elke eis en elke vraag verwijst naar een wet, handreiking of inkoopvoorwaarden. Twee kolommen: vragen links, eisenkaarten rechts.">
 <style>
   :root {
     --ink: #1b2430; --muted: #5b6573; --line: #e3e6ea; --bg: #f6f7f9; --card: #fff;
@@ -177,7 +178,7 @@
     segEl.appendChild(b);
   }
 
-  $("#print").onclick = () => window.print();
+  $("#print").onclick = () => { try { window.print(); } catch (e) { /* niet toegestaan in een ingesloten weergave */ } };
   $("#alles").onclick = () => {
     const alles = document.querySelectorAll(".card").length === openCards.size;
     openCards.clear();
