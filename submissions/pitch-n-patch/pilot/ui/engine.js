@@ -24,8 +24,11 @@
   }
 
   function beoordeel(eis, seal, feiten) {
-    if (eis.basis !== "wet" && !eis.levels.includes(seal)) {
-      return { status: "weggelaten", reden: `hoort niet bij ${seal} (wel bij ${eis.levels.join(", ")})`, open: [] };
+    const levels = eis.levels || [], wens = eis.wens || [];
+    const alleenWens = eis.basis !== "wet" && !levels.includes(seal) && wens.includes(seal);
+    if (eis.basis !== "wet" && !levels.includes(seal) && !alleenWens) {
+      const alle = [...new Set(levels.concat(wens))].sort();
+      return { status: "weggelaten", reden: `hoort niet bij ${seal} (wel bij ${alle.join(", ")})`, open: [] };
     }
     const open = [];
     for (const [feit, wanted] of Object.entries(eis.als || {})) {
@@ -40,7 +43,7 @@
       }
     }
     if (open.length) return { status: "open", reden: "", open };
-    return { status: "eis", reden: "", open: [] };
+    return { status: alleenWens ? "wens" : "eis", reden: "", open: [] };
   }
 
   const euro = (n) => "€ " + Math.round(n).toLocaleString("nl-NL").replace(/ /g, " ").replace(/,/g, ".");
@@ -94,7 +97,7 @@
     const r = { eisen: [], via_gibit: [], gunning: [], aandacht: [], weggelaten: [], open: {}, proportionaliteit: [], naief: 0 };
     const gibit = "gibit" in feiten ? feiten.gibit : ONBEKEND;
     for (const eis of eisen) {
-      if (eis.basis === "wet" || eis.levels.includes(seal)) r.naief += 1;
+      if (eis.basis === "wet" || (eis.levels || []).includes(seal) || (eis.wens || []).includes(seal)) r.naief += 1;
       const u = beoordeel(eis, seal, feiten);
       if (u.status === "weggelaten") {
         r.weggelaten.push({ eis, reden: u.reden });
@@ -104,7 +107,7 @@
         for (const f of u.open) (r.open[f] = r.open[f] || []).push(eis);
         continue;
       }
-      if (eis.type === "gunningscriterium") r.gunning.push(eis);
+      if (eis.type === "gunningscriterium" || u.status === "wens") r.gunning.push(eis);
       else if (eis.type === "aandachtspunt") r.aandacht.push(eis);
       else if (eis.gibit && gibit === true) r.via_gibit.push(eis);
       else {

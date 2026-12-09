@@ -19,7 +19,7 @@ import pilot  # noqa: E402
 
 
 def build_data() -> dict:
-    bibliotheek = pilot.load_yaml(pilot.HERE / "bibliotheek.yaml")
+    bibliotheek = pilot.load_bibliotheek()
     feitenbestand = pilot.load_yaml(pilot.HERE / "feiten.yaml")
     feiten = feitenbestand["feiten"]
     alle_bronnen = pilot.load_sources()

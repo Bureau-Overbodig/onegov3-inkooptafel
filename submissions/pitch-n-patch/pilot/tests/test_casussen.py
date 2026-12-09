@@ -13,7 +13,7 @@ sys.path.insert(0, str(PILOT))
 
 import pilot  # noqa: E402
 
-BIB = pilot.load_yaml(PILOT / "bibliotheek.yaml")
+BIB = pilot.load_bibliotheek()
 FEITDEFS = pilot.load_yaml(PILOT / "feiten.yaml")["feiten"]
 CASUSSEN = {p.stem: pilot.load_yaml(p) for p in sorted((PILOT / "casussen").glob("*.yaml"))}
 

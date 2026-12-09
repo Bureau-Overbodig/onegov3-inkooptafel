@@ -18,7 +18,7 @@ import build  # noqa: E402
 
 import pilot  # noqa: E402
 
-BIB = pilot.load_yaml(PILOT / "bibliotheek.yaml")
+BIB = pilot.load_bibliotheek()
 BAG = pilot.load_yaml(PILOT / "casussen" / "bag-purmerend.yaml")["feiten"]
 
 CASUSSEN = {p.stem: pilot.load_yaml(p) for p in sorted((PILOT / "casussen").glob("*.yaml"))}

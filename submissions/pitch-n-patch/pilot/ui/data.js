@@ -168,6 +168,936 @@ window.PILOT_DATA = {
      "titel": "Infrastructure as Code",
      "source": "handreiking-cloud",
      "locator": "bijlage 10, P01"
+    },
+    {
+     "id": "SVB-A-DS-01",
+     "titel": "Informatiebeveiliging en toegangsbeperking",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-DS-01 (profiel A); onderliggend: BIO2 | 8.03.01 / 8.03.02 | basis"
+    },
+    {
+     "id": "SVB-A-DS-02",
+     "titel": "Basislogging ingericht",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-DS-02 (profiel A); onderliggend: BIO2 | 8.15.01 t/m 8.15.04 | basis"
+    },
+    {
+     "id": "SVB-A-DS-03",
+     "titel": "Verwerking en datalocatie contractueel herleidbaar",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-DS-03 (profiel A); onderliggend: EU | SOV-3 | SEAL-2 basis"
+    },
+    {
+     "id": "SVB-A-DS-04",
+     "titel": "Inzicht in verwerkte gegevenscategorieën",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-DS-04 (profiel A); onderliggend: EU | SOV-3 | SEAL-2 basis"
+    },
+    {
+     "id": "SVB-A-DS-05",
+     "titel": "Lifecycle-controls voor data",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-DS-05 (profiel A); onderliggend: EU | SOV-3 / SOV-6 | SEAL-2 basis"
+    },
+    {
+     "id": "SVB-A-DS-06",
+     "titel": "Privileged access op data beperkt en gelogd",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-DS-06 (profiel A); onderliggend: EU | SOV-3 / SOV-4 | SEAL-2 basis"
+    },
+    {
+     "id": "SVB-A-DS-07",
+     "titel": "BIA en PIA als onderdeel risicoanalyse",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-DS-07 (profiel A); onderliggend: Rijksbrede Handreiking IT-sourcing | randvoorwaarde 1.3 / resultaten fase 1 | basis"
+    },
+    {
+     "id": "SVB-A-DS-08",
+     "titel": "Monitoring opslag overheidsdata door externe leveranciers",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-DS-08 (profiel A); onderliggend: Rijksbrede Handreiking IT-sourcing | randvoorwaarde 5.2 | basis"
+    },
+    {
+     "id": "SVB-A-DS-09",
+     "titel": "Risicoanalyse, classificatie en cryptografie vastgesteld",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-DS-09 (profiel A); onderliggend: Cbw/Cbb | Risicoanalyse, classificatie en cryptografie (Cbw art. 21 lid 3a, h en i; Cbb art. 7, 13 en 16) | wettelijke ondergrens"
+    },
+    {
+     "id": "SVB-A-OS-01",
+     "titel": "Jaarlijkse leverancierscontrole en auditrecht",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-OS-01 (profiel A); onderliggend: BIO2 | 5.20.03 / 5.20.04 | basis"
+    },
+    {
+     "id": "SVB-A-OS-02",
+     "titel": "Incidentafhandelingsproces ingericht",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-OS-02 (profiel A); onderliggend: BIO2 | 5.24.01 t/m 5.24.05 | basis"
+    },
+    {
+     "id": "SVB-A-OS-03",
+     "titel": "Rollen, verantwoordelijkheden en escalatiepaden vastgelegd",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-OS-03 (profiel A); onderliggend: EU | SOV-4 | SEAL-2 basis"
+    },
+    {
+     "id": "SVB-A-OS-04",
+     "titel": "Incidentafhandeling, logging en monitoring basisniveau",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-OS-04 (profiel A); onderliggend: EU | SOV-4 / SOV-7 | SEAL-2 basis"
+    },
+    {
+     "id": "SVB-A-OS-05",
+     "titel": "Jurisdictionele context beoordeeld",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-OS-05 (profiel A); onderliggend: EU | SOV-2 | SEAL-1/2 basis"
+    },
+    {
+     "id": "SVB-A-OS-06",
+     "titel": "Eigendom en zeggenschap leverancier inzichtelijk",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-OS-06 (profiel A); onderliggend: EU | SOV-1 / SOV-5 | SEAL-2 basis"
+    },
+    {
+     "id": "SVB-A-OS-07",
+     "titel": "Sourcing-leveringsvorm sluit aan op regieorganisatie",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-OS-07 (profiel A); onderliggend: Rijksbrede Handreiking IT-sourcing | 2.4 / 2.5 | basis"
+    },
+    {
+     "id": "SVB-A-OS-08",
+     "titel": "Financiële status leveranciers periodiek gecontroleerd",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-OS-08 (profiel A); onderliggend: Rijksbrede Handreiking IT-sourcing | 5.1 | basis"
+    },
+    {
+     "id": "SVB-A-OS-09",
+     "titel": "Incidentbehandeling schriftelijk vastgelegd",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-OS-09 (profiel A); onderliggend: Cbw/Cbb | Incidentenbehandeling (Cbw art. 21 lid 3b; Cbb art. 8) | wettelijke ondergrens"
+    },
+    {
+     "id": "SVB-A-OS-10",
+     "titel": "Dreigingsinformatie beoordeeld en gedocumenteerd",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-OS-10 (profiel A); onderliggend: Cbw/Cbb | Dreigingsinformatie en beveiligingsadviezen (Cbb art. 17) | wettelijke ondergrens"
+    },
+    {
+     "id": "SVB-A-TS-01",
+     "titel": "Exit-strategie vastgelegd in contract",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-TS-01 (profiel A); onderliggend: BIO2 | 5.20.06 | basis"
+    },
+    {
+     "id": "SVB-A-TS-02",
+     "titel": "Back-up en herstelbeleid ingericht",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-TS-02 (profiel A); onderliggend: BIO2 | 8.13.01 t/m 8.13.04 | basis"
+    },
+    {
+     "id": "SVB-A-TS-03",
+     "titel": "Kritieke koppelingen en platformafhankelijkheden in kaart",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-TS-03 (profiel A); onderliggend: EU | SOV-6 | SEAL-2 basis"
+    },
+    {
+     "id": "SVB-A-TS-04",
+     "titel": "Minimaal exitplan aanwezig",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-TS-04 (profiel A); onderliggend: EU | SOV-6 | SEAL-2 basis"
+    },
+    {
+     "id": "SVB-A-TS-05",
+     "titel": "Leveranciersspecifieke afhankelijkheden zichtbaar gemaakt",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-TS-05 (profiel A); onderliggend: EU | SOV-6 | SEAL-2 basis"
+    },
+    {
+     "id": "SVB-A-TS-06",
+     "titel": "Gebruik van standaarden en interoperabiliteit geborgd",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-TS-06 (profiel A); onderliggend: Rijksbrede Handreiking IT-sourcing | 2.2 / 2.6 | basis"
+    },
+    {
+     "id": "SVB-A-TS-07",
+     "titel": "Formeel exit-plan en uitwijkmogelijkheden bij uitbesteding",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-TS-07 (profiel A); onderliggend: Rijksbrede Handreiking IT-sourcing | 3.4 / 4.1 | basis"
+    },
+    {
+     "id": "SVB-A-TS-08",
+     "titel": "Bedrijfscontinuïteitsbeleid en herstelafspraken vastgesteld",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-TS-08 (profiel A); onderliggend: Cbw/Cbb | Bedrijfscontinuïteit en crisisbeheer (Cbw art. 21 lid 3c; Cbb art. 9) | wettelijke ondergrens"
+    },
+    {
+     "id": "SVB-A-TS-09",
+     "titel": "Toegangsbeleid en assetbeheer vastgelegd",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel A-TS-09 (profiel A); onderliggend: Cbw/Cbb | Toegangsbeleid en assetbeheer (Cbw art. 21 lid 3i; Cbb art. 15 en 16) | wettelijke ondergrens"
+    },
+    {
+     "id": "SVB-B-DS-01",
+     "titel": "Data inclusief metadata binnen EER — contractueel en technisch",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-DS-01 (profiel B); onderliggend: ABRO | 5.1.4 / 5.1.5"
+    },
+    {
+     "id": "SVB-B-DS-02",
+     "titel": "Sleutelbeheer onder regie organisatie of goedgekeurde derde",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-DS-02 (profiel B); onderliggend: ABRO | 5.4.1"
+    },
+    {
+     "id": "SVB-B-DS-03",
+     "titel": "Logintegriteit geborgd",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-DS-03 (profiel B); onderliggend: BIO2 | 8.15.05 / 8.15.06 | versterkt"
+    },
+    {
+     "id": "SVB-B-DS-04",
+     "titel": "Cryptografiebeleid met sleutelbeheerverantwoordelijkheid",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-DS-04 (profiel B); onderliggend: BIO2 | 8.24.01 / 8.24.04 | versterkt"
+    },
+    {
+     "id": "SVB-B-DS-05",
+     "titel": "Aanvullende transparantie bij support- en beheerdata-toegang",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-DS-05 (profiel B); onderliggend: DigiD/change-of-control | aanvullend"
+    },
+    {
+     "id": "SVB-B-DS-06",
+     "titel": "Aanvullende datacontroles waar risico dat vereist",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-DS-06 (profiel B); onderliggend: EU | SOV-3 | SEAL-3 versterkt"
+    },
+    {
+     "id": "SVB-B-DS-07",
+     "titel": "AI-diensten: datagebruik contractueel en technisch beheerst",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-DS-07 (profiel B); onderliggend: EU | SOV-3 | SEAL-3 versterkt"
+    },
+    {
+     "id": "SVB-B-DS-08",
+     "titel": "Klantdata exclusief binnen EU — technisch verifieerbaar",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-DS-08 (profiel B); onderliggend: EuroStack | Buy European Framework §2 IV | versterkt"
+    },
+    {
+     "id": "SVB-B-DS-09",
+     "titel": "Aanvullende contracteisen bij vitale diensten of bijzondere gegevens",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-DS-09 (profiel B); onderliggend: Rijksbrede Handreiking IT-sourcing | 3.5 | versterkt"
+    },
+    {
+     "id": "SVB-B-DS-10",
+     "titel": "Classificatie en cryptografie gekoppeld aan workload-risicoanalyse",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-DS-10 (profiel B); onderliggend: Cbw/Cbb | classificatie, cryptografie en workloadspecifieke beveiligingseisen (Cbw art. 21 lid 3a, h en i; Cbb art. 7, 13 en 16) | wettelijke ondergrens/versterkt"
+    },
+    {
+     "id": "SVB-B-OS-01",
+     "titel": "Risicoanalyse inclusief statelijke dreigingen",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-OS-01 (profiel B); onderliggend: ABRO | 5.2.1"
+    },
+    {
+     "id": "SVB-B-OS-02",
+     "titel": "SOC 2 Type II of gelijkwaardig, plus CSA CCM-implementatie",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-OS-02 (profiel B); onderliggend: ABRO | 5.2.2 / 5.2.3 / 5.2.4 / 5.2.5"
+    },
+    {
+     "id": "SVB-B-OS-03",
+     "titel": "Privileged access via PAM, herleidbaar naar individuen",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-OS-03 (profiel B); onderliggend: ABRO | 4.3.9 / 4.3.16 / 4.3.18 / 4.3.20"
+    },
+    {
+     "id": "SVB-B-OS-04",
+     "titel": "Verzwaarde monitoring en logging met herleidbare detectie",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-OS-04 (profiel B); onderliggend: ABRO | 5.3.3 + H4 logging-eisen"
+    },
+    {
+     "id": "SVB-B-OS-05",
+     "titel": "Ketentransparantie toeleveranciers verplicht",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-OS-05 (profiel B); onderliggend: BIO2 | 5.21.02 t/m 5.21.05 | versterkt"
+    },
+    {
+     "id": "SVB-B-OS-06",
+     "titel": "Jaarlijkse leveranciersbeoordeling op IB-eisen",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-OS-06 (profiel B); onderliggend: BIO2 | 5.22.01 / 5.22.02 | versterkt"
+    },
+    {
+     "id": "SVB-B-OS-07",
+     "titel": "Netwerktoegang externe leveranciers risicogestuurd en tijdelijk",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-OS-07 (profiel B); onderliggend: BIO2 | 8.05.01 | versterkt"
+    },
+    {
+     "id": "SVB-B-OS-08",
+     "titel": "Extra governance op changes, incidenten en noodwijzigingen",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-OS-08 (profiel B); onderliggend: EU | SOV-4 | SEAL-3 versterkt"
+    },
+    {
+     "id": "SVB-B-OS-09",
+     "titel": "Service delivery chain aantoonbaar inzichtelijk",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-OS-09 (profiel B); onderliggend: EU | SOV-5 | SEAL-3 versterkt"
+    },
+    {
+     "id": "SVB-B-OS-10",
+     "titel": "Wijzigingen eigendom, zeggenschap en control plane gemeld",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-OS-10 (profiel B); onderliggend: EU | SOV-1 / SOV-2 / SOV-5 | SEAL-3 versterkt"
+    },
+    {
+     "id": "SVB-B-OS-11",
+     "titel": "Security operations onder voldoende organisatie/EU-regie",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-OS-11 (profiel B); onderliggend: EU | SOV-7 | SEAL-3 versterkt"
+    },
+    {
+     "id": "SVB-B-OS-12",
+     "titel": "Volledige service delivery chain vanuit Europees grondgebied",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-OS-12 (profiel B); onderliggend: EuroStack | Buy European Framework §2 III | versterkt"
+    },
+    {
+     "id": "SVB-B-OS-13",
+     "titel": "Operationele soevereiniteitseisen in inkoopcriteria",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-OS-13 (profiel B); onderliggend: EuroStack | Buy European Framework §2 / §5 step 2 | versterkt"
+    },
+    {
+     "id": "SVB-B-OS-14",
+     "titel": "Leveranciersconcentratie en financiële gezondheid bewaakt",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-OS-14 (profiel B); onderliggend: Rijksbrede Handreiking IT-sourcing | 3.3 / 5.3 | versterkt"
+    },
+    {
+     "id": "SVB-B-OS-17",
+     "titel": "Toeleveranciersbeveiliging aantoonbaar beoordeeld",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-OS-17 (profiel B); onderliggend: Cbw/Cbb | beveiliging van de toeleveringsketen (Cbw art. 21 lid 3d; Cbb art. 10) | wettelijke ondergrens/versterkt"
+    },
+    {
+     "id": "SVB-B-OS-18",
+     "titel": "Beveiligingseisen toegepast bij verwerving en onderhoud",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-OS-18 (profiel B); onderliggend: Cbw/Cbb | secure acquisition, development en maintenance (Cbw art. 21 lid 3e; Cbb art. 11) | wettelijke ondergrens/versterkt"
+    },
+    {
+     "id": "SVB-B-OS-19",
+     "titel": "Doeltreffendheid maatregelen periodiek geëvalueerd",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-OS-19 (profiel B); onderliggend: Cbw | evaluatie van effectiviteit (Cbb art. 19) | wettelijke ondergrens/versterkt"
+    },
+    {
+     "id": "SVB-B-OS-20",
+     "titel": "Ernstige verstoringen geïdentificeerd voor continuïteitskritieke voorzieningen",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-OS-20 (profiel B); onderliggend: Wwke/CER | risicobeoordeling"
+    },
+    {
+     "id": "SVB-B-OS-21",
+     "titel": "Verstoringsscenario's vertaald naar herstel- en escalatieprocedures",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-OS-21 (profiel B); onderliggend: Wwke/CER | crisisbestendigheid"
+    },
+    {
+     "id": "SVB-B-OS-22",
+     "titel": "Ketenafspraken over escalatie en herstelondersteuning",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-OS-22 (profiel B); onderliggend: Wwke/CER | ketenafhankelijkheid"
+    },
+    {
+     "id": "SVB-B-TS-01",
+     "titel": "Opdrachtspecifieke architectuur beschikbaar",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-TS-01 (profiel B); onderliggend: ABRO | 5.3.1 | referentiepunt / versterkt"
+    },
+    {
+     "id": "SVB-B-TS-02",
+     "titel": "Leverancier ondersteunt exit- en retransitiestrategie",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-TS-02 (profiel B); onderliggend: ABRO | 5.5.3 | referentiepunt / versterkt"
+    },
+    {
+     "id": "SVB-B-TS-03",
+     "titel": "CSP-beleid voor clouddienstenselectie en -beëindiging",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-TS-03 (profiel B); onderliggend: BIO2 | 5.23.01 | versterkt"
+    },
+    {
+     "id": "SVB-B-TS-04",
+     "titel": "Hoog-risico kwetsbaarheden versneld gemitigeerd",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-TS-04 (profiel B); onderliggend: BIO2 | 8.08.01 t/m 8.08.05 | versterkt"
+    },
+    {
+     "id": "SVB-B-TS-05",
+     "titel": "Aanvullende governance bij change of control",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-TS-05 (profiel B); onderliggend: DigiD/change-of-control | aanvullend"
+    },
+    {
+     "id": "SVB-B-TS-06",
+     "titel": "Concreet alternatief landingpad voor kritieke onderdelen",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-TS-06 (profiel B); onderliggend: EU | SOV-6 | SEAL-3 versterkt"
+    },
+    {
+     "id": "SVB-B-TS-07",
+     "titel": "Open standaarden en open-source ter beperking lock-in",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-TS-07 (profiel B); onderliggend: EuroStack | Buy European Framework §2 II | versterkt"
+    },
+    {
+     "id": "SVB-B-TS-08",
+     "titel": "Modulaire sourcing en multi-leverancier-aanpak",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-TS-08 (profiel B); onderliggend: Rijksbrede Handreiking IT-sourcing | 2.9 / 2.13 | versterkt"
+    },
+    {
+     "id": "SVB-B-TS-09",
+     "titel": "Lock-in actief beperkt via portabiliteit en overdraagbaarheid",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-TS-09 (profiel B); onderliggend: Rijksbrede Handreiking IT-sourcing | 3.4 / 4.1 / 4.2 / 4.3 / 5.2 | versterkt"
+    },
+    {
+     "id": "SVB-B-TS-10",
+     "titel": "MFA en beveiligde communicatie op beheer- en supportkanalen",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-TS-10 (profiel B); onderliggend: Cbw/Cbb | MFA en beveiligde communicatie waar passend (Cbw art. 21 lid 3j) | wettelijke ondergrens/versterkt"
+    },
+    {
+     "id": "SVB-B-TS-11",
+     "titel": "Herstel- en continuïteitsmaatregelen aantoonbaar verbeterd",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-TS-11 (profiel B); onderliggend: Cbw/Cbb | continuïteit en herstel voor kritieke diensten (Cbw art. 21 lid 3c; Cbb art. 9) | wettelijke ondergrens/versterkt"
+    },
+    {
+     "id": "SVB-B-TS-12",
+     "titel": "Herstel- en doorstartcomponenten benoemd voor continuïteitskritieke voorzieningen",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel B-TS-12 (profiel B); onderliggend: Wwke/CER | herstel/uitwijk/doorstart"
+    },
+    {
+     "id": "SVB-C-DS-01",
+     "titel": "Nederland als voorkeurslocatie voor kroonjuweel-data",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-DS-01 (profiel C); onderliggend: ABRO | 5.1.4 | referentiepunt / mogelijke contractuele ondergrens"
+    },
+    {
+     "id": "SVB-C-DS-02",
+     "titel": "Sleutelbeheer bij organisatie — BYOK/HYOK/HSM/dual control",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-DS-02 (profiel C); onderliggend: ABRO | 5.4.1 | referentiepunt / Profiel C"
+    },
+    {
+     "id": "SVB-C-DS-03",
+     "titel": "Cryptografie en cryptografische continuïteit verzwaard",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-DS-03 (profiel C); onderliggend: BIO2 | 8.24.01 / 8.24.04 / 8.24.05 | selectieve verzwaring"
+    },
+    {
+     "id": "SVB-C-DS-04",
+     "titel": "Bestuurlijke governance bij informatieverzoeken en eigendomswijzigingen",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-DS-04 (profiel C); onderliggend: DigiD/change-of-control | aanvullend"
+    },
+    {
+     "id": "SVB-C-DS-05",
+     "titel": "Maximale regie op toegang en verwerking kroonjuwelen",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-DS-05 (profiel C); onderliggend: EU | SOV-3 | SEAL-4 maximaal"
+    },
+    {
+     "id": "SVB-C-DS-06",
+     "titel": "AI-verwerking Profiel C maximaal of selectief gescheiden beheerst",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-DS-06 (profiel C); onderliggend: EU | SOV-3 | SEAL-4 maximaal"
+    },
+    {
+     "id": "SVB-C-DS-07",
+     "titel": "Sovereignty washing voorkomen — volledige datacontrole inclusief metadata",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-DS-07 (profiel C); onderliggend: EuroStack | Buy European Framework §1 / §2 IV | maximaal"
+    },
+    {
+     "id": "SVB-C-DS-08",
+     "titel": "Verzwaarde contracteisen onderaannemers als harde voorwaarde",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-DS-08 (profiel C); onderliggend: Rijksbrede Handreiking IT-sourcing | 3.5 | maximaal"
+    },
+    {
+     "id": "SVB-C-DS-09",
+     "titel": "Cryptografische behendigheid voor trust anchors",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-DS-09 (profiel C); onderliggend: Cbw/Cbb | cryptografie en cryptografische behendigheid (Cbw art. 21 lid 3h; Cbb art. 13) | wettelijke ondergrens/maximaal"
+    },
+    {
+     "id": "SVB-C-OS-01",
+     "titel": "Public cloud Profiel C: aantoonbaar of alternatieve plaatsing",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-OS-01 (profiel C); onderliggend: ABRO | 5.1.1 | referentiepunt / mogelijke contractuele ondergrens"
+    },
+    {
+     "id": "SVB-C-OS-02",
+     "titel": "Beheer op afstand maximaal beperkt en volledig herleidbaar",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-OS-02 (profiel C); onderliggend: ABRO | samenstel van eisen"
+    },
+    {
+     "id": "SVB-C-OS-03",
+     "titel": "Leveranciers en afhankelijkheden volledig zichtbaar per te beschermen belang",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-OS-03 (profiel C); onderliggend: ABRO | samenstel van eisen"
+    },
+    {
+     "id": "SVB-C-OS-04",
+     "titel": "Eigendom en zeggenschap meldplichtig bij wijzigingen",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-OS-04 (profiel C); onderliggend: ABRO | samenstel van eisen"
+    },
+    {
+     "id": "SVB-C-OS-05",
+     "titel": "Speciale bevoegdheden kwartaalbeoordeling, externe toegang strikt tijdelijk",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-OS-05 (profiel C); onderliggend: BIO2 | 8.02.01 / 8.05.01 | selectieve verzwaring"
+    },
+    {
+     "id": "SVB-C-OS-06",
+     "titel": "Wettelijke CSIRT-meldingen en CVD-procedure ingericht",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-OS-06 (profiel C); onderliggend: BIO2 | 5.24.07 / 5.24.08 | selectieve verzwaring"
+    },
+    {
+     "id": "SVB-C-OS-07",
+     "titel": "Bestuurlijke besluitplicht bij change of control kritieke categorie",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-OS-07 (profiel C); onderliggend: DigiD/change-of-control | aanvullend"
+    },
+    {
+     "id": "SVB-C-OS-08",
+     "titel": "Kritieke beheer- en supporttaken onder zwaardere organisatie/EU-regie",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-OS-08 (profiel C); onderliggend: EU | SOV-4 | SEAL-4 maximaal"
+    },
+    {
+     "id": "SVB-C-OS-09",
+     "titel": "Security operations Profiel C onder maximale of gescheiden organisatie/EU-regie",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-OS-09 (profiel C); onderliggend: EU | SOV-7 | SEAL-4 maximaal"
+    },
+    {
+     "id": "SVB-C-OS-10",
+     "titel": "Jurisdiction & Governance als knock-outcriterium",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-OS-10 (profiel C); onderliggend: EuroStack | Buy European Framework §2 I / §5 step 1 | maximaal"
+    },
+    {
+     "id": "SVB-C-OS-11",
+     "titel": "Vitale dienstverlening alleen onder strikte voorwaarden uitbesteed",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-OS-11 (profiel C); onderliggend: Rijksbrede Handreiking IT-sourcing | 2.1 / 2.2 | maximaal"
+    },
+    {
+     "id": "SVB-C-OS-12",
+     "titel": "Geschiktheidstest en risicoanalyse bij overname leverancier",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-OS-12 (profiel C); onderliggend: Rijksbrede Handreiking IT-sourcing | 6.1 / 6.2 | maximaal"
+    },
+    {
+     "id": "SVB-C-OS-14",
+     "titel": "Dreigingsinformatie kroonjuwelen leidt tot versnelde besluitvorming",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-OS-14 (profiel C); onderliggend: Cbw/Cbb | gerichte dreigingsinformatie en versnelde opvolging (Cbb art. 17) | wettelijke ondergrens/maximaal"
+    },
+    {
+     "id": "SVB-C-OS-15",
+     "titel": "Expliciete beoordeling leveranciers met onaanvaardbare risico's",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-OS-15 (profiel C); onderliggend: Cbw/Cbb | leveranciers met nationale-veiligheidsrisico's (Cbb art. 18) | selectieve verzwaring"
+    },
+    {
+     "id": "SVB-C-OS-16",
+     "titel": "Langdurige uitvalscenario's uitgewerkt voor kroonjuwelen",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-OS-16 (profiel C); onderliggend: Wwke/CER | crisisbestendigheid"
+    },
+    {
+     "id": "SVB-C-OS-17",
+     "titel": "Kritieke afhankelijkheden niet volledig bij één onbeheersbare partij",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-OS-17 (profiel C); onderliggend: Wwke/CER | ketenafhankelijkheid"
+    },
+    {
+     "id": "SVB-C-OS-18",
+     "titel": "Crisisbestendige regie- en escalatieafspraken voor geselecteerde voorzieningen",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-OS-18 (profiel C); onderliggend: Wwke/CER | escalatie en melding"
+    },
+    {
+     "id": "SVB-C-OS-19",
+     "titel": "Periodieke rapportage crisisbestendigheid Profiel C",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-OS-19 (profiel C); onderliggend: Wwke/CER | aantoonbaarheid"
+    },
+    {
+     "id": "SVB-C-TS-01",
+     "titel": "Aantoonbare leveranciersondersteuning exit, architectuurtransparantie en toetsing",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-TS-01 (profiel C); onderliggend: ABRO | 5.5.3 / 5.3.1 / 5.5.1 | referentiepunt / Profiel C"
+    },
+    {
+     "id": "SVB-C-TS-02",
+     "titel": "Exit kroonjuwelen verbonden met hersteldoelen en getoetst herstelvermogen",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-TS-02 (profiel C); onderliggend: BIO2 | 5.20.06 / 8.13.02 t/m 8.13.04 | selectieve verzwaring"
+    },
+    {
+     "id": "SVB-C-TS-03",
+     "titel": "Portabiliteit-by-design; leveranciersafhankelijkheden op expliciet besluit",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-TS-03 (profiel C); onderliggend: EU | SOV-6 | SEAL-4 maximaal"
+    },
+    {
+     "id": "SVB-C-TS-04",
+     "titel": "Aantoonbaar alternatief landingpad, second source of gescheiden voorziening",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-TS-04 (profiel C); onderliggend: EU | SOV-6 | SEAL-4 maximaal"
+    },
+    {
+     "id": "SVB-C-TS-05",
+     "titel": "Sovereign prison niet geaccepteerd voor kritieke digitale voorzieningen",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-TS-05 (profiel C); onderliggend: EuroStack | Buy European Framework §1 / §2 II | maximaal"
+    },
+    {
+     "id": "SVB-C-TS-06",
+     "titel": "Minimumniveaus soevereiniteit als technische specificaties in aanbesteding",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-TS-06 (profiel C); onderliggend: EuroStack | Buy European Framework §5 step 2 | maximaal"
+    },
+    {
+     "id": "SVB-C-TS-07",
+     "titel": "Exit-plannen periodiek getest",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-TS-07 (profiel C); onderliggend: Rijksbrede Handreiking IT-sourcing | 6.3 | maximaal"
+    },
+    {
+     "id": "SVB-C-TS-08",
+     "titel": "Dubbele dijkbewaking bij overdracht dienstverlening",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-TS-08 (profiel C); onderliggend: Rijksbrede Handreiking IT-sourcing | fase 6, activiteit 2 / dubbele dijkbewaking | maximaal"
+    },
+    {
+     "id": "SVB-C-TS-10",
+     "titel": "Noodvoorzieningen en crisiscommunicatie voor trust anchors ingericht",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-TS-10 (profiel C); onderliggend: Cbw/Cbb | continuïteit, noodvoorzieningen en crisiscommunicatie (Cbw art. 21 lid 3c en j; Cbb art. 9) | wettelijke ondergrens/maximaal"
+    },
+    {
+     "id": "SVB-C-TS-11",
+     "titel": "Kritieke beheerrollen en privileged access gescheiden en zwaarder gemonitord",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-TS-11 (profiel C); onderliggend: Cbw/Cbb | scheiding van kritieke rollen en toegangen (Cbw art. 21 lid 3i en j; Cbb art. 6, 14 en 15) | wettelijke ondergrens/maximaal"
+    },
+    {
+     "id": "SVB-C-TS-12",
+     "titel": "Aantoonbaar uitvoerbaar uitwijk- en doorstartpad voor kritieke componenten",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-TS-12 (profiel C); onderliggend: Wwke/CER | herstel/uitwijk/doorstart"
+    },
+    {
+     "id": "SVB-C-TS-13",
+     "titel": "Hersteldata kroonjuwelen niet volledig afhankelijk van één leverancier",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "maatregel C-TS-13 (profiel C); onderliggend: Wwke/CER | herstel/uitwijk/doorstart"
+    },
+    {
+     "id": "VNG-G01",
+     "titel": "Contract laat andere leveranciers toe, geen afhankelijkheid van één partij",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G01 (risico R1); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G02",
+     "titel": "Meerdere leveranciers gelijktijdig in te zetten",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G02 (risico R1); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G03",
+     "titel": "Volledig inzicht in infrastructuur, subverwerkers en afhankelijkheden",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G03 (risico R1); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G04",
+     "titel": "Kritieke workloads technisch te spreiden over omgevingen",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G04 (risico R1); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G05",
+     "titel": "Verkaveling over logisch gescheiden omgevingen (tegen cascade failures)",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G05 (risico R1); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G06",
+     "titel": "Open standaarden",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G06 (risico R2); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G08",
+     "titel": "Toegang tot configuraties, scripts en technische documentatie",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G08 (risico R2); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G10",
+     "titel": "Geen afhankelijkheid van leveranciersspecifieke componenten",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G10 (risico R2); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G12",
+     "titel": "Inzicht in eigendom en zeggenschap",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G12 (risico R3); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G13",
+     "titel": "Alle data blijft eigendom van de gemeente",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G13 (risico R3); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G14",
+     "titel": "Leverancier betwist externe datavorderingen juridisch en informeert de gemeente",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G14 (risico R3); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G15",
+     "titel": "EU-by-design als uitgangspunt bij architectuurkeuzes",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G15 (risico R3); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G17",
+     "titel": "Geen contractuele blokkades voor overstap",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G17 (risico R4); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G18",
+     "titel": "Recht op periodieke heroverweging",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G18 (risico R4); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G19",
+     "titel": "Leverancier levert informatie om alternatieven te vergelijken",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G19 (risico R4); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G20",
+     "titel": "Toetsbaar en uitvoerbaar migratieplan",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G20 (risico R4); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G21",
+     "titel": "Niet-EU-oplossing expliciet tijdelijk, periodiek heroverwogen ⚠️",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G21 (risico R4); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G22",
+     "titel": "Audit door onafhankelijke partijen",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G22 (risico R5); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G23",
+     "titel": "Logging en processen volledig inzichtelijk",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G23 (risico R5); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G24",
+     "titel": "Geen beperkingen op toezicht door derden",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G24 (risico R5); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G25",
+     "titel": "Beheer kan onafhankelijk van de leverancier (gescheiden control-plane)",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G25 (risico R5); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G27",
+     "titel": "Herstel en uitwijk periodiek getest",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G27 (risico R6); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G28",
+     "titel": "Tijdige informatie bij verstoringen",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G28 (risico R6); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G30",
+     "titel": "Spreiding over gescheiden regio's (binnen de EU, volgens H6)",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G30 (risico R6); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G31",
+     "titel": "Crisis- en escalatieprocedures",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G31 (risico R6); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G33",
+     "titel": "Back-up en herstel niet afhankelijk van één leverancier",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G33 (risico R7); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G34",
+     "titel": "Back-up gescheiden van productie",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G34 (risico R7); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G36",
+     "titel": "Data shattering (gescheiden opslag)",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G36 (risico R7); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G37",
+     "titel": "Herstel zonder de oorspronkelijke leverancier",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G37 (risico R7); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G38",
+     "titel": "Herstel getest buiten de leveranciersomgeving",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G38 (risico R7); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-S01",
+     "titel": "Data logisch gescheiden van de applicatie",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, S01 (risico R2); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-S02",
+     "titel": "Data blijft bruikbaar na export",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, S02 (risico R2); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-S06",
+     "titel": "Gemeente houdt toegang tot data tijdens migratie",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, S06 (risico R6); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-S07",
+     "titel": "Inzicht in roadmap en lifecycle",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, S07 (risico R4); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-S08",
+     "titel": "Data te hergebruiken zonder de applicatie",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, S08 (risico R2); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-S10",
+     "titel": "Escrow of een vergelijkbare regeling bij faillissement",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, S10 (risico R1); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-P02",
+     "titel": "Toegang tot alle configuraties",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, P02 (risico R2); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-P03",
+     "titel": "Control-plane onder EU-jurisdictie",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, P03 (risico R3); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-P04",
+     "titel": "Logging en monitoring volledig inzichtelijk",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, P04 (risico R5); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-P05",
+     "titel": "Geo-redundantie",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, P05 (risico R6); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-P06",
+     "titel": "Hersteltests",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, P06 (risico R6); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-P07",
+     "titel": "Beheer door derden mogelijk",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, P07 (risico R5); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-P08",
+     "titel": "Inzicht in de onderliggende infrastructuur",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, P08 (risico R1); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-P09",
+     "titel": "Omgevingen opnieuw op te bouwen",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, P09 (risico R2); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-P10",
+     "titel": "Herstel zonder leverancier",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, P10 (risico R6); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-P11",
+     "titel": "Parallelle multi-stack voor directe failover",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, P11 (risico R6); selectie per BBN §4.3"
     }
    ]
   },
@@ -1184,6 +2114,4358 @@ window.PILOT_DATA = {
    "tekst": "De infrastructuur is beschreven als code en kan daarmee opnieuw worden opgebouwd, ook bij een andere aanbieder.",
    "uitleg": "Alleen zinvol als je zelf een platform of infrastructuur afneemt.",
    "bewijs": "Voorbeeld van de IaC."
+  },
+  {
+   "id": "SVB-A-DS-01",
+   "titel": "Informatiebeveiliging en toegangsbeperking",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-DS-01 (profiel A); onderliggend: BIO2 | 8.03.01 / 8.03.02 | basis",
+   "thema": "Overig (data)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Informatie met specifiek belang wordt fysiek en/of logisch gescheiden; toegang blijft beperkt tot gebruikers die die informatie voor hun taak nodig hebben.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data.",
+   "bewijs": "Toegangsbeleid, rollenmatrix, logische segmentatiedocumentatie"
+  },
+  {
+   "id": "SVB-A-DS-02",
+   "titel": "Basislogging ingericht",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-DS-02 (profiel A); onderliggend: BIO2 | 8.15.01 t/m 8.15.04 | basis",
+   "thema": "Logging en monitoring voor de klant",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Logging wordt minimaal en herleidbaar ingericht, inclusief verplichte logelementen, overzicht van logbestanden en risicogedreven bewaartermijnen, mede afgestemd op langdurige aanwezigheid van aanvallers.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data.",
+   "bewijs": "Logbeleid, logoverzicht, vastgelegde bewaartermijnen"
+  },
+  {
+   "id": "SVB-A-DS-03",
+   "titel": "Verwerking en datalocatie contractueel herleidbaar",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-DS-03 (profiel A); onderliggend: EU | SOV-3 | SEAL-2 basis",
+   "thema": "Datalocatie EU/EER",
+   "sov": [
+    "SOV-3"
+   ],
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Verwerking, opslag en toegang zijn contractueel en technisch herleidbaar ingericht binnen het gekozen juridische kader, inclusief expliciete vastlegging van datalocatie waar relevant.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data.",
+   "bewijs": "Verwerkersovereenkomst, contractbepaling datalocatie, DPA-aantoonbaarheid"
+  },
+  {
+   "id": "SVB-A-DS-04",
+   "titel": "Inzicht in verwerkte gegevenscategorieën",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-DS-04 (profiel A); onderliggend: EU | SOV-3 | SEAL-2 basis",
+   "thema": "Overig (data)",
+   "sov": [
+    "SOV-3"
+   ],
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Er is inzicht in welke gegevenscategorieën worden verwerkt, inclusief metadata, logging en beheerinformatie voor zover die gevoeligheden blootleggen.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data.",
+   "bewijs": "Verwerkingsregister, data-inventarisatie, DPIA-samenvatting"
+  },
+  {
+   "id": "SVB-A-DS-05",
+   "titel": "Lifecycle-controls voor data",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-DS-05 (profiel A); onderliggend: EU | SOV-3 / SOV-6 | SEAL-2 basis",
+   "thema": "Data-export en portabiliteit",
+   "sov": [
+    "SOV-3",
+    "SOV-6"
+   ],
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Lifecycle-controls voor export, bewaartermijnen, vernietiging en beëindiging zijn vastgelegd en uitvoerbaar.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data.",
+   "bewijs": "Data lifecycle-beleid, exportprocedure, vernietigingsprocedure"
+  },
+  {
+   "id": "SVB-A-DS-06",
+   "titel": "Privileged access op data beperkt en gelogd",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-DS-06 (profiel A); onderliggend: EU | SOV-3 / SOV-4 | SEAL-2 basis",
+   "thema": "Privileged access en personeel",
+   "sov": [
+    "SOV-3",
+    "SOV-4"
+   ],
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Privileged access op data en beheerfuncties is beperkt, gelogd en periodiek herbeoordeeld.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data.",
+   "bewijs": "PAM-beleid, toegangslog, periodieke review-rapportage"
+  },
+  {
+   "id": "SVB-A-DS-07",
+   "titel": "BIA en PIA als onderdeel risicoanalyse",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-DS-07 (profiel A); onderliggend: Rijksbrede Handreiking IT-sourcing | randvoorwaarde 1.3 / resultaten fase 1 | basis",
+   "thema": "Eigen organisatie (geen eis aan de leverancier)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Een BIA en PIA maken structureel deel uit van de voorafgaande risicoanalyse bij behoeftestelling; de behoeftefase levert daarnaast expliciet BIA, PIA en IB-scan op.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data.",
+   "bewijs": "BIA-rapport, PIA/DPIA, IB-scan"
+  },
+  {
+   "id": "SVB-A-DS-08",
+   "titel": "Monitoring opslag overheidsdata door externe leveranciers",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-DS-08 (profiel A); onderliggend: Rijksbrede Handreiking IT-sourcing | randvoorwaarde 5.2 | basis",
+   "thema": "Eigen organisatie (geen eis aan de leverancier)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Opslag en verwerking van overheidsdata door externe leveranciers worden gemonitord en periodiek geëvalueerd.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data.",
+   "bewijs": "Leveranciersevaluatie, monitoring-rapportage, contractreviews"
+  },
+  {
+   "id": "SVB-A-DS-09",
+   "titel": "Risicoanalyse, classificatie en cryptografie vastgesteld",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-DS-09 (profiel A); onderliggend: Cbw/Cbb | Risicoanalyse, classificatie en cryptografie (Cbw art. 21 lid 3a, h en i; Cbb art. 7, 13 en 16) | wettelijke ondergrens",
+   "thema": "Overig (data)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Op basis van een schriftelijk vastgelegde risicoanalyse zijn beveiligingseisen voor gegevensverwerking, classificatie van assets en inzet van cryptografie vastgesteld en aantoonbaar toegepast.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data. De SVB noemt dit wettelijk; dat geldt alleen voor wie onder die wet valt (bijv. Cbw/Wwke na aanwijzing).",
+   "bewijs": "Risicoanalyse, classificatiematrix, cryptografiebeleid"
+  },
+  {
+   "id": "SVB-A-OS-01",
+   "titel": "Jaarlijkse leverancierscontrole en auditrecht",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-OS-01 (profiel A); onderliggend: BIO2 | 5.20.03 / 5.20.04 | basis",
+   "thema": "Auditrecht",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Leveranciers tonen jaarlijks in opzet, bestaan en werking aan dat zij aan de gestelde eisen voldoen; de entiteit voert daarnaast zelfstandig validatieonderzoek uit en borgt de mogelijkheid tot externe audit.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Auditrapport leverancier (SOC2, ISO27001 of gelijkwaardig), auditclausule in contract"
+  },
+  {
+   "id": "SVB-A-OS-02",
+   "titel": "Incidentafhandelingsproces ingericht",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-OS-02 (profiel A); onderliggend: BIO2 | 5.24.01 t/m 5.24.05 | basis",
+   "thema": "Continuïteit en incidentrespons",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Er is een toegankelijk meldloket, een formele meldprocedure, expliciete proceseigenaarschap voor incidentoplossing, maandelijkse rapportage en koppeling met crisisbeheersing.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Incidentprocedure, meldloket gedocumenteerd, escalatieroute"
+  },
+  {
+   "id": "SVB-A-OS-03",
+   "titel": "Rollen, verantwoordelijkheden en escalatiepaden vastgelegd",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-OS-03 (profiel A); onderliggend: EU | SOV-4 | SEAL-2 basis",
+   "thema": "Overig (operationeel)",
+   "sov": [
+    "SOV-4"
+   ],
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Rollen, verantwoordelijkheden en escalatiepaden in de beheerketen zijn expliciet vastgelegd.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "RACI-matrix, beheerhandboek, escalatieprocedure"
+  },
+  {
+   "id": "SVB-A-OS-04",
+   "titel": "Incidentafhandeling, logging en monitoring basisniveau",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-OS-04 (profiel A); onderliggend: EU | SOV-4 / SOV-7 | SEAL-2 basis",
+   "thema": "Continuïteit en incidentrespons",
+   "sov": [
+    "SOV-4",
+    "SOV-7"
+   ],
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Incidentafhandeling, logging en monitoring zijn aantoonbaar ingericht op basisniveau.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Monitoringconfiguratie, incidentregister, logging-overzicht"
+  },
+  {
+   "id": "SVB-A-OS-05",
+   "titel": "Jurisdictionele context beoordeeld",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-OS-05 (profiel A); onderliggend: EU | SOV-2 | SEAL-1/2 basis",
+   "thema": "Overig (operationeel)",
+   "sov": [
+    "SOV-2"
+   ],
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor de leverancier, verwerker, relevante onderaannemers, supportketen en contractuele leveringsketen is vastgesteld welk recht van toepassing is, welke jurisdicties feitelijk kunnen doorwerken en of sprake is van materiële blootstelling aan niet-EU/EER-bevoegdheden, sanctieregimes of leveringsbeperkingen.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Jurisdictionele analyse, leveranciersprofiel, contractuele borgingsclausules"
+  },
+  {
+   "id": "SVB-A-OS-06",
+   "titel": "Eigendom en zeggenschap leverancier inzichtelijk",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-OS-06 (profiel A); onderliggend: EU | SOV-1 / SOV-5 | SEAL-2 basis",
+   "thema": "Eigendom, zeggenschap, change of control",
+   "sov": [
+    "SOV-1",
+    "SOV-5"
+   ],
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Eigendom, zeggenschap, moedermaatschappij, kritieke onderaannemers, supportmodel en relevante change-of-control-risico's zijn op basisniveau inzichtelijk en worden betrokken bij de plaatsings- en risicoafweging.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Leveranciersprofiel, eigendomsstructuur, change-of-control-clausule"
+  },
+  {
+   "id": "SVB-A-OS-07",
+   "titel": "Sourcing-leveringsvorm sluit aan op regieorganisatie",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-OS-07 (profiel A); onderliggend: Rijksbrede Handreiking IT-sourcing | 2.4 / 2.5 | basis",
+   "thema": "Overig (operationeel)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "De gekozen sourcing-leveringsvorm sluit aan op de regieorganisatie van de organisatie; overheidsbrede ketenverantwoordelijkheid wordt altijd meegenomen in sourcingbeslissingen.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Sourcingdocument, regieorganisatiemodel, ketenverantwoordelijkheidsmatrix"
+  },
+  {
+   "id": "SVB-A-OS-08",
+   "titel": "Financiële status leveranciers periodiek gecontroleerd",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-OS-08 (profiel A); onderliggend: Rijksbrede Handreiking IT-sourcing | 5.1 | basis",
+   "thema": "Financiële gezondheid leverancier",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Financiële status en digitale soevereiniteit van gecontracteerde leveranciers worden periodiek gecontroleerd en geëvalueerd.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Leveranciersevaluatie-rapportage, financiële beoordeling"
+  },
+  {
+   "id": "SVB-A-OS-09",
+   "titel": "Incidentbehandeling schriftelijk vastgelegd",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-OS-09 (profiel A); onderliggend: Cbw/Cbb | Incidentenbehandeling (Cbw art. 21 lid 3b; Cbb art. 8) | wettelijke ondergrens",
+   "thema": "Overig (operationeel)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Incidentenbehandeling is schriftelijk ingericht, inclusief detectie, registratie, opvolging, proportionele logging en vastlegging van leerpunten.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel. De SVB noemt dit wettelijk; dat geldt alleen voor wie onder die wet valt (bijv. Cbw/Wwke na aanwijzing).",
+   "bewijs": "Incidentregister, procesbeschrijving, leerpuntenlog"
+  },
+  {
+   "id": "SVB-A-OS-10",
+   "titel": "Dreigingsinformatie beoordeeld en gedocumenteerd",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-OS-10 (profiel A); onderliggend: Cbw/Cbb | Dreigingsinformatie en beveiligingsadviezen (Cbb art. 17) | wettelijke ondergrens",
+   "thema": "Eigen organisatie (geen eis aan de leverancier)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Gerichte attenderingen, beveiligingsadviezen en dreigingsinformatie worden beoordeeld; uitkomsten en eventuele aanpassingen van maatregelen worden schriftelijk vastgelegd.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel. De SVB noemt dit wettelijk; dat geldt alleen voor wie onder die wet valt (bijv. Cbw/Wwke na aanwijzing).",
+   "bewijs": "Dreigingslog, beoordelingsrapportage, maatregelenregister"
+  },
+  {
+   "id": "SVB-A-TS-01",
+   "titel": "Exit-strategie vastgelegd in contract",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-TS-01 (profiel A); onderliggend: BIO2 | 5.20.06 | basis",
+   "thema": "Exit en migratieplan",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voorafgaand aan contractering wordt beoordeeld of leveranciersafhankelijkheid beheersbaar is; een expliciet uitgewerkte exit-strategie is vast onderdeel van het contract.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch.",
+   "bewijs": "Exit-clausule in contract, exit-plan (minimaal uitgewerkt)"
+  },
+  {
+   "id": "SVB-A-TS-02",
+   "titel": "Back-up en herstelbeleid ingericht",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-TS-02 (profiel A); onderliggend: BIO2 | 8.13.01 t/m 8.13.04 | basis",
+   "thema": "Back-up en onafhankelijk herstel",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Back-upbeleid, expliciete RPO/RTO-afweging, gescheiden back-uplocatie en minimaal jaarlijkse hersteltest zijn verplicht ingericht.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch.",
+   "bewijs": "Back-upbeleid, RPO/RTO-definitie, herstelltest-rapportage"
+  },
+  {
+   "id": "SVB-A-TS-03",
+   "titel": "Kritieke koppelingen en platformafhankelijkheden in kaart",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-TS-03 (profiel A); onderliggend: EU | SOV-6 | SEAL-2 basis",
+   "thema": "Overig (technologisch)",
+   "sov": [
+    "SOV-6"
+   ],
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Er is een expliciet overzicht van kritieke koppelingen, platformafhankelijkheden en benodigde skills.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch.",
+   "bewijs": "Afhankelijkheidsoverzicht, architectuurschets, skills-inventarisatie"
+  },
+  {
+   "id": "SVB-A-TS-04",
+   "titel": "Minimaal exitplan aanwezig",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-TS-04 (profiel A); onderliggend: EU | SOV-6 | SEAL-2 basis",
+   "thema": "Exit en migratieplan",
+   "sov": [
+    "SOV-6"
+   ],
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Een exitplan voor geplande beëindiging bestaat en is minimaal uitgewerkt.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch.",
+   "bewijs": "Exitplan (concept), retransitie-overwegingen"
+  },
+  {
+   "id": "SVB-A-TS-05",
+   "titel": "Leveranciersspecifieke afhankelijkheden zichtbaar gemaakt",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-TS-05 (profiel A); onderliggend: EU | SOV-6 | SEAL-2 basis",
+   "thema": "Overig (technologisch)",
+   "sov": [
+    "SOV-6"
+   ],
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Onnodige leveranciersspecifieke afhankelijkheden worden in ontwerp en selectie zichtbaar gemaakt, ook als zij in dit profiel nog niet zwaar worden beperkt.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch.",
+   "bewijs": "Lock-in analyse, architectuurtoets, selectiedocumentatie"
+  },
+  {
+   "id": "SVB-A-TS-06",
+   "titel": "Gebruik van standaarden en interoperabiliteit geborgd",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-TS-06 (profiel A); onderliggend: Rijksbrede Handreiking IT-sourcing | 2.2 / 2.6 | basis",
+   "thema": "Open standaarden en interoperabiliteit",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Gebruik van standaarden en interoperabiliteit wordt in sourcing geborgd; de mate van overdraagbaarheid van diensten wordt expliciet meegenomen in de keuze van de sourcing-leveringsvorm.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch.",
+   "bewijs": "Standaardenlijst, interoperabiliteitseisen in contract, overdraagbaarheidsanalyse"
+  },
+  {
+   "id": "SVB-A-TS-07",
+   "titel": "Formeel exit-plan en uitwijkmogelijkheden bij uitbesteding",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-TS-07 (profiel A); onderliggend: Rijksbrede Handreiking IT-sourcing | 3.4 / 4.1 | basis",
+   "thema": "Exit en migratieplan",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Uitbesteding vindt alleen plaats als er een formeel exit-plan, uitwijkmogelijkheden en risicoanalyses zijn ontwikkeld; beschikbaarheid en continuïteit worden tijdens implementatie geborgd.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch.",
+   "bewijs": "Exit-plan, uitwijkscenario, risicoanalyse uitbesteding"
+  },
+  {
+   "id": "SVB-A-TS-08",
+   "titel": "Bedrijfscontinuïteitsbeleid en herstelafspraken vastgesteld",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-TS-08 (profiel A); onderliggend: Cbw/Cbb | Bedrijfscontinuïteit en crisisbeheer (Cbw art. 21 lid 3c; Cbb art. 9) | wettelijke ondergrens",
+   "thema": "Overig (technologisch)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Bedrijfscontinuïteitsbeleid, back-up- en herstelafspraken zijn vastgesteld, schriftelijk vastgelegd en aantoonbaar toegepast.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch. De SVB noemt dit wettelijk; dat geldt alleen voor wie onder die wet valt (bijv. Cbw/Wwke na aanwijzing).",
+   "bewijs": "BCM-beleid, BCP-document, hersteltest-rapportage"
+  },
+  {
+   "id": "SVB-A-TS-09",
+   "titel": "Toegangsbeleid en assetbeheer vastgelegd",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel A-TS-09 (profiel A); onderliggend: Cbw/Cbb | Toegangsbeleid en assetbeheer (Cbw art. 21 lid 3i; Cbb art. 15 en 16) | wettelijke ondergrens",
+   "thema": "Overig (technologisch)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Logische en fysieke toegang en het beheer van kritieke assets zijn beleidsmatig vastgelegd en aantoonbaar toegepast.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch. De SVB noemt dit wettelijk; dat geldt alleen voor wie onder die wet valt (bijv. Cbw/Wwke na aanwijzing).",
+   "bewijs": "Toegangsbeleid, assetregister, access-reviews"
+  },
+  {
+   "id": "SVB-B-DS-01",
+   "titel": "Data inclusief metadata binnen EER — contractueel en technisch",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-DS-01 (profiel B); onderliggend: ABRO | 5.1.4 / 5.1.5",
+   "thema": "Datalocatie EU/EER",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Data van de opdrachtgever, inclusief metadata en telemetrie, worden waar passend contractueel en technisch binnen Nederland of — na expliciete besluitvorming — de EER gehouden; beheer en onderhoud van de relevante clouddienst vinden binnen de EER plaats.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data.",
+   "bewijs": "Contractbepaling datalocatie EER, technische verificatie, leveranciersverklaring"
+  },
+  {
+   "id": "SVB-B-DS-02",
+   "titel": "Sleutelbeheer onder regie organisatie of goedgekeurde derde",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-DS-02 (profiel B); onderliggend: ABRO | 5.4.1",
+   "thema": "Sleutelbeheer bij de klant",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Sleutelbeheer staat aantoonbaar onder regie van de opdrachtgever of van een expliciet goedgekeurde derde partij, niet van de CSP zelf.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data.",
+   "bewijs": "Sleutelbeheerbeleid, HSM/BYOK-documentatie, leverancierscontract sleutelbeheer"
+  },
+  {
+   "id": "SVB-B-DS-03",
+   "titel": "Logintegriteit geborgd",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-DS-03 (profiel B); onderliggend: BIO2 | 8.15.05 / 8.15.06 | versterkt",
+   "thema": "Logging en monitoring voor de klant",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Oneigenlijke wijziging of verwijdering van loggegevens wordt als informatiebeveiligingsincident behandeld; de entiteit bepaalt risicogedreven periodieke integriteitstoetsing door een onafhankelijke functionaris.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data.",
+   "bewijs": "Log-integriteitscontrole, SIEM-configuratie, onafhankelijke toetsing"
+  },
+  {
+   "id": "SVB-B-DS-04",
+   "titel": "Cryptografiebeleid met sleutelbeheerverantwoordelijkheid",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-DS-04 (profiel B); onderliggend: BIO2 | 8.24.01 / 8.24.04 | versterkt",
+   "thema": "Sleutelbeheer bij de klant",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Cryptografiebeleid legt vast wanneer cryptografie wordt toegepast, wie sleutelbeheer uitvoert en op welke normen en sterkte het beschermingsniveau is gebaseerd.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data.",
+   "bewijs": "Cryptografiebeleid, sleutelbeheerprocedure, normreferentie"
+  },
+  {
+   "id": "SVB-B-DS-05",
+   "titel": "Aanvullende transparantie bij support- en beheerdata-toegang",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-DS-05 (profiel B); onderliggend: DigiD/change-of-control | aanvullend",
+   "thema": "Overig (data)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor toegang tot gegevens via support- of beheersituaties gelden aanvullende transparantie- en meldafspraken, inclusief informatieplicht waar juridisch mogelijk bij informatieverzoeken van buitenlandse overheden.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data.",
+   "bewijs": "Meldafspraken in contract, informatieplichtclausule, transparantieprotocol"
+  },
+  {
+   "id": "SVB-B-DS-06",
+   "titel": "Aanvullende datacontroles waar risico dat vereist",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-DS-06 (profiel B); onderliggend: EU | SOV-3 | SEAL-3 versterkt",
+   "thema": "Overig (data)",
+   "sov": [
+    "SOV-3"
+   ],
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Aanvullende datacontroles worden toegepast waar risico of gevoeligheid dat vereist, zoals segmentatie, pseudonimisering, scheiding van datasets of verscherpte export- en verwijdermechanismen.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data.",
+   "bewijs": "Segmentatieontwerp, pseudonimiseringsbeleid, technische controles"
+  },
+  {
+   "id": "SVB-B-DS-07",
+   "titel": "AI-diensten: datagebruik contractueel en technisch beheerst",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-DS-07 (profiel B); onderliggend: EU | SOV-3 | SEAL-3 versterkt",
+   "thema": "AI: datagebruik en modellen",
+   "sov": [
+    "SOV-3"
+   ],
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor AI-diensten zijn datagebruik, no-training/no-retention, inferentielocatie, logging, modeltelemetrie, embeddings, fine-tuning, verwijderbaarheid en gebruik voor modelverbetering contractueel, technisch en bewijsbaar beheerst.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data.",
+   "bewijs": "AI-contractclausules, DPA voor AI, no-training-verklaring leverancier"
+  },
+  {
+   "id": "SVB-B-DS-08",
+   "titel": "Klantdata exclusief binnen EU — technisch verifieerbaar",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-DS-08 (profiel B); onderliggend: EuroStack | Buy European Framework §2 IV | versterkt",
+   "thema": "Datalocatie EU/EER",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Alle klantdata, inclusief metadata en back-ups, verblijven exclusief binnen de EU; er zijn verifieerbare technische maatregelen die toegang van de provider tot onversleutelde klantdata cryptografisch onmogelijk maken.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data.",
+   "bewijs": "Technische verificatie EU-datalocatie, cryptografische scheiding provider-toegang"
+  },
+  {
+   "id": "SVB-B-DS-09",
+   "titel": "Aanvullende contracteisen bij vitale diensten of bijzondere gegevens",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-DS-09 (profiel B); onderliggend: Rijksbrede Handreiking IT-sourcing | 3.5 | versterkt",
+   "thema": "Overig (data)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Bij vitale diensten of diensten met bijzondere gegevens worden aanvullende contractuele voorwaarden opgenomen rond onderaannemers, informatiebeveiliging en auditrechten.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data.",
+   "bewijs": "Verzwaarde contractclausules, subverwerker-eisen, auditrecht"
+  },
+  {
+   "id": "SVB-B-DS-10",
+   "titel": "Classificatie en cryptografie gekoppeld aan workload-risicoanalyse",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-DS-10 (profiel B); onderliggend: Cbw/Cbb | classificatie, cryptografie en workloadspecifieke beveiligingseisen (Cbw art. 21 lid 3a, h en i; Cbb art. 7, 13 en 16) | wettelijke ondergrens/versterkt",
+   "thema": "Overig (data)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor gevoelige datasets zijn classificatie, cryptografie en beveiligingseisen expliciet gekoppeld aan de workload-risicoanalyse; wijzigingen hierin zijn beheerst en herleidbaar.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data. De SVB noemt dit wettelijk; dat geldt alleen voor wie onder die wet valt (bijv. Cbw/Wwke na aanwijzing).",
+   "bewijs": "Workload-risicoanalyse, classificatiematrix gekoppeld aan cryptografie, wijzigingslog"
+  },
+  {
+   "id": "SVB-B-OS-01",
+   "titel": "Risicoanalyse inclusief statelijke dreigingen",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-OS-01 (profiel B); onderliggend: ABRO | 5.2.1",
+   "thema": "Overig (operationeel)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Een risicoanalyse op het gebruik van de clouddienst, inclusief relevante dreigingen en statelijke actoren, ligt ten grondslag aan de gekozen maatregelen en is verwerkt in het beveiligingsplan.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Dreigingsanalyse, cloudrisico-assessment, beveiligingsplan"
+  },
+  {
+   "id": "SVB-B-OS-02",
+   "titel": "SOC 2 Type II of gelijkwaardig, plus CSA CCM-implementatie",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-OS-02 (profiel B); onderliggend: ABRO | 5.2.2 / 5.2.3 / 5.2.4 / 5.2.5",
+   "thema": "Certificering (ISO 27001, SOC 2)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "De leverancier beschikt gedurende de contractperiode over een SOC 2 type 2-rapport of een door NBIV als gelijkwaardig beoordeelde verklaring voor de relevante scope, en maakt aantoonbaar hoe de meest recente CSA Cloud Controls Matrix (CSA CCM) is geïmplementeerd, inclusief opzet, bestaan en werking, afwijkingen en wijzigingen die voorafgaande beoordeling vereisen.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "SOC 2 Type II rapport, CSA CCM-implementatiedocument, equivalentiebeoordeling NBIV"
+  },
+  {
+   "id": "SVB-B-OS-03",
+   "titel": "Privileged access via PAM, herleidbaar naar individuen",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-OS-03 (profiel B); onderliggend: ABRO | 4.3.9 / 4.3.16 / 4.3.18 / 4.3.20",
+   "thema": "Privileged access en personeel",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Privileged access wordt beperkt via PAM, periodiek herbeoordeeld en gelogd; activiteiten vanaf beheerdersaccounts zijn herleidbaar naar individuen. Serviceaccounts zijn geregistreerd, periodiek beoordeeld en aan voorwaarden gebonden; break-glass-toegang is procedureel en aantoonbaar afgeschermd.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "PAM-configuratie, break-glass-procedure, periodieke toegangsreview, serviceaccount-register"
+  },
+  {
+   "id": "SVB-B-OS-04",
+   "titel": "Verzwaarde monitoring en logging met herleidbare detectie",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-OS-04 (profiel B); onderliggend: ABRO | 5.3.3 + H4 logging-eisen",
+   "thema": "Logging en monitoring voor de klant",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Monitoring en logging zijn verzwaard ingericht; systeem- en gebruikersactiviteiten zijn herleidbaar en relevante detectie- en alarmeringsmaatregelen zijn aanwezig.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "SIEM-configuratie, detectieregels, alarmering-documentatie, logaudit"
+  },
+  {
+   "id": "SVB-B-OS-05",
+   "titel": "Ketentransparantie toeleveranciers verplicht",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-OS-05 (profiel B); onderliggend: BIO2 | 5.21.02 t/m 5.21.05 | versterkt",
+   "thema": "Subverwerkers en keten",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voorafgaand aan en tijdens de looptijd is ketentransparantie over toeleveranciers verplicht; beveiligingseisen werken door in de supply chain en de beveiliging van toeleveringsketens is expliciet onderdeel van de risicoanalyse.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Subverwerkerlijst, supply chain-risicobeoordeling, contractuele doorsijpelclausule"
+  },
+  {
+   "id": "SVB-B-OS-06",
+   "titel": "Jaarlijkse leveranciersbeoordeling op IB-eisen",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-OS-06 (profiel B); onderliggend: BIO2 | 5.22.01 / 5.22.02 | versterkt",
+   "thema": "Auditrecht",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "De proceseigenaar beoordeelt jaarlijks of leveranciers aan de informatiebeveiligingseisen voldoen, stelt risico's vast, laat mitigerende maatregelen nemen en houdt een actueel register van leveranciers en contracten bij.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Jaarlijkse leveranciersbeoordeling, leveranciersregister, contractregister"
+  },
+  {
+   "id": "SVB-B-OS-07",
+   "titel": "Netwerktoegang externe leveranciers risicogestuurd en tijdelijk",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-OS-07 (profiel B); onderliggend: BIO2 | 8.05.01 | versterkt",
+   "thema": "Privileged access en personeel",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Netwerktoegang voor externe leveranciers is uitsluitend toegestaan na voorafgaande risicoafweging, onder expliciete voorwaarden en voor een afgebakende duur, met registratie van toegekende rechten.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Toegangsverleningsprocedure, toegangslog externe leveranciers, tijdsbegrensing"
+  },
+  {
+   "id": "SVB-B-OS-08",
+   "titel": "Extra governance op changes, incidenten en noodwijzigingen",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-OS-08 (profiel B); onderliggend: EU | SOV-4 | SEAL-3 versterkt",
+   "thema": "Overig (operationeel)",
+   "sov": [
+    "SOV-4"
+   ],
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Extra governance op changes, incidenten, noodwijzigingen en beheersing van operationele afhankelijkheden is ingericht.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Change-managementproces, noodwijzigingsprocedure, incidentescalatiematrix"
+  },
+  {
+   "id": "SVB-B-OS-09",
+   "titel": "Service delivery chain aantoonbaar inzichtelijk",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-OS-09 (profiel B); onderliggend: EU | SOV-5 | SEAL-3 versterkt",
+   "thema": "Subverwerkers en keten",
+   "sov": [
+    "SOV-5"
+   ],
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor kritieke leveranciers, onderaannemers, supportpartijen, softwareleveranciers en beheerketenpartijen is de service delivery chain aantoonbaar inzichtelijk, inclusief locatie, jurisdictie, toegangspaden, afhankelijkheden, auditrechten en meldplichten bij materiële wijzigingen.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Ketenkaart, leveranciersprofiel per kritieke partij, meldplichtafspraken"
+  },
+  {
+   "id": "SVB-B-OS-10",
+   "titel": "Wijzigingen eigendom, zeggenschap en control plane gemeld",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "hoster",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-OS-10 (profiel B); onderliggend: EU | SOV-1 / SOV-2 / SOV-5 | SEAL-3 versterkt",
+   "thema": "Eigendom, zeggenschap, change of control",
+   "sov": [
+    "SOV-1",
+    "SOV-2",
+    "SOV-5"
+   ],
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Wijzigingen in eigendom, zeggenschap, financiering, onderaanneming, supportmodel, control plane, sanctiepositie of toepasselijk recht worden vooraf of onverwijld gemeld en beoordeeld op soevereiniteitsimpact.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Change-of-control-clausule, meldprotocol, soevereiniteitsimpact-beoordeling"
+  },
+  {
+   "id": "SVB-B-OS-11",
+   "titel": "Security operations onder voldoende organisatie/EU-regie",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-OS-11 (profiel B); onderliggend: EU | SOV-7 | SEAL-3 versterkt",
+   "thema": "Overig (operationeel)",
+   "sov": [
+    "SOV-7"
+   ],
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Security operations, logging, monitoring, kwetsbaarhedenbeheer, patching, incidentonderzoek en compliancebewijs zijn aantoonbaar ingericht onder voldoende organisatie- of EU-regie, inclusief toegang tot relevante logdata, detecties, auditsporen, kwetsbaarheidsinformatie en verantwoordingsinformatie.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "SecOps-verantwoordelijkheidsmatrix, SIEM-toegang organisatie, auditspoor-toegang"
+  },
+  {
+   "id": "SVB-B-OS-12",
+   "titel": "Volledige service delivery chain vanuit Europees grondgebied",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "hoster",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-OS-12 (profiel B); onderliggend: EuroStack | Buy European Framework §2 III | versterkt",
+   "thema": "Control plane in de EU",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "De volledige service delivery chain, inclusief datacenters, operational control plane en privileged personnel, is gelokaliseerd en wordt beheerd vanuit Europees grondgebied.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Locatiedocumentatie datacenters, control plane-locatie, personeelslocatie beheerteam"
+  },
+  {
+   "id": "SVB-B-OS-13",
+   "titel": "Operationele soevereiniteitseisen in inkoopcriteria",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-OS-13 (profiel B); onderliggend: EuroStack | Buy European Framework §2 / §5 step 2 | versterkt",
+   "thema": "Overig (operationeel)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor strategische inkoop worden operationele soevereiniteitseisen expliciet opgenomen als technische specificaties en/of gunningscriteria, zodat de mate van feitelijke operationele beheersing meeweegt in de selectie.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Aanbestedingsdocument, technische specificaties, gunningscriteria"
+  },
+  {
+   "id": "SVB-B-OS-14",
+   "titel": "Leveranciersconcentratie en financiële gezondheid bewaakt",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-OS-14 (profiel B); onderliggend: Rijksbrede Handreiking IT-sourcing | 3.3 / 5.3 | versterkt",
+   "thema": "Multi-vendor en concentratie",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Leveranciersconcentratie, financiële gezondheid van leveranciers en passende herbeoordeling bij onvoorziene of aanzienlijke veranderingen bij de dienstverlener maken expliciet deel uit van het beheersregime.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Concentratieanalyse, financiële monitoringrapportage, herbeoordelingstriggers"
+  },
+  {
+   "id": "SVB-B-OS-17",
+   "titel": "Toeleveranciersbeveiliging aantoonbaar beoordeeld",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-OS-17 (profiel B); onderliggend: Cbw/Cbb | beveiliging van de toeleveringsketen (Cbw art. 21 lid 3d; Cbb art. 10) | wettelijke ondergrens/versterkt",
+   "thema": "Subverwerkers en keten",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor rechtstreekse leveranciers en dienstverleners is aantoonbaar beoordeeld hoe afhankelijkheden, toegang, kwetsbaarheden en contractuele mitigerende maatregelen doorwerken op de beveiliging van de workload.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel. De SVB noemt dit wettelijk; dat geldt alleen voor wie onder die wet valt (bijv. Cbw/Wwke na aanwijzing).",
+   "bewijs": "Supply chain-risicoanalyse, leveranciersbeoordeling, contractuele mitigaties"
+  },
+  {
+   "id": "SVB-B-OS-18",
+   "titel": "Beveiligingseisen toegepast bij verwerving en onderhoud",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-OS-18 (profiel B); onderliggend: Cbw/Cbb | secure acquisition, development en maintenance (Cbw art. 21 lid 3e; Cbb art. 11) | wettelijke ondergrens/versterkt",
+   "thema": "Overig (operationeel)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Beveiligingseisen uit de risicoanalyse worden toegepast bij verwerving, ontwikkeling, wijziging en onderhoud van netwerk- en informatiesystemen, inclusief omgang met kwetsbaarheden.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel. De SVB noemt dit wettelijk; dat geldt alleen voor wie onder die wet valt (bijv. Cbw/Wwke na aanwijzing).",
+   "bewijs": "SSDLC-documentatie, kwetsbaarheidsbeheerproces, verwerving-checklist"
+  },
+  {
+   "id": "SVB-B-OS-19",
+   "titel": "Doeltreffendheid maatregelen periodiek geëvalueerd",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-OS-19 (profiel B); onderliggend: Cbw | evaluatie van effectiviteit (Cbb art. 19) | wettelijke ondergrens/versterkt",
+   "thema": "Overig (operationeel)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "De doeltreffendheid van getroffen maatregelen wordt periodiek geëvalueerd en waar nodig aangepast op basis van risico's, incidenten en praktijkervaring.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel. De SVB noemt dit wettelijk; dat geldt alleen voor wie onder die wet valt (bijv. Cbw/Wwke na aanwijzing).",
+   "bewijs": "Effectiviteitsevaluatie, verbeterplan, actualisatie maatregelenset"
+  },
+  {
+   "id": "SVB-B-OS-20",
+   "titel": "Ernstige verstoringen geïdentificeerd voor continuïteitskritieke voorzieningen",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-OS-20 (profiel B); onderliggend: Wwke/CER | risicobeoordeling",
+   "thema": "Continuïteit en incidentrespons",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor voorzieningen met verhoogde continuïteitsimpact, burgerimpact of ketenafhankelijkheid wordt expliciet beoordeeld welke ernstige verstoringen de dienstverlening materieel kunnen raken; daarbij worden in ieder geval leveranciersketen, beheerketen, connectiviteit, identity/toegang, data-uitwisseling en herstelafhankelijkheden betrokken.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel. De SVB noemt dit anticiperend: vooruitlopend op wetgeving.",
+   "bewijs": "Verstoringsscenario-analyse, ketenrisicobeoordeling, BIA-uitkomst"
+  },
+  {
+   "id": "SVB-B-OS-21",
+   "titel": "Verstoringsscenario's vertaald naar herstel- en escalatieprocedures",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-OS-21 (profiel B); onderliggend: Wwke/CER | crisisbestendigheid",
+   "thema": "Continuïteit en incidentrespons",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor kritieke of gevoelige voorzieningen zijn verstoringsscenario's vertaald naar uitvoerbare herstel-, escalatie- en communicatieprocedures; de werking daarvan wordt proportioneel aangetoond via bijvoorbeeld een tabletop, ketenoefening of beperkte technische hersteltest.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel. De SVB noemt dit anticiperend: vooruitlopend op wetgeving.",
+   "bewijs": "Crisisprocedures, oefenrapport tabletop/ketenoefening, hersteltest-resultaten"
+  },
+  {
+   "id": "SVB-B-OS-22",
+   "titel": "Ketenafspraken over escalatie en herstelondersteuning",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-OS-22 (profiel B); onderliggend: Wwke/CER | ketenafhankelijkheid",
+   "thema": "Continuïteit en incidentrespons",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Met leveranciers en relevante ketenpartijen zijn afspraken vastgelegd over escalatie, informatievoorziening, meldroutes, beschikbaarheid van sleutelrollen, ondersteuning bij verstoring en samenwerking bij herstel.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel. De SVB noemt dit anticiperend: vooruitlopend op wetgeving.",
+   "bewijs": "Ketenafspraken, SLA-herstelondersteuning, meldroute-documentatie"
+  },
+  {
+   "id": "SVB-B-TS-01",
+   "titel": "Opdrachtspecifieke architectuur beschikbaar",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "hoster",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-TS-01 (profiel B); onderliggend: ABRO | 5.3.1 | referentiepunt / versterkt",
+   "thema": "Overig (technologisch)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor Profiel B-voorzieningen met verhoogde afhankelijkheid, gegevensgevoeligheid of continuïteitsimpact is een actuele opdrachtspecifieke architectuur beschikbaar. Deze bevat ten minste de relevante locaties van verwerking, opslag, transport, beheeractiviteiten, gebruikte infrastructuur- en systeemcomponenten, toegewezen IT-functies, beheerketens en materiële subverwerkers.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch.",
+   "bewijs": "Architectuurdocument, deployment-diagram, subverwerkeroverzicht"
+  },
+  {
+   "id": "SVB-B-TS-02",
+   "titel": "Leverancier ondersteunt exit- en retransitiestrategie",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-TS-02 (profiel B); onderliggend: ABRO | 5.5.3 | referentiepunt / versterkt",
+   "thema": "Exit en migratieplan",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor Profiel B-voorzieningen ondersteunt de leverancier de exit- en retransitiestrategie van de organisatie met actuele documentatie, overdraagbare configuratie- en datainformatie, redelijke medewerking, testbare overdrachtsafspraken en inzicht in afhankelijkheden die exit kunnen belemmeren.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch.",
+   "bewijs": "Exit-ondersteuningsclausule, overdrachtsprotocol, migratiedocumentatie"
+  },
+  {
+   "id": "SVB-B-TS-03",
+   "titel": "CSP-beleid voor clouddienstenselectie en -beëindiging",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-TS-03 (profiel B); onderliggend: BIO2 | 5.23.01 | versterkt",
+   "thema": "Overig (technologisch)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Er is specifiek CSP-beleid (Cloud Service Providers) voor inventariseren, classificeren, selecteren, beoordelen, managen én beëindigen van cloud-dienstverlening; het beleid wordt minimaal eens per drie jaar herzien en herbeoordeling is verplicht bij belangrijke leverancierswijzigingen.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch.",
+   "bewijs": "CSP-beleid, leveranciersregister, driejaarlijkse herziening"
+  },
+  {
+   "id": "SVB-B-TS-04",
+   "titel": "Hoog-risico kwetsbaarheden versneld gemitigeerd",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-TS-04 (profiel B); onderliggend: BIO2 | 8.08.01 t/m 8.08.05 | versterkt",
+   "thema": "Overig (technologisch)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Hoog-risico kwetsbaarheden worden versneld gemitigeerd; internetfacing systemen worden periodiek en release-gebonden getest, en bij niet-mitigeerbare high-risk bevindingen mag geen productiegang plaatsvinden.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch.",
+   "bewijs": "Kwetsbaarhedenregister, pentestrapport, release-gate documentatie"
+  },
+  {
+   "id": "SVB-B-TS-05",
+   "titel": "Aanvullende governance bij change of control",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-TS-05 (profiel B); onderliggend: DigiD/change-of-control | aanvullend",
+   "thema": "Eigendom, zeggenschap, change of control",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "In contractering en governance worden aanvullende maatregelen overwogen of toegepast rond change of control, significante wijzigingen in eigendom of zeggenschap en de gevolgen daarvan voor vertrouwelijkheid, veiligheid en AVG-naleving.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch.",
+   "bewijs": "Change-of-control-procedure, eigendomswijziging-protocol, AVG-impactbeoordeling"
+  },
+  {
+   "id": "SVB-B-TS-06",
+   "titel": "Concreet alternatief landingpad voor kritieke onderdelen",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "hoster",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-TS-06 (profiel B); onderliggend: EU | SOV-6 | SEAL-3 versterkt",
+   "thema": "Geo-redundantie en uitwijk",
+   "sov": [
+    "SOV-6"
+   ],
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor kritieke onderdelen bestaat een concreet alternatief landingpad of migratiespoor.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch.",
+   "bewijs": "Alternatief landingspadanalyse, migratieplan (concept), second-source-assessment"
+  },
+  {
+   "id": "SVB-B-TS-07",
+   "titel": "Open standaarden en open-source ter beperking lock-in",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-TS-07 (profiel B); onderliggend: EuroStack | Buy European Framework §2 II | versterkt",
+   "thema": "Open standaarden en interoperabiliteit",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Diensten worden gebouwd op open standaarden en overwegend open-source software om vendor lock-in te beperken, interoperabiliteit te borgen en operationele reversibility mogelijk te maken.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch.",
+   "bewijs": "Architectuurprincipes open standaarden, open-source-beleid, interoperabiliteitstoets"
+  },
+  {
+   "id": "SVB-B-TS-08",
+   "titel": "Modulaire sourcing en multi-leverancier-aanpak",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-TS-08 (profiel B); onderliggend: Rijksbrede Handreiking IT-sourcing | 2.9 / 2.13 | versterkt",
+   "thema": "Multi-vendor en concentratie",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Sourcing wordt waar mogelijk modulair toegepast en gericht op een multi-leverancier/multi-technologie-aanpak, zodat afhankelijkheden worden gespreid en leveringsvormen per kavel kunnen wijzigen zonder grote impact.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch.",
+   "bewijs": "Sourcingarchitectuur, kavelsplitsing, multi-leveranciersstrategie"
+  },
+  {
+   "id": "SVB-B-TS-09",
+   "titel": "Lock-in actief beperkt via portabiliteit en overdraagbaarheid",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-TS-09 (profiel B); onderliggend: Rijksbrede Handreiking IT-sourcing | 3.4 / 4.1 / 4.2 / 4.3 / 5.2 | versterkt",
+   "thema": "Exit en migratieplan",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Lock-in wordt actief beperkt via interoperabiliteit, overdraagbaarheid, beheersing van huidige en toekomstige retransitierisico's en maatregelen om continuïteit tijdens overdracht te waarborgen.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch.",
+   "bewijs": "Portabiliteitseis in contract, retransitierisicoanalyse, overdrachtsplan"
+  },
+  {
+   "id": "SVB-B-TS-10",
+   "titel": "MFA en beveiligde communicatie op beheer- en supportkanalen",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-TS-10 (profiel B); onderliggend: Cbw/Cbb | MFA en beveiligde communicatie waar passend (Cbw art. 21 lid 3j) | wettelijke ondergrens/versterkt",
+   "thema": "Overig (technologisch)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Waar passend worden multifactorauthenticatie, continue authenticatie en beveiligde communicatie toegepast op beheer-, support- en crisiscommunicatiekanalen.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch. De SVB noemt dit wettelijk; dat geldt alleen voor wie onder die wet valt (bijv. Cbw/Wwke na aanwijzing).",
+   "bewijs": "MFA-configuratie, beveiligde kanaalspecificatie, authenticatiebeleid"
+  },
+  {
+   "id": "SVB-B-TS-11",
+   "titel": "Herstel- en continuïteitsmaatregelen aantoonbaar verbeterd",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-TS-11 (profiel B); onderliggend: Cbw/Cbb | continuïteit en herstel voor kritieke diensten (Cbw art. 21 lid 3c; Cbb art. 9) | wettelijke ondergrens/versterkt",
+   "thema": "Overig (technologisch)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor kritieke diensten zijn herstel- en continuïteitsmaatregelen zodanig ingericht dat verstoring, herstel en afhankelijkheid van leveranciers aantoonbaar beter beheersbaar zijn.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch. De SVB noemt dit wettelijk; dat geldt alleen voor wie onder die wet valt (bijv. Cbw/Wwke na aanwijzing).",
+   "bewijs": "BCP, hersteltest-rapportage, leveranciersafhankelijkheidsreductie-plan"
+  },
+  {
+   "id": "SVB-B-TS-12",
+   "titel": "Herstel- en doorstartcomponenten benoemd voor continuïteitskritieke voorzieningen",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel B-TS-12 (profiel B); onderliggend: Wwke/CER | herstel/uitwijk/doorstart",
+   "thema": "Geo-redundantie en uitwijk",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor voorzieningen met verhoogde continuïteitsimpact is aantoonbaar gemaakt welke componenten, data, configuratie, documentatie en beheerinformatie nodig zijn om herstel, uitwijk of gecontroleerde doorstart binnen de vereiste continuïteitsdoelen mogelijk te maken.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch. De SVB noemt dit anticiperend: vooruitlopend op wetgeving.",
+   "bewijs": "Herstelinventarisatie, BIA-uitkomst, uitwijkscenario met componentenlijst"
+  },
+  {
+   "id": "SVB-C-DS-01",
+   "titel": "Nederland als voorkeurslocatie voor kroonjuweel-data",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-DS-01 (profiel C); onderliggend: ABRO | 5.1.4 | referentiepunt / mogelijke contractuele ondergrens",
+   "thema": "Datalocatie EU/EER",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor Profiel C-componenten geldt Nederland als voorkeurslocatie voor data van de organisatie, inclusief metadata, telemetrie, logging-, beheer- en supportdata. Verwerking binnen de EER kan bestuurlijk acceptabel zijn wanneer aantoonbaar wordt voldaan aan eisen voor gegevenslocatie, toegang, beheer, logging, support, subverwerkers, sleutelbeheer, exit en toetsing en verantwoording. Afwijkingen buiten de EER vragen expliciete besluitvorming, mitigerende maatregelen en restrisicoacceptatie. Indien ABRO formeel van toepassing wordt verklaard, gelden de ABRO-eisen als contractuele ondergrens.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data.",
+   "bewijs": "Locatiecontractbepaling Nederland/EER, technische verificatie, bestuurlijk besluit bij afwijking"
+  },
+  {
+   "id": "SVB-C-DS-02",
+   "titel": "Sleutelbeheer bij organisatie — BYOK/HYOK/HSM/dual control",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-DS-02 (profiel C); onderliggend: ABRO | 5.4.1 | referentiepunt / Profiel C",
+   "thema": "Sleutelbeheer bij de klant",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor Profiel C-componenten ligt de regie op sleutelbeheer bij de organisatie of bij een expliciet goedgekeurde derde partij met contractuele, technische en organisatorische waarborgen. De cloud- of hostingprovider is niet de enige sleutelhouder en mag niet zelfstandig kunnen beschikken over sleutelmateriaal, herstelmogelijkheden of kritieke decryptiebevoegdheden. Waar passend worden BYOK, HYOK, HSM, gescheiden sleutelbeheer, dual control, break-glass-procedures en periodieke sleutelbeheer-assurance toegepast.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data.",
+   "bewijs": "BYOK/HYOK-implementatie, HSM-documentatie, sleutelbeheerprocedure, periodieke assurance"
+  },
+  {
+   "id": "SVB-C-DS-03",
+   "titel": "Cryptografie en cryptografische continuïteit verzwaard",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-DS-03 (profiel C); onderliggend: BIO2 | 8.24.01 / 8.24.04 / 8.24.05 | selectieve verzwaring",
+   "thema": "Overig (data)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor kritieke gegevensverwerking worden cryptografiebeleid, sleutelbeheer en cryptografische continuïteit verzwaard ingericht; waar nodig zijn afspraken over reservecertificaten van een alternatieve leverancier onderdeel van BCM-gereedheid.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data.",
+   "bewijs": "Verzwaard cryptografiebeleid, reservecertificaten-afspraken, BCM-cryptografie-component"
+  },
+  {
+   "id": "SVB-C-DS-04",
+   "titel": "Bestuurlijke governance bij informatieverzoeken en eigendomswijzigingen",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-DS-04 (profiel C); onderliggend: DigiD/change-of-control | aanvullend",
+   "thema": "Datavorderingen betwisten en melden",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor informatieverzoeken van overheidsinstanties, data-toegang en eigendomswijzigingen gelden aanvullende governance-eisen, inclusief escalatie, bestuurlijke betrokkenheid en waar passend contractuele verzet- en meldplichten.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data.",
+   "bewijs": "Informatieverzoek-protocol, bestuurlijke escalatieprocedure, contractuele meldplicht"
+  },
+  {
+   "id": "SVB-C-DS-05",
+   "titel": "Maximale regie op toegang en verwerking kroonjuwelen",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-DS-05 (profiel C); onderliggend: EU | SOV-3 | SEAL-4 maximaal",
+   "thema": "Overig (data)",
+   "sov": [
+    "SOV-3"
+   ],
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor de betreffende kroonjuwelen wordt maximale regie op toegang en verwerking verlangd; kritieke data, metadata en beheerinformatie worden zwaarder gescheiden of beperkt behandeld.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data.",
+   "bewijs": "Toegangscontrolematrix voor kroonjuwelen, scheiding kritieke data, technische afscherming"
+  },
+  {
+   "id": "SVB-C-DS-06",
+   "titel": "AI-verwerking Profiel C maximaal of selectief gescheiden beheerst",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-DS-06 (profiel C); onderliggend: EU | SOV-3 | SEAL-4 maximaal",
+   "thema": "AI: datagebruik en modellen",
+   "sov": [
+    "SOV-3"
+   ],
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor kritieke AI-toepassingen of AI-verwerking binnen Profiel C worden datagebruik, promptdata, embeddings, modeltelemetrie, inferentie, modelhosting, sleutelbeheer, logging, verwijderbaarheid en beheerketen maximaal of selectief gescheiden beheerst. Gebruik voor training, modelverbetering of niet-SVB-doeleinden is uitgesloten tenzij expliciet en bestuurlijk gemotiveerd afgeweken wordt.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data.",
+   "bewijs": "AI-governance Profiel C, no-training-verklaring, beheerketen-scheiding AI"
+  },
+  {
+   "id": "SVB-C-DS-07",
+   "titel": "Sovereignty washing voorkomen — volledige datacontrole inclusief metadata",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-DS-07 (profiel C); onderliggend: EuroStack | Buy European Framework §1 / §2 IV | maximaal",
+   "thema": "Datalocatie EU/EER",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor kroonjuwelen is louter EU-datalocatie onvoldoende; datacontrole inclusief metadata, back-ups en onversleutelde provider-toegang moet zodanig zijn ingericht dat 'sovereignty washing' en schijnbescherming worden voorkomen.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data.",
+   "bewijs": "Sovereignty-assessment, technische verificatie geen provider-toegang onversleuteld, metadata-controle"
+  },
+  {
+   "id": "SVB-C-DS-08",
+   "titel": "Verzwaarde contracteisen onderaannemers als harde voorwaarde",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-DS-08 (profiel C); onderliggend: Rijksbrede Handreiking IT-sourcing | 3.5 | maximaal",
+   "thema": "Subverwerkers en keten",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor vitale diensten of diensten met bijzondere gegevens worden verzwaarde contracteisen rondom onderaannemers, informatiebeveiliging en auditrechten niet als nice-to-have maar als harde voorwaarde gehanteerd.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data.",
+   "bewijs": "Verplichte contractclausules onderaannemers, knock-out-criteria aanbesteding"
+  },
+  {
+   "id": "SVB-C-DS-09",
+   "titel": "Cryptografische behendigheid voor trust anchors",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-DS-09 (profiel C); onderliggend: Cbw/Cbb | cryptografie en cryptografische behendigheid (Cbw art. 21 lid 3h; Cbb art. 13) | wettelijke ondergrens/maximaal",
+   "thema": "Overig (data)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor trust anchors en kroonjuwelen is cryptografiebeleid uitgewerkt op zodanig niveau dat sleutel- en encryptiekeuzes snel en beheerst kunnen worden aangepast aan veranderende dreiging, kwetsbaarheden of normering.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie data. De SVB noemt dit wettelijk; dat geldt alleen voor wie onder die wet valt (bijv. Cbw/Wwke na aanwijzing).",
+   "bewijs": "Crypto-agility-beleid, sleutelrotatieprocedure, kwantumresilience-assessment"
+  },
+  {
+   "id": "SVB-C-OS-01",
+   "titel": "Public cloud Profiel C: aantoonbaar of alternatieve plaatsing",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-OS-01 (profiel C); onderliggend: ABRO | 5.1.1 | referentiepunt / mogelijke contractuele ondergrens",
+   "thema": "Overig (operationeel)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor Profiel C-componenten wordt public cloud alleen passend geacht wanneer de vereiste mate van scheiding, operationele regie, toegangsbeheersing, logging, sleutelregie, exit-vermogen, continuïteit en beperking van externe afhankelijkheden aantoonbaar kan worden gerealiseerd. Waar dat niet aantoonbaar kan worden gemaakt, is alternatieve plaatsing nodig: gescheiden hosting, colocatie, managed private cloud, soevereine cloudvariant of hybride patroon.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Cloud-soevereiniteitsassessment of alternatieve plaatsingsonderbouwing"
+  },
+  {
+   "id": "SVB-C-OS-02",
+   "titel": "Beheer op afstand maximaal beperkt en volledig herleidbaar",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-OS-02 (profiel C); onderliggend: ABRO | samenstel van eisen",
+   "thema": "Privileged access en personeel",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Beheer op afstand, onderhoud en toegang door leveranciers of toeleveranciers zijn maximaal beperkt, alleen procedureel toegestaan en volledig herleidbaar.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Remote access-procedure, volledige audit trail beheer op afstand, sessieopname"
+  },
+  {
+   "id": "SVB-C-OS-03",
+   "titel": "Leveranciers en afhankelijkheden volledig zichtbaar per te beschermen belang",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-OS-03 (profiel C); onderliggend: ABRO | samenstel van eisen",
+   "thema": "Subverwerkers en keten",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Leveranciers, onderaannemers en operationele afhankelijkheden zijn volledig zichtbaar; per betrokken partij is inzichtelijk tot welke te beschermen belangen toegang bestaat en welke eisen contractueel zijn doorgelegd.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Volledig leveranciersregister, toegangsmatrix per te beschermen belang, contractdoorlegging"
+  },
+  {
+   "id": "SVB-C-OS-04",
+   "titel": "Eigendom en zeggenschap meldplichtig bij wijzigingen",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-OS-04 (profiel C); onderliggend: ABRO | samenstel van eisen",
+   "thema": "Eigendom, zeggenschap, change of control",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Eigendom, zeggenschap, bestuursstructuur en voorgenomen wijzigingen daarin worden expliciet gemeld en beoordeeld; samenwerking met buitenlandse bedrijven of overheden is meldplichtig.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Meldplichtprocedure eigendom/zeggenschap, beoordeling buitenlandse samenwerking"
+  },
+  {
+   "id": "SVB-C-OS-05",
+   "titel": "Speciale bevoegdheden kwartaalbeoordeling, externe toegang strikt tijdelijk",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-OS-05 (profiel C); onderliggend: BIO2 | 8.02.01 / 8.05.01 | selectieve verzwaring",
+   "thema": "Privileged access en personeel",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Speciale bevoegdheden worden minimaal ieder kwartaal beoordeeld; externe leveranciers krijgen alleen strikt risicogestuurd, tijdelijk en voorwaardelijk netwerktoegang.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Kwartaalreviews speciale bevoegdheden, tijdelijke toegangsregistratie externe partijen"
+  },
+  {
+   "id": "SVB-C-OS-06",
+   "titel": "Wettelijke CSIRT-meldingen en CVD-procedure ingericht",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-OS-06 (profiel C); onderliggend: BIO2 | 5.24.07 / 5.24.08 | selectieve verzwaring",
+   "thema": "Overig (operationeel)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor kritieke voorzieningen omvat de incidentprocedure expliciet wettelijke CSIRT-meldingen, verwerking van meldingen in risicobehandeling en een ingerichte CVD-procedure (Coordinated Vulnerability Disclosure).",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "CSIRT-meldprocedure, CVD-beleid, integratie meldingen in risicobehandeling"
+  },
+  {
+   "id": "SVB-C-OS-07",
+   "titel": "Bestuurlijke besluitplicht bij change of control kritieke categorie",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-OS-07 (profiel C); onderliggend: DigiD/change-of-control | aanvullend",
+   "thema": "Eigendom, zeggenschap, change of control",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor change of control, fusies, verkoop of significante wijzigingen in eigendom, zeggenschap of operationele afhankelijkheden geldt bestuurlijke besluitplicht. Daarbij wordt expliciet beoordeeld of aanvullende maatregelen volstaan of dat herplaatsing of exit nodig is.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Bestuurlijk besluitprotocol change of control, herplaatsings- of exitbeoordeling"
+  },
+  {
+   "id": "SVB-C-OS-08",
+   "titel": "Kritieke beheer- en supporttaken onder zwaardere organisatie/EU-regie",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-OS-08 (profiel C); onderliggend: EU | SOV-4 | SEAL-4 maximaal",
+   "thema": "Overig (operationeel)",
+   "sov": [
+    "SOV-4"
+   ],
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Kritieke beheer- en supporttaken staan aantoonbaar onder zwaardere organisatie- of EU-regie en worden periodiek getoetst op uitvoerbaarheid bij verstoring.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Regiemodel kritieke beheertaken, periodieke uitvoeringstoets, regie-escalatiematrix"
+  },
+  {
+   "id": "SVB-C-OS-09",
+   "titel": "Security operations Profiel C onder maximale of gescheiden organisatie/EU-regie",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-OS-09 (profiel C); onderliggend: EU | SOV-7 | SEAL-4 maximaal",
+   "thema": "Overig (operationeel)",
+   "sov": [
+    "SOV-7"
+   ],
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor kritieke Profiel C-componenten staan security operations, logging, monitoring, kwetsbaarhedenbeheer, patching, incidentonderzoek, forensische toegang en compliancebewijs onder maximale of selectief gescheiden organisatie- of EU-regie. De de organisatie beschikt, of kan via een geaccepteerde partij beschikken, over zelfstandige toegang tot relevante logdata, detecties, auditsporen, kwetsbaarheidsinformatie en verantwoordingsinformatie.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "SecOps-scheiding Profiel C, zelfstandige organisatie-logdata-toegang, forensisch protocol"
+  },
+  {
+   "id": "SVB-C-OS-10",
+   "titel": "Jurisdiction & Governance als knock-outcriterium",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-OS-10 (profiel C); onderliggend: EuroStack | Buy European Framework §2 I / §5 step 1 | maximaal",
+   "thema": "Overig (operationeel)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Jurisdiction & Governance wordt als knock-outcriterium toegepast: ultimate parent in EU/EEA/EFTA, juridisch gevestigd in Europa en vrij van decisive non-EU control; wie hier niet aan voldoet, valt uit de tender.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Aanbestedingsdocument met knock-outcriteria, ultimate beneficial owner-verklaring"
+  },
+  {
+   "id": "SVB-C-OS-11",
+   "titel": "Vitale dienstverlening alleen onder strikte voorwaarden uitbesteed",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-OS-11 (profiel C); onderliggend: Rijksbrede Handreiking IT-sourcing | 2.1 / 2.2 | maximaal",
+   "thema": "Overig (operationeel)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Vitale dienstverlening kan alleen onder voorwaarden worden uitbesteed; resultaatverantwoordelijkheid voor vitale diensten blijft binnen de overheid.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Uitbestedingstoets vitale diensten, resultaatverantwoordelijkheidsmatrix"
+  },
+  {
+   "id": "SVB-C-OS-12",
+   "titel": "Geschiktheidstest en risicoanalyse bij overname leverancier",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-OS-12 (profiel C); onderliggend: Rijksbrede Handreiking IT-sourcing | 6.1 / 6.2 | maximaal",
+   "thema": "Eigendom, zeggenschap, change of control",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Bij beëindiging wordt continuïteit expliciet geborgd; bij overnames van gecontracteerde leveranciers volgt opnieuw een geschiktheidstest en risicoanalyse.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel.",
+   "bewijs": "Continuïteitsplan beëindiging, geschiktheidstest bij overname, risicoanalyse"
+  },
+  {
+   "id": "SVB-C-OS-14",
+   "titel": "Dreigingsinformatie kroonjuwelen leidt tot versnelde besluitvorming",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-OS-14 (profiel C); onderliggend: Cbw/Cbb | gerichte dreigingsinformatie en versnelde opvolging (Cbb art. 17) | wettelijke ondergrens/maximaal",
+   "thema": "Overig (operationeel)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Gerichte attenderingen, beveiligingsadviezen en dreigingsinformatie voor kroonjuwelen en trust anchors leiden tot versnelde beoordeling, expliciete besluitvorming en aantoonbare aanpassing van maatregelen.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel. De SVB noemt dit wettelijk; dat geldt alleen voor wie onder die wet valt (bijv. Cbw/Wwke na aanwijzing).",
+   "bewijs": "Versneld dreigingsresponsprotocol, besluitdocumentatie, maatregelaanpassing-log"
+  },
+  {
+   "id": "SVB-C-OS-15",
+   "titel": "Expliciete beoordeling leveranciers met onaanvaardbare risico's",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-OS-15 (profiel C); onderliggend: Cbw/Cbb | leveranciers met nationale-veiligheidsrisico's (Cbb art. 18) | selectieve verzwaring",
+   "thema": "Overig (operationeel)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor kritieke componenten wordt expliciet beoordeeld of producten of diensten van specifieke leveranciers onaanvaardbare risico's meebrengen; waar nodig wordt toegewerkt naar vervanging, uitsluiting of een alternatief pad.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel. De SVB noemt dit wettelijk; dat geldt alleen voor wie onder die wet valt (bijv. Cbw/Wwke na aanwijzing).",
+   "bewijs": "Leveranciers-veiligheidsrisicoanalyse, vervangingsplan, uitsluiting-documentatie"
+  },
+  {
+   "id": "SVB-C-OS-16",
+   "titel": "Langdurige uitvalscenario's uitgewerkt voor kroonjuwelen",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-OS-16 (profiel C); onderliggend: Wwke/CER | crisisbestendigheid",
+   "thema": "Continuïteit en incidentrespons",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor kroonjuwelen, vertrouwensvoorzieningen en voorzieningen met disproportionele maatschappelijke of continuïteitsimpact zijn scenario's uitgewerkt voor langdurige onbeschikbaarheid, sabotage, ketenuitval, verlies van beheercontrole, verstoring van identity/toegang, datatoegang of uitval van kritieke leveranciers.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel. De SVB noemt dit anticiperend: vooruitlopend op wetgeving.",
+   "bewijs": "Crisisdraaiboeken langdurige uitval, scenario-uitwerkingen, oefenrapportages"
+  },
+  {
+   "id": "SVB-C-OS-17",
+   "titel": "Kritieke afhankelijkheden niet volledig bij één onbeheersbare partij",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-OS-17 (profiel C); onderliggend: Wwke/CER | ketenafhankelijkheid",
+   "thema": "Multi-vendor en concentratie",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Kritieke operationele afhankelijkheden in beheerketen, support, monitoring, logging, identity, privileged access en herstelprocessen mogen niet zonder expliciet besluit volledig samenvallen bij één onbeheersbare leverancier, jurisdictie, platform of beheerketen.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel. De SVB noemt dit anticiperend: vooruitlopend op wetgeving.",
+   "bewijs": "Concentratierisicoanalyse, spreiding-architectuurontwerp, bestuurlijk besluit bij concentratie"
+  },
+  {
+   "id": "SVB-C-OS-18",
+   "titel": "Crisisbestendige regie- en escalatieafspraken voor geselecteerde voorzieningen",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-OS-18 (profiel C); onderliggend: Wwke/CER | escalatie en melding",
+   "thema": "Continuïteit en incidentrespons",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor geselecteerde voorzieningen zijn crisisbestendige regie- en escalatieafspraken ingericht, inclusief prioritaire ondersteuning, toegang tot configuratie- en herstelinformatie, bestuurlijke escalatie, noodwijzigingen, overdracht en melding waar dat juridisch of bestuurlijk vereist is.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel. De SVB noemt dit anticiperend: vooruitlopend op wetgeving.",
+   "bewijs": "Crisisdraaiboek per voorziening, escalatie-SLA, overdrachtsprotocol noodsituatie"
+  },
+  {
+   "id": "SVB-C-OS-19",
+   "titel": "Periodieke rapportage crisisbestendigheid Profiel C",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-OS-19 (profiel C); onderliggend: Wwke/CER | aantoonbaarheid",
+   "thema": "Overig (operationeel)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor Profiel C-voorzieningen wordt periodiek gerapporteerd over de actuele staat van crisisbestendigheid, openstaande afhankelijkheden, testresultaten, restrisico's, uitzonderingen en verbetermaatregelen.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie operationeel. De SVB noemt dit anticiperend: vooruitlopend op wetgeving.",
+   "bewijs": "Periodieke crisisbestendigheidsrapportage, restrisico-overzicht, verbetermaatregelenplan"
+  },
+  {
+   "id": "SVB-C-TS-01",
+   "titel": "Aantoonbare leveranciersondersteuning exit, architectuurtransparantie en toetsing",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "hoster",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-TS-01 (profiel C); onderliggend: ABRO | 5.5.3 / 5.3.1 / 5.5.1 | referentiepunt / Profiel C",
+   "thema": "Exit en migratieplan",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor Profiel C-componenten levert de leverancier aantoonbare ondersteuning voor exit, compliance-onderzoeken, architectuurtransparantie en toetsing van relevante wijzigingen. De de organisatie beschikt over actuele en toetsbare informatie over architectuur, beheerketen, locaties, subverwerkers, kritieke systeemcomponenten, control-plane-afhankelijkheden, logging, sleutelbeheer, continuïteitsvoorzieningen en exit-afhankelijkheden. Wijzigingen worden vooraf beoordeeld op soevereiniteitsimpact en restrisico.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch.",
+   "bewijs": "Architectuurtransparantie-clausule, exit-ondersteuningsprotocol, wijzigingsbeoordeling soevereiniteitsimpact"
+  },
+  {
+   "id": "SVB-C-TS-02",
+   "titel": "Exit kroonjuwelen verbonden met hersteldoelen en getoetst herstelvermogen",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-TS-02 (profiel C); onderliggend: BIO2 | 5.20.06 / 8.13.02 t/m 8.13.04 | selectieve verzwaring",
+   "thema": "Exit en migratieplan",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor kroonjuwelen is exit niet alleen contractueel benoemd, maar verbonden met expliciete hersteldoelen, gescheiden back-upopslag en periodiek getoetst herstelvermogen.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch.",
+   "bewijs": "Exitplan met hersteldoelen, gescheiden back-upopslag, periodieke hersteltest-rapportage"
+  },
+  {
+   "id": "SVB-C-TS-03",
+   "titel": "Portabiliteit-by-design; leveranciersafhankelijkheden op expliciet besluit",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-TS-03 (profiel C); onderliggend: EU | SOV-6 | SEAL-4 maximaal",
+   "thema": "Data-export en portabiliteit",
+   "sov": [
+    "SOV-6"
+   ],
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Portabiliteit-by-design is uitgangspunt voor de betreffende component; leveranciersspecifieke afhankelijkheden zijn alleen toegestaan op basis van expliciet besluit.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch.",
+   "bewijs": "Portabiliteitsontwerp, architectuurprincipe portabiliteit-by-design, besluitdocument leveranciersafhankelijkheid"
+  },
+  {
+   "id": "SVB-C-TS-04",
+   "titel": "Aantoonbaar alternatief landingpad, second source of gescheiden voorziening",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "hoster",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-TS-04 (profiel C); onderliggend: EU | SOV-6 | SEAL-4 maximaal",
+   "thema": "Geo-redundantie en uitwijk",
+   "sov": [
+    "SOV-6"
+   ],
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Er bestaat een aantoonbaar alternatief landingpad, second source, fallback of gescheiden/hybride voorziening waar dat nodig is om handelingsvermogen bij verstoring te borgen.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch.",
+   "bewijs": "Alternatief landingspad-analyse, second-source-overeenkomst of -assessment, gescheiden/hybride architectuurontwerp"
+  },
+  {
+   "id": "SVB-C-TS-05",
+   "titel": "Sovereign prison niet geaccepteerd voor kritieke digitale voorzieningen",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-TS-05 (profiel C); onderliggend: EuroStack | Buy European Framework §1 / §2 II | maximaal",
+   "thema": "Overig (technologisch)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor kritieke digitale voorzieningen wordt een 'sovereign prison' niet geaccepteerd: EU-opslag op gesloten, propriëtaire buitenlandse kerntechnologie zonder reversibility is expliciet een onwenselijk risicopatroon.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch.",
+   "bewijs": "Sovereign prison-risicoanalyse, reversibility-assessment, architectuurtoets op propriëtaire afhankelijkheden"
+  },
+  {
+   "id": "SVB-C-TS-06",
+   "titel": "Minimumniveaus soevereiniteit als technische specificaties in aanbesteding",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-TS-06 (profiel C); onderliggend: EuroStack | Buy European Framework §5 step 2 | maximaal",
+   "thema": "Overig (technologisch)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor strategische aanbestedingen worden minimumniveaus voor technische, operationele en data-soevereiniteit rechtstreeks in de uitvraag gezet als technische specificaties en scoringscriteria.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch.",
+   "bewijs": "Aanbestedingsdocument met soevereiniteitsspecificaties, scoringscriteria soevereiniteit"
+  },
+  {
+   "id": "SVB-C-TS-07",
+   "titel": "Exit-plannen periodiek getest",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-TS-07 (profiel C); onderliggend: Rijksbrede Handreiking IT-sourcing | 6.3 | maximaal",
+   "thema": "Exit en migratieplan",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Exit-plannen worden periodiek getest; bevindingen leiden tot een bijgewerkte versie van het exit-plan.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch.",
+   "bewijs": "Exit-testrapportage, bijgewerkt exit-plan, verbeteracties uit tests"
+  },
+  {
+   "id": "SVB-C-TS-08",
+   "titel": "Dubbele dijkbewaking bij overdracht dienstverlening",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-TS-08 (profiel C); onderliggend: Rijksbrede Handreiking IT-sourcing | fase 6, activiteit 2 / dubbele dijkbewaking | maximaal",
+   "thema": "Overig (technologisch)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Bij overdracht van dienstverlening wordt 'dubbele dijkbewaking' geborgd, zodat kennis en kundigheid niet direct wegvallen na decharge van de latende partij.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch.",
+   "bewijs": "Overdrachtplan met dubbele dijkbewaking, kennisborging-protocol, decharge-procedure"
+  },
+  {
+   "id": "SVB-C-TS-10",
+   "titel": "Noodvoorzieningen en crisiscommunicatie voor trust anchors ingericht",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-TS-10 (profiel C); onderliggend: Cbw/Cbb | continuïteit, noodvoorzieningen en crisiscommunicatie (Cbw art. 21 lid 3c en j; Cbb art. 9) | wettelijke ondergrens/maximaal",
+   "thema": "Overig (technologisch)",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor trust anchors en kroonjuwelen zijn noodvoorzieningen, crisiscommunicatie en herstelvoorzieningen expliciet ingericht voor doordraai bij verstoring van primaire beheer- of leverancierskanalen.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch. De SVB noemt dit wettelijk; dat geldt alleen voor wie onder die wet valt (bijv. Cbw/Wwke na aanwijzing).",
+   "bewijs": "Noodvoorzieningsplan, crisiscommunicatieprotocol, alternatief beheerkanaal"
+  },
+  {
+   "id": "SVB-C-TS-11",
+   "titel": "Kritieke beheerrollen en privileged access gescheiden en zwaarder gemonitord",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-TS-11 (profiel C); onderliggend: Cbw/Cbb | scheiding van kritieke rollen en toegangen (Cbw art. 21 lid 3i en j; Cbb art. 6, 14 en 15) | wettelijke ondergrens/maximaal",
+   "thema": "Privileged access en personeel",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Kritieke beheerrollen, privileged access en noodtoegang zijn expliciet aangewezen, zoveel mogelijk gescheiden en zwaarder gemonitord; waar volledige scheiding niet mogelijk is, wordt dit onderbouwd en voorzien van compenserende maatregelen.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch. De SVB noemt dit wettelijk; dat geldt alleen voor wie onder die wet valt (bijv. Cbw/Wwke na aanwijzing).",
+   "bewijs": "Rolscheiding-architectuur, monitoring kritieke rollen, compenserende maatregelen bij niet-scheiding"
+  },
+  {
+   "id": "SVB-C-TS-12",
+   "titel": "Aantoonbaar uitvoerbaar uitwijk- en doorstartpad voor kritieke componenten",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-TS-12 (profiel C); onderliggend: Wwke/CER | herstel/uitwijk/doorstart",
+   "thema": "Geo-redundantie en uitwijk",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor kritieke componenten volstaat een papieren exitplan niet; er is een aantoonbaar uitvoerbaar uitwijk-, doorstart- of alternatief handelingspad waarmee de de organisatie de dienstverlening kan herstellen, tijdelijk gecontroleerd kan voortzetten of naar een alternatief kan overbrengen wanneer de reguliere keten niet beschikbaar is.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch. De SVB noemt dit anticiperend: vooruitlopend op wetgeving.",
+   "bewijs": "Getoetst uitwijkplan, doorstart-oefening, alternatief handelingspad met testresultaten"
+  },
+  {
+   "id": "SVB-C-TS-13",
+   "titel": "Hersteldata kroonjuwelen niet volledig afhankelijk van één leverancier",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "svb-maatregelenbibliotheek",
+   "locator": "maatregel C-TS-13 (profiel C); onderliggend: Wwke/CER | herstel/uitwijk/doorstart",
+   "thema": "Back-up en onafhankelijk herstel",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Voor kroonjuwelen en vertrouwensvoorzieningen zijn hersteldata, configuratie, documentatie, exportmogelijkheden, sleutelmaterialen en beheerinformatie zodanig geborgd dat herstel of doorstart niet volledig afhankelijk is van de beschikbaarheid of medewerking van één kritieke leverancier of beheerketen.",
+   "uitleg": "Kandidaat uit de SVB-maatregelenbibliotheek (concept), dimensie technologisch. De SVB noemt dit anticiperend: vooruitlopend op wetgeving.",
+   "bewijs": "Onafhankelijke hersteldata-opslag, exporttest, configuratie-backup buiten leverancierssystemen"
+  },
+  {
+   "id": "VNG-G01",
+   "titel": "Contract laat andere leveranciers toe, geen afhankelijkheid van één partij",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-1"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G01 (risico R1); selectie per BBN §4.3",
+   "thema": "Multi-vendor en concentratie",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Contract laat andere leveranciers toe, geen afhankelijkheid van één partij.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Conceptcontract"
+  },
+  {
+   "id": "VNG-G02",
+   "titel": "Meerdere leveranciers gelijktijdig in te zetten",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-1"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G02 (risico R1); selectie per BBN §4.3",
+   "thema": "Multi-vendor en concentratie",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Meerdere leveranciers gelijktijdig in te zetten.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Architectuurbeschrijving"
+  },
+  {
+   "id": "VNG-G03",
+   "titel": "Volledig inzicht in infrastructuur, subverwerkers en afhankelijkheden",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-1"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G03 (risico R1); selectie per BBN §4.3",
+   "thema": "Subverwerkers en keten",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Volledig inzicht in infrastructuur, subverwerkers en afhankelijkheden.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Subverwerkersoverzicht"
+  },
+  {
+   "id": "VNG-G04",
+   "titel": "Kritieke workloads technisch te spreiden over omgevingen",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-1"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G04 (risico R1); selectie per BBN §4.3",
+   "thema": "Multi-vendor en concentratie",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Kritieke workloads technisch te spreiden over omgevingen.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Architectuurprincipe"
+  },
+  {
+   "id": "VNG-G05",
+   "titel": "Verkaveling over logisch gescheiden omgevingen (tegen cascade failures)",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-1"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G05 (risico R1); selectie per BBN §4.3",
+   "thema": "Multi-vendor en concentratie",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Verkaveling over logisch gescheiden omgevingen (tegen cascade failures).",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Ontwerpbeschrijving"
+  },
+  {
+   "id": "VNG-G06",
+   "titel": "Open standaarden",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-1"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G06 (risico R2); selectie per BBN §4.3",
+   "thema": "Open standaarden en interoperabiliteit",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Open standaarden.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Technische beschrijving"
+  },
+  {
+   "id": "VNG-G08",
+   "titel": "Toegang tot configuraties, scripts en technische documentatie",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-1"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G08 (risico R2); selectie per BBN §4.3",
+   "thema": "Data-export en portabiliteit",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Toegang tot configuraties, scripts en technische documentatie.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Verklaring toegang"
+  },
+  {
+   "id": "VNG-G10",
+   "titel": "Geen afhankelijkheid van leveranciersspecifieke componenten",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-1"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G10 (risico R2); selectie per BBN §4.3",
+   "thema": "Open standaarden en interoperabiliteit",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Geen afhankelijkheid van leveranciersspecifieke componenten.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Architectuurtoelichting"
+  },
+  {
+   "id": "VNG-G12",
+   "titel": "Inzicht in eigendom en zeggenschap",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-2"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G12 (risico R3); selectie per BBN §4.3",
+   "thema": "Eigendom, zeggenschap, change of control",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Inzicht in eigendom en zeggenschap.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Eigendomsstructuur"
+  },
+  {
+   "id": "VNG-G13",
+   "titel": "Alle data blijft eigendom van de gemeente",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-2"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G13 (risico R3); selectie per BBN §4.3",
+   "thema": "Data-eigendom bij de gemeente",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Alle data blijft eigendom van de gemeente.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Verklaring"
+  },
+  {
+   "id": "VNG-G14",
+   "titel": "Leverancier betwist externe datavorderingen juridisch en informeert de gemeente",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-2"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G14 (risico R3); selectie per BBN §4.3",
+   "thema": "Datavorderingen betwisten en melden",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Leverancier betwist externe datavorderingen juridisch en informeert de gemeente.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Leveranciersverklaring"
+  },
+  {
+   "id": "VNG-G15",
+   "titel": "EU-by-design als uitgangspunt bij architectuurkeuzes",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-2"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G15 (risico R3); selectie per BBN §4.3",
+   "thema": "Overig",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "EU-by-design als uitgangspunt bij architectuurkeuzes.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Architectuurkeuze"
+  },
+  {
+   "id": "VNG-G17",
+   "titel": "Geen contractuele blokkades voor overstap",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-1"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G17 (risico R4); selectie per BBN §4.3",
+   "thema": "Exit en migratieplan",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Geen contractuele blokkades voor overstap.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Contract"
+  },
+  {
+   "id": "VNG-G18",
+   "titel": "Recht op periodieke heroverweging",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "wens": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G18 (risico R4); selectie per BBN §4.3",
+   "thema": "Overig",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Recht op periodieke heroverweging.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf. De VNG noemt dit een wens.",
+   "bewijs": "Herijkingsmechanisme"
+  },
+  {
+   "id": "VNG-G19",
+   "titel": "Leverancier levert informatie om alternatieven te vergelijken",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "wens": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G19 (risico R4); selectie per BBN §4.3",
+   "thema": "Overig",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Leverancier levert informatie om alternatieven te vergelijken.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf. De VNG noemt dit een wens.",
+   "bewijs": "Beschrijving aanpak"
+  },
+  {
+   "id": "VNG-G20",
+   "titel": "Toetsbaar en uitvoerbaar migratieplan",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-1"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G20 (risico R4); selectie per BBN §4.3",
+   "thema": "Exit en migratieplan",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Toetsbaar en uitvoerbaar migratieplan.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Migratieplan"
+  },
+  {
+   "id": "VNG-G21",
+   "titel": "Niet-EU-oplossing expliciet tijdelijk, periodiek heroverwogen ⚠️",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-1"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G21 (risico R4); selectie per BBN §4.3",
+   "thema": "Overig",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Niet-EU-oplossing expliciet tijdelijk, periodiek heroverwogen ⚠️.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Motivatie"
+  },
+  {
+   "id": "VNG-G22",
+   "titel": "Audit door onafhankelijke partijen",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-1"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G22 (risico R5); selectie per BBN §4.3",
+   "thema": "Auditrecht",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Audit door onafhankelijke partijen.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Auditafspraken"
+  },
+  {
+   "id": "VNG-G23",
+   "titel": "Logging en processen volledig inzichtelijk",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-1"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G23 (risico R5); selectie per BBN §4.3",
+   "thema": "Logging en monitoring voor de klant",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Logging en processen volledig inzichtelijk.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Loggingbeschrijving"
+  },
+  {
+   "id": "VNG-G24",
+   "titel": "Geen beperkingen op toezicht door derden",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-1"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G24 (risico R5); selectie per BBN §4.3",
+   "thema": "Auditrecht",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Geen beperkingen op toezicht door derden.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Verklaring"
+  },
+  {
+   "id": "VNG-G25",
+   "titel": "Beheer kan onafhankelijk van de leverancier (gescheiden control-plane)",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-1"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G25 (risico R5); selectie per BBN §4.3",
+   "thema": "Control plane in de EU",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Beheer kan onafhankelijk van de leverancier (gescheiden control-plane).",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Beheermodel"
+  },
+  {
+   "id": "VNG-G27",
+   "titel": "Herstel en uitwijk periodiek getest",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G27 (risico R6); selectie per BBN §4.3",
+   "thema": "Geo-redundantie en uitwijk",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Herstel en uitwijk periodiek getest.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Verklaring"
+  },
+  {
+   "id": "VNG-G28",
+   "titel": "Tijdige informatie bij verstoringen",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G28 (risico R6); selectie per BBN §4.3",
+   "thema": "Continuïteit en incidentrespons",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Tijdige informatie bij verstoringen.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Procesbeschrijving"
+  },
+  {
+   "id": "VNG-G30",
+   "titel": "Spreiding over gescheiden regio's (binnen de EU, volgens H6)",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G30 (risico R6); selectie per BBN §4.3",
+   "thema": "Geo-redundantie en uitwijk",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Spreiding over gescheiden regio's (binnen de EU, volgens H6).",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Ontwerp"
+  },
+  {
+   "id": "VNG-G31",
+   "titel": "Crisis- en escalatieprocedures",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G31 (risico R6); selectie per BBN §4.3",
+   "thema": "Continuïteit en incidentrespons",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Crisis- en escalatieprocedures.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Procedures"
+  },
+  {
+   "id": "VNG-G33",
+   "titel": "Back-up en herstel niet afhankelijk van één leverancier",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G33 (risico R7); selectie per BBN §4.3",
+   "thema": "Back-up en onafhankelijk herstel",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Back-up en herstel niet afhankelijk van één leverancier.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Beschrijving"
+  },
+  {
+   "id": "VNG-G34",
+   "titel": "Back-up gescheiden van productie",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G34 (risico R7); selectie per BBN §4.3",
+   "thema": "Back-up en onafhankelijk herstel",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Back-up gescheiden van productie.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Ontwerpbeschrijving"
+  },
+  {
+   "id": "VNG-G36",
+   "titel": "Data shattering (gescheiden opslag)",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G36 (risico R7); selectie per BBN §4.3",
+   "thema": "Back-up en onafhankelijk herstel",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Data shattering (gescheiden opslag).",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Beschrijving"
+  },
+  {
+   "id": "VNG-G37",
+   "titel": "Herstel zonder de oorspronkelijke leverancier",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G37 (risico R7); selectie per BBN §4.3",
+   "thema": "Back-up en onafhankelijk herstel",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Herstel zonder de oorspronkelijke leverancier.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Beschrijving"
+  },
+  {
+   "id": "VNG-G38",
+   "titel": "Herstel getest buiten de leveranciersomgeving",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, G38 (risico R7); selectie per BBN §4.3",
+   "thema": "Back-up en onafhankelijk herstel",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Herstel getest buiten de leveranciersomgeving.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Rapport"
+  },
+  {
+   "id": "VNG-S01",
+   "titel": "Data logisch gescheiden van de applicatie",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-1"
+   ],
+   "als": {
+    "dienstmodel": "saas"
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, S01 (risico R2); selectie per BBN §4.3",
+   "thema": "Data-export en portabiliteit",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Data logisch gescheiden van de applicatie.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Datamodel"
+  },
+  {
+   "id": "VNG-S02",
+   "titel": "Data blijft bruikbaar na export",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-1"
+   ],
+   "als": {
+    "dienstmodel": "saas"
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, S02 (risico R2); selectie per BBN §4.3",
+   "thema": "Data-export en portabiliteit",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Data blijft bruikbaar na export.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Exportbeschrijving"
+  },
+  {
+   "id": "VNG-S06",
+   "titel": "Gemeente houdt toegang tot data tijdens migratie",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-2"
+   ],
+   "als": {
+    "dienstmodel": "saas"
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, S06 (risico R6); selectie per BBN §4.3",
+   "thema": "Exit en migratieplan",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Gemeente houdt toegang tot data tijdens migratie.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Transitieplan"
+  },
+  {
+   "id": "VNG-S07",
+   "titel": "Inzicht in roadmap en lifecycle",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "wens": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": "saas"
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, S07 (risico R4); selectie per BBN §4.3",
+   "thema": "Lifecycle en roadmap",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Inzicht in roadmap en lifecycle.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf. De VNG noemt dit een wens.",
+   "bewijs": "Roadmap"
+  },
+  {
+   "id": "VNG-S08",
+   "titel": "Data te hergebruiken zonder de applicatie",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-1"
+   ],
+   "als": {
+    "dienstmodel": "saas"
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, S08 (risico R2); selectie per BBN §4.3",
+   "thema": "Data-export en portabiliteit",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Data te hergebruiken zonder de applicatie.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Beschrijving"
+  },
+  {
+   "id": "VNG-S10",
+   "titel": "Escrow of een vergelijkbare regeling bij faillissement",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-1"
+   ],
+   "als": {
+    "dienstmodel": "saas"
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, S10 (risico R1); selectie per BBN §4.3",
+   "thema": "Escrow en continuïteit bij faillissement",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Escrow of een vergelijkbare regeling bij faillissement.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Escrowregeling"
+  },
+  {
+   "id": "VNG-P02",
+   "titel": "Toegang tot alle configuraties",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "hoster",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, P02 (risico R2); selectie per BBN §4.3",
+   "thema": "Overig",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Toegang tot alle configuraties.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Toegangsmodel"
+  },
+  {
+   "id": "VNG-P03",
+   "titel": "Control-plane onder EU-jurisdictie",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "hoster",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, P03 (risico R3); selectie per BBN §4.3",
+   "thema": "Control plane in de EU",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Control-plane onder EU-jurisdictie.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Architectuur"
+  },
+  {
+   "id": "VNG-P04",
+   "titel": "Logging en monitoring volledig inzichtelijk",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "hoster",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-2"
+   ],
+   "als": {
+    "dienstmodel": [
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, P04 (risico R5); selectie per BBN §4.3",
+   "thema": "Logging en monitoring voor de klant",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Logging en monitoring volledig inzichtelijk.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Toolingbeschrijving"
+  },
+  {
+   "id": "VNG-P05",
+   "titel": "Geo-redundantie",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "hoster",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-2"
+   ],
+   "als": {
+    "dienstmodel": [
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, P05 (risico R6); selectie per BBN §4.3",
+   "thema": "Geo-redundantie en uitwijk",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Geo-redundantie.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "DR-ontwerp"
+  },
+  {
+   "id": "VNG-P06",
+   "titel": "Hersteltests",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "hoster",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-2"
+   ],
+   "als": {
+    "dienstmodel": [
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, P06 (risico R6); selectie per BBN §4.3",
+   "thema": "Back-up en onafhankelijk herstel",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Hersteltests.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Verklaring"
+  },
+  {
+   "id": "VNG-P07",
+   "titel": "Beheer door derden mogelijk",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "hoster",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-1"
+   ],
+   "als": {
+    "dienstmodel": [
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, P07 (risico R5); selectie per BBN §4.3",
+   "thema": "Overig",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Beheer door derden mogelijk.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Beheermodel"
+  },
+  {
+   "id": "VNG-P08",
+   "titel": "Inzicht in de onderliggende infrastructuur",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "hoster",
+   "wens": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, P08 (risico R1); selectie per BBN §4.3",
+   "thema": "Multi-vendor en concentratie",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Inzicht in de onderliggende infrastructuur.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf. De VNG noemt dit een wens.",
+   "bewijs": "Infrastructuuroverzicht"
+  },
+  {
+   "id": "VNG-P09",
+   "titel": "Omgevingen opnieuw op te bouwen",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "hoster",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-1"
+   ],
+   "als": {
+    "dienstmodel": [
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, P09 (risico R2); selectie per BBN §4.3",
+   "thema": "Overig",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Omgevingen opnieuw op te bouwen.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Beschrijving"
+  },
+  {
+   "id": "VNG-P10",
+   "titel": "Herstel zonder leverancier",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "hoster",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, P10 (risico R6); selectie per BBN §4.3",
+   "thema": "Back-up en onafhankelijk herstel",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Herstel zonder leverancier.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Beschrijving"
+  },
+  {
+   "id": "VNG-P11",
+   "titel": "Parallelle multi-stack voor directe failover",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "hoster",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "wens": [
+    "SEAL-1"
+   ],
+   "als": {
+    "dienstmodel": [
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "bijlage 10, P11 (risico R6); selectie per BBN §4.3",
+   "thema": "Geo-redundantie en uitwijk",
+   "verified": false,
+   "kandidaat": true,
+   "tekst": "Parallelle multi-stack voor directe failover.",
+   "uitleg": "Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van de handreiking zelf.",
+   "bewijs": "Architectuurbeschrijving"
   }
  ],
  "bronnen": {

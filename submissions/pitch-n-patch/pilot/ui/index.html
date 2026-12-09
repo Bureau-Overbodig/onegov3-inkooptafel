@@ -119,6 +119,14 @@
   .item dl { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 12px; margin: 0 0 6px; font-size: 14.5px; }
   .item dt { color: var(--muted); }
   .item dd { margin: 0; }
+  .kand-kop { margin: 18px 0 8px; padding-top: 14px; border-top: 2px solid var(--line); font-weight: 650; }
+  .b.niet { background: #f1f2f4; color: var(--muted); font-weight: 500; }
+  details.thema { border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; padding: 8px 12px; font-size: 14.5px; }
+  details.thema > summary { cursor: pointer; }
+  details.kand { margin: 6px 0 6px 12px; font-size: 14px; }
+  details.kand > summary { cursor: pointer; }
+  details.kand blockquote { margin: 6px 0; padding: 6px 10px; border-left: 3px solid var(--line); background: #fafbfc; }
+  details.kand p { margin: 4px 0; }
   details.meer { font-size: 14px; }
   details.meer summary { cursor: pointer; color: var(--accent); }
   details.meer p { margin: 6px 0; }
@@ -464,7 +472,7 @@
   function bron(item) {
     const s = D.bronnen[item.source] || { name: item.source };
     const naam = s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name);
-    return `${naam}, ${esc(item.locator)}${item.verified ? ' <span class="b ok">✓ nagelezen</span>' : ""}`;
+    return `${naam}, ${esc(item.locator)}${item.verified ? ' <span class="b ok">✓ nagelezen</span>' : ' <span class="b niet">niet nagelezen</span>'}`;
   }
   function eisBlok(e, onderdeel, gibitOnb) {
     const extra = [
@@ -481,11 +489,45 @@
     </div>`;
   }
 
+  const isKandidaat = (it) => it.eis && it.eis.kandidaat;
+  const bronNaam = (id) => (D.bronnen[id] || { name: id }).name;
+
+  // Kern (nagelezen) volledig; kandidaten per thema compact, uitklapbaar.
+  function onderdeelHTML(k, items, gibitOnb) {
+    if (k === "verantwoording") {
+      const kern = items.filter((it) => !isKandidaat(it)), kand = items.filter(isKandidaat);
+      const perBron = {};
+      for (const it of kand) perBron[it.eis.source] = (perBron[it.eis.source] || 0) + 1;
+      return `<ul class="weg">${kern.map((it) => itemHTML(it, k, gibitOnb)).join("")}</ul>` +
+        (kand.length ? `<details class="thema"><summary>${kand.length} kandidaat-eisen passen niet bij dit niveau of deze scope · ${Object.entries(perBron).map(([b, n]) => `${esc(bronNaam(b))} ${n}`).join(", ")}</summary>
+          <ul class="weg">${kand.map((it) => itemHTML(it, k, gibitOnb)).join("")}</ul></details>` : "");
+    }
+    const kern = items.filter((it) => !isKandidaat(it)), kand = items.filter(isKandidaat);
+    let html = kern.map((it) => itemHTML(it, k, gibitOnb)).join("");
+    if (kand.length) {
+      const perThema = {};
+      for (const it of kand) (perThema[it.eis.thema || "Overig"] = perThema[it.eis.thema || "Overig"] || []).push(it);
+      const themas = Object.keys(perThema).sort((a, b) => (a.startsWith("Overig") - b.startsWith("Overig")) || a.localeCompare(b, "nl"));
+      html += `<div class="kand-kop">Aanvullende kandidaat-eisen uit de bronnen <span class="b niet">nog niet nagelezen</span>
+        <div class="small muted">${kand.length} eisen die volgens de bronnen bij dit niveau en deze scope passen, per thema. Lees ze na en neem over wat past; dubbelingen met de eisen hierboven zijn mogelijk.</div></div>` +
+        themas.map((t) => {
+          const lijst = perThema[t];
+          const bronnen = [...new Set(lijst.map((it) => bronNaam(it.eis.source)))].join(", ");
+          return `<details class="thema"><summary><b>${esc(t)}</b> · ${lijst.length} · <span class="muted">${esc(bronnen)}</span></summary>
+            ${lijst.map((it) => `<details class="kand"><summary><code>${esc(it.eis.id)}</code> ${esc(it.eis.titel)}${it.eis.wens && it.eis.wens.includes(state.seal) && k === "gunning" ? ' <span class="b">wens</span>' : ""}</summary>
+              <blockquote>${esc(it.eis.tekst)}</blockquote>
+              <p class="small"><b>Bewijs:</b> ${esc(it.eis.bewijs)}</p><p class="src">${bron(it.eis)}</p><p class="small muted">${esc(it.eis.uitleg)}</p></details>`).join("")}
+          </details>`;
+        }).join("");
+    }
+    return html;
+  }
+
   function itemHTML(it, onderdeel, gibitOnb) {
     if (it.soort === "open") {
       const d = D.feiten[it.feit];
       return `<div class="item open"><b>Uitzoeken:</b> ${esc(d.vraag)} <button class="link" data-ga="${it.feit}">beantwoorden</button>
-        <div class="src">Hangt ervan af: ${it.eisen.map((e) => esc(e.titel)).join("; ")}</div></div>`;
+        <div class="src">Hangt ervan af: ${it.eisen.length} ${it.eisen.length === 1 ? "eis" : "eisen"}, onder meer ${it.eisen.filter((e) => !e.kandidaat).concat(it.eisen.filter((e) => e.kandidaat)).slice(0, 4).map((e) => esc(e.titel)).join("; ")}${it.eisen.length > 4 ? " …" : ""}</div></div>`;
     }
     if (it.soort === "regel") return `<div class="item regel">${md(it.regel.regel)}<div class="src">${bron(it.regel)}</div></div>`;
     if (it.soort === "gibit") return `<div class="item gibit"><b>GIBIT 2025 ${esc(it.eis.gibit)}</b> van toepassing verklaren<div class="src">Dekt: ${esc(it.eis.titel)} · ${bron(it.eis)}</div></div>`;
@@ -526,9 +568,11 @@
     const nOpen = Object.keys(r.open).length;
     $("#adv-kop").textContent = `${adviesNaam()} · ${state.seal} (${SEALINFO[state.seal][0].toLowerCase()})`;
     $("#adv-titel").textContent = "Wat neem je op in de aanbesteding?";
+    const kern = (a) => a.filter((e) => !e.kandidaat).length, kand = (a) => a.filter((e) => e.kandidaat).length;
+    const nk = kern(r.eisen) + kern(r.gunning), nc = kand(r.eisen) + kand(r.gunning);
     $("#adv-lead").textContent =
-      `${r.eisen.length} ${r.eisen.length === 1 ? "eis" : "eisen"} en ${r.gunning.length} ${r.gunning.length === 1 ? "gunningscriterium" : "gunningscriteria"}, in plaats van ${r.naief} als je alleen naar het niveau kijkt` +
-      (r.via_gibit.length ? `; ${r.via_gibit.length} geregeld via de GIBIT` : "") + ". " +
+      `${nk} nagelezen ${nk === 1 ? "eis of gunningscriterium" : "eisen en gunningscriteria"}, plus ${nc} kandidaten uit de bronnen om na te lezen` +
+(r.via_gibit.length ? `; ${r.via_gibit.length} geregeld via de GIBIT` : "") + ". " +
       (nOpen ? `${nOpen} ${nOpen === 1 ? "punt moet" : "punten moet"} je nog uitzoeken vóór publicatie.` : "Alle vragen die ertoe doen zijn beantwoord.");
 
     let nr = 0, html = "", toc = [];
@@ -537,9 +581,7 @@
       nr++;
       const o = D.onderdelen[k];
       toc.push(`<a href="#o-${k}">${nr}. ${esc(o.titel.split(":")[0])} <span class="muted">${items.length}</span></a>`);
-      const inner = k === "verantwoording"
-        ? `<ul class="weg">${items.map((it) => itemHTML(it, k, gibitOnb)).join("")}</ul>`
-        : items.map((it) => itemHTML(it, k, gibitOnb)).join("");
+      const inner = onderdeelHTML(k, items, gibitOnb);
       html += `<section class="onderdeel ${k}" id="o-${k}"><h3><span class="nr">${nr}</span>${esc(o.titel)}</h3><p class="ouitleg">${esc(o.uitleg)}</p>${inner}</section>`;
     }
     html += `<section class="onderdeel" id="o-antwoorden"><h3><span class="nr">·</span>Antwoorden waarop dit advies rust</h3>

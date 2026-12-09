@@ -30,6 +30,17 @@ SEALS = ["SEAL-1", "SEAL-2", "SEAL-3", "SEAL-4"]
 ONBEKEND = "onbekend"
 
 
+def load_bibliotheek(kern: Path | None = None) -> dict:
+    """De kern (bibliotheek.yaml, nagelezen) plus alle kandidaten in bibliotheek/*.yaml."""
+    kern = kern or HERE / "bibliotheek.yaml"
+    eisen = list(load_yaml(kern)["eisen"])
+    map_ = kern.parent / "bibliotheek"
+    if map_.is_dir():
+        for p in sorted(map_.glob("*.yaml")):
+            eisen += load_yaml(p).get("eisen") or []
+    return {"eisen": eisen}
+
+
 def load_yaml(path: Path) -> dict:
     return yaml.safe_load(path.read_text(encoding="utf-8"))
 
@@ -67,15 +78,18 @@ def describe(wanted) -> str:
 
 @dataclass
 class Uitkomst:
-    status: str  # "eis" | "weggelaten" | "open"
+    status: str  # "eis" | "wens" | "weggelaten" | "open"
     reden: str = ""
     open_feiten: list[str] = field(default_factory=list)
 
 
 def beoordeel(eis: dict, seal: str, feiten: dict) -> Uitkomst:
-    """Past deze eis bij het niveau en de scope? Een harde mismatch gaat voor 'onbekend'."""
-    if eis["basis"] != "wet" and seal not in eis["levels"]:
-        return Uitkomst("weggelaten", f"hoort niet bij {seal} (wel bij {', '.join(eis['levels'])})")
+    """Past deze eis bij het niveau en de scope? Een harde mismatch gaat voor 'onbekend'.
+    Staat het niveau alleen onder 'wens', dan is de uitkomst een wens (gunningscriterium), geen eis."""
+    levels, wens = eis.get("levels") or [], eis.get("wens") or []
+    alleen_wens = eis["basis"] != "wet" and seal not in levels and seal in wens
+    if eis["basis"] != "wet" and seal not in levels and not alleen_wens:
+        return Uitkomst("weggelaten", f"hoort niet bij {seal} (wel bij {', '.join(sorted(set(levels + wens)))})")
     onbekend = []
     for feit, wanted in (eis.get("als") or {}).items():
         value = feiten.get(feit, ONBEKEND)
@@ -85,7 +99,7 @@ def beoordeel(eis: dict, seal: str, feiten: dict) -> Uitkomst:
             return Uitkomst("weggelaten", f"geldt alleen als {feit} = {describe(wanted)} (hier: {describe(value)})")
     if onbekend:
         return Uitkomst("open", open_feiten=onbekend)
-    return Uitkomst("eis")
+    return Uitkomst("wens" if alleen_wens else "eis")
 
 
 @dataclass
@@ -104,7 +118,7 @@ def selecteer(bibliotheek: dict, seal: str, feiten: dict) -> Resultaat:
     r = Resultaat()
     gibit = feiten.get("gibit", ONBEKEND)
     for eis in bibliotheek["eisen"]:
-        if eis["basis"] == "wet" or seal in eis["levels"]:
+        if eis["basis"] == "wet" or seal in (eis.get("levels") or []) or seal in (eis.get("wens") or []):
             r.naief += 1
         u = beoordeel(eis, seal, feiten)
         if u.status == "weggelaten":
@@ -114,7 +128,7 @@ def selecteer(bibliotheek: dict, seal: str, feiten: dict) -> Resultaat:
             for f in u.open_feiten:
                 r.open.setdefault(f, []).append(eis)
             continue
-        if eis["type"] == "gunningscriterium":
+        if eis["type"] == "gunningscriterium" or u.status == "wens":
             r.gunning.append(eis)
         elif eis["type"] == "aandachtspunt":
             r.aandacht.append(eis)
@@ -305,7 +319,7 @@ def kwaliteitscheck(
             out.append(("FOUT", i, f"bron '{eis.get('source')}' staat niet in data/sources.yaml"))
         if not eis.get("locator"):
             out.append(("FOUT", i, "geen vindplaats (locator): niet herleidbaar"))
-        for lvl in eis.get("levels", []):
+        for lvl in (eis.get("levels") or []) + (eis.get("wens") or []):
             if lvl not in SEALS:
                 out.append(("FOUT", i, f"onbekend niveau '{lvl}'"))
         for feit, wanted in (eis.get("als") or {}).items():
@@ -329,7 +343,11 @@ def kwaliteitscheck(
         if eis.get("gibit") and "gibit" not in sources:
             out.append(("FOUT", i, "verwijst naar de GIBIT, maar 'gibit' staat niet in data/sources.yaml"))
         bewijs = (eis.get("bewijs") or "").lower()
-        if any(k in bewijs for k in ("iso", "certificaat", "soc 2")) and not eis.get("alternatief_bewijs"):
+        if (
+            not eis.get("kandidaat")
+            and any(k in bewijs for k in ("iso", "certificaat", "soc 2"))
+            and not eis.get("alternatief_bewijs")
+        ):
             out.append(("LET OP", i, "vraagt een certificaat zonder alternatief bewijs ('of gelijkwaardig')"))
     for feit, d in feitdefs.items():
         if themas is not None and d.get("thema") not in themas:
@@ -380,8 +398,9 @@ def render(casus: dict, seal: str, feiten: dict, r: Resultaat, feitdefs: dict, s
     """Wat je in de aanbesteding opneemt over soevereiniteit, per aanbestedingsstuk."""
     L = [f"# Soevereiniteit in de aanbesteding: {casus.get('naam', 'Casus')}", ""]
     L.append(
-        f"**{seal}** · {len(r.eisen)} eisen in plaats van {r.naief} op dit niveau, {len(r.via_gibit)} via de GIBIT, "
-        f"{len(r.gunning)} gunningscriteria, {len(r.open)} open vragen."
+        f"**{seal}** · {sum(not e.get('kandidaat') for e in r.eisen + r.gunning)} nagelezen eisen en gunningscriteria, "
+        f"plus {sum(bool(e.get('kandidaat')) for e in r.eisen + r.gunning)} kandidaten uit de bronnen "
+        f"(van {r.naief} op dit niveau); {len(r.via_gibit)} via de GIBIT, {len(r.open)} open vragen."
     )
     L.append("")
     gibit_onbekend = is_onbekend(feiten.get("gibit", ONBEKEND))
@@ -392,6 +411,8 @@ def render(casus: dict, seal: str, feiten: dict, r: Resultaat, feitdefs: dict, s
         nr += 1
         titel, uitleg = ONDERDELEN[key]
         L += [f"## {nr}. {titel}", "", f"_{uitleg}_", ""]
+        kandidaten = [it for it in items if it.get("eis", {}).get("kandidaat")]
+        items = [it for it in items if not it.get("eis", {}).get("kandidaat")]
         for it in items:
             soort = it["soort"]
             if soort == "open":
@@ -421,6 +442,19 @@ def render(casus: dict, seal: str, feiten: dict, r: Resultaat, feitdefs: dict, s
                     regels.append(f"Of: GIBIT {e['gibit']} van toepassing verklaren, als je de GIBIT gebruikt")
                 regels += [f"Waarom: {e['uitleg']}", f"Aan: {e['adressaat']} · Bron: {bron(e, sources)}"]
                 L.append("  \n".join(regels))
+            L.append("")
+        if kandidaten and key == "verantwoording":
+            L += [f"- {len(kandidaten)} kandidaat-eisen uit de bronnen passen niet bij dit niveau of deze scope.", ""]
+        elif kandidaten:
+            L += [f"**Aanvullende kandidaat-eisen uit de bronnen ({len(kandidaten)}, nog niet nagelezen)**", ""]
+            per_thema: dict[str, list[dict]] = {}
+            for it in kandidaten:
+                per_thema.setdefault(it["eis"].get("thema", "Overig"), []).append(it["eis"])
+            for thema in sorted(per_thema, key=lambda t: (t.startswith("Overig"), t)):
+                L.append(f"- _{thema}_")
+                for e in per_thema[thema]:
+                    naam = sources.get(e["source"], {}).get("name", e["source"])
+                    L.append(f"  - `{e['id']}` {e['titel']} ({naam})")
             L.append("")
     L += ["## Antwoorden waarop dit advies rust", ""]
     for feit, d in feitdefs.items():
@@ -454,7 +488,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--vragen", action="store_true", help="toon alle vragen met hun herkomst (bron en vindplaats)")
     args = ap.parse_args(argv)
 
-    bibliotheek = load_yaml(args.bibliotheek)
+    bibliotheek = load_bibliotheek(args.bibliotheek)
     feitdefs = load_yaml(HERE / "feiten.yaml")["feiten"]
     sources = load_sources()
 
