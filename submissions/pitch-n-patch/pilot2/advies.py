@@ -287,6 +287,19 @@ def antwoord_tekst(model: Model, k: str, v) -> str:
     return {True: "ja", False: "nee"}.get(v, str(v))
 
 
+GIBIT_RIJK = (
+    "De GIBIT is opgesteld voor gemeenten. Neem deze tekst op in de inkoopvoorwaarden die je organisatie gebruikt; "
+    "de GIBIT noemt hier {art}."
+)
+
+
+def gibit_regel(b: dict, antw: dict) -> str:
+    """De GIBIT is van de VNG, voor gemeenten: bij de rijksdienst alleen ter vergelijking."""
+    if antw.get("organisatie") == "rijk":
+        return "**GIBIT:** " + GIBIT_RIJK.format(art=b["gibit"])
+    return f"**GIBIT:** {b['gibit']} regelt dit deels: verklaar het van toepassing en vul aan."
+
+
 def render(model: Model, antw: dict, titel: str = "Nieuwe inkoop") -> str:
     items = bibliotheek()
     srcs = sources()
@@ -315,7 +328,7 @@ def render(model: Model, antw: dict, titel: str = "Nieuwe inkoop") -> str:
             L += [f"### {b['titel']}  `{bid}` · {labels}", ""]
             L += [f"> {var['tekst']}", "", f"**Waarom:** {bes.waarom}", ""]
             if b.get("gibit") and vorm == "contract":
-                L += [f"**GIBIT:** {b['gibit']} regelt dit deels: verklaar het van toepassing en vul aan.", ""]
+                L += [gibit_regel(b, antw), ""]
             L += ["**Bronnen:** " + "; ".join(bronnen_van(model, bid, per, srcs)), ""]
     if open_:
         L += ["## Nog uitzoeken vóór publicatie", ""]

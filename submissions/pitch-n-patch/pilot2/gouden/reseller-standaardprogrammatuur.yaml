@@ -44,6 +44,7 @@ verwacht:
   B-FAILLISSEMENT: niet
   B-CONTINUITEIT-GUNNING: niet
   B-BASISREGISTRATIE: niet
+  B-WERKPLEK: niet
   B-SBOM: eis
   B-UPDATES: eis
   B-OP-AFSTAND: eis
@@ -59,3 +60,7 @@ redenering: |
   art. 13 lid 8) en, omdat er gezondheidsgegevens in staan, geen functies om de software op afstand uit te schakelen
   (CADA bijlage II 2.1 (i)). Daarvoor was een nieuwe aanname nodig: verwerkt de software persoonsgegevens, en
   bijzondere? Bij een GGD: ja. Zonder die aanname geeft de wizard nu een extra vraag.
+
+  Decentrale overheid: het rijksbrede cloudbeleid en de ABRO zijn referentie, niet verplicht. Daarom geen
+  voorwaarden voor e-mail en documenten in de publieke cloud (B-WERKPLEK), en bij een basisregistratie een afweging
+  in plaats van een eis.

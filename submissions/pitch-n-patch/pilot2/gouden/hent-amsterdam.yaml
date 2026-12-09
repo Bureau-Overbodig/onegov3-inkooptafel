@@ -40,6 +40,7 @@ verwacht:
   B-FAILLISSEMENT: contract
   B-CONTINUITEIT-GUNNING: gunning
   B-BASISREGISTRATIE: afweging
+  B-WERKPLEK: niet
   B-SBOM: eis
   B-UPDATES: niet
   B-OP-AFSTAND: niet
@@ -55,3 +56,7 @@ redenering: |
   Na de verwerking van alle bronnen: een SBOM als eis, want bij een hoog risico wil je de componenten van het
   hostings- en beheerplatform kennen. Geen verbod op uitschakeling op afstand: de leverancier beheert de omgeving
   zelf, daar dekken noodscenario en exit het risico.
+
+  Decentrale overheid: het rijksbrede cloudbeleid en de ABRO zijn referentie, niet verplicht. Daarom geen
+  voorwaarden voor e-mail en documenten in de publieke cloud (B-WERKPLEK), en bij een basisregistratie een afweging
+  in plaats van een eis.

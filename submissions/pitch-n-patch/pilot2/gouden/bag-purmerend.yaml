@@ -46,6 +46,7 @@ verwacht:
   B-FAILLISSEMENT: contract
   B-CONTINUITEIT-GUNNING: niet
   B-BASISREGISTRATIE: afweging
+  B-WERKPLEK: niet
   B-SBOM: niet
   B-UPDATES: niet
   B-OP-AFSTAND: niet
@@ -61,3 +62,7 @@ redenering: |
   Na de verwerking van alle bronnen (ECSF, CADA, CRA): geen SBOM, geen ondersteuningstermijn, geen verbod op
   uitschakeling op afstand. Het is SaaS zonder hoog risico: de leverancier houdt de software bij en de keten zie je via
   de subverwerkers.
+
+  Decentrale overheid: het rijksbrede cloudbeleid en de ABRO zijn referentie, niet verplicht. Daarom geen
+  voorwaarden voor e-mail en documenten in de publieke cloud (B-WERKPLEK), en bij een basisregistratie een afweging
+  in plaats van een eis.

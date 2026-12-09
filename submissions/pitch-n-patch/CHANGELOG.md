@@ -4,13 +4,8 @@ Notable changes to the team submission. Format: [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
-### Fixed
-- `pilot2/bouwstenen.yaml` (B-ESCROW) and the GGD golden advice cited GIBIT art. 39 as covering source-code escrow. Art. 39.2 only names data escrow (plus a third-party guarantee and a step-in arrangement), and art. 29.5 excludes handing over source code; the reasons now say so and the building block notes that it supplements the GIBIT. Same correction as for pilot 1.
-
-### Fixed
-- `pilot/bibliotheek.yaml`: GIBIT-39 and AUT-02 claimed that GIBIT 2025 art. 39 covers source-code escrow. Art. 39.2 names data escrow, a guarantee by a third party and a tripartite step-in arrangement; art. 29.5 excludes handing over source code on exit. Text and explanation corrected; `ui/data.js` and the BAG example regenerated.
-
 ### Added
+- Pilot 2 asks what kind of organisation buys: the central government (rijksdienst) or a decentralised government. The rijksbrede cloudbeleid and ABRO are binding for the former and a reference for the latter. For the rijksdienst: base-register source data stays out of public cloud as a requirement (§5.4); new building block B-WERKPLEK with a follow-up question for e-mail and documents (§4.5); a critical process with non-EU providers means deviating from the policy and notifying CIO Rijk (§2.1, §4.3). GIBIT is shown for comparison only. Golden advice `rijk-cloud-office` (a ministry buying the office suite); the cases propose `decentraal` with a quote; examples regenerated.
 - `presentatie/index.html`: a short deck (10 slides) to set the context before the demo: the problem, the goal, how the tool works (using the generated pilot 2 diagrams), how to use it, the demo cases and the limits. Plain HTML, keyboard navigation, prints one slide per page.
 - Pilot 2 processes all 47 sources: `pilot2/bronnen.yaml` records per source how it is used (passages, rules, via another source, case, or not usable with the reason), enforced by `tests/test_bronnen.py`. `pilot2/aanvullingen/` adds 115 passages from sources pilot 1 did not have (ECSF SOV-1 to SOV-8, CADA proposal, CRA, Woo, AI Act, GEMMA S1-S4, VNG EMVI1-5, BIO2, NORA, DORA art. 30 as reference, rijksbreed cloudbeleid, Model DPIA, EuroStack, toezichthouders, VNG position paper), each labelled and covered by a building block or excluded with a reason. Three new building blocks: SBOM, support period for security updates, no remote shutdown. SEAL levels show the indicative SVB profile and GEMMA level. The UI lists the register under "Hoe werkt het?".
 - `bronnen/documenten/`: the 32 source documents we may certainly redistribute are now in the repository (Dutch and EU law, CADA proposal, ECSF, IBD documents under CC BY-NC-SA 4.0, Rijksoverheid documents without a copyright reservation under Auteurswet art. 15b, the HenT notice). `manifest.yaml` records `in_repo` and the legal basis per file; `fetch.py` downloads only the rest (VNG, BIO2, Gids Proportionaliteit, EuroStack, NORA, PIANOo, toezichthouders) to `cache/`.
@@ -36,6 +31,8 @@ Notable changes to the team submission. Format: [Keep a Changelog](https://keepa
 - Case validation (`controleer_casus`) and property-based tests over all cases.
 
 ### Fixed
+- `pilot2/bouwstenen.yaml` (B-ESCROW) and the GGD golden advice cited GIBIT art. 39 as covering source-code escrow. Art. 39.2 only names data escrow (plus a third-party guarantee and a step-in arrangement), and art. 29.5 excludes handing over source code; the reasons now say so and the building block notes that it supplements the GIBIT. Same correction as for pilot 1.
+- `pilot/bibliotheek.yaml`: GIBIT-39 and AUT-02 claimed that GIBIT 2025 art. 39 covers source-code escrow. Art. 39.2 names data escrow, a guarantee by a third party and a tripartite step-in arrangement; art. 29.5 excludes handing over source code on exit. Text and explanation corrected; `ui/data.js` and the BAG example regenerated.
 - UI relevance ignored requirements that are only a wish at the chosen SEAL level.
 
 ### Changed

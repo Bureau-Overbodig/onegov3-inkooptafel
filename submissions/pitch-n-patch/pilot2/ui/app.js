@@ -261,7 +261,9 @@
       <dl>
         <dt>Waarom</dt><dd>${esc(bes.waarom)}</dd>
         <dt>Bepaald door</dt><dd><ul>${bepaaldDoor(b.regels[bes.regel].als, antw)}</ul></dd>
-        ${b.gibit && v.vorm === "contract" ? `<dt><button class="link" data-uitleg="gibit">GIBIT</button></dt><dd>${esc(b.gibit)} regelt dit deels. Verklaar het van toepassing en vul aan met deze tekst.</dd>` : ""}
+        ${b.gibit && v.vorm === "contract" ? `<dt><button class="link" data-uitleg="gibit">GIBIT</button></dt><dd>${antw.organisatie === "rijk"
+          ? `De GIBIT is opgesteld voor gemeenten. Neem deze tekst op in de inkoopvoorwaarden die je organisatie gebruikt; de GIBIT noemt hier ${esc(b.gibit)}.`
+          : `${esc(b.gibit)} regelt dit deels. Verklaar het van toepassing en vul aan met deze tekst.`}</dd>` : ""}
         <dt>Bronnen</dt><dd>${passagesHTML(b)}</dd>
       </dl>${beslistabel(b, bes)}</article>`;
   }
@@ -369,7 +371,7 @@
       <h3 id="u-nagelezen">Bronnen: nagelezen en nog niet nagelezen</h3>
       <p>Elke tekst rust op passages uit de bronnen (VNG, SVB, IBD, DICTU, GIBIT, wetten, rijksbeleid). <button class="b nagelezen">nagelezen</button> betekent dat het team de passage heeft gecontroleerd tegen de brontekst. <button class="b kandidaat">nog niet nagelezen</button> betekent dat de passage automatisch is ingelezen en door het team nog moet worden gecontroleerd. Vindplaats en naam staan erbij, zodat je het zelf kunt nakijken.</p>
       <h3 id="u-gibit">GIBIT</h3>
-      <p>De Gemeentelijke Inkoopvoorwaarden bij IT (VNG). Waar een GIBIT-artikel een bouwsteen deels regelt, staat het erbij: verklaar de GIBIT van toepassing en vul aan met de tekst uit het advies.</p>
+      <p>De Gemeentelijke Inkoopvoorwaarden bij IT (VNG). Waar een GIBIT-artikel een bouwsteen deels regelt, staat het erbij: verklaar de GIBIT van toepassing en vul aan met de tekst uit het advies. Voor de rijksdienst geldt de GIBIT niet; het artikel staat er dan alleen ter vergelijking.</p>
       <h3 id="u-herkomst">Waarom staat er nergens "Europese leverancier"?</h3>
       <p>Eisen aan de herkomst van een leverancier (vestiging, nationaliteit, eigendom) zijn bij aanbesteden niet toegestaan als knock-out. Het advies vraagt daarom functionele maatregelen: meld en vecht buitenlandse verzoeken aan, beheer vanuit de EER onder EU-recht, en een gunningscriterium op afscherming.</p>`;
   }

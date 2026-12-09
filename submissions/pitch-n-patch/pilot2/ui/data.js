@@ -2,6 +2,21 @@
 // bronnen.yaml, casussen/, aanvullingen/ en de bibliotheek van pilot 1. Niet met de hand wijzigen.
 window.DATA = {
  "vragen": {
+  "organisatie": {
+   "kort": "Soort organisatie",
+   "vraag": "Voor wat voor organisatie koop je in?",
+   "type": "keuze",
+   "opties": {
+    "rijk": "Rijksdienst: een ministerie, agentschap of andere organisatie die onder het rijksbrede cloudbeleid valt",
+    "decentraal": "Gemeente, provincie, waterschap of andere decentrale overheid (ook een samenwerkingsverband zoals een GGD)"
+   },
+   "kort_opties": {
+    "rijk": "rijksdienst",
+    "decentraal": "decentrale overheid"
+   },
+   "toelichting": "Twijfel je? Het rijksbrede cloudbeleid geldt alleen voor organisaties die tot de rijksdienst behoren.",
+   "waarom": "Voor de rijksdienst zijn het rijksbrede cloudbeleid en de ABRO verplicht; voor decentrale overheden zijn ze referentie. Bij basisregistraties, e-mail en documenten en kritieke processen geeft dat een ander advies."
+  },
   "dienstmodel": {
    "kort": "Wat je inkoopt",
    "vraag": "Wat koop je in?",
@@ -56,14 +71,14 @@ window.DATA = {
    "kort": "Gerubriceerde informatie",
    "vraag": "Gaat het om gerubriceerde informatie (Departementaal Vertrouwelijk of hoger) of om gegevens die de nationale veiligheid raken?",
    "type": "ja_nee",
-   "toelichting": "Voor gewone gemeentelijke gegevens is het antwoord nee.",
-   "waarom": "Dan gelden de ABRO-eisen als referentie: gegevens in Nederland of de EER en sleutels bij de gemeente."
+   "toelichting": "Voor de meeste gegevens van gemeenten, provincies en waterschappen is het antwoord nee.",
+   "waarom": "Dan gelden de ABRO-eisen (voor de rijksdienst verplicht, voor anderen referentie): gegevens in Nederland of de EER en sleutels bij opdrachtgever."
   },
   "kritiek_proces": {
    "kort": "Kritiek proces",
-   "vraag": "Is dit proces kritiek: staat het op de IBD-lijst kritieke processen gemeenten, of is het een vitaal proces?",
+   "vraag": "Is dit proces kritiek: een vitaal proces, het primaire proces van een essentiële entiteit, of (voor gemeenten) een proces op de IBD-lijst kritieke processen?",
    "type": "ja_nee",
-   "toelichting": "Het gaat om dit proces, niet om de gemeente als geheel (elke gemeente valt onder de Cyberbeveiligingswet).",
+   "toelichting": "Het gaat om dit proces, niet om de organisatie als geheel (elke gemeente valt onder de Cyberbeveiligingswet).",
    "waarom": "Bij kritieke processen raadt het rijksbrede cloudbeleid af om af te nemen onder niet-EU-recht. Dat vraagt een vooraf onderbouwde afweging en zwaardere exit- en continuïteitseisen."
   },
   "niet_eu_markt": {
@@ -118,7 +133,14 @@ window.DATA = {
    "kort": "Apparaten of sensoren",
    "vraag": "Koop je apparaten of sensoren die gegevens maken (camera's, sensoren, meters)?",
    "type": "ja_nee",
-   "waarom": "Dan geeft de Data Act de gemeente recht op die gegevens; dat neem je op."
+   "waarom": "Dan geeft de Data Act je organisatie recht op die gegevens; dat neem je op."
+  },
+  "werkplek": {
+   "kort": "E-mail of documenten",
+   "vraag": "Gaat het om e-mail of de opslag van documenten (bijvoorbeeld een kantoorsuite of samenwerkingsomgeving)?",
+   "type": "ja_nee",
+   "toelichting": "Een tijdelijke voorziening voor een project of een noodvoorziening telt niet mee.",
+   "waarom": "Voor de rijksdienst mogen e-mail en documenten alleen onder drie voorwaarden in de publieke cloud (rijksbrede cloudbeleid §4.5)."
   },
   "basisregistratie": {
    "kort": "Basisregistratie",
@@ -1810,6 +1832,11 @@ window.DATA = {
     "V2"
    ],
    "varianten": {
+    "melding": {
+     "label": "motivering en melding aan CIO Rijk",
+     "vorm": "voorbereiding",
+     "tekst": "Het rijksbrede cloudbeleid raadt af om voor het primaire proces van een vitale aanbieder of essentiële entiteit een aanbieder te kiezen die (deels) onder recht van buiten de EU of de EER valt (§4.3). Leg vóór publicatie vast of je zo'n aanbieder toelaat. Doe je dat, dan wijk je af van het beleid: meld dat vooraf, in overleg met het kerndepartement, aan CIO Rijk (§2.1), met een risicoanalyse waarin het restrisico formeel is geaccepteerd (§3.1)."
+    },
     "motivering": {
      "label": "met motivering (kritiek proces)",
      "vorm": "voorbereiding",
@@ -1822,6 +1849,15 @@ window.DATA = {
     }
    },
    "regels": [
+    {
+     "als": {
+      "organisatie": "rijk",
+      "niet_eu_markt": true,
+      "kritiek_proces": true
+     },
+     "dan": "melding",
+     "waarom": "Rijksdienst, kritiek proces en aanbieders onder niet-EU-recht in de markt: het cloudbeleid is voor jou verplicht, dus een niet-EU-aanbieder toelaten is een afwijking die je vooraf meldt."
+    },
     {
      "als": {
       "niet_eu_markt": true,
@@ -1931,6 +1967,13 @@ window.DATA = {
      "titel": "DTIA bij doorgifte naar een land zonder adequaatheidsbesluit",
      "source": "rijks-cloudbeleid",
      "locator": "§3.1 Risicoafweging (DPIA en DTIA)",
+     "nagelezen": false
+    },
+    {
+     "id": "RCB-2.1-AFWIJKEN",
+     "titel": "Afwijken van het cloudbeleid vooraf melden aan CIO Rijk (rijksdienst)",
+     "source": "rijks-cloudbeleid",
+     "locator": "§2.1 Eigen beleid",
      "nagelezen": false
     },
     {
@@ -2794,7 +2837,7 @@ window.DATA = {
    ]
   },
   "B-APPARATEN": {
-   "titel": "Gegevens van apparaten toegankelijk voor de gemeente",
+   "titel": "Gegevens van apparaten toegankelijk voor opdrachtgever",
    "v": [
     "V4"
    ],
@@ -2902,7 +2945,7 @@ window.DATA = {
    "varianten": {
     "afweging": {
      "vorm": "voorbereiding",
-     "tekst": "Overweeg vóór publicatie of je de opdracht in percelen verdeelt, een tweede leverancier achter de hand houdt of samen met andere gemeenten inkoopt, en leg de keuze vast (Aanbestedingswet art. 1.5: motiveer als je niet in percelen verdeelt)."
+     "tekst": "Overweeg vóór publicatie of je de opdracht in percelen verdeelt, een tweede leverancier achter de hand houdt of samen met andere overheden inkoopt, en leg de keuze vast (Aanbestedingswet art. 1.5: motiveer als je niet in percelen verdeelt)."
     }
    },
    "regels": [
@@ -3547,7 +3590,7 @@ window.DATA = {
    "varianten": {
     "contract": {
      "vorm": "contract",
-     "tekst": "Bij faillissement, surseance of het stoppen van de dienst heeft opdrachtgever recht op zijn gegevens en op voortzetting gedurende een overgangsperiode; GIBIT art. 39 is van toepassing."
+     "tekst": "Bij faillissement, surseance of het stoppen van de dienst heeft opdrachtgever recht op zijn gegevens en op voortzetting gedurende een overgangsperiode."
     }
    },
    "regels": [
@@ -3556,7 +3599,7 @@ window.DATA = {
       "gegevens_bij_leverancier": true
      },
      "dan": "contract",
-     "waarom": "Als de leverancier wegvalt, moet je bij je gegevens kunnen (GIBIT art. 39)."
+     "waarom": "Als de leverancier wegvalt, moet je bij je gegevens kunnen."
     }
    ],
    "anders": "De leverancier heeft geen gegevens in handen.",
@@ -3632,30 +3675,79 @@ window.DATA = {
     "V5"
    ],
    "varianten": {
+    "eis": {
+     "label": "brongegevens niet in de publieke cloud",
+     "vorm": "eis",
+     "tekst": "De brongegevens van de basisregistratie worden niet in een publieke cloud beheerd, ook niet gedeeltelijk. Opdrachtnemer mag een publieke cloud alleen inzetten voor extra capaciteit of prestaties, en geeft in zijn inschrijving aan waar de brongegevens staan en wie ze beheert."
+    },
     "afweging": {
      "vorm": "voorbereiding",
-     "tekst": "Het rijksbrede cloudbeleid stelt dat brongegevens van basisregistraties niet (alleen) in een publieke cloud horen. Voor gemeenten is dat referentie: leg vast hoe je dit weegt, en of de brongegevens ook buiten de dienst beschikbaar blijven."
+     "tekst": "Het rijksbrede cloudbeleid stelt dat brongegevens van basisregistraties niet (alleen) in een publieke cloud horen. Voor decentrale overheden is dat referentie: leg vast hoe je dit weegt, en of de brongegevens ook buiten de dienst beschikbaar blijven."
     }
    },
    "regels": [
+    {
+     "als": {
+      "organisatie": "rijk",
+      "basisregistratie": true,
+      "gegevens_bij_leverancier": true
+     },
+     "dan": "eis",
+     "waarom": "Rijksdienst: brondata van basisregistraties worden niet in een publieke cloud beheerd (rijksbrede cloudbeleid §5.4, verplicht voor de rijksdienst)."
+    },
     {
      "als": {
       "basisregistratie": true,
       "gegevens_bij_leverancier": true
      },
      "dan": "afweging",
-     "waarom": "Basisregistratie bij een leverancier (rijksbeleid §5.4)."
+     "waarom": "Basisregistratie bij een leverancier; het rijksbeleid (§5.4) is voor jou referentie."
     }
    ],
    "anders": "Geen basisregistratie, of de gegevens blijven bij jou.",
    "gibit": null,
    "passages": [
     {
-     "id": "",
-     "titel": "",
-     "nagelezen": true,
+     "id": "RCB-5.4-BASISREGISTRATIES",
+     "titel": "Brondata van basisregistraties niet in een publieke cloud",
      "source": "rijks-cloudbeleid",
-     "locator": "§5.4 Basisregistraties"
+     "locator": "§5.4 Basisregistraties",
+     "nagelezen": false
+    }
+   ]
+  },
+  "B-WERKPLEK": {
+   "titel": "Vóór publicatie: e-mail en documenten in de publieke cloud (rijksdienst)",
+   "v": [
+    "V1",
+    "V3"
+   ],
+   "varianten": {
+    "voorwaarden": {
+     "vorm": "voorbereiding",
+     "tekst": "E-mail en documenten van de rijksdienst mogen alleen in de publieke cloud als aan alle drie voorwaarden is voldaan: (a) onafhankelijk is vastgesteld dat de continuïteit van de dienstverlening anders in gevaar komt; (b) de risicoanalyse en het exitplan volgens het rijksbrede cloudbeleid zijn gemaakt en getoetst; (c) het besluit is geaccordeerd door de betrokken minister in overeenstemming met de bewindspersoon voor digitalisering. Leg dat vast vóór publicatie, of vraag een dienst die niet in een publieke cloud draait."
+    }
+   },
+   "regels": [
+    {
+     "als": {
+      "organisatie": "rijk",
+      "werkplek": true,
+      "clouddienst": true
+     },
+     "dan": "voorwaarden",
+     "waarom": "Rijksdienst, e-mail of documenten als clouddienst: dat mag alleen onder de drie voorwaarden van het rijksbrede cloudbeleid (§4.5)."
+    }
+   ],
+   "anders": "Alleen voor de rijksdienst, bij e-mail of documentopslag als clouddienst.",
+   "gibit": null,
+   "passages": [
+    {
+     "id": "RCB-4.5-WERKPLEK",
+     "titel": "E-mail en documenten alleen onder drie voorwaarden in de publieke cloud (rijksdienst)",
+     "source": "rijks-cloudbeleid",
+     "locator": "§4.5 Email en bestandsopslag",
+     "nagelezen": false
     }
    ]
   }
@@ -3748,6 +3840,7 @@ window.DATA = {
    "naam": "SaaS BAG-applicatie, Purmerend (met Oostzaan, Waterland en Wormerland)",
    "seal": "SEAL-2",
    "antwoorden": {
+    "organisatie": "decentraal",
     "dienstmodel": "saas",
     "via_reseller": false,
     "gezamenlijk": true,
@@ -3755,6 +3848,7 @@ window.DATA = {
     "apparaten": false
    },
    "herkomst": {
+    "organisatie": "\"for four municipalities: Purmerend, Oostzaan, Waterland and Wormerland\"",
     "dienstmodel": "\"A multi-tenant SaaS application for the BAG\"",
     "via_reseller": "\"a replacement by one supplier\"",
     "gezamenlijk": "\"Gemeente Purmerend procures on behalf of all four\"",
@@ -3768,11 +3862,13 @@ window.DATA = {
    "naam": "Forensische applicatie, GGD (vervanging eigenbouw)",
    "seal": "SEAL-3",
    "antwoorden": {
+    "organisatie": "decentraal",
     "persoonsgegevens": true,
     "bijzondere_persoonsgegevens": true,
     "apparaten": false
    },
    "herkomst": {
+    "organisatie": "\"a Dutch GGD (municipal public health service)\"",
     "persoonsgegevens": "\"medical data ... data on people in custody\"",
     "bijzondere_persoonsgegevens": "\"Special categories of personal data are involved\"",
     "apparaten": "een applicatie, geen apparaten"
@@ -3784,6 +3880,7 @@ window.DATA = {
    "naam": "HenT: hosting en technisch applicatiebeheer, Amsterdam",
    "seal": "SEAL-3",
    "antwoorden": {
+    "organisatie": "decentraal",
     "dienstmodel": "beheer",
     "via_reseller": false,
     "keten_derde": true,
@@ -3797,6 +3894,7 @@ window.DATA = {
     "apparaten": false
    },
    "herkomst": {
+    "organisatie": "\"for the City of Amsterdam\"",
     "dienstmodel": "\"Outsourced hosting and technical application management\"",
     "via_reseller": "de opdrachtnemer levert zelf hosting en beheer",
     "keten_derde": "\"cloud integration\"; applicaties bij een hyperscaler moeten terug kunnen",
@@ -3816,11 +3914,13 @@ window.DATA = {
    "naam": "Standaardprogrammatuur via een reseller, GGD Hollands Noorden",
    "seal": "SEAL-2",
    "antwoorden": {
+    "organisatie": "decentraal",
     "dienstmodel": "licentie",
     "via_reseller": true,
     "gezamenlijk": false
    },
    "herkomst": {
+    "organisatie": "\"GGD Hollands Noorden (a public-law body in the health sector, based in Alkmaar)\"",
     "dienstmodel": "\"a procurement of licences, not of a service\"",
     "via_reseller": "\"standard software through a reseller\"",
     "gezamenlijk": "één raamovereenkomst van GGD Hollands Noorden"
@@ -4726,14 +4826,16 @@ window.DATA = {
    "hoe": "Referentie voor gemeenten: risicoanalyse en restrisico, getoetst exitplan met twee scenario's, sleutels, bijzondere en gerubriceerde gegevens, essentiële entiteiten, DTIA.",
    "afwijking": null,
    "via": [],
-   "passages": 8,
-   "soevereiniteit": 8,
+   "passages": 11,
+   "soevereiniteit": 11,
    "bouwstenen": [
+    "B-BASISREGISTRATIE",
     "B-EXIT",
     "B-LOCATIE",
     "B-NOODSCENARIO",
     "B-RESTRISICO",
-    "B-SLEUTELS"
+    "B-SLEUTELS",
+    "B-WERKPLEK"
    ],
    "categorie": "policy"
   },

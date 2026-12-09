@@ -2,12 +2,14 @@
 naam: "SaaS BAG-applicatie, Purmerend (met Oostzaan, Waterland en Wormerland)"
 seal: SEAL-2   # aanname van het team (stap 02): kleine opdracht, grotendeels openbare gegevens
 antwoorden:
+  organisatie: decentraal
   dienstmodel: saas
   via_reseller: false
   gezamenlijk: true
   basisregistratie: true
   apparaten: false
 herkomst:
+  organisatie: "\"for four municipalities: Purmerend, Oostzaan, Waterland and Wormerland\""
   dienstmodel: "\"A multi-tenant SaaS application for the BAG\""
   via_reseller: "\"a replacement by one supplier\""
   gezamenlijk: "\"Gemeente Purmerend procures on behalf of all four\""

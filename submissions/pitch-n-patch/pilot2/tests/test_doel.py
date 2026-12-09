@@ -115,6 +115,9 @@ def test_vervolgvragen_alleen_als_ze_nodig_zijn():
     assert "toegang_gegevens" not in saas and "bijzondere_persoonsgegevens" not in saas
     licentie = A.nog_nodig(M, {"seal": "SEAL-2", "dienstmodel": "licentie"})
     assert "toegang_gegevens" in licentie
+    # e-mail en documenten doen er alleen toe voor de rijksdienst (rijksbrede cloudbeleid §4.5)
+    assert "werkplek" not in A.nog_nodig(M, {"seal": "SEAL-2", "organisatie": "decentraal", "dienstmodel": "saas"})
+    assert "werkplek" in A.nog_nodig(M, {"seal": "SEAL-2", "organisatie": "rijk", "dienstmodel": "saas"})
 
 
 @pytest.mark.parametrize("path", GOUDEN, ids=lambda p: p.stem)

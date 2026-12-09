@@ -51,6 +51,7 @@ verwacht:
   B-FAILLISSEMENT: contract
   B-CONTINUITEIT-GUNNING: niet
   B-BASISREGISTRATIE: niet
+  B-WERKPLEK: niet
   B-SBOM: eis
   B-UPDATES: niet
   B-OP-AFSTAND: niet
@@ -63,3 +64,7 @@ redenering: |
 
   Na de verwerking van alle bronnen: een SBOM als eis vanwege het hoge risico (ECSF SOV-5). Het is een clouddienst,
   dus updates en uitschakeling op afstand vallen onder de dienstafspraken, het noodscenario en de exit.
+
+  Decentrale overheid: het rijksbrede cloudbeleid en de ABRO zijn referentie, niet verplicht. Daarom geen
+  voorwaarden voor e-mail en documenten in de publieke cloud (B-WERKPLEK), en bij een basisregistratie een afweging
+  in plaats van een eis.

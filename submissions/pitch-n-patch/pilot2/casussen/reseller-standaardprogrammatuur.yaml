@@ -2,10 +2,12 @@
 naam: "Standaardprogrammatuur via een reseller, GGD Hollands Noorden"
 seal: SEAL-2   # aanname van het team
 antwoorden:
+  organisatie: decentraal
   dienstmodel: licentie
   via_reseller: true
   gezamenlijk: false
 herkomst:
+  organisatie: "\"GGD Hollands Noorden (a public-law body in the health sector, based in Alkmaar)\""
   dienstmodel: "\"a procurement of licences, not of a service\""
   via_reseller: "\"standard software through a reseller\""
   gezamenlijk: "één raamovereenkomst van GGD Hollands Noorden"
