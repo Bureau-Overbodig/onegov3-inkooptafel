@@ -384,12 +384,13 @@ bouwstenen:
         vorm: contract
         tekst: "Er geldt een escrowregeling (of overdracht van broncode) voor de software, het maatwerk en de configuratie, opeisbaar bij faillissement of het stoppen van de dienst, inclusief de middelen om ze te gebruiken."
     regels:
-      - {als: {inrichting: true, vervangbaarheid: false}, dan: contract, waarom: "Maatwerk en weinig alternatieven: zonder escrow sta je met lege handen als de leverancier wegvalt (IBD PLC §9.4.2; GIBIT art. 39)."}
+      - {als: {inrichting: true, vervangbaarheid: false}, dan: contract, waarom: "Maatwerk en weinig alternatieven: zonder escrow sta je met lege handen als de leverancier wegvalt (IBD PLC §9.4.2). De GIBIT regelt dit niet: art. 39 noemt alleen data-escrow en art. 29.5 sluit afgifte van broncode uit."}
       - {als: {inrichting: true, kritiek_proces: true}, dan: contract, waarom: "Maatwerk in een kritiek proces: het mildere middel dan een zware omzeteis (Gids Proportionaliteit)."}
-      - {als: {gegevens_bij_leverancier: true, vervangbaarheid: false, continuiteit: hoog}, dan: contract, waarom: "Weinig alternatieven en ernstige gevolgen bij uitval: het faillissement van de leverancier is dan het grootste risico, ook bij een standaardproduct (GIBIT art. 39 en verder). Toegevoegd na vergelijking met het gouden advies voor de GGD-casus."}
+      - {als: {gegevens_bij_leverancier: true, vervangbaarheid: false, continuiteit: hoog}, dan: contract, waarom: "Weinig alternatieven en ernstige gevolgen bij uitval: het faillissement van de leverancier is dan het grootste risico, ook bij een standaardproduct. GIBIT art. 39 dekt alleen de gegevens (data-escrow); voor software en configuratie is een eigen bepaling nodig. Toegevoegd na vergelijking met het gouden advies voor de GGD-casus."}
     anders: "Geen maatwerk dat verloren gaat, genoeg alternatieven, of geen ernstige gevolgen bij uitval."
     dekt: [AUT-02, ECSF-SOV4-DOCUMENTATIE, ECSF-SOV6-LICENTIES, ECSF-SOV7-PATCHEN, CADA-OP-AFSTAND]
     themas: ["Escrow en continuïteit bij faillissement", "Open source en broncode"]
+    gibit: "art. 39 (alleen data-escrow; art. 29.5 sluit afgifte van broncode uit, dus deze bepaling vult aan)"
 
   B-GEZAMENLIJK:
     titel: "Gegevens per deelnemer gescheiden en apart over te dragen"

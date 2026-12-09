@@ -57,7 +57,8 @@ redenering: |
   lastig: een getest exitplan, lock-in als gunningscriterium. Meerdere GGD's: elke GGD apart weg kunnen.
   Escrow: de regels gaven eerst 'niet' (geen maatwerk). Als inkoper wil ik het wel: bij een kleine nichemarkt en hoge
   gevolgen van uitval is het faillissement van de leverancier het grootste continuïteitsrisico, ook bij een
-  standaardproduct (GIBIT art. 39 en verder). Daarom is de regel aangepast. Geen afweging over niet-Europese aanbieders:
+  standaardproduct. GIBIT art. 39 dekt alleen data-escrow, en art. 29.5 sluit afgifte van broncode uit: escrow
+  van software en configuratie moet je dus zelf opnemen. Daarom is de regel aangepast. Geen afweging over niet-Europese aanbieders:
   volgens de aanname zitten die niet in de markt; bevestig dat in de marktverkenning, want anders verandert het advies.
 
   Na de verwerking van alle bronnen: een SBOM als eis, want bij bijzondere persoonsgegevens wil je zien uit welke
