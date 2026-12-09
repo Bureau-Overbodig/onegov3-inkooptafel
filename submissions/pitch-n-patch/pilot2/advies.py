@@ -297,6 +297,25 @@ def toets_voorstel(model: Model, uitslag: list[dict]) -> dict:
     return {"antwoorden": antw, "herkomst": herk, "processen": processen}
 
 
+def advies_per_proces(model: Model, antw: dict, processen: list[dict], seals: dict | None = None) -> dict:
+    """Per bouwsteen de uitkomst per proces, alleen waar die verschilt: {bid: {naam: {"status", "variant"}}}.
+
+    Elk proces krijgt de gedeelde antwoorden, zijn eigen procesantwoorden en (als vastgelegd) zijn eigen SEAL-niveau.
+    """
+    per = {}
+    for p in processen:
+        a = {**antw, **p["antwoorden"]}
+        if seals and p["naam"] in seals:
+            a["seal"] = seals[p["naam"]]
+        per[p["naam"]] = advies(model, a)
+    verschil = {}
+    for bid in model.bouwstenen:
+        uit = {n: {"status": r[bid].status, "variant": r[bid].variant} for n, r in per.items()}
+        if len({(u["status"], u["variant"]) for u in uit.values()}) > 1:
+            verschil[bid] = uit
+    return verschil
+
+
 def controleer_antwoorden(model: Model, antw: dict, seal) -> list[str]:
     fouten = [] if seal in SEALS else [f"seal moet een van {SEALS} zijn"]
     for k, v in antw.items():

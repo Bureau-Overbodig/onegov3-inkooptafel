@@ -23,7 +23,7 @@
   // Het label van een variant, tenzij het al in de titel staat.
   const eigenLabel = (b, va) => (va.label && !b.titel.toLowerCase().includes(va.label.toLowerCase()) ? va.label : "");
 
-  const state = { view: "start", seal: null, casus: null, antwoorden: {}, huidig: null, effect: null, wijziging: null, begripEl: null, acties: {}, sealBron: null, sealReden: "", sealKeuze: null, toets: [], tab: null, sel: {}, lijstOpen: false };
+  const state = { view: "start", seal: null, casus: null, antwoorden: {}, huidig: null, effect: null, wijziging: null, begripEl: null, acties: {}, sealBron: null, sealReden: "", sealKeuze: null, toets: [], sealPerProces: null, tab: null, sel: {}, lijstOpen: false };
 
   // ---------------------------------------------------------------- teksten en labels
 
@@ -280,7 +280,9 @@
     const sa = D.seal_afleiding;
     const v = E.sealVoorstel(s.antw);
     const p = sa.profielen[v.profiel];
-    const keuze = state.sealKeuze || v.seal;
+    const perProces = procesLijst();
+    const keuze = perProces ? hoogste(procesKeuzes(s.antw)) : state.sealKeuze || v.seal;
+    const afwijkend = perProces ? Object.entries(procesKeuzes(s.antw)).some(([n, k]) => procesVoorstellen(s.antw)[n] !== k) : keuze !== v.seal;
     const casus = state.casus && CASUS[state.casus];
     $("#bar").style.width = "100%";
     const rij = ([k, kn]) => {
@@ -295,25 +297,34 @@
       <table class="stelknoppen"><caption class="verborgen">Stand per stelknop</caption>${Object.entries(sa.stelknoppen).map(rij).join("")}</table>
       ${v.onzeker.length ? `<p class="vervolg"><b>Het kan hoger uitkomen.</b> Je antwoordde "weet ik niet" bij ${v.onzeker.map((q) => `"${esc(kleineLetter(labelVan(q)))}"`).join(", ")}. Zoek dat uit voordat je het niveau vastlegt.</p>` : ""}
       ${perProcesHTML(s)}
-      ${s.antw.processen_verschillend === true ? `<p class="proceshint">Dit niveau geldt voor het zwaarste proces. De lichtere processen kunnen een lager niveau hebben; in het advies staat hoe je daarmee omgaat.</p>` : ""}
+      ${!perProces && s.antw.processen_verschillend === true ? `<p class="proceshint">Dit niveau geldt voor het zwaarste proces. De lichtere processen kunnen een lager niveau hebben; in het advies staat hoe je daarmee omgaat.</p>` : ""}
       ${casus ? `<p class="small muted">In het voorbeeld ging het team uit van ${esc(casus.seal)}.</p>` : ""}
-      <h3 class="stap">Welk niveau leg je vast?</h3>
+      ${perProces ? "" : `<h3 class="stap">Welk niveau leg je vast?</h3>
       <div class="schaal" role="group" aria-label="SEAL-niveau">${Object.entries(D.seal.niveaus).map(([n, d]) =>
-        `<button class="${keuze === n ? "on" : ""} ${n === v.seal ? "voorstel" : ""}" data-sealkeuze="${n}" aria-pressed="${keuze === n}"><b>${n}</b><span>${n === v.seal ? "voorstel" : esc(d.titel)}</span></button>`).join("")}</div>
-      ${keuze !== v.seal ? `<label class="reden">Waarom wijk je af van het voorstel? <span class="muted">(komt in je verantwoording)</span><input type="text" id="seal-reden" value="${esc(state.sealReden)}"></label>` : ""}
-      <div class="nav"><button class="ghost" data-actie="vorige">Vorige</button><button class="primary" data-actie="seal-bevestig">Leg ${esc(keuze)} vast en bekijk het advies</button></div>
+        `<button class="${keuze === n ? "on" : ""} ${n === v.seal ? "voorstel" : ""}" data-sealkeuze="${n}" aria-pressed="${keuze === n}"><b>${n}</b><span>${n === v.seal ? "voorstel" : esc(d.titel)}</span></button>`).join("")}</div>`}
+      ${afwijkend ? `<label class="reden">Waarom wijk je af van het voorstel? <span class="muted">(komt in je verantwoording)</span><input type="text" id="seal-reden" value="${esc(state.sealReden)}"></label>` : ""}
+      <div class="nav"><button class="ghost" data-actie="vorige">Vorige</button><button class="primary" data-actie="seal-bevestig">${perProces ? "Leg de niveaus per proces vast en bekijk het advies" : `Leg ${esc(keuze)} vast en bekijk het advies`}</button></div>
       <details class="waarom"><summary>Hoe komen we hierop?</summary>
         <p>De SVB beoordeelt zes stelknoppen, elk op vier standen. Stand 3 betekent profiel B, stand 4 profiel C; staan ${sa.samenloop} of meer stelknoppen op stand 2, dan is het ook profiel B. Profiel A past bij SEAL-2, B bij SEAL-3, C selectief bij SEAL-4 (${bronNaam(sa.bron.source)}, ${esc(sa.bron.locator)}).</p>
         <p class="small muted">Keuzes van het team, niet van de bron: welke antwoorden een stelknop op welke stand zetten, de drempel voor samenloop, en dat we SEAL-1 nooit voorstellen (de SVB koppelt er geen profiel aan). Het blijft een voorstel: het SEAL-niveau volgt niet automatisch uit een classificatie, het gaat om deze dienst.</p>
       </details>`;
   }
 
-  // Uit de classificatietoets per proces: het voorstel als alleen dat proces de dienst gebruikte.
+  // Per proces (uit de classificatietoets, minstens twee): een eigen SEAL-voorstel en een eigen vastgelegd niveau.
+  // Elk proces krijgt de gedeelde antwoorden plus zijn eigen procesantwoorden.
+  const procesLijst = () => { const t = toetsVoorstel(); return t && t.processen.length > 1 ? t.processen : null; };
+  const procesVoorstellen = (antw) => Object.fromEntries(procesLijst().map((p) => [p.naam, E.sealVoorstel({ ...antw, ...p.antwoorden }).seal]));
+  const procesKeuzes = (antw) => ({ ...procesVoorstellen(antw), ...(state.sealKeuzePerProces || {}) });
+  const hoogste = (seals) => Object.values(seals).sort().at(-1);
+
   function perProcesHTML(s) {
-    const t = toetsVoorstel();
-    if (!t || t.processen.length < 2) return "";
-    const rij = t.processen.map((p) => `${esc(p.naam)}: <b>${esc(E.sealVoorstel({ ...s.antw, ...p.antwoorden }).seal)}</b>`).join(", ");
-    return `<p class="small">Per proces uit de classificatietoets: ${rij}. Het voorstel hierboven volgt het zwaarste.</p>`;
+    if (!procesLijst()) return "";
+    const voorstel = procesVoorstellen(s.antw), keuze = procesKeuzes(s.antw);
+    const rij = ([naam, vs]) => `<tr><th scope="row">${esc(naam)}</th><td>${esc(vs)}</td><td><div class="schaal klein" role="group" aria-label="SEAL-niveau voor ${esc(naam)}">${Object.keys(D.seal.niveaus).map((n) =>
+      `<button class="${keuze[naam] === n ? "on" : ""} ${n === vs ? "voorstel" : ""}" data-pseal="${n}" data-proces="${esc(naam)}" aria-pressed="${keuze[naam] === n}">${n}</button>`).join("")}</div></td></tr>`;
+    return `<h3 class="stap">Per proces</h3>
+      <p class="small">Uit de classificatietoets. Elk proces krijgt zijn eigen niveau; het advies laat zien waar dat iets uitmaakt.</p>
+      <table class="perproces"><tr><th>Proces</th><th>Voorstel</th><th>Vastleggen</th></tr>${Object.entries(voorstel).map(rij).join("")}</table>`;
   }
 
   // Wat verandert er in het advies door dit antwoord?
@@ -582,6 +593,7 @@
     } else if (s.volgende || t.open) {
       html += `<div class="waarschuwing"><b>Nog niet compleet.</b> ${meervoud(t.open, "onderdeel is", "onderdelen zijn")} nog niet besloten. <button class="link" data-tab="open">Bekijk wat je moet uitzoeken</button>${s.volgende ? ` of <button class="link" data-actie="verder">beantwoord ${(() => { const n = openVragen().length, nw = nogNieuw().length; return nw ? `de ${meervoud(nw, "nieuwe vraag", "nieuwe vragen")} door je wijziging` : `de ${meervoud(n, "vraag", "vragen")} die nog open ${n === 1 ? "staat" : "staan"}`; })()}</button>` : ""}.</div>`;
     }
+    html += verschilPerProcesHTML(s);
     html += `<div class="tabs" role="tablist">${tabs.map((x) =>
       `<button role="tab" aria-selected="${state.tab === x.id}" class="${state.tab === x.id ? "on" : ""} ${x.cls || ""}" data-tab="${x.id}">${esc(x.titel)}${x.n != null ? `<span class="n">${x.n}</span>` : ""}</button>`).join("")}</div>`;
     const paneel = (id, inhoud) => `<div class="paneel" data-paneel="${id}" ${state.tab === id ? "" : 'style="display:none"'}>${inhoud}</div>`;
@@ -624,8 +636,28 @@
   }
 
   // Hoeveel van je teksten vragen andere overheden ook? Telt alleen echte aanbestedingen, geen modelvoorwaarden.
+  // Waar de processen een andere uitkomst geven. Het advies zelf volgt het zwaarste proces; de afbakening en de
+  // scheiding beperken de zware eisen tot dat proces.
+  function verschilPerProcesHTML(s) {
+    const lijst = state.sealPerProces && procesLijst();
+    if (!lijst) return "";
+    const verschil = E.adviesPerProces(s.antw, lijst, state.sealPerProces);
+    const ids = Object.keys(verschil);
+    if (!ids.length) return `<p class="small muted">De processen geven hetzelfde advies.</p>`;
+    const uitkomst = (bid, u) => {
+      if (u.status !== "op") return u.status === "niet" ? '<span class="muted">niet nodig</span>' : "open";
+      const va = D.bouwstenen[bid].varianten[u.variant];
+      return va.label ? `<b>${esc(va.label)}</b> <span class="muted small">(${esc(VORM[va.vorm].titel.toLowerCase())})</span>` : `<b>${esc(VORM[va.vorm].titel)}</b>`;
+    };
+    return `<details class="perproces-advies"><summary><b>Verschilt per proces</b>: ${meervoud(ids.length, "tekst", "teksten")}. De teksten hieronder volgen het zwaarste proces; met de afbakening beperk je ze tot dat proces.</summary>
+      <table class="perproces"><tr><th>Tekst</th>${lijst.map((p) => `<th>${esc(p.naam)} (${esc(state.sealPerProces[p.naam])})</th>`).join("")}</tr>
+      ${ids.map((bid) => `<tr><td>${esc(kortTitel(D.bouwstenen[bid].titel))}</td>${lijst.map((p) => `<td>${uitkomst(bid, verschil[bid][p.naam])}</td>`).join("")}</tr>`).join("")}</table></details>`;
+  }
+
   function sealHerkomst() {
-    if (state.sealBron === "voorstel") return "voorgesteld uit je antwoorden, door jou vastgelegd";
+    const pp = state.sealPerProces ? `; per proces: ${Object.entries(state.sealPerProces).map(([n, k]) => `${esc(n)} ${esc(k)}`).join(", ")}` : "";
+    if (state.sealBron === "voorstel") return `voorgesteld uit je antwoorden, door jou vastgelegd${pp}`;
+    if (state.sealBron === "afwijkend" && pp) return `door jou vastgelegd${pp}`;
     if (state.sealBron === "afwijkend") return `door jou gekozen; het voorstel was ${esc(state.sealVoorstel || "anders")}`;
     return "vooraf vastgesteld";
   }
@@ -782,12 +814,12 @@
   // ---------------------------------------------------------------- bewaren (alleen in deze browser)
   const SLEUTEL = "soevereiniteit-pilot2";
   function bewaar() {
-    try { localStorage.setItem(SLEUTEL, JSON.stringify({ seal: state.seal, sealBron: state.sealBron, sealReden: state.sealReden, sealVoorstel: state.sealVoorstel, casus: state.casus, toets: state.toets, antwoorden: state.antwoorden, acties: state.acties })); } catch { /* geen opslag: geen probleem */ }
+    try { localStorage.setItem(SLEUTEL, JSON.stringify({ seal: state.seal, sealPerProces: state.sealPerProces, sealBron: state.sealBron, sealReden: state.sealReden, sealVoorstel: state.sealVoorstel, casus: state.casus, toets: state.toets, antwoorden: state.antwoorden, acties: state.acties })); } catch { /* geen opslag: geen probleem */ }
   }
   function herstel() {
     try {
       const d = JSON.parse(localStorage.getItem(SLEUTEL) || "null");
-      if (d) Object.assign(state, { seal: d.seal || null, sealBron: d.sealBron || (d.seal ? "vooraf" : null), sealReden: d.sealReden || "", sealVoorstel: d.sealVoorstel || null, casus: d.casus && CASUS[d.casus] ? d.casus : null, toets: Array.isArray(d.toets) ? d.toets : [], antwoorden: d.antwoorden || {}, acties: d.acties || {} });
+      if (d) Object.assign(state, { seal: d.seal || null, sealPerProces: d.sealPerProces || null, sealBron: d.sealBron || (d.seal ? "vooraf" : null), sealReden: d.sealReden || "", sealVoorstel: d.sealVoorstel || null, casus: d.casus && CASUS[d.casus] ? d.casus : null, toets: Array.isArray(d.toets) ? d.toets : [], antwoorden: d.antwoorden || {}, acties: d.acties || {} });
     } catch { /* negeren */ }
   }
 
@@ -807,7 +839,7 @@
   }, true);
 
   document.addEventListener("click", (ev) => {
-    const el = ev.target.closest("[data-view],[data-seal],[data-casus],[data-antw],[data-actie],[data-ga],[data-uitleg],[data-kopieer],[data-tab],[data-sel],[data-anderen],[data-sealkeuze],[data-toetserbij],[data-toetsweg]");
+    const el = ev.target.closest("[data-view],[data-seal],[data-casus],[data-antw],[data-actie],[data-ga],[data-uitleg],[data-kopieer],[data-tab],[data-sel],[data-anderen],[data-sealkeuze],[data-toetserbij],[data-toetsweg],[data-pseal]");
     if (!el) return;
     const ds = el.dataset;
     if ("uitleg" in ds) { ev.preventDefault(); openUitleg(ds.uitleg); return; }
@@ -818,6 +850,7 @@
       Object.assign(state, { seal: kies, sealBron: kies ? "vooraf" : null, sealReden: "" });
       return renderStart();
     }
+    if ("pseal" in ds) { state.sealKeuzePerProces = { ...(state.sealKeuzePerProces || {}), [ds.proces]: ds.pseal }; return renderVraag(); }
     if ("toetserbij" in ds) { state.toets.push({}); bewaar(); return renderStart(); }
     if ("toetsweg" in ds) { state.toets.splice(Number(ds.toetsweg), 1); bewaar(); return renderStart(); }
     if ("sealkeuze" in ds) { state.sealKeuze = ds.sealkeuze; return renderVraag(); }
@@ -833,15 +866,22 @@
     const actie = ds.actie;
     if (actie === "volgende") return volgende();
     if (actie === "seal-bevestig") {
-      const v = E.sealVoorstel(stroom().antw);
-      const keuze = state.sealKeuze || v.seal;
+      const antw = stroom().antw;
+      const v = E.sealVoorstel(antw);
       const reden = $("#seal-reden") ? $("#seal-reden").value.trim() : "";
-      Object.assign(state, { seal: keuze, sealBron: keuze === v.seal ? "voorstel" : "afwijkend", sealReden: reden, sealVoorstel: v.seal, sealKeuze: null });
+      if (procesLijst()) {
+        const keuzes = procesKeuzes(antw), voorstel = procesVoorstellen(antw);
+        const af = Object.entries(keuzes).some(([n, k]) => voorstel[n] !== k);
+        Object.assign(state, { seal: hoogste(keuzes), sealPerProces: keuzes, sealBron: af ? "afwijkend" : "voorstel", sealReden: reden, sealVoorstel: hoogste(voorstel), sealKeuze: null });
+      } else {
+        const keuze = state.sealKeuze || v.seal;
+        Object.assign(state, { seal: keuze, sealPerProces: null, sealBron: keuze === v.seal ? "voorstel" : "afwijkend", sealReden: reden, sealVoorstel: v.seal, sealKeuze: null });
+      }
       bewaar();
       return ga("advies");
     }
     if (actie === "seal-wijzig") {
-      Object.assign(state, { sealKeuze: state.seal, seal: null, huidig: null, effect: null, wijziging: null });
+      Object.assign(state, { sealKeuze: state.seal, sealKeuzePerProces: state.sealPerProces, seal: null, sealPerProces: null, huidig: null, effect: null, wijziging: null });
       return ga("vragen");
     }
     if (actie === "vorige") return vorige();
@@ -850,7 +890,7 @@
     if (actie === "kopieer-alles") return kopieer(alleTeksten(), "Alle teksten gekopieerd");
     if (actie === "print") return window.print();
     if (actie === "opnieuw" && confirm("Alle antwoorden wissen en opnieuw beginnen?")) {
-      Object.assign(state, { seal: null, casus: null, antwoorden: {}, huidig: null, effect: null, wijziging: null, acties: {}, sealBron: null, sealReden: "", sealKeuze: null, toets: [], tab: null, sel: {} });
+      Object.assign(state, { seal: null, casus: null, antwoorden: {}, huidig: null, effect: null, wijziging: null, acties: {}, sealBron: null, sealReden: "", sealKeuze: null, toets: [], sealPerProces: null, tab: null, sel: {} });
       return ga("start");
     }
   });

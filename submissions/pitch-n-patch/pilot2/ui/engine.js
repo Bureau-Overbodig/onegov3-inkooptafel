@@ -124,6 +124,21 @@
       return { antwoorden, herkomst, processen };
     }
 
+    // Per bouwsteen de uitkomst per proces, alleen waar die verschilt (spiegel van advies_per_proces).
+    function adviesPerProces(antw, processen, seals) {
+      const per = processen.map((p) => {
+        const a = { ...antw, ...p.antwoorden };
+        if (seals && p.naam in seals) a.seal = seals[p.naam];
+        return [p.naam, advies(a)];
+      });
+      const verschil = {};
+      for (const bid of Object.keys(model.bouwstenen)) {
+        const uit = Object.fromEntries(per.map(([n, r]) => [n, { status: r[bid].status, variant: r[bid].variant }]));
+        if (new Set(Object.values(uit).map((u) => `${u.status}|${u.variant}`)).size > 1) verschil[bid] = uit;
+      }
+      return verschil;
+    }
+
     // Alle vragen waar een bouwsteen (via afgeleide feiten) naar kijkt.
     function afhankelijk(b) {
       const uit = (naam) => model.afgeleid[naam]
@@ -132,7 +147,7 @@
       return new Set(b.regels.flatMap((r) => Object.keys(r.als).flatMap(uit)));
     }
 
-    return { feit, voldoet, beslis, advies, nogNodig, afhankelijk, stelknop, sealVoorstel, toetsVoorstel };
+    return { feit, voldoet, beslis, advies, nogNodig, afhankelijk, stelknop, sealVoorstel, toetsVoorstel, adviesPerProces };
   }
 
   const api = { ONBEKEND, isOnbekend, maak };

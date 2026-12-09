@@ -76,3 +76,30 @@ def test_gelijke_processen_zijn_niet_verschillend():
     p = {"proceskritikaliteit": "kern", "b": 2, "v": "openbaar"}
     uit = A.toets_voorstel(M, [{**p, "naam": "A"}, {**p, "naam": "B"}])
     assert uit["antwoorden"]["processen_verschillend"] is False
+
+
+def test_advies_per_proces_toont_alleen_wat_verschilt():
+    uitslag = A.load_yaml(HERE / "toets" / "voorbeeld-zaaksysteem.yaml")["processen"]
+    tv = A.toets_voorstel(M, uitslag)
+    gedeeld = {
+        "organisatie": "gemeente",
+        "dienstmodel": "saas",
+        "toegang_gegevens": True,
+        "via_reseller": False,
+        "keten_derde": False,
+        "niet_eu_markt": True,
+        "inrichting": True,
+        "vervangbaarheid": False,
+        "gezamenlijk": False,
+        "ai": False,
+        "apparaten": False,
+        "werkplek": False,
+        "gerubriceerd": False,
+    }
+    antw = {**gedeeld, **tv["antwoorden"]}
+    seals = {"Omgevingsvergunningen": "SEAL-3", "Jeugdzorgdossiers": "SEAL-4"}
+    verschil = A.advies_per_proces(M, antw, tv["processen"], seals)
+    assert verschil, "twee processen van verschillende zwaarte moeten ergens verschillen"
+    assert "B-SLEUTELS" in verschil  # SEAL-4 vraagt sleutels bij de organisatie, SEAL-3 niet als eis
+    assert verschil["B-SLEUTELS"]["Jeugdzorgdossiers"] == {"status": "op", "variant": "eis"}
+    assert "B-AFBAKENING" not in verschil  # gedeeld: geldt voor de hele dienst
