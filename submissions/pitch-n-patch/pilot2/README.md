@@ -74,7 +74,7 @@ Elke bron uit `data/sources.yaml` (66) staat in het register, met hoe hij is ver
 - **via**: de inhoud komt via een andere bron binnen (NIS2 via de Cbw, het VNG-bestek is hetzelfde document als de handreiking).
 - **casus** en **niet** (met de reden: niet openbaar, achter een login, of niet van toepassing).
 
-De 19 bronnen die met de voorwaardendatabank (`tooling/`) zijn toegevoegd, zijn vooral zoekdiensten en echte aanbestedingen: voorbeelden van wat inkopers nu vragen, geen norm. Twee daarvan zijn onze casussen (BAG Purmerend, GGD Hollands Noorden). De ARBIT en ARVODI noemt het advies bij de rijksdienst in plaats van de GIBIT.
+De 19 bronnen die met de voorwaardendatabank (`tooling/`) zijn toegevoegd, zijn vooral zoekdiensten en echte aanbestedingen: voorbeelden van wat inkopers nu vragen, geen norm. Vijf daarvan zijn casussen (BAG Purmerend, GGD Hollands Noorden, en met alleen de antwoorden die hun voorwaarden dragen: Montfoort, Den Helder en BsGW). Die laatste drie hebben nog geen gouden advies en geven dus veel "nog uit te zoeken": het stuk noemt bijvoorbeeld geen persoonsgegevens of kritiek proces. De ARBIT en ARVODI noemt het advies bij de rijksdienst in plaats van de GIBIT.
 
 De verwerking leverde drie nieuwe bouwstenen op: **softwarestuklijst (SBOM)** (ECSF SOV-5, CRA, CADA), **ondersteuningstermijn voor beveiligingsupdates** (CRA art. 13 lid 8, VNG EMVI4) en **geen uitschakeling op afstand** (ECSF SOV-1, CADA bijlage II). Bestaande teksten zijn aangevuld, bijvoorbeeld melding vooraf van een wijziging van locatie (DORA art. 30) en uitsluiting van de algemene voorwaarden van de leverancier (BIO2 5.20.02). De UI toont het register onder "Hoe werkt het?".
 

@@ -1,0 +1,14 @@
+# Voorgestelde antwoorden uit de voorwaarden van TenderNed 343710 (data/voorwaarden.yaml). Alleen wat de gevonden
+# voorwaarden dragen; de rest wordt gevraagd.
+naam: "Hosting, storage en kantoorinfrastructuur, BsGW (belastingsamenwerking gemeenten en waterschappen)"
+seal: SEAL-2   # aanname van het team: het stuk noemt geen SEAL-niveau
+antwoorden:
+  organisatie: decentraal
+  dienstmodel: beheer
+  persoonsgegevens: true
+  gezamenlijk: true
+herkomst:
+  organisatie: "opdrachtgever is de Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW)"
+  dienstmodel: "aanbesteding \"Hosting, storage en kantoorinfrastructuur\" (VW-TN-343710-04: \"datacenters, waarbij de data van Opdrachtgever binnen de EER is opgeslagen\")"
+  persoonsgegevens: "\"risico's voor de rechten en vrijheden van betrokkenen waarvan gegevens worden verwerkt in de voorziening\" (VW-TN-343710-03); verwerkersovereenkomst (VW-TN-343710-4-5)"
+  gezamenlijk: "meerdere gemeenten en waterschappen: de opdrachtgever is een samenwerking van gemeenten en waterschappen"

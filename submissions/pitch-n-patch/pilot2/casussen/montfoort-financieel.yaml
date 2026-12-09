@@ -1,0 +1,10 @@
+# Voorgestelde antwoorden uit de voorwaarden van TenderNed 451800 (data/voorwaarden.yaml). Alleen wat de gevonden
+# voorwaarden dragen; de rest wordt gevraagd. De voorwaarden noemen geen persoonsgegevens, keten of markt.
+naam: "Financieel systeem als SaaS, gemeente Montfoort"
+seal: SEAL-2   # aanname van het team: het stuk noemt geen SEAL-niveau
+antwoorden:
+  organisatie: decentraal
+  dienstmodel: saas
+herkomst:
+  organisatie: "opdrachtgever is Gemeente Montfoort (Gemeente Montfoort - Financieel Systeem)"
+  dienstmodel: "\"De SaaS-applicatie moet ... ondersteunen\" (eis VW-TN-451800-03)"
