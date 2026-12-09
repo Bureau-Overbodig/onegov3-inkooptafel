@@ -1,0 +1,14 @@
+# Voorgestelde antwoorden uit de voorwaarden van TenderNed 440652 (data/voorwaarden.yaml). Alleen wat de gevonden
+# voorwaarden dragen; de rest wordt gevraagd.
+naam: "Datafundament, gemeente Den Helder"
+seal: SEAL-2   # aanname van het team: het stuk noemt geen SEAL-niveau
+antwoorden:
+  organisatie: decentraal
+  dienstmodel: saas
+  keten_derde: true
+  inrichting: true
+herkomst:
+  organisatie: "opdrachtgever is Gemeente Den Helder (Datafundament gemeente Den Helder)"
+  dienstmodel: "\"voorziening voor SaaS-escrow ten behoeve van de componenten die gehost worden aangeboden\" (VW-TN-440652-E77)"
+  keten_derde: "\"driepartijenovereenkomst met de hostingpartij en een onafhankelijke escrow-agent\" (VW-TN-440652-E77)"
+  inrichting: "\"SaaS-escrow ... voor minimaal de IaC, de opgeslagen data en de ETL-pipelines\" (VW-TN-440652-6-3)"

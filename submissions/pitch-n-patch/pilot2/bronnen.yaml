@@ -224,8 +224,9 @@ bronnen:
     rol: [niet]
     hoe: "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan."
   tn-343710:
-    rol: [niet]
-    hoe: "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan."
+    rol: [casus]
+    casus: bsgw-hosting.yaml
+    hoe: "Echte aanbesteding in de voorwaardendatabank (tooling), met voorbeelden bij de bouwstenen. Testcasus: alleen de antwoorden die de voorwaarden dragen, als voorgestelde antwoorden."
   tn-372209:
     rol: [niet]
     hoe: "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan."
@@ -247,8 +248,10 @@ bronnen:
     rol: [niet]
     hoe: "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan."
   tn-440652:
-    rol: [niet]
-    hoe: "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan."
+    rol: [casus]
+    casus: den-helder-datafundament.yaml
+    hoe: "Echte aanbesteding in de voorwaardendatabank (tooling), met voorbeelden bij de bouwstenen. Testcasus: alleen de antwoorden die de voorwaarden dragen, als voorgestelde antwoorden."
   tn-451800:
-    rol: [niet]
-    hoe: "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan."
+    rol: [casus]
+    casus: montfoort-financieel.yaml
+    hoe: "Echte aanbesteding in de voorwaardendatabank (tooling), met voorbeelden bij de bouwstenen. Testcasus: alleen de antwoorden die de voorwaarden dragen, als voorgestelde antwoorden."
