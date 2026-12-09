@@ -5,6 +5,10 @@ Notable changes to the team submission. Format: [Keep a Changelog](https://keepa
 ## [Unreleased]
 
 ### Added
+- Seven new scope questions from the source analysis (`kritieke_entiteit`, `gerubriceerd`, `jurisdictie_keten`, `vervangbaarheid`, `portabiliteit`, `vertrouwelijkheid` (BBN), `verbonden_apparaten`) with 13 library items that depend on them (LOC-01, KEY-01, ABRO-01/02, JUR-01/02, KRIT-01, BBN-01, PERS-01/02, AUT-01/02, APP-01), all read against the source text. Origin-sensitive items are functional requirements, award criteria or points of attention, never a knock-out on origin.
+- `pilot/tests/test_bronregels.py`: the four worked examples of `bronnen/regels-informatie-naar-eis.md` as tests (sleutelbeheer "bij voorkeur" is award criterium not requirement; EU staff becomes a functional requirement plus criterion; ABRO only when classified; EER location stays a requirement even with GIBIT).
+- `bronnen/soevereiniteitsrelevantie.md`: per source which information matters for sovereignty (five questions V1–V5), what can be skipped, information type and binding force for a municipality; flags that Data Act art. 32, GIBIT art. 30 and CADA art. 30 were missing from the cross-reference table.
+- `bronnen/regels-informatie-naar-eis.md`: proposed rules (eight gates) for deciding whether a source passage becomes a requirement, wish, award criterion, contract clause or nothing in a specific tender; the origin ladder for sensitive requirements; rules per sovereignty theme; six missing scope facts; four worked examples; open legal questions.
 - Candidate requirements from all sources: VNG bijlage 10 (46), SVB measures (109), DICTU (15), IBD Contracteisen PLC (29) and laws (Data Act art. 32, AVG art. 44, Cbw, Archiefwet). Marked `kandidaat`/not verified; shown per theme below the reviewed core.
 - `bronnen.yaml`: role of every source in `data/sources.yaml`; "Bronnen van dit advies" in CLI and UI; `pilot.py --bronnen` overview. Quality check fails when a source has no role.
 - Advice is organised by tender document: before publication, selection, Programme of Requirements, award criteria, contract (incl. which GIBIT articles to apply), and justification for the file. Each requirement has an `onderdeel` (pve/overeenkomst) in the library; `indeling()` in both `pilot.py` and `engine.js`, covered by the parity test. Copy-as-text in the UI.
@@ -31,6 +35,7 @@ Notable changes to the team submission. Format: [Keep a Changelog](https://keepa
 - `data/sources.yaml`: `dpia-framework` now links to the Model DPIA Rijksdienst (KCBR); `handreiking-exit` gets a note that it was not found online and where exit is covered instead.
 
 ### Found
+- The IBD document "Contracteisen PLC" cites Cbw "art. 21 lid 2 sub d" and "art. 23" for the notification duty; the Cbw text in force since 2026-08-15 has the supply-chain measure in art. 21 lid 3 onder d and the notification duty in art. 25 (art. 23 is about exemption from the duty of care).
 - GIBIT 2025 art. 29 covers exit and switching but not the Data Act art. 25 minimum terms (≤ 2 months notice, ≥ 30 days data retrieval): a requirement cannot simply be marked "covered by GIBIT".
 - Cbw and Wwke have been in force since 15 August 2026; the SVB library still labels them "anticiperend".
 - vng.nl serves a newer GIBIT 2025 Artikelen (19 March 2026) than copies dated 23 February 2026.

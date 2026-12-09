@@ -13,6 +13,8 @@ Samenvattingen van de belangrijkste openbare bronnen voor de eisenbibliotheek, o
 | [`dictu-toetsingsinstrument.md`](dictu-toetsingsinstrument.md) | DICTU, *Toetsingsinstrument Soevereiniteit Clouddiensten* (jan 2026) | Volledig | 15 criteria met een schaal van 1 tot 5: bruikbaar als gunningscriteria; concreet over sleutels, residency en personeel |
 | [`rijksbrede-handreiking-it-sourcing.md`](rijksbrede-handreiking-it-sourcing.md) | BZK, *Rijksbrede Handreiking IT-sourcing* v1.0 (okt 2025) | Volledig | Randvoorwaarden en principes (wanneer-regels, zoals C-3.5); de juiste lezing van de SVB-verwijzingen; een vragenlijst als bron voor scope-feiten |
 | [`gids-proportionaliteit.md`](gids-proportionaliteit.md) | *Gids Proportionaliteit*, 3e herziening (2022), met Aw 2012 art. 1.5, 1.10 en 2.90 | Gericht | ⭐ **Proportionaliteitsregels** voor de tool (omzet ≤ 3×, referentie ≤ 60%, "of gelijkwaardig", pas toe of leg uit) |
+| [`soevereiniteitsrelevantie.md`](soevereiniteitsrelevantie.md) | Eigen analyse van **alle** bronnen | Gericht | ⭐ Per bron: wat telt voor soevereiniteit (vijf vragen V1–V5), wat je kunt overslaan, soort informatie en bindende kracht voor een gemeente |
+| [`regels-informatie-naar-eis.md`](regels-informatie-naar-eis.md) | Eigen voorstel | — | ⭐ Acht toetsvragen om van een passage uit een bron tot een eis, wens, criterium of niets te komen, de herkomstladder, regels per thema en zes ontbrekende scope-feiten |
 | [`kruistabel.md`](kruistabel.md) | Eigen koppeling | — | ⭐ 25 thema's naast elkaar over alle bronnen heen, met een inschatting van de scope per thema |
 
 ## De documenten zelf ophalen

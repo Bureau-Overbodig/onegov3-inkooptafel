@@ -125,3 +125,53 @@ feiten:
       - regel: "Referentie ten hoogste 60% van de opdrachtwaarde"
         source: gids-proportionaliteit
         locator: "voorschrift 3.5 G"
+
+  # ---------- Zes vragen uit de bronnenanalyse (bronnen/regels-informatie-naar-eis.md) ----------
+  kritieke_entiteit:
+    thema: continuiteit
+    vraag: "Is dit proces vitaal of kritiek: valt de organisatie als essentiële entiteit onder de Cyberbeveiligingswet, is zij aangewezen onder de Wwke, of is het een vitaal proces?"
+    type: ja_nee
+    waarom: "Voor kritieke processen raadt het rijksbrede cloudbeleid af om diensten af te nemen van een leverancier die onder recht buiten de EU valt. Dat weeg je dan zwaarder mee."
+
+  gerubriceerd:
+    thema: gegevens
+    vraag: "Gaat het om gerubriceerde informatie of om gegevens die de nationale veiligheid raken?"
+    type: ja_nee
+    waarom: "Alleen dan gelden de strengere ABRO-eisen voor datalocatie en sleutelbeheer als referentie. Voor gewone gemeentelijke gegevens horen ze er niet bij."
+
+  jurisdictie_keten:
+    thema: toegang
+    vraag: "Valt de leverancier, zijn moederbedrijf, een onderaannemer, het beheer of het support onder recht van een land buiten de EU/EER?"
+    type: ja_nee
+    toelichting: "Denk aan een Amerikaanse moeder of hoster. Een datacenter in de EU volstaat niet als vraag: het gaat om wiens recht de leverancier kan dwingen."
+    waarom: "Dan kan een buitenlandse autoriteit de leverancier verplichten gegevens te geven. De leverancier moet zulke verzoeken melden en aanvechten, en jij legt vast hoe je dit restrisico beoordeelt."
+
+  vervangbaarheid:
+    thema: continuiteit
+    vraag: "Bestaat er een reëel alternatief als je van leverancier wilt wisselen?"
+    type: keuze
+    opties: [hoog, midden, laag]
+    toelichting: "hoog = veel concurrerende aanbieders; midden = enkele alternatieven of een lang traject; laag = monopolie of oligopolie, diep verweven, hoge exitkosten"
+    waarom: "Bij lage vervangbaarheid heb je extra borging nodig: escrow ook van configuraties en sleutels."
+
+  portabiliteit:
+    thema: continuiteit
+    vraag: "Kun je gegevens en configuratie eenvoudig meenemen naar een andere leverancier?"
+    type: keuze
+    opties: [hoog, midden, laag]
+    toelichting: "hoog = open standaarden, direct exporteerbaar; midden = export kan maar kost veel inspanning of geld; laag = eigen formaten, geen standaard export, configuratie niet gedocumenteerd"
+    waarom: "Bij lage portabiliteit wil je een uitgewerkt exitplan met datamigratie en export van de configuratie."
+
+  vertrouwelijkheid:
+    thema: gegevens
+    vraag: "Welke beschikbaarheids- en vertrouwelijkheidsklasse (BBN) heeft het proces?"
+    type: keuze
+    opties: [bbn1, bbn2, bbn3]
+    toelichting: "uit de BIV-classificatie: de hoogste score op beschikbaarheid, integriteit of vertrouwelijkheid"
+    waarom: "De VNG-handreiking stelt bij BBN2 en BBN3 extra voorwaarden aan diensten die niet onder EU-recht vallen. Het SEAL-niveau is daar niet hetzelfde als."
+
+  verbonden_apparaten:
+    thema: koop
+    vraag: "Bevat de scope apparaten of sensoren die gegevens genereren (bijvoorbeeld camera's, verkeerssensoren of energiemeters)?"
+    type: ja_nee
+    waarom: "Dan geeft de Data Act de gemeente recht op de gegevens van die apparaten, en moet de verkoper vooraf zeggen welke gegevens ze maken."

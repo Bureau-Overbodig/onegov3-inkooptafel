@@ -1,6 +1,6 @@
 # Soevereiniteit in de aanbesteding: HenT: hosting en technisch applicatiebeheer, Amsterdam
 
-**SEAL-3** · 18 nagelezen eisen en gunningscriteria, plus 155 kandidaten uit de bronnen (van 194 op dit niveau); 0 via de GIBIT, 3 open vragen.
+**SEAL-3** · 22 nagelezen eisen en gunningscriteria, plus 155 kandidaten uit de bronnen (van 207 op dit niveau); 0 via de GIBIT, 10 open vragen.
 
 ## 1. Vóór publicatie: zelf regelen
 
@@ -14,6 +14,27 @@ _Wat de organisatie zelf moet uitzoeken of vastleggen voordat de aanbesteding de
 
 - **Uitzoeken:** Zit er AI in de dienst (bijvoorbeeld een taalmodel of automatische classificatie)?  
   Bij AI vraag je naar training op jouw gegevens, de plek waar de AI draait, en de AI-verordening. Hangt ervan af: `AI-01`
+
+- **Uitzoeken:** Gaat het om gerubriceerde informatie of om gegevens die de nationale veiligheid raken?  
+  Alleen dan gelden de strengere ABRO-eisen voor datalocatie en sleutelbeheer als referentie. Voor gewone gemeentelijke gegevens horen ze er niet bij. Hangt ervan af: `ABRO-01`, `ABRO-02`
+
+- **Uitzoeken:** Valt de leverancier, zijn moederbedrijf, een onderaannemer, het beheer of het support onder recht van een land buiten de EU/EER?  
+  Dan kan een buitenlandse autoriteit de leverancier verplichten gegevens te geven. De leverancier moet zulke verzoeken melden en aanvechten, en jij legt vast hoe je dit restrisico beoordeelt. Hangt ervan af: `JUR-01`, `JUR-02`
+
+- **Uitzoeken:** Is dit proces vitaal of kritiek: valt de organisatie als essentiële entiteit onder de Cyberbeveiligingswet, is zij aangewezen onder de Wwke, of is het een vitaal proces?  
+  Voor kritieke processen raadt het rijksbrede cloudbeleid af om diensten af te nemen van een leverancier die onder recht buiten de EU valt. Dat weeg je dan zwaarder mee. Hangt ervan af: `KRIT-01`
+
+- **Uitzoeken:** Welke beschikbaarheids- en vertrouwelijkheidsklasse (BBN) heeft het proces?  
+  De VNG-handreiking stelt bij BBN2 en BBN3 extra voorwaarden aan diensten die niet onder EU-recht vallen. Het SEAL-niveau is daar niet hetzelfde als. Hangt ervan af: `BBN-01`
+
+- **Uitzoeken:** Kun je gegevens en configuratie eenvoudig meenemen naar een andere leverancier?  
+  Bij lage portabiliteit wil je een uitgewerkt exitplan met datamigratie en export van de configuratie. Hangt ervan af: `AUT-01`
+
+- **Uitzoeken:** Bestaat er een reëel alternatief als je van leverancier wilt wisselen?  
+  Bij lage vervangbaarheid heb je extra borging nodig: escrow ook van configuraties en sleutels. Hangt ervan af: `AUT-02`
+
+- **Uitzoeken:** Bevat de scope apparaten of sensoren die gegevens genereren (bijvoorbeeld camera's, verkeerssensoren of energiemeters)?  
+  Dan geeft de Data Act de gemeente recht op de gegevens van die apparaten, en moet de verkoper vooraf zeggen welke gegevens ze maken. Hangt ervan af: `APP-01`
 
 ### VNG-G16 Niet-EU-leveranciers alleen als er geen alternatief is
 
@@ -107,6 +128,14 @@ Aan: hoster · Bron: _Checklists soevereiniteit Profiel A, B en C (SVB, concept)
 Bewijs bij inschrijving: Voorbeeld van de IaC.  
 Waarom: Alleen zinvol als je zelf een platform of infrastructuur afneemt.  
 Aan: hoster · Bron: _Handreiking Cloud, bijlage 10, P01 · basis: baseline · ✓ nagelezen_
+
+### LOC-01 Gegevens aantoonbaar binnen de EER
+
+> De locatie waar de leverancier gegevens verwerkt en opslaat ligt aantoonbaar binnen de Europese Economische Ruimte. De leverancier meldt een wijziging van locatie vooraf aan de gemeente.
+
+Bewijs bij inschrijving: Beschrijving van de locaties van opslag en verwerking, inclusief hostingpartijen.  
+Waarom: De IBD zet dit in de basisset voor alle leveranciers, maar de GIBIT regelt het niet standaard: je moet het zelf opnemen. De AVG verbiedt opslag buiten de EU niet; dit is dus een eis aan de locatie, geen eis aan de herkomst van de leverancier. DICTU, CADA en ABRO rekenen ook metadata, telemetrie en logs mee; wil je dat, scherp de tekst dan aan.  
+Aan: dienstverlener · Bron: _Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Contracteisen PLC, H4 normatieve basisset, ketentransparantie (locatie dataverwerking EER) · basis: baseline · ✓ nagelezen_
 
 **Aanvullende kandidaat-eisen uit de bronnen (99, nog niet nagelezen)**
 
@@ -253,6 +282,20 @@ Aan: dienstverlener · Bron: _Handreiking Cloud, bijlage 11, EMVI2 · basis: bas
 Waarom: Laat leveranciers laten zien hoe goed ze herstel geregeld hebben, in plaats van één oplossing voor te schrijven.  
 Aan: dienstverlener · Bron: _Handreiking Cloud, bijlage 11, EMVI6 · basis: baseline · ✓ nagelezen_
 
+### KEY-01 Gunningscriterium: wie beheert de sleutels
+
+> Beoordeeld wordt hoe de cryptografische sleutels worden beheerd: door de leverancier, met eigen sleutels van de gemeente (BYOK), met een externe HSM onder controle van de gemeente, of zo dat sleutels de leverancier nooit bereiken (HYOK, met confidential computing).
+
+Waarom: Het rijksbrede cloudbeleid zegt dat bij vertrouwelijke gegevens het sleutelbeheer bij voorkeur niet bij de cloudleverancier ligt. 'Bij voorkeur' is geen eis, dus beloon je het met punten.  
+Aan: dienstverlener · Bron: _Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU), 5.2.2 Technische toegangsbeveiliging · basis: referentie · ✓ nagelezen_
+
+### PERS-02 Gunningscriterium: Europees beheerpersoneel
+
+> Beoordeeld wordt welk deel van het beheer met privileged access wordt uitgevoerd door personeel in dienst van een EU-entiteit, werkend vanuit Europa, en of dat is geaudit.
+
+Waarom: De herkomst van personeel mag als gunningscriterium meetellen, als knock-out is het riskant.  
+Aan: dienstverlener · Bron: _Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU), 5.4.2 Exclusief Europees personeel (niveau 3 tot 5) · basis: referentie · ✓ nagelezen_
+
 **Aanvullende kandidaat-eisen uit de bronnen (18, nog niet nagelezen)**
 
 - _Control plane in de EU_
@@ -353,6 +396,13 @@ Of: GIBIT art. 26 (Overname van onderneming) van toepassing verklaren, als je de
 Waarom: Een overname door een partij buiten de EU kan de afspraken over locatie en zeggenschap ongemerkt veranderen.  
 Aan: dienstverlener · Bron: _GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), GIBIT 2025, art. 26.1 · basis: contract · ✓ nagelezen_
 
+### PERS-01 Beheer met toegang tot gegevens vanuit de EER en onder EU-recht
+
+> Beheerwerkzaamheden met toegang tot gegevens van de gemeente worden uitgevoerd vanuit de EER door personeel dat onder EU-recht werkt. De leverancier legt vast dat een autoriteit buiten de EU/EER hem niet kan dwingen beheertoegang te verlenen, en meldt uitzonderingen vooraf.
+
+Waarom: DICTU vraagt uitsluitend EU-burgers. Dat is een eis aan de herkomst van personen en is juridisch riskant. Dit is het effect waar het om gaat, zonder naar nationaliteit te vragen.  
+Aan: dienstverlener · Bron: _Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU), 5.4.2, functioneel geherformuleerd (zie bronnen/regels-informatie-naar-eis.md, herkomstladder, trede 1) · basis: referentie · ✓ nagelezen_
+
 **Aanvullende kandidaat-eisen uit de bronnen (38, nog niet nagelezen)**
 
 - _AI: datagebruik en modellen_
@@ -439,10 +489,10 @@ _Wat je bewust niet vraagt, en waarom. Daarmee onderbouw je dat je eisen proport
 
 - **Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)**: 70 kandidaat
 - **Handreiking Cloud**: 11 nagelezen, 40 kandidaat
-- **Proportioneel Leveranciers- en Contractmanagement (PLC), IBD**: 29 kandidaat
+- **Proportioneel Leveranciers- en Contractmanagement (PLC), IBD**: 1 nagelezen, 29 kandidaat
 - **GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT)**: 3 nagelezen, 19 via een GIBIT-artikel
+- **Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU)**: 3 nagelezen, 15 kandidaat
 - **European Cloud Sovereignty Framework (SEAL levels)**: onderliggend bij 18
-- **Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU)**: 15 kandidaat
 - **Baseline Informatiebeveiliging Overheid 2 (BIO2)**: onderliggend bij 13
 - **Cyberbeveiligingswet (Cbw, Dutch implementation of NIS2)**: 1 kandidaat, onderliggend bij 11
 - **Rijksbrede handreiking IT-sourcing (BZK)**: onderliggend bij 10
@@ -492,4 +542,11 @@ Niet gebruikt: Kadernota bestuurlijke bandbreedtes digitale voorzieningenplaatsi
 - Zit er AI in de dienst (bijvoorbeeld een taalmodel of automatische classificatie)? **onbekend**
 - Draait de leverancier de dienst in een eigen datacenter, of bij een ander bedrijf (bijvoorbeeld een grote cloudaanbieder)? **nee**
 - Wat is de geraamde opdrachtwaarde in euro's, exclusief btw, over de hele looptijd? **153400000**
+- Is dit proces vitaal of kritiek: valt de organisatie als essentiële entiteit onder de Cyberbeveiligingswet, is zij aangewezen onder de Wwke, of is het een vitaal proces? **onbekend**
+- Gaat het om gerubriceerde informatie of om gegevens die de nationale veiligheid raken? **onbekend**
+- Valt de leverancier, zijn moederbedrijf, een onderaannemer, het beheer of het support onder recht van een land buiten de EU/EER? **onbekend**
+- Bestaat er een reëel alternatief als je van leverancier wilt wisselen? **onbekend**
+- Kun je gegevens en configuratie eenvoudig meenemen naar een andere leverancier? **onbekend**
+- Welke beschikbaarheids- en vertrouwelijkheidsklasse (BBN) heeft het proces? **onbekend**
+- Bevat de scope apparaten of sensoren die gegevens genereren (bijvoorbeeld camera's, verkeerssensoren of energiemeters)? **onbekend**
 

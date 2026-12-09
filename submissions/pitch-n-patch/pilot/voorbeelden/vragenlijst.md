@@ -26,6 +26,10 @@ Bepaalt welke eisen technisch zinvol zijn. Een SaaS-leverancier vraag je geen In
 - `SVB-O2` Privileged access tot infrastructuurbeheer (PAM/PIM): _Checklists soevereiniteit Profiel A, B en C (SVB, concept), checklist profiel B, O2 Privileged access tot infrastructuurbeheer (PAM/PIM)_
 - `EMVI-2` Gunningscriterium: portabiliteit en lock-in: _Handreiking Cloud, bijlage 11, EMVI2_
 - `VNG-P01` Infrastructure as Code: _Handreiking Cloud, bijlage 10, P01_
+- `LOC-01` Gegevens aantoonbaar binnen de EER: _Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Contracteisen PLC, H4 normatieve basisset, ketentransparantie (locatie dataverwerking EER)_
+- `KEY-01` Gunningscriterium: wie beheert de sleutels: _Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU), 5.2.2 Technische toegangsbeveiliging_
+- `ABRO-01` Gerubriceerde gegevens blijven in Nederland of de EER: _Algemene Beveiligingseisen voor Rijksoverheidsopdrachten (ABRO 2026), H5, 5.1.4 en 5.1.5_
+- `ABRO-02` Sleutelbeheer door de gemeente of een derde partij: _Algemene Beveiligingseisen voor Rijksoverheidsopdrachten (ABRO 2026), H5, 5.4.1_
 - `DICTU-5.1.1` Vestiging (juridisch): _Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU), H5, criterium 5.1.1_
 - `DICTU-5.1.2` Zeggen- en eigenaarschap (juridisch): _Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU), H5, criterium 5.1.2_
 - `DICTU-5.1.3` Toepasselijk recht (juridisch): _Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU), H5, criterium 5.1.3_
@@ -275,6 +279,8 @@ Wie beheertoegang heeft, kan bij de gegevens. Die toegang moet beperkt, gecontro
 
 - `VNG-S04` Toegang van de leverancier beperkt, gecontroleerd en gelogd: _Handreiking Cloud, bijlage 10, S04_
 - `SVB-O2` Privileged access tot infrastructuurbeheer (PAM/PIM): _Checklists soevereiniteit Profiel A, B en C (SVB, concept), checklist profiel B, O2 Privileged access tot infrastructuurbeheer (PAM/PIM)_
+- `PERS-01` Beheer met toegang tot gegevens vanuit de EER en onder EU-recht: _Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU), 5.4.2, functioneel geherformuleerd (zie bronnen/regels-informatie-naar-eis.md, herkomstladder, trede 1)_
+- `PERS-02` Gunningscriterium: Europees beheerpersoneel: _Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU), 5.4.2 Exclusief Europees personeel (niveau 3 tot 5)_
 
 ## Sluit je een raamovereenkomst waaronder later losse opdrachten (nadere overeenkomsten) worden geplaatst?
 
@@ -305,6 +311,7 @@ Veel contractafspraken (exit, verwerkersovereenkomst, SBOM, overname) staan al i
 - `GIBIT-39` Continuïteit bij faillissement van de leverancier (activeren via GIBIT): _GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), art. 39 (Waarborgen continuïteit)_
 - `GIBIT-25` Software Bill of Materials (SBOM) (activeren via GIBIT): _GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), art. 25 (Software Bill of Materials)_
 - `GIBIT-26` Overname van de leverancier (activeren via GIBIT): _GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), art. 26 (Overname van onderneming)_
+- `AUT-01` Uitgewerkt exitplan met datamigratie en export van configuratie (activeren via GIBIT): _GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), art. 29 (Exit-plan, overstap, beperkte voortzetting)_
 - `IBD-B01` Schriftelijke beveiligingsafspraken en GIBIT van toepassing (activeren via GIBIT): _GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), art. 2 (toepasselijkheid), art. 31 en art. 32_
 - `IBD-B02` SBOM bijgehouden en kosteloos beschikbaar (activeren via GIBIT): _GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), art. 25 (SBOM)_
 - `IBD-B03` Ketentransparantie: subverwerkers, cloudketen en datalocatie (activeren via GIBIT): _GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), art. 7 (derde partijen), alleen als grondslag_
@@ -370,4 +377,62 @@ Bepaalt wat je van een inschrijver mag vragen. Een omzeteis mag bijvoorbeeld nie
 
 - Omzeteis ten hoogste driemaal de opdrachtwaarde: _Aanbestedingswet 2012 and Aanbestedingsbesluit, art. 2.90 lid 3 en lid 5_
 - Referentie ten hoogste 60% van de opdrachtwaarde: _Gids Proportionaliteit, 3e herziening, voorschrift 3.5 G_
+
+## Is dit proces vitaal of kritiek: valt de organisatie als essentiële entiteit onder de Cyberbeveiligingswet, is zij aangewezen onder de Wwke, of is het een vitaal proces?
+
+`kritieke_entiteit` · ja_nee
+
+Voor kritieke processen raadt het rijksbrede cloudbeleid af om diensten af te nemen van een leverancier die onder recht buiten de EU valt. Dat weeg je dan zwaarder mee.
+
+- `KRIT-01` Kritieke processen en jurisdictie buiten de EU: _Rijksbreed cloudbeleid (revision of 3 July 2026), §4.3 Kritieke of Essentiële Entiteiten_
+
+## Gaat het om gerubriceerde informatie of om gegevens die de nationale veiligheid raken?
+
+`gerubriceerd` · ja_nee
+
+Alleen dan gelden de strengere ABRO-eisen voor datalocatie en sleutelbeheer als referentie. Voor gewone gemeentelijke gegevens horen ze er niet bij.
+
+- `ABRO-01` Gerubriceerde gegevens blijven in Nederland of de EER: _Algemene Beveiligingseisen voor Rijksoverheidsopdrachten (ABRO 2026), H5, 5.1.4 en 5.1.5_
+- `ABRO-02` Sleutelbeheer door de gemeente of een derde partij: _Algemene Beveiligingseisen voor Rijksoverheidsopdrachten (ABRO 2026), H5, 5.4.1_
+
+## Valt de leverancier, zijn moederbedrijf, een onderaannemer, het beheer of het support onder recht van een land buiten de EU/EER?
+
+`jurisdictie_keten` · ja_nee
+
+Dan kan een buitenlandse autoriteit de leverancier verplichten gegevens te geven. De leverancier moet zulke verzoeken melden en aanvechten, en jij legt vast hoe je dit restrisico beoordeelt.
+
+- `JUR-01` Verzoeken van autoriteiten buiten de EU melden en aanvechten: _Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU), 5.2.3 Juridische toegangsbeveiliging (niveau 3 en 4)_
+- `JUR-02` Leg per schakel in de keten de jurisdictie vast: _Checklists soevereiniteit Profiel A, B en C (SVB, concept), Voorvraag J, jurisdictie en zeggenschap_
+
+## Bestaat er een reëel alternatief als je van leverancier wilt wisselen?
+
+`vervangbaarheid` · keuze: hoog, midden, laag
+
+Bij lage vervangbaarheid heb je extra borging nodig: escrow ook van configuraties en sleutels.
+
+- `AUT-02` Escrow ook van configuraties en sleutels: _Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Contracteisen PLC, §6.3 borgingsniveau 3; Introductie PLC, §9.4.2 en tabel 7_
+
+## Kun je gegevens en configuratie eenvoudig meenemen naar een andere leverancier?
+
+`portabiliteit` · keuze: hoog, midden, laag
+
+Bij lage portabiliteit wil je een uitgewerkt exitplan met datamigratie en export van de configuratie.
+
+- `AUT-01` Uitgewerkt exitplan met datamigratie en export van configuratie: _Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Contracteisen PLC, §6.3 borgingsniveau 3; Introductie PLC, §9.4.1 en tabel 6_
+
+## Welke beschikbaarheids- en vertrouwelijkheidsklasse (BBN) heeft het proces?
+
+`vertrouwelijkheid` · keuze: bbn1, bbn2, bbn3
+
+De VNG-handreiking stelt bij BBN2 en BBN3 extra voorwaarden aan diensten die niet onder EU-recht vallen. Het SEAL-niveau is daar niet hetzelfde als.
+
+- `BBN-01` BBN2 en BBN3 en diensten buiten EU-recht: _Handreiking Cloud, §4.3 en bijlage 7, BBN2 en BBN3_
+
+## Bevat de scope apparaten of sensoren die gegevens genereren (bijvoorbeeld camera's, verkeerssensoren of energiemeters)?
+
+`verbonden_apparaten` · ja_nee
+
+Dan geeft de Data Act de gemeente recht op de gegevens van die apparaten, en moet de verkoper vooraf zeggen welke gegevens ze maken.
+
+- `APP-01` Gegevens van verbonden apparaten toegankelijk voor de gemeente: _Data Act (EU), art. 3 lid 1 en lid 2_
 

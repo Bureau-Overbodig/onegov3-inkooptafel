@@ -170,6 +170,30 @@ window.PILOT_DATA = {
      "locator": "bijlage 10, P01"
     },
     {
+     "id": "LOC-01",
+     "titel": "Gegevens aantoonbaar binnen de EER",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC, H4 normatieve basisset, ketentransparantie (locatie dataverwerking EER)"
+    },
+    {
+     "id": "KEY-01",
+     "titel": "Gunningscriterium: wie beheert de sleutels",
+     "source": "dictu-toetsingsinstrument",
+     "locator": "5.2.2 Technische toegangsbeveiliging"
+    },
+    {
+     "id": "ABRO-01",
+     "titel": "Gerubriceerde gegevens blijven in Nederland of de EER",
+     "source": "abro",
+     "locator": "H5, 5.1.4 en 5.1.5"
+    },
+    {
+     "id": "ABRO-02",
+     "titel": "Sleutelbeheer door de gemeente of een derde partij",
+     "source": "abro",
+     "locator": "H5, 5.4.1"
+    },
+    {
      "id": "DICTU-5.1.1",
      "titel": "Vestiging (juridisch)",
      "source": "dictu-toetsingsinstrument",
@@ -1507,6 +1531,18 @@ window.PILOT_DATA = {
      "titel": "Privileged access tot infrastructuurbeheer (PAM/PIM)",
      "source": "svb-checklists",
      "locator": "checklist profiel B, O2 Privileged access tot infrastructuurbeheer (PAM/PIM)"
+    },
+    {
+     "id": "PERS-01",
+     "titel": "Beheer met toegang tot gegevens vanuit de EER en onder EU-recht",
+     "source": "dictu-toetsingsinstrument",
+     "locator": "5.4.2, functioneel geherformuleerd (zie bronnen/regels-informatie-naar-eis.md, herkomstladder, trede 1)"
+    },
+    {
+     "id": "PERS-02",
+     "titel": "Gunningscriterium: Europees beheerpersoneel",
+     "source": "dictu-toetsingsinstrument",
+     "locator": "5.4.2 Exclusief Europees personeel (niveau 3 tot 5)"
     }
    ]
   },
@@ -1599,6 +1635,12 @@ window.PILOT_DATA = {
      "titel": "Overname van de leverancier (activeren via GIBIT)",
      "source": "gibit",
      "locator": "art. 26 (Overname van onderneming)"
+    },
+    {
+     "id": "AUT-01",
+     "titel": "Uitgewerkt exitplan met datamigratie en export van configuratie (activeren via GIBIT)",
+     "source": "gibit",
+     "locator": "art. 29 (Exit-plan, overstap, beperkte voortzetting)"
     },
     {
      "id": "IBD-B01",
@@ -1872,6 +1914,135 @@ window.PILOT_DATA = {
      "titel": "Referentie ten hoogste 60% van de opdrachtwaarde",
      "source": "gids-proportionaliteit",
      "locator": "voorschrift 3.5 G"
+    }
+   ]
+  },
+  "kritieke_entiteit": {
+   "thema": "continuiteit",
+   "vraag": "Is dit proces vitaal of kritiek: valt de organisatie als essentiële entiteit onder de Cyberbeveiligingswet, is zij aangewezen onder de Wwke, of is het een vitaal proces?",
+   "type": "ja_nee",
+   "waarom": "Voor kritieke processen raadt het rijksbrede cloudbeleid af om diensten af te nemen van een leverancier die onder recht buiten de EU valt. Dat weeg je dan zwaarder mee.",
+   "herkomst": [
+    {
+     "id": "KRIT-01",
+     "titel": "Kritieke processen en jurisdictie buiten de EU",
+     "source": "rijks-cloudbeleid",
+     "locator": "§4.3 Kritieke of Essentiële Entiteiten"
+    }
+   ]
+  },
+  "gerubriceerd": {
+   "thema": "gegevens",
+   "vraag": "Gaat het om gerubriceerde informatie of om gegevens die de nationale veiligheid raken?",
+   "type": "ja_nee",
+   "waarom": "Alleen dan gelden de strengere ABRO-eisen voor datalocatie en sleutelbeheer als referentie. Voor gewone gemeentelijke gegevens horen ze er niet bij.",
+   "herkomst": [
+    {
+     "id": "ABRO-01",
+     "titel": "Gerubriceerde gegevens blijven in Nederland of de EER",
+     "source": "abro",
+     "locator": "H5, 5.1.4 en 5.1.5"
+    },
+    {
+     "id": "ABRO-02",
+     "titel": "Sleutelbeheer door de gemeente of een derde partij",
+     "source": "abro",
+     "locator": "H5, 5.4.1"
+    }
+   ]
+  },
+  "jurisdictie_keten": {
+   "thema": "toegang",
+   "vraag": "Valt de leverancier, zijn moederbedrijf, een onderaannemer, het beheer of het support onder recht van een land buiten de EU/EER?",
+   "type": "ja_nee",
+   "toelichting": "Denk aan een Amerikaanse moeder of hoster. Een datacenter in de EU volstaat niet als vraag: het gaat om wiens recht de leverancier kan dwingen.",
+   "waarom": "Dan kan een buitenlandse autoriteit de leverancier verplichten gegevens te geven. De leverancier moet zulke verzoeken melden en aanvechten, en jij legt vast hoe je dit restrisico beoordeelt.",
+   "herkomst": [
+    {
+     "id": "JUR-01",
+     "titel": "Verzoeken van autoriteiten buiten de EU melden en aanvechten",
+     "source": "dictu-toetsingsinstrument",
+     "locator": "5.2.3 Juridische toegangsbeveiliging (niveau 3 en 4)"
+    },
+    {
+     "id": "JUR-02",
+     "titel": "Leg per schakel in de keten de jurisdictie vast",
+     "source": "svb-checklists",
+     "locator": "Voorvraag J, jurisdictie en zeggenschap"
+    }
+   ]
+  },
+  "vervangbaarheid": {
+   "thema": "continuiteit",
+   "vraag": "Bestaat er een reëel alternatief als je van leverancier wilt wisselen?",
+   "type": "keuze",
+   "opties": [
+    "hoog",
+    "midden",
+    "laag"
+   ],
+   "toelichting": "hoog = veel concurrerende aanbieders; midden = enkele alternatieven of een lang traject; laag = monopolie of oligopolie, diep verweven, hoge exitkosten",
+   "waarom": "Bij lage vervangbaarheid heb je extra borging nodig: escrow ook van configuraties en sleutels.",
+   "herkomst": [
+    {
+     "id": "AUT-02",
+     "titel": "Escrow ook van configuraties en sleutels",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC, §6.3 borgingsniveau 3; Introductie PLC, §9.4.2 en tabel 7"
+    }
+   ]
+  },
+  "portabiliteit": {
+   "thema": "continuiteit",
+   "vraag": "Kun je gegevens en configuratie eenvoudig meenemen naar een andere leverancier?",
+   "type": "keuze",
+   "opties": [
+    "hoog",
+    "midden",
+    "laag"
+   ],
+   "toelichting": "hoog = open standaarden, direct exporteerbaar; midden = export kan maar kost veel inspanning of geld; laag = eigen formaten, geen standaard export, configuratie niet gedocumenteerd",
+   "waarom": "Bij lage portabiliteit wil je een uitgewerkt exitplan met datamigratie en export van de configuratie.",
+   "herkomst": [
+    {
+     "id": "AUT-01",
+     "titel": "Uitgewerkt exitplan met datamigratie en export van configuratie",
+     "source": "ibd-plc",
+     "locator": "Contracteisen PLC, §6.3 borgingsniveau 3; Introductie PLC, §9.4.1 en tabel 6"
+    }
+   ]
+  },
+  "vertrouwelijkheid": {
+   "thema": "gegevens",
+   "vraag": "Welke beschikbaarheids- en vertrouwelijkheidsklasse (BBN) heeft het proces?",
+   "type": "keuze",
+   "opties": [
+    "bbn1",
+    "bbn2",
+    "bbn3"
+   ],
+   "toelichting": "uit de BIV-classificatie: de hoogste score op beschikbaarheid, integriteit of vertrouwelijkheid",
+   "waarom": "De VNG-handreiking stelt bij BBN2 en BBN3 extra voorwaarden aan diensten die niet onder EU-recht vallen. Het SEAL-niveau is daar niet hetzelfde als.",
+   "herkomst": [
+    {
+     "id": "BBN-01",
+     "titel": "BBN2 en BBN3 en diensten buiten EU-recht",
+     "source": "handreiking-cloud",
+     "locator": "§4.3 en bijlage 7, BBN2 en BBN3"
+    }
+   ]
+  },
+  "verbonden_apparaten": {
+   "thema": "koop",
+   "vraag": "Bevat de scope apparaten of sensoren die gegevens genereren (bijvoorbeeld camera's, verkeerssensoren of energiemeters)?",
+   "type": "ja_nee",
+   "waarom": "Dan geeft de Data Act de gemeente recht op de gegevens van die apparaten, en moet de verkoper vooraf zeggen welke gegevens ze maken.",
+   "herkomst": [
+    {
+     "id": "APP-01",
+     "titel": "Gegevens van verbonden apparaten toegankelijk voor de gemeente",
+     "source": "data-act",
+     "locator": "art. 3 lid 1 en lid 2"
     }
    ]
   }
@@ -2600,6 +2771,307 @@ window.PILOT_DATA = {
    "tekst": "De infrastructuur is beschreven als code en kan daarmee opnieuw worden opgebouwd, ook bij een andere aanbieder.",
    "uitleg": "Alleen zinvol als je zelf een platform of infrastructuur afneemt.",
    "bewijs": "Voorbeeld van de IaC."
+  },
+  {
+   "id": "LOC-01",
+   "titel": "Gegevens aantoonbaar binnen de EER",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "baseline",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC, H4 normatieve basisset, ketentransparantie (locatie dataverwerking EER)",
+   "verified": true,
+   "tekst": "De locatie waar de leverancier gegevens verwerkt en opslaat ligt aantoonbaar binnen de Europese Economische Ruimte. De leverancier meldt een wijziging van locatie vooraf aan de gemeente.",
+   "uitleg": "De IBD zet dit in de basisset voor alle leveranciers, maar de GIBIT regelt het niet standaard: je moet het zelf opnemen. De AVG verbiedt opslag buiten de EU niet; dit is dus een eis aan de locatie, geen eis aan de herkomst van de leverancier. DICTU, CADA en ABRO rekenen ook metadata, telemetrie en logs mee; wil je dat, scherp de tekst dan aan.",
+   "bewijs": "Beschrijving van de locaties van opslag en verwerking, inclusief hostingpartijen."
+  },
+  {
+   "id": "KEY-01",
+   "titel": "Gunningscriterium: wie beheert de sleutels",
+   "type": "gunningscriterium",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "dictu-toetsingsinstrument",
+   "locator": "5.2.2 Technische toegangsbeveiliging",
+   "verified": true,
+   "tekst": "Beoordeeld wordt hoe de cryptografische sleutels worden beheerd: door de leverancier, met eigen sleutels van de gemeente (BYOK), met een externe HSM onder controle van de gemeente, of zo dat sleutels de leverancier nooit bereiken (HYOK, met confidential computing).",
+   "uitleg": "Het rijksbrede cloudbeleid zegt dat bij vertrouwelijke gegevens het sleutelbeheer bij voorkeur niet bij de cloudleverancier ligt. 'Bij voorkeur' is geen eis, dus beloon je het met punten.",
+   "bewijs": "Beschrijving van de sleutelarchitectuur."
+  },
+  {
+   "id": "ABRO-01",
+   "titel": "Gerubriceerde gegevens blijven in Nederland of de EER",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "gerubriceerd": true,
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "abro",
+   "locator": "H5, 5.1.4 en 5.1.5",
+   "verified": true,
+   "tekst": "Gegevens van de gemeente, inclusief metadata en telemetrie, blijven at-rest, in-transit en in-use in Nederland of, na goedkeuring door de gemeente, in de EER. Beheer en onderhoud vinden plaats binnen de EER.",
+   "uitleg": "De ABRO geldt voor het Rijk en alleen bij opdrachten die de nationale veiligheid raken. Voor gerubriceerde gegevens is ze een bruikbare referentie.",
+   "bewijs": "Beschrijving van locaties van opslag, verwerking en beheer."
+  },
+  {
+   "id": "ABRO-02",
+   "titel": "Sleutelbeheer door de gemeente of een derde partij",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "gerubriceerd": true,
+    "dienstmodel": [
+     "saas",
+     "paas",
+     "iaas"
+    ]
+   },
+   "basis": "referentie",
+   "source": "abro",
+   "locator": "H5, 5.4.1",
+   "verified": true,
+   "tekst": "De dienst ondersteunt sleutelbeheer dat volledig door de gemeente wordt uitgevoerd, of dat de gemeente door een andere partij dan de leverancier kan laten uitvoeren.",
+   "uitleg": "Bij gerubriceerde gegevens is sleutelbeheer bij de leverancier niet genoeg.",
+   "bewijs": "Beschrijving van de sleutelarchitectuur."
+  },
+  {
+   "id": "JUR-01",
+   "titel": "Verzoeken van autoriteiten buiten de EU melden en aanvechten",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "jurisdictie_keten": true
+   },
+   "basis": "referentie",
+   "source": "dictu-toetsingsinstrument",
+   "locator": "5.2.3 Juridische toegangsbeveiliging (niveau 3 en 4)",
+   "verified": true,
+   "tekst": "De leverancier meldt elk verzoek van een autoriteit buiten de EU/EER om gegevens van de gemeente te verstrekken of er toegang toe te geven, voor zover de wet dat toestaat, en vecht zo'n verzoek aan voor zover de wet dat toelaat.",
+   "uitleg": "Dit werkt ongeacht wie de leverancier is, en vraagt dus niets over herkomst. De wet steunt het: AVG art. 48 (persoonsgegevens) en Data Act art. 32 (andere gegevens) laten overdracht op bevel van een derde land alleen toe op grond van een verdrag.",
+   "bewijs": "Contractbepaling en de interne procedure van de leverancier."
+  },
+  {
+   "id": "JUR-02",
+   "titel": "Leg per schakel in de keten de jurisdictie vast",
+   "type": "aandachtspunt",
+   "adressaat": "gemeente",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "jurisdictie_keten": true
+   },
+   "basis": "referentie",
+   "source": "svb-checklists",
+   "locator": "Voorvraag J, jurisdictie en zeggenschap",
+   "verified": true,
+   "tekst": "Stel per schakel (leverancier, moeder, kritieke onderaannemer, control plane, support, sleutelbeheer) vast of die onder recht buiten de EU/EER valt. De uitkomst is één van vier: maatregelen volstaan; uitzondering met acceptatie van het restrisico; herplaatsing, scheiding of alternatief; niet passend voor het profiel.",
+   "uitleg": "De SVB behandelt jurisdictie als voorvraag, vóór de maatregelen: sommige combinaties kun je niet met maatregelen oplossen. De SVB-bron is een concept.",
+   "bewijs": "n.v.t."
+  },
+  {
+   "id": "KRIT-01",
+   "titel": "Kritieke processen en jurisdictie buiten de EU",
+   "type": "aandachtspunt",
+   "adressaat": "gemeente",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "kritieke_entiteit": true
+   },
+   "basis": "referentie",
+   "source": "rijks-cloudbeleid",
+   "locator": "§4.3 Kritieke of Essentiële Entiteiten",
+   "verified": true,
+   "gevoelig": "herkomst",
+   "tekst": "Het rijksbrede cloudbeleid raadt af om voor het primaire proces diensten af te nemen van een leverancier die (deels) onder een jurisdictie buiten de EU/EER valt. Voor gemeenten is dit geen verplichting: weeg het mee in de risicoanalyse en leg de keuze vast met een motivering.",
+   "uitleg": "Een eis aan de herkomst van de leverancier is juridisch gevoelig. Vertaal het liever naar functionele eisen (melden en aanvechten, sleutelbeheer, Europese fall-back) of een gunningscriterium.",
+   "bewijs": "n.v.t."
+  },
+  {
+   "id": "BBN-01",
+   "titel": "BBN2 en BBN3 en diensten buiten EU-recht",
+   "type": "aandachtspunt",
+   "adressaat": "gemeente",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "vertrouwelijkheid": [
+     "bbn2",
+     "bbn3"
+    ]
+   },
+   "basis": "baseline",
+   "source": "handreiking-cloud",
+   "locator": "§4.3 en bijlage 7, BBN2 en BBN3",
+   "verified": true,
+   "gevoelig": "herkomst",
+   "tekst": "Volgens de VNG-handreiking is een dienst die niet onder EU-recht valt bij BBN3 niet toegestaan, en bij BBN2 alleen als het risico beheerst is en er een aantoonbaar migratiepad naar de EU is. Maak hier geen knock-out op herkomst van: vraag om de maatregelen en weeg het mee in het gunningscriterium.",
+   "uitleg": "De BBN bepaalt in de VNG-matrix welke eisen vereist of gewenst zijn. Een gemeente die van de handreiking afwijkt, motiveert dat.",
+   "bewijs": "n.v.t."
+  },
+  {
+   "id": "PERS-01",
+   "titel": "Beheer met toegang tot gegevens vanuit de EER en onder EU-recht",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "beheertoegang_leverancier": true
+   },
+   "basis": "referentie",
+   "source": "dictu-toetsingsinstrument",
+   "locator": "5.4.2, functioneel geherformuleerd (zie bronnen/regels-informatie-naar-eis.md, herkomstladder, trede 1)",
+   "verified": true,
+   "tekst": "Beheerwerkzaamheden met toegang tot gegevens van de gemeente worden uitgevoerd vanuit de EER door personeel dat onder EU-recht werkt. De leverancier legt vast dat een autoriteit buiten de EU/EER hem niet kan dwingen beheertoegang te verlenen, en meldt uitzonderingen vooraf.",
+   "uitleg": "DICTU vraagt uitsluitend EU-burgers. Dat is een eis aan de herkomst van personen en is juridisch riskant. Dit is het effect waar het om gaat, zonder naar nationaliteit te vragen.",
+   "bewijs": "Beschrijving van de beheerorganisatie en de locaties van beheer."
+  },
+  {
+   "id": "PERS-02",
+   "titel": "Gunningscriterium: Europees beheerpersoneel",
+   "type": "gunningscriterium",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "beheertoegang_leverancier": true
+   },
+   "basis": "referentie",
+   "source": "dictu-toetsingsinstrument",
+   "locator": "5.4.2 Exclusief Europees personeel (niveau 3 tot 5)",
+   "verified": true,
+   "gevoelig": "herkomst",
+   "tekst": "Beoordeeld wordt welk deel van het beheer met privileged access wordt uitgevoerd door personeel in dienst van een EU-entiteit, werkend vanuit Europa, en of dat is geaudit.",
+   "uitleg": "De herkomst van personeel mag als gunningscriterium meetellen, als knock-out is het riskant.",
+   "bewijs": "Beschrijving van de beheerorganisatie."
+  },
+  {
+   "id": "AUT-01",
+   "titel": "Uitgewerkt exitplan met datamigratie en export van configuratie",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "portabiliteit": "laag"
+   },
+   "basis": "referentie",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC, §6.3 borgingsniveau 3; Introductie PLC, §9.4.1 en tabel 6",
+   "verified": true,
+   "gibit": "art. 29 (Exit-plan, overstap, beperkte voortzetting)",
+   "tekst": "De leverancier stelt een uitgewerkt exitplan op, inclusief datamigratie en export van de configuratie, en werkt mee aan de uitvoering ervan.",
+   "uitleg": "Bij lage portabiliteit (eigen formaten, geen standaard export) is een plan op papier niet genoeg: het moet ook de configuratie bevatten.",
+   "bewijs": "Exitplan met de te migreren gegevens en de te exporteren configuratie."
+  },
+  {
+   "id": "AUT-02",
+   "titel": "Escrow ook van configuraties en sleutels",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "vervangbaarheid": "laag"
+   },
+   "basis": "referentie",
+   "source": "ibd-plc",
+   "locator": "Contracteisen PLC, §6.3 borgingsniveau 3; Introductie PLC, §9.4.2 en tabel 7",
+   "verified": true,
+   "tekst": "Naast de broncode zijn ook de configuraties en de encryptiesleutels die de gemeente nodig heeft om de dienst voort te zetten, onder een escrow-regeling gebracht.",
+   "uitleg": "Als er geen reëel alternatief is, moet je bij een faillissement of overname kunnen doorwerken. GIBIT art. 39 dekt de broncode; dit gaat verder.",
+   "bewijs": "Escrow-overeenkomst met de inhoud."
+  },
+  {
+   "id": "APP-01",
+   "titel": "Gegevens van verbonden apparaten toegankelijk voor de gemeente",
+   "type": "eis",
+   "onderdeel": "pve",
+   "adressaat": "softwaremaker",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "verbonden_apparaten": true
+   },
+   "basis": "wet",
+   "source": "data-act",
+   "locator": "art. 3 lid 1 en lid 2",
+   "verified": true,
+   "tekst": "De apparaten en bijbehorende diensten stellen de gegevens die ze genereren, met de metagegevens die nodig zijn om ze te gebruiken, standaard, kosteloos, veilig en in een gestructureerd, machineleesbaar formaat beschikbaar aan de gemeente. De verkoper vermeldt vooraf type, formaat en geraamd volume van die gegevens, en hoe de gemeente ze kan raadplegen of opvragen.",
+   "uitleg": "De Data Act verplicht dit voor verbonden producten. Zonder deze eis zit je vast aan de leverancier voor je eigen sensorgegevens.",
+   "bewijs": "Productbeschrijving met de gegevensverstrekking, en de voorafgaande informatie van de verkoper."
   },
   {
    "id": "DICTU-5.1.1",
