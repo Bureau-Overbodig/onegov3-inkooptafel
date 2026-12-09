@@ -284,7 +284,7 @@ Aan: dienstverlener · Bron: _Handreiking Cloud, bijlage 10, G35 · basis: basel
 
 ### GIBIT-39 Continuïteit bij faillissement van de leverancier
 
-> De leverancier maakt op verzoek aanvullende afspraken om het continuïteitsrisico bij faillissement te beperken (bijvoorbeeld escrow van broncode en gegevens).
+> De leverancier maakt op verzoek aanvullende afspraken om het continuïteitsrisico bij faillissement te beperken, zoals data-escrow, een borgstelling door een derde, of een regeling waarmee een derde de dienst kan overnemen.
 
 Of: GIBIT art. 39 (Waarborgen continuïteit) van toepassing verklaren, als je de GIBIT gebruikt  
 Waarom: Bij een kleine markt en een wettelijke registratie wil je niet afhankelijk zijn van het voortbestaan van één bedrijf.  
