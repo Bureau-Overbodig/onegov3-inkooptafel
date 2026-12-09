@@ -1919,8 +1919,9 @@ window.PILOT_DATA = {
   },
   "kritieke_entiteit": {
    "thema": "continuiteit",
-   "vraag": "Is dit proces vitaal of kritiek: valt de organisatie als essentiële entiteit onder de Cyberbeveiligingswet, is zij aangewezen onder de Wwke, of is het een vitaal proces?",
+   "vraag": "Is dit proces kritiek of vitaal: staat het op de IBD-lijst van kritieke processen, of is het een vitaal proces onder de Wwke?",
    "type": "ja_nee",
+   "toelichting": "Het gaat om dit proces, niet om de gemeente als geheel: elke gemeente is essentiële entiteit onder de Cyberbeveiligingswet, dat geldt dus altijd. Gebruik de BIO2-lijst kritieke processen gemeenten van de IBD.",
    "waarom": "Voor kritieke processen raadt het rijksbrede cloudbeleid af om diensten af te nemen van een leverancier die onder recht buiten de EU valt. Dat weeg je dan zwaarder mee.",
    "herkomst": [
     {
@@ -1953,9 +1954,9 @@ window.PILOT_DATA = {
   },
   "jurisdictie_keten": {
    "thema": "toegang",
-   "vraag": "Valt de leverancier, zijn moederbedrijf, een onderaannemer, het beheer of het support onder recht van een land buiten de EU/EER?",
+   "vraag": "Kan de leverancier, zijn moederbedrijf, een onderaannemer, het beheer of het support onder recht van een land buiten de EU/EER vallen?",
    "type": "ja_nee",
-   "toelichting": "Denk aan een Amerikaanse moeder of hoster. Een datacenter in de EU volstaat niet als vraag: het gaat om wiens recht de leverancier kan dwingen.",
+   "toelichting": "Vóór de aanbesteding ken je de leverancier nog niet: beantwoord dit vanuit de marktverkenning. Komen aanbieders met een niet-EU-moeder of een niet-EU-cloud in aanmerking, dan is het antwoord ja. Een datacenter in de EU volstaat niet als vraag: het gaat om wiens recht de leverancier kan dwingen.",
    "waarom": "Dan kan een buitenlandse autoriteit de leverancier verplichten gegevens te geven. De leverancier moet zulke verzoeken melden en aanvechten, en jij legt vast hoe je dit restrisico beoordeelt.",
    "herkomst": [
     {
@@ -2012,23 +2013,299 @@ window.PILOT_DATA = {
     }
    ]
   },
-  "vertrouwelijkheid": {
+  "bbn": {
    "thema": "gegevens",
-   "vraag": "Welke beschikbaarheids- en vertrouwelijkheidsklasse (BBN) heeft het proces?",
+   "vraag": "Welk basisbeveiligingsniveau (BBN) heeft het proces?",
    "type": "keuze",
    "opties": [
     "bbn1",
     "bbn2",
     "bbn3"
    ],
-   "toelichting": "uit de BIV-classificatie: de hoogste score op beschikbaarheid, integriteit of vertrouwelijkheid",
-   "waarom": "De VNG-handreiking stelt bij BBN2 en BBN3 extra voorwaarden aan diensten die niet onder EU-recht vallen. Het SEAL-niveau is daar niet hetzelfde als.",
+   "toelichting": "Uit de BIV-classificatie: de hoogste score op beschikbaarheid, integriteit of vertrouwelijkheid bepaalt het niveau (VNG Handreiking cloud, §4.3).",
+   "waarom": "De VNG-handreiking kiest haar eisen per BBN: wat bij BBN1 een wens is, is bij BBN2 of BBN3 vereist. Ook stelt zij bij BBN2 en BBN3 extra voorwaarden aan diensten die niet onder EU-recht vallen. Het SEAL-niveau is daar niet hetzelfde als.",
    "herkomst": [
     {
      "id": "BBN-01",
      "titel": "BBN2 en BBN3 en diensten buiten EU-recht",
      "source": "handreiking-cloud",
      "locator": "§4.3 en bijlage 7, BBN2 en BBN3"
+    },
+    {
+     "id": "VNG-G01",
+     "titel": "Contract laat andere leveranciers toe, geen afhankelijkheid van één partij",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G01 (risico R1); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G02",
+     "titel": "Meerdere leveranciers gelijktijdig in te zetten",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G02 (risico R1); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G03",
+     "titel": "Volledig inzicht in infrastructuur, subverwerkers en afhankelijkheden",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G03 (risico R1); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G04",
+     "titel": "Kritieke workloads technisch te spreiden over omgevingen",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G04 (risico R1); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G05",
+     "titel": "Verkaveling over logisch gescheiden omgevingen (tegen cascade failures)",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G05 (risico R1); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G06",
+     "titel": "Open standaarden",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G06 (risico R2); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G08",
+     "titel": "Toegang tot configuraties, scripts en technische documentatie",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G08 (risico R2); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G10",
+     "titel": "Geen afhankelijkheid van leveranciersspecifieke componenten",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G10 (risico R2); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G12",
+     "titel": "Inzicht in eigendom en zeggenschap",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G12 (risico R3); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G13",
+     "titel": "Alle data blijft eigendom van de gemeente",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G13 (risico R3); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G14",
+     "titel": "Leverancier betwist externe datavorderingen juridisch en informeert de gemeente",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G14 (risico R3); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G15",
+     "titel": "EU-by-design als uitgangspunt bij architectuurkeuzes",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G15 (risico R3); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G17",
+     "titel": "Geen contractuele blokkades voor overstap",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G17 (risico R4); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G18",
+     "titel": "Recht op periodieke heroverweging",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G18 (risico R4); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G19",
+     "titel": "Leverancier levert informatie om alternatieven te vergelijken",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G19 (risico R4); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G20",
+     "titel": "Toetsbaar en uitvoerbaar migratieplan",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G20 (risico R4); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G21",
+     "titel": "Niet-EU-oplossing expliciet tijdelijk, periodiek heroverwogen ⚠️",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G21 (risico R4); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G22",
+     "titel": "Audit door onafhankelijke partijen",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G22 (risico R5); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G23",
+     "titel": "Logging en processen volledig inzichtelijk",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G23 (risico R5); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G24",
+     "titel": "Geen beperkingen op toezicht door derden",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G24 (risico R5); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G25",
+     "titel": "Beheer kan onafhankelijk van de leverancier (gescheiden control-plane)",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G25 (risico R5); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G27",
+     "titel": "Herstel en uitwijk periodiek getest",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G27 (risico R6); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G28",
+     "titel": "Tijdige informatie bij verstoringen",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G28 (risico R6); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G30",
+     "titel": "Spreiding over gescheiden regio's (binnen de EU, volgens H6)",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G30 (risico R6); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G31",
+     "titel": "Crisis- en escalatieprocedures",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G31 (risico R6); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G33",
+     "titel": "Back-up en herstel niet afhankelijk van één leverancier",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G33 (risico R7); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G34",
+     "titel": "Back-up gescheiden van productie",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G34 (risico R7); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G36",
+     "titel": "Data shattering (gescheiden opslag)",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G36 (risico R7); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G37",
+     "titel": "Herstel zonder de oorspronkelijke leverancier",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G37 (risico R7); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-G38",
+     "titel": "Herstel getest buiten de leveranciersomgeving",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G38 (risico R7); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-S01",
+     "titel": "Data logisch gescheiden van de applicatie",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, S01 (risico R2); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-S02",
+     "titel": "Data blijft bruikbaar na export",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, S02 (risico R2); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-S06",
+     "titel": "Gemeente houdt toegang tot data tijdens migratie",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, S06 (risico R6); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-S07",
+     "titel": "Inzicht in roadmap en lifecycle",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, S07 (risico R4); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-S08",
+     "titel": "Data te hergebruiken zonder de applicatie",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, S08 (risico R2); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-S10",
+     "titel": "Escrow of een vergelijkbare regeling bij faillissement",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, S10 (risico R1); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-P02",
+     "titel": "Toegang tot alle configuraties",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, P02 (risico R2); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-P03",
+     "titel": "Control-plane onder EU-jurisdictie",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, P03 (risico R3); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-P04",
+     "titel": "Logging en monitoring volledig inzichtelijk",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, P04 (risico R5); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-P05",
+     "titel": "Geo-redundantie",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, P05 (risico R6); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-P06",
+     "titel": "Hersteltests",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, P06 (risico R6); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-P07",
+     "titel": "Beheer door derden mogelijk",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, P07 (risico R5); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-P08",
+     "titel": "Inzicht in de onderliggende infrastructuur",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, P08 (risico R1); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-P09",
+     "titel": "Omgevingen opnieuw op te bouwen",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, P09 (risico R2); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-P10",
+     "titel": "Herstel zonder leverancier",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, P10 (risico R6); selectie per BBN §4.3"
+    },
+    {
+     "id": "VNG-P11",
+     "titel": "Parallelle multi-stack voor directe failover",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, P11 (risico R6); selectie per BBN §4.3"
     }
    ]
   },
@@ -2950,7 +3227,7 @@ window.PILOT_DATA = {
     "SEAL-4"
    ],
    "als": {
-    "vertrouwelijkheid": [
+    "bbn": [
      "bbn2",
      "bbn3"
     ]
@@ -7402,6 +7679,15 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-1"
    ],
+   "bbn": {
+    "eis": [
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": [
+     "bbn1"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -7433,6 +7719,15 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-1"
    ],
+   "bbn": {
+    "eis": [
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": [
+     "bbn1"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -7464,6 +7759,15 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-1"
    ],
+   "bbn": {
+    "eis": [
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": [
+     "bbn1"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -7495,6 +7799,15 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-1"
    ],
+   "bbn": {
+    "eis": [
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": [
+     "bbn1"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -7526,6 +7839,15 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-1"
    ],
+   "bbn": {
+    "eis": [
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": [
+     "bbn1"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -7557,6 +7879,15 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-1"
    ],
+   "bbn": {
+    "eis": [
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": [
+     "bbn1"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -7588,6 +7919,15 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-1"
    ],
+   "bbn": {
+    "eis": [
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": [
+     "bbn1"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -7619,6 +7959,15 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-1"
    ],
+   "bbn": {
+    "eis": [
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": [
+     "bbn1"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -7649,6 +7998,14 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-2"
    ],
+   "bbn": {
+    "eis": [
+     "bbn3"
+    ],
+    "wens": [
+     "bbn2"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -7679,6 +8036,14 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-2"
    ],
+   "bbn": {
+    "eis": [
+     "bbn3"
+    ],
+    "wens": [
+     "bbn2"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -7709,6 +8074,14 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-2"
    ],
+   "bbn": {
+    "eis": [
+     "bbn3"
+    ],
+    "wens": [
+     "bbn2"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -7739,6 +8112,14 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-2"
    ],
+   "bbn": {
+    "eis": [
+     "bbn3"
+    ],
+    "wens": [
+     "bbn2"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -7770,6 +8151,15 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-1"
    ],
+   "bbn": {
+    "eis": [
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": [
+     "bbn1"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -7799,6 +8189,14 @@ window.PILOT_DATA = {
     "SEAL-3",
     "SEAL-4"
    ],
+   "bbn": {
+    "eis": [],
+    "wens": [
+     "bbn1",
+     "bbn2",
+     "bbn3"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -7828,6 +8226,14 @@ window.PILOT_DATA = {
     "SEAL-3",
     "SEAL-4"
    ],
+   "bbn": {
+    "eis": [],
+    "wens": [
+     "bbn1",
+     "bbn2",
+     "bbn3"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -7859,6 +8265,15 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-1"
    ],
+   "bbn": {
+    "eis": [
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": [
+     "bbn1"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -7890,6 +8305,15 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-1"
    ],
+   "bbn": {
+    "eis": [
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": [
+     "bbn1"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -7921,6 +8345,15 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-1"
    ],
+   "bbn": {
+    "eis": [
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": [
+     "bbn1"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -7952,6 +8385,15 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-1"
    ],
+   "bbn": {
+    "eis": [
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": [
+     "bbn1"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -7983,6 +8425,15 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-1"
    ],
+   "bbn": {
+    "eis": [
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": [
+     "bbn1"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -8014,6 +8465,15 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-1"
    ],
+   "bbn": {
+    "eis": [
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": [
+     "bbn1"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -8043,6 +8503,14 @@ window.PILOT_DATA = {
     "SEAL-3",
     "SEAL-4"
    ],
+   "bbn": {
+    "eis": [
+     "bbn1",
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": []
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -8072,6 +8540,14 @@ window.PILOT_DATA = {
     "SEAL-3",
     "SEAL-4"
    ],
+   "bbn": {
+    "eis": [
+     "bbn1",
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": []
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -8101,6 +8577,14 @@ window.PILOT_DATA = {
     "SEAL-3",
     "SEAL-4"
    ],
+   "bbn": {
+    "eis": [
+     "bbn1",
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": []
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -8130,6 +8614,14 @@ window.PILOT_DATA = {
     "SEAL-3",
     "SEAL-4"
    ],
+   "bbn": {
+    "eis": [
+     "bbn1",
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": []
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -8159,6 +8651,14 @@ window.PILOT_DATA = {
     "SEAL-3",
     "SEAL-4"
    ],
+   "bbn": {
+    "eis": [
+     "bbn1",
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": []
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -8188,6 +8688,14 @@ window.PILOT_DATA = {
     "SEAL-3",
     "SEAL-4"
    ],
+   "bbn": {
+    "eis": [
+     "bbn1",
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": []
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -8217,6 +8725,14 @@ window.PILOT_DATA = {
     "SEAL-3",
     "SEAL-4"
    ],
+   "bbn": {
+    "eis": [
+     "bbn1",
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": []
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -8246,6 +8762,14 @@ window.PILOT_DATA = {
     "SEAL-3",
     "SEAL-4"
    ],
+   "bbn": {
+    "eis": [
+     "bbn1",
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": []
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -8275,6 +8799,14 @@ window.PILOT_DATA = {
     "SEAL-3",
     "SEAL-4"
    ],
+   "bbn": {
+    "eis": [
+     "bbn1",
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": []
+   },
    "als": {
     "dienstmodel": [
      "saas",
@@ -8306,6 +8838,15 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-1"
    ],
+   "bbn": {
+    "eis": [
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": [
+     "bbn1"
+    ]
+   },
    "als": {
     "dienstmodel": "saas"
    },
@@ -8333,6 +8874,15 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-1"
    ],
+   "bbn": {
+    "eis": [
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": [
+     "bbn1"
+    ]
+   },
    "als": {
     "dienstmodel": "saas"
    },
@@ -8359,6 +8909,14 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-2"
    ],
+   "bbn": {
+    "eis": [
+     "bbn3"
+    ],
+    "wens": [
+     "bbn2"
+    ]
+   },
    "als": {
     "dienstmodel": "saas"
    },
@@ -8384,6 +8942,14 @@ window.PILOT_DATA = {
     "SEAL-3",
     "SEAL-4"
    ],
+   "bbn": {
+    "eis": [],
+    "wens": [
+     "bbn1",
+     "bbn2",
+     "bbn3"
+    ]
+   },
    "als": {
     "dienstmodel": "saas"
    },
@@ -8411,6 +8977,15 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-1"
    ],
+   "bbn": {
+    "eis": [
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": [
+     "bbn1"
+    ]
+   },
    "als": {
     "dienstmodel": "saas"
    },
@@ -8438,6 +9013,15 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-1"
    ],
+   "bbn": {
+    "eis": [
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": [
+     "bbn1"
+    ]
+   },
    "als": {
     "dienstmodel": "saas"
    },
@@ -8462,6 +9046,13 @@ window.PILOT_DATA = {
     "SEAL-3",
     "SEAL-4"
    ],
+   "bbn": {
+    "eis": [
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": []
+   },
    "als": {
     "dienstmodel": [
      "paas",
@@ -8489,6 +9080,13 @@ window.PILOT_DATA = {
     "SEAL-3",
     "SEAL-4"
    ],
+   "bbn": {
+    "eis": [
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": []
+   },
    "als": {
     "dienstmodel": [
      "paas",
@@ -8518,6 +9116,14 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-2"
    ],
+   "bbn": {
+    "eis": [
+     "bbn3"
+    ],
+    "wens": [
+     "bbn2"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "paas",
@@ -8547,6 +9153,14 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-2"
    ],
+   "bbn": {
+    "eis": [
+     "bbn3"
+    ],
+    "wens": [
+     "bbn2"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "paas",
@@ -8576,6 +9190,14 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-2"
    ],
+   "bbn": {
+    "eis": [
+     "bbn3"
+    ],
+    "wens": [
+     "bbn2"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "paas",
@@ -8606,6 +9228,15 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-1"
    ],
+   "bbn": {
+    "eis": [
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": [
+     "bbn1"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "paas",
@@ -8634,6 +9265,14 @@ window.PILOT_DATA = {
     "SEAL-3",
     "SEAL-4"
    ],
+   "bbn": {
+    "eis": [],
+    "wens": [
+     "bbn1",
+     "bbn2",
+     "bbn3"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "paas",
@@ -8664,6 +9303,15 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-1"
    ],
+   "bbn": {
+    "eis": [
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": [
+     "bbn1"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "paas",
@@ -8690,6 +9338,12 @@ window.PILOT_DATA = {
     "SEAL-3",
     "SEAL-4"
    ],
+   "bbn": {
+    "eis": [
+     "bbn3"
+    ],
+    "wens": []
+   },
    "als": {
     "dienstmodel": [
      "paas",
@@ -8720,6 +9374,15 @@ window.PILOT_DATA = {
    "wens": [
     "SEAL-1"
    ],
+   "bbn": {
+    "eis": [
+     "bbn2",
+     "bbn3"
+    ],
+    "wens": [
+     "bbn1"
+    ]
+   },
    "als": {
     "dienstmodel": [
      "paas",
@@ -9155,7 +9818,14 @@ window.PILOT_DATA = {
     "rol_leverancier": "dienstverlener",
     "bijzondere_persoonsgegevens": false,
     "beheertoegang_leverancier": true,
-    "raamovereenkomst": false
+    "raamovereenkomst": false,
+    "bbn": "onbekend",
+    "kritieke_entiteit": "onbekend",
+    "gerubriceerd": false,
+    "jurisdictie_keten": "onbekend",
+    "vervangbaarheid": "onbekend",
+    "portabiliteit": "onbekend",
+    "verbonden_apparaten": false
    }
   },
   "ggd-forensisch": {
@@ -9176,7 +9846,14 @@ window.PILOT_DATA = {
     "rol_leverancier": "onbekend",
     "bijzondere_persoonsgegevens": true,
     "beheertoegang_leverancier": "onbekend",
-    "raamovereenkomst": "onbekend"
+    "raamovereenkomst": "onbekend",
+    "bbn": "onbekend",
+    "kritieke_entiteit": "onbekend",
+    "gerubriceerd": "onbekend",
+    "jurisdictie_keten": "onbekend",
+    "vervangbaarheid": "onbekend",
+    "portabiliteit": "onbekend",
+    "verbonden_apparaten": false
    }
   },
   "hent-amsterdam": {
@@ -9195,7 +9872,14 @@ window.PILOT_DATA = {
     "rol_leverancier": "dienstverlener",
     "bijzondere_persoonsgegevens": true,
     "beheertoegang_leverancier": true,
-    "raamovereenkomst": "onbekend"
+    "raamovereenkomst": "onbekend",
+    "bbn": "onbekend",
+    "kritieke_entiteit": "onbekend",
+    "gerubriceerd": "onbekend",
+    "jurisdictie_keten": "onbekend",
+    "vervangbaarheid": "onbekend",
+    "portabiliteit": "onbekend",
+    "verbonden_apparaten": false
    }
   },
   "reseller-standaardprogrammatuur": {
@@ -9216,7 +9900,14 @@ window.PILOT_DATA = {
     "rol_leverancier": "reseller",
     "bijzondere_persoonsgegevens": "onbekend",
     "beheertoegang_leverancier": false,
-    "raamovereenkomst": true
+    "raamovereenkomst": true,
+    "bbn": "onbekend",
+    "kritieke_entiteit": "onbekend",
+    "gerubriceerd": "onbekend",
+    "jurisdictie_keten": "onbekend",
+    "vervangbaarheid": "onbekend",
+    "portabiliteit": "onbekend",
+    "verbonden_apparaten": false
    }
   }
  }

@@ -596,7 +596,7 @@ eisen:
     type: aandachtspunt
     adressaat: gemeente
     levels: [SEAL-2, SEAL-3, SEAL-4]
-    als: {vertrouwelijkheid: [bbn2, bbn3]}
+    als: {bbn: [bbn2, bbn3]}
     basis: baseline
     source: handreiking-cloud
     locator: "§4.3 en bijlage 7, BBN2 en BBN3"

@@ -15,3 +15,10 @@ feiten:
   bijzondere_persoonsgegevens: true   # medische en strafrechtelijke gegevens
   beheertoegang_leverancier: onbekend
   raamovereenkomst: onbekend
+  bbn: onbekend
+  kritieke_entiteit: onbekend
+  gerubriceerd: onbekend         # medische gegevens van arrestanten: wel vertrouwelijk, gerubriceerd is niet gezegd
+  jurisdictie_keten: onbekend
+  vervangbaarheid: onbekend      # vervanging van eigenbouw: is er een markt?
+  portabiliteit: onbekend
+  verbonden_apparaten: false     # de scope is een applicatie

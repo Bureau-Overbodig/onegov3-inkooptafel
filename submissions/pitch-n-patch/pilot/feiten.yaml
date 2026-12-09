@@ -129,8 +129,9 @@ feiten:
   # ---------- Zes vragen uit de bronnenanalyse (bronnen/regels-informatie-naar-eis.md) ----------
   kritieke_entiteit:
     thema: continuiteit
-    vraag: "Is dit proces vitaal of kritiek: valt de organisatie als essentiële entiteit onder de Cyberbeveiligingswet, is zij aangewezen onder de Wwke, of is het een vitaal proces?"
+    vraag: "Is dit proces kritiek of vitaal: staat het op de IBD-lijst van kritieke processen, of is het een vitaal proces onder de Wwke?"
     type: ja_nee
+    toelichting: "Het gaat om dit proces, niet om de gemeente als geheel: elke gemeente is essentiële entiteit onder de Cyberbeveiligingswet, dat geldt dus altijd. Gebruik de BIO2-lijst kritieke processen gemeenten van de IBD."
     waarom: "Voor kritieke processen raadt het rijksbrede cloudbeleid af om diensten af te nemen van een leverancier die onder recht buiten de EU valt. Dat weeg je dan zwaarder mee."
 
   gerubriceerd:
@@ -141,9 +142,9 @@ feiten:
 
   jurisdictie_keten:
     thema: toegang
-    vraag: "Valt de leverancier, zijn moederbedrijf, een onderaannemer, het beheer of het support onder recht van een land buiten de EU/EER?"
+    vraag: "Kan de leverancier, zijn moederbedrijf, een onderaannemer, het beheer of het support onder recht van een land buiten de EU/EER vallen?"
     type: ja_nee
-    toelichting: "Denk aan een Amerikaanse moeder of hoster. Een datacenter in de EU volstaat niet als vraag: het gaat om wiens recht de leverancier kan dwingen."
+    toelichting: "Vóór de aanbesteding ken je de leverancier nog niet: beantwoord dit vanuit de marktverkenning. Komen aanbieders met een niet-EU-moeder of een niet-EU-cloud in aanmerking, dan is het antwoord ja. Een datacenter in de EU volstaat niet als vraag: het gaat om wiens recht de leverancier kan dwingen."
     waarom: "Dan kan een buitenlandse autoriteit de leverancier verplichten gegevens te geven. De leverancier moet zulke verzoeken melden en aanvechten, en jij legt vast hoe je dit restrisico beoordeelt."
 
   vervangbaarheid:
@@ -162,13 +163,13 @@ feiten:
     toelichting: "hoog = open standaarden, direct exporteerbaar; midden = export kan maar kost veel inspanning of geld; laag = eigen formaten, geen standaard export, configuratie niet gedocumenteerd"
     waarom: "Bij lage portabiliteit wil je een uitgewerkt exitplan met datamigratie en export van de configuratie."
 
-  vertrouwelijkheid:
+  bbn:
     thema: gegevens
-    vraag: "Welke beschikbaarheids- en vertrouwelijkheidsklasse (BBN) heeft het proces?"
+    vraag: "Welk basisbeveiligingsniveau (BBN) heeft het proces?"
     type: keuze
     opties: [bbn1, bbn2, bbn3]
-    toelichting: "uit de BIV-classificatie: de hoogste score op beschikbaarheid, integriteit of vertrouwelijkheid"
-    waarom: "De VNG-handreiking stelt bij BBN2 en BBN3 extra voorwaarden aan diensten die niet onder EU-recht vallen. Het SEAL-niveau is daar niet hetzelfde als."
+    toelichting: "Uit de BIV-classificatie: de hoogste score op beschikbaarheid, integriteit of vertrouwelijkheid bepaalt het niveau (VNG Handreiking cloud, §4.3)."
+    waarom: "De VNG-handreiking kiest haar eisen per BBN: wat bij BBN1 een wens is, is bij BBN2 of BBN3 vereist. Ook stelt zij bij BBN2 en BBN3 extra voorwaarden aan diensten die niet onder EU-recht vallen. Het SEAL-niveau is daar niet hetzelfde als."
 
   verbonden_apparaten:
     thema: koop

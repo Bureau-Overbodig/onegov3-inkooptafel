@@ -378,7 +378,7 @@ Bepaalt wat je van een inschrijver mag vragen. Een omzeteis mag bijvoorbeeld nie
 - Omzeteis ten hoogste driemaal de opdrachtwaarde: _Aanbestedingswet 2012 and Aanbestedingsbesluit, art. 2.90 lid 3 en lid 5_
 - Referentie ten hoogste 60% van de opdrachtwaarde: _Gids Proportionaliteit, 3e herziening, voorschrift 3.5 G_
 
-## Is dit proces vitaal of kritiek: valt de organisatie als essentiële entiteit onder de Cyberbeveiligingswet, is zij aangewezen onder de Wwke, of is het een vitaal proces?
+## Is dit proces kritiek of vitaal: staat het op de IBD-lijst van kritieke processen, of is het een vitaal proces onder de Wwke?
 
 `kritieke_entiteit` · ja_nee
 
@@ -395,7 +395,7 @@ Alleen dan gelden de strengere ABRO-eisen voor datalocatie en sleutelbeheer als 
 - `ABRO-01` Gerubriceerde gegevens blijven in Nederland of de EER: _Algemene Beveiligingseisen voor Rijksoverheidsopdrachten (ABRO 2026), H5, 5.1.4 en 5.1.5_
 - `ABRO-02` Sleutelbeheer door de gemeente of een derde partij: _Algemene Beveiligingseisen voor Rijksoverheidsopdrachten (ABRO 2026), H5, 5.4.1_
 
-## Valt de leverancier, zijn moederbedrijf, een onderaannemer, het beheer of het support onder recht van een land buiten de EU/EER?
+## Kan de leverancier, zijn moederbedrijf, een onderaannemer, het beheer of het support onder recht van een land buiten de EU/EER vallen?
 
 `jurisdictie_keten` · ja_nee
 
@@ -420,13 +420,59 @@ Bij lage portabiliteit wil je een uitgewerkt exitplan met datamigratie en export
 
 - `AUT-01` Uitgewerkt exitplan met datamigratie en export van configuratie: _Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Contracteisen PLC, §6.3 borgingsniveau 3; Introductie PLC, §9.4.1 en tabel 6_
 
-## Welke beschikbaarheids- en vertrouwelijkheidsklasse (BBN) heeft het proces?
+## Welk basisbeveiligingsniveau (BBN) heeft het proces?
 
-`vertrouwelijkheid` · keuze: bbn1, bbn2, bbn3
+`bbn` · keuze: bbn1, bbn2, bbn3
 
-De VNG-handreiking stelt bij BBN2 en BBN3 extra voorwaarden aan diensten die niet onder EU-recht vallen. Het SEAL-niveau is daar niet hetzelfde als.
+De VNG-handreiking kiest haar eisen per BBN: wat bij BBN1 een wens is, is bij BBN2 of BBN3 vereist. Ook stelt zij bij BBN2 en BBN3 extra voorwaarden aan diensten die niet onder EU-recht vallen. Het SEAL-niveau is daar niet hetzelfde als.
 
 - `BBN-01` BBN2 en BBN3 en diensten buiten EU-recht: _Handreiking Cloud, §4.3 en bijlage 7, BBN2 en BBN3_
+- `VNG-G01` Contract laat andere leveranciers toe, geen afhankelijkheid van één partij: _Handreiking Cloud, bijlage 10, G01 (risico R1); selectie per BBN §4.3_
+- `VNG-G02` Meerdere leveranciers gelijktijdig in te zetten: _Handreiking Cloud, bijlage 10, G02 (risico R1); selectie per BBN §4.3_
+- `VNG-G03` Volledig inzicht in infrastructuur, subverwerkers en afhankelijkheden: _Handreiking Cloud, bijlage 10, G03 (risico R1); selectie per BBN §4.3_
+- `VNG-G04` Kritieke workloads technisch te spreiden over omgevingen: _Handreiking Cloud, bijlage 10, G04 (risico R1); selectie per BBN §4.3_
+- `VNG-G05` Verkaveling over logisch gescheiden omgevingen (tegen cascade failures): _Handreiking Cloud, bijlage 10, G05 (risico R1); selectie per BBN §4.3_
+- `VNG-G06` Open standaarden: _Handreiking Cloud, bijlage 10, G06 (risico R2); selectie per BBN §4.3_
+- `VNG-G08` Toegang tot configuraties, scripts en technische documentatie: _Handreiking Cloud, bijlage 10, G08 (risico R2); selectie per BBN §4.3_
+- `VNG-G10` Geen afhankelijkheid van leveranciersspecifieke componenten: _Handreiking Cloud, bijlage 10, G10 (risico R2); selectie per BBN §4.3_
+- `VNG-G12` Inzicht in eigendom en zeggenschap: _Handreiking Cloud, bijlage 10, G12 (risico R3); selectie per BBN §4.3_
+- `VNG-G13` Alle data blijft eigendom van de gemeente: _Handreiking Cloud, bijlage 10, G13 (risico R3); selectie per BBN §4.3_
+- `VNG-G14` Leverancier betwist externe datavorderingen juridisch en informeert de gemeente: _Handreiking Cloud, bijlage 10, G14 (risico R3); selectie per BBN §4.3_
+- `VNG-G15` EU-by-design als uitgangspunt bij architectuurkeuzes: _Handreiking Cloud, bijlage 10, G15 (risico R3); selectie per BBN §4.3_
+- `VNG-G17` Geen contractuele blokkades voor overstap: _Handreiking Cloud, bijlage 10, G17 (risico R4); selectie per BBN §4.3_
+- `VNG-G18` Recht op periodieke heroverweging: _Handreiking Cloud, bijlage 10, G18 (risico R4); selectie per BBN §4.3_
+- `VNG-G19` Leverancier levert informatie om alternatieven te vergelijken: _Handreiking Cloud, bijlage 10, G19 (risico R4); selectie per BBN §4.3_
+- `VNG-G20` Toetsbaar en uitvoerbaar migratieplan: _Handreiking Cloud, bijlage 10, G20 (risico R4); selectie per BBN §4.3_
+- `VNG-G21` Niet-EU-oplossing expliciet tijdelijk, periodiek heroverwogen ⚠️: _Handreiking Cloud, bijlage 10, G21 (risico R4); selectie per BBN §4.3_
+- `VNG-G22` Audit door onafhankelijke partijen: _Handreiking Cloud, bijlage 10, G22 (risico R5); selectie per BBN §4.3_
+- `VNG-G23` Logging en processen volledig inzichtelijk: _Handreiking Cloud, bijlage 10, G23 (risico R5); selectie per BBN §4.3_
+- `VNG-G24` Geen beperkingen op toezicht door derden: _Handreiking Cloud, bijlage 10, G24 (risico R5); selectie per BBN §4.3_
+- `VNG-G25` Beheer kan onafhankelijk van de leverancier (gescheiden control-plane): _Handreiking Cloud, bijlage 10, G25 (risico R5); selectie per BBN §4.3_
+- `VNG-G27` Herstel en uitwijk periodiek getest: _Handreiking Cloud, bijlage 10, G27 (risico R6); selectie per BBN §4.3_
+- `VNG-G28` Tijdige informatie bij verstoringen: _Handreiking Cloud, bijlage 10, G28 (risico R6); selectie per BBN §4.3_
+- `VNG-G30` Spreiding over gescheiden regio's (binnen de EU, volgens H6): _Handreiking Cloud, bijlage 10, G30 (risico R6); selectie per BBN §4.3_
+- `VNG-G31` Crisis- en escalatieprocedures: _Handreiking Cloud, bijlage 10, G31 (risico R6); selectie per BBN §4.3_
+- `VNG-G33` Back-up en herstel niet afhankelijk van één leverancier: _Handreiking Cloud, bijlage 10, G33 (risico R7); selectie per BBN §4.3_
+- `VNG-G34` Back-up gescheiden van productie: _Handreiking Cloud, bijlage 10, G34 (risico R7); selectie per BBN §4.3_
+- `VNG-G36` Data shattering (gescheiden opslag): _Handreiking Cloud, bijlage 10, G36 (risico R7); selectie per BBN §4.3_
+- `VNG-G37` Herstel zonder de oorspronkelijke leverancier: _Handreiking Cloud, bijlage 10, G37 (risico R7); selectie per BBN §4.3_
+- `VNG-G38` Herstel getest buiten de leveranciersomgeving: _Handreiking Cloud, bijlage 10, G38 (risico R7); selectie per BBN §4.3_
+- `VNG-S01` Data logisch gescheiden van de applicatie: _Handreiking Cloud, bijlage 10, S01 (risico R2); selectie per BBN §4.3_
+- `VNG-S02` Data blijft bruikbaar na export: _Handreiking Cloud, bijlage 10, S02 (risico R2); selectie per BBN §4.3_
+- `VNG-S06` Gemeente houdt toegang tot data tijdens migratie: _Handreiking Cloud, bijlage 10, S06 (risico R6); selectie per BBN §4.3_
+- `VNG-S07` Inzicht in roadmap en lifecycle: _Handreiking Cloud, bijlage 10, S07 (risico R4); selectie per BBN §4.3_
+- `VNG-S08` Data te hergebruiken zonder de applicatie: _Handreiking Cloud, bijlage 10, S08 (risico R2); selectie per BBN §4.3_
+- `VNG-S10` Escrow of een vergelijkbare regeling bij faillissement: _Handreiking Cloud, bijlage 10, S10 (risico R1); selectie per BBN §4.3_
+- `VNG-P02` Toegang tot alle configuraties: _Handreiking Cloud, bijlage 10, P02 (risico R2); selectie per BBN §4.3_
+- `VNG-P03` Control-plane onder EU-jurisdictie: _Handreiking Cloud, bijlage 10, P03 (risico R3); selectie per BBN §4.3_
+- `VNG-P04` Logging en monitoring volledig inzichtelijk: _Handreiking Cloud, bijlage 10, P04 (risico R5); selectie per BBN §4.3_
+- `VNG-P05` Geo-redundantie: _Handreiking Cloud, bijlage 10, P05 (risico R6); selectie per BBN §4.3_
+- `VNG-P06` Hersteltests: _Handreiking Cloud, bijlage 10, P06 (risico R6); selectie per BBN §4.3_
+- `VNG-P07` Beheer door derden mogelijk: _Handreiking Cloud, bijlage 10, P07 (risico R5); selectie per BBN §4.3_
+- `VNG-P08` Inzicht in de onderliggende infrastructuur: _Handreiking Cloud, bijlage 10, P08 (risico R1); selectie per BBN §4.3_
+- `VNG-P09` Omgevingen opnieuw op te bouwen: _Handreiking Cloud, bijlage 10, P09 (risico R2); selectie per BBN §4.3_
+- `VNG-P10` Herstel zonder leverancier: _Handreiking Cloud, bijlage 10, P10 (risico R6); selectie per BBN §4.3_
+- `VNG-P11` Parallelle multi-stack voor directe failover: _Handreiking Cloud, bijlage 10, P11 (risico R6); selectie per BBN §4.3_
 
 ## Bevat de scope apparaten of sensoren die gegevens genereren (bijvoorbeeld camera's, verkeerssensoren of energiemeters)?
 

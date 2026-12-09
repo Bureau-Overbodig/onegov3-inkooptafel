@@ -30,6 +30,9 @@ VARIANTEN = [
     ("SEAL-4", {"gezamenlijke_inkoop": False, "opdrachtwaarde": "onbekend", "wettelijke_registratie": ["brp", "bag"]}),
     ("SEAL-3", {k: "onbekend" for k in BAG}),
     ("SEAL-2", {"raamovereenkomst": True, "rol_leverancier": "reseller", "wettelijke_registratie": []}),
+    ("SEAL-1", {"bbn": "bbn3", "jurisdictie_keten": True, "portabiliteit": "laag", "verbonden_apparaten": True}),
+    ("SEAL-4", {"bbn": "bbn1", "gerubriceerd": True, "kritieke_entiteit": True, "vervangbaarheid": "laag"}),
+    ("SEAL-3", {"bbn": "onbekend", "gerubriceerd": "onbekend", "beheertoegang_leverancier": True}),
 ]
 
 NODE_SCRIPT = r"""
