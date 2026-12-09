@@ -1,6 +1,6 @@
 # Soevereiniteit in de aanbesteding: Forensische applicatie, GGD (vervanging eigenbouw)
 
-**SEAL-3** · 6 nagelezen eisen en gunningscriteria, plus 1 kandidaten uit de bronnen (van 194 op dit niveau); 0 via de GIBIT, 7 open vragen.
+**SEAL-3** · 6 nagelezen eisen en gunningscriteria, plus 1 kandidaten uit de bronnen (van 207 op dit niveau); 0 via de GIBIT, 14 open vragen.
 
 ## 1. Vóór publicatie: zelf regelen
 
@@ -10,7 +10,7 @@ _Wat de organisatie zelf moet uitzoeken of vastleggen voordat de aanbesteding de
   Veel contractafspraken (exit, verwerkersovereenkomst, SBOM, overname) staan al in de GIBIT. Die hoef je niet opnieuw als eis te schrijven, alleen te activeren. Hangt ervan af: `WET-AVG-01`, `WET-AVG-02`, `GIBIT-25`, `GIBIT-26`
 
 - **Uitzoeken:** Wat koop je: software die de leverancier voor je draait (SaaS), een platform of infrastructuur, of alleen licenties?  
-  Bepaalt welke eisen technisch zinvol zijn. Een SaaS-leverancier vraag je geen Infrastructure as Code. Hangt ervan af: `WET-DA-01`, `VNG-G07`, `VNG-G09`, `VNG-S05`, `GEZ-01`, `VNG-S03`, `VNG-S09`, `VNG-G11`, `VNG-G16`, `VNG-G26`, `VNG-G32`, `VNG-G35`, `VNG-G29`, `GIBIT-39`, `VNG-S04`, `SVB-O2`, `EMVI-2`, `VNG-P01`, `DICTU-5.1.1`, `DICTU-5.1.2`, `DICTU-5.1.3`, `DICTU-5.2.1`, `DICTU-5.2.2`, `DICTU-5.2.3`, `DICTU-5.3.1`, `DICTU-5.3.2`, `DICTU-5.3.3`, `DICTU-5.3.4`, `DICTU-5.4.1`, `DICTU-5.4.2`, `DICTU-5.4.3`, `DICTU-5.5.1`, `DICTU-5.5.2`, `IBD-B01`, `IBD-B02`, `IBD-B03`, `IBD-B04`, `IBD-B05`, `IBD-B06`, `IBD-B07`, `IBD-B08`, `IBD-B09`, `IBD-B10`, `IBD-B11`, `IBD-B12`, `IBD-B13`, `IBD-N2-01`, `IBD-N2-02`, `IBD-N2-03`, `IBD-N2-04`, `IBD-N2-05`, `IBD-N2-06`, `IBD-N3-01`, `IBD-N3-02`, `IBD-N3-03`, `IBD-N3-04`, `IBD-N3-05`, `IBD-N3-06`, `IBD-N3-07`, `IBD-N3-08`, `IBD-N3-09`, `IBD-N3-10`, `SVB-A-DS-01`, `SVB-A-DS-02`, `SVB-A-DS-03`, `SVB-A-DS-04`, `SVB-A-DS-05`, `SVB-A-DS-06`, `SVB-A-DS-07`, `SVB-A-DS-08`, `SVB-A-DS-09`, `SVB-A-OS-01`, `SVB-A-OS-02`, `SVB-A-OS-03`, `SVB-A-OS-04`, `SVB-A-OS-05`, `SVB-A-OS-06`, `SVB-A-OS-07`, `SVB-A-OS-08`, `SVB-A-OS-09`, `SVB-A-OS-10`, `SVB-A-TS-01`, `SVB-A-TS-02`, `SVB-A-TS-03`, `SVB-A-TS-04`, `SVB-A-TS-05`, `SVB-A-TS-06`, `SVB-A-TS-07`, `SVB-A-TS-08`, `SVB-A-TS-09`, `SVB-B-DS-01`, `SVB-B-DS-02`, `SVB-B-DS-03`, `SVB-B-DS-04`, `SVB-B-DS-05`, `SVB-B-DS-06`, `SVB-B-DS-07`, `SVB-B-DS-08`, `SVB-B-DS-09`, `SVB-B-DS-10`, `SVB-B-OS-01`, `SVB-B-OS-02`, `SVB-B-OS-03`, `SVB-B-OS-04`, `SVB-B-OS-05`, `SVB-B-OS-06`, `SVB-B-OS-07`, `SVB-B-OS-08`, `SVB-B-OS-09`, `SVB-B-OS-10`, `SVB-B-OS-11`, `SVB-B-OS-12`, `SVB-B-OS-13`, `SVB-B-OS-14`, `SVB-B-OS-17`, `SVB-B-OS-18`, `SVB-B-OS-19`, `SVB-B-OS-20`, `SVB-B-OS-21`, `SVB-B-OS-22`, `SVB-B-TS-01`, `SVB-B-TS-02`, `SVB-B-TS-03`, `SVB-B-TS-04`, `SVB-B-TS-05`, `SVB-B-TS-06`, `SVB-B-TS-07`, `SVB-B-TS-08`, `SVB-B-TS-09`, `SVB-B-TS-10`, `SVB-B-TS-11`, `SVB-B-TS-12`, `VNG-G01`, `VNG-G02`, `VNG-G03`, `VNG-G04`, `VNG-G05`, `VNG-G06`, `VNG-G08`, `VNG-G10`, `VNG-G12`, `VNG-G13`, `VNG-G14`, `VNG-G15`, `VNG-G17`, `VNG-G18`, `VNG-G19`, `VNG-G20`, `VNG-G21`, `VNG-G22`, `VNG-G23`, `VNG-G24`, `VNG-G25`, `VNG-G27`, `VNG-G28`, `VNG-G30`, `VNG-G31`, `VNG-G33`, `VNG-G34`, `VNG-G36`, `VNG-G37`, `VNG-G38`, `VNG-S01`, `VNG-S02`, `VNG-S06`, `VNG-S07`, `VNG-S08`, `VNG-S10`, `VNG-P02`, `VNG-P03`, `VNG-P04`, `VNG-P05`, `VNG-P06`, `VNG-P07`, `VNG-P08`, `VNG-P09`, `VNG-P10`, `VNG-P11`, `WET-DA-02`, `WET-ARCH-01`
+  Bepaalt welke eisen technisch zinvol zijn. Een SaaS-leverancier vraag je geen Infrastructure as Code. Hangt ervan af: `WET-DA-01`, `VNG-G07`, `VNG-G09`, `VNG-S05`, `GEZ-01`, `VNG-S03`, `VNG-S09`, `VNG-G11`, `VNG-G16`, `VNG-G26`, `VNG-G32`, `VNG-G35`, `VNG-G29`, `GIBIT-39`, `VNG-S04`, `SVB-O2`, `EMVI-2`, `VNG-P01`, `LOC-01`, `KEY-01`, `ABRO-01`, `ABRO-02`, `DICTU-5.1.1`, `DICTU-5.1.2`, `DICTU-5.1.3`, `DICTU-5.2.1`, `DICTU-5.2.2`, `DICTU-5.2.3`, `DICTU-5.3.1`, `DICTU-5.3.2`, `DICTU-5.3.3`, `DICTU-5.3.4`, `DICTU-5.4.1`, `DICTU-5.4.2`, `DICTU-5.4.3`, `DICTU-5.5.1`, `DICTU-5.5.2`, `IBD-B01`, `IBD-B02`, `IBD-B03`, `IBD-B04`, `IBD-B05`, `IBD-B06`, `IBD-B07`, `IBD-B08`, `IBD-B09`, `IBD-B10`, `IBD-B11`, `IBD-B12`, `IBD-B13`, `IBD-N2-01`, `IBD-N2-02`, `IBD-N2-03`, `IBD-N2-04`, `IBD-N2-05`, `IBD-N2-06`, `IBD-N3-01`, `IBD-N3-02`, `IBD-N3-03`, `IBD-N3-04`, `IBD-N3-05`, `IBD-N3-06`, `IBD-N3-07`, `IBD-N3-08`, `IBD-N3-09`, `IBD-N3-10`, `SVB-A-DS-01`, `SVB-A-DS-02`, `SVB-A-DS-03`, `SVB-A-DS-04`, `SVB-A-DS-05`, `SVB-A-DS-06`, `SVB-A-DS-07`, `SVB-A-DS-08`, `SVB-A-DS-09`, `SVB-A-OS-01`, `SVB-A-OS-02`, `SVB-A-OS-03`, `SVB-A-OS-04`, `SVB-A-OS-05`, `SVB-A-OS-06`, `SVB-A-OS-07`, `SVB-A-OS-08`, `SVB-A-OS-09`, `SVB-A-OS-10`, `SVB-A-TS-01`, `SVB-A-TS-02`, `SVB-A-TS-03`, `SVB-A-TS-04`, `SVB-A-TS-05`, `SVB-A-TS-06`, `SVB-A-TS-07`, `SVB-A-TS-08`, `SVB-A-TS-09`, `SVB-B-DS-01`, `SVB-B-DS-02`, `SVB-B-DS-03`, `SVB-B-DS-04`, `SVB-B-DS-05`, `SVB-B-DS-06`, `SVB-B-DS-07`, `SVB-B-DS-08`, `SVB-B-DS-09`, `SVB-B-DS-10`, `SVB-B-OS-01`, `SVB-B-OS-02`, `SVB-B-OS-03`, `SVB-B-OS-04`, `SVB-B-OS-05`, `SVB-B-OS-06`, `SVB-B-OS-07`, `SVB-B-OS-08`, `SVB-B-OS-09`, `SVB-B-OS-10`, `SVB-B-OS-11`, `SVB-B-OS-12`, `SVB-B-OS-13`, `SVB-B-OS-14`, `SVB-B-OS-17`, `SVB-B-OS-18`, `SVB-B-OS-19`, `SVB-B-OS-20`, `SVB-B-OS-21`, `SVB-B-OS-22`, `SVB-B-TS-01`, `SVB-B-TS-02`, `SVB-B-TS-03`, `SVB-B-TS-04`, `SVB-B-TS-05`, `SVB-B-TS-06`, `SVB-B-TS-07`, `SVB-B-TS-08`, `SVB-B-TS-09`, `SVB-B-TS-10`, `SVB-B-TS-11`, `SVB-B-TS-12`, `VNG-G01`, `VNG-G02`, `VNG-G03`, `VNG-G04`, `VNG-G05`, `VNG-G06`, `VNG-G08`, `VNG-G10`, `VNG-G12`, `VNG-G13`, `VNG-G14`, `VNG-G15`, `VNG-G17`, `VNG-G18`, `VNG-G19`, `VNG-G20`, `VNG-G21`, `VNG-G22`, `VNG-G23`, `VNG-G24`, `VNG-G25`, `VNG-G27`, `VNG-G28`, `VNG-G30`, `VNG-G31`, `VNG-G33`, `VNG-G34`, `VNG-G36`, `VNG-G37`, `VNG-G38`, `VNG-S01`, `VNG-S02`, `VNG-S06`, `VNG-S07`, `VNG-S08`, `VNG-S10`, `VNG-P02`, `VNG-P03`, `VNG-P04`, `VNG-P05`, `VNG-P06`, `VNG-P07`, `VNG-P08`, `VNG-P09`, `VNG-P10`, `VNG-P11`, `WET-DA-02`, `WET-ARCH-01`
 
 - **Uitzoeken:** Draait de leverancier de dienst in een eigen datacenter, of bij een ander bedrijf (bijvoorbeeld een grote cloudaanbieder)?  
   Een eis aan 'de leverancier' raakt de hoster niet vanzelf. Je moet dan ook naar de keten vragen. Hangt ervan af: `KETEN-01`
@@ -22,10 +22,31 @@ _Wat de organisatie zelf moet uitzoeken of vastleggen voordat de aanbesteding de
   Bepaalt of je uitwijk en geo-redundantie vraagt, of dat back-up en herstel volstaan. Hangt ervan af: `VNG-G35`, `VNG-G29`, `EMVI-6`, `IBD-N2-01`, `IBD-N2-02`, `IBD-N2-03`, `IBD-N2-04`, `IBD-N2-05`, `IBD-N2-06`, `IBD-N3-01`, `IBD-N3-02`, `IBD-N3-03`, `IBD-N3-04`, `IBD-N3-05`, `IBD-N3-06`, `IBD-N3-07`, `IBD-N3-08`, `IBD-N3-09`, `IBD-N3-10`
 
 - **Uitzoeken:** Krijgt de leverancier beheertoegang tot systemen of gegevens (bijvoorbeeld voor hosting, technisch beheer of support)?  
-  Wie beheertoegang heeft, kan bij de gegevens. Die toegang moet beperkt, gecontroleerd en gelogd zijn. Hangt ervan af: `VNG-S04`, `SVB-O2`
+  Wie beheertoegang heeft, kan bij de gegevens. Die toegang moet beperkt, gecontroleerd en gelogd zijn. Hangt ervan af: `VNG-S04`, `SVB-O2`, `PERS-01`, `PERS-02`
 
 - **Uitzoeken:** Zit er AI in de dienst (bijvoorbeeld een taalmodel of automatische classificatie)?  
   Bij AI vraag je naar training op jouw gegevens, de plek waar de AI draait, en de AI-verordening. Hangt ervan af: `AI-01`
+
+- **Uitzoeken:** Gaat het om gerubriceerde informatie of om gegevens die de nationale veiligheid raken?  
+  Alleen dan gelden de strengere ABRO-eisen voor datalocatie en sleutelbeheer als referentie. Voor gewone gemeentelijke gegevens horen ze er niet bij. Hangt ervan af: `ABRO-01`, `ABRO-02`
+
+- **Uitzoeken:** Valt de leverancier, zijn moederbedrijf, een onderaannemer, het beheer of het support onder recht van een land buiten de EU/EER?  
+  Dan kan een buitenlandse autoriteit de leverancier verplichten gegevens te geven. De leverancier moet zulke verzoeken melden en aanvechten, en jij legt vast hoe je dit restrisico beoordeelt. Hangt ervan af: `JUR-01`, `JUR-02`
+
+- **Uitzoeken:** Is dit proces vitaal of kritiek: valt de organisatie als essentiële entiteit onder de Cyberbeveiligingswet, is zij aangewezen onder de Wwke, of is het een vitaal proces?  
+  Voor kritieke processen raadt het rijksbrede cloudbeleid af om diensten af te nemen van een leverancier die onder recht buiten de EU valt. Dat weeg je dan zwaarder mee. Hangt ervan af: `KRIT-01`
+
+- **Uitzoeken:** Welke beschikbaarheids- en vertrouwelijkheidsklasse (BBN) heeft het proces?  
+  De VNG-handreiking stelt bij BBN2 en BBN3 extra voorwaarden aan diensten die niet onder EU-recht vallen. Het SEAL-niveau is daar niet hetzelfde als. Hangt ervan af: `BBN-01`
+
+- **Uitzoeken:** Kun je gegevens en configuratie eenvoudig meenemen naar een andere leverancier?  
+  Bij lage portabiliteit wil je een uitgewerkt exitplan met datamigratie en export van de configuratie. Hangt ervan af: `AUT-01`
+
+- **Uitzoeken:** Bestaat er een reëel alternatief als je van leverancier wilt wisselen?  
+  Bij lage vervangbaarheid heb je extra borging nodig: escrow ook van configuraties en sleutels. Hangt ervan af: `AUT-02`
+
+- **Uitzoeken:** Bevat de scope apparaten of sensoren die gegevens genereren (bijvoorbeeld camera's, verkeerssensoren of energiemeters)?  
+  Dan geeft de Data Act de gemeente recht op de gegevens van die apparaten, en moet de verkoper vooraf zeggen welke gegevens ze maken. Hangt ervan af: `APP-01`
 
 - Je voegt de behoefte van meerdere gemeenten samen. Motiveer in de aanbestedingsstukken waarom je niet in percelen opdeelt (toegang voor het MKB). _Aanbestedingswet 2012 and Aanbestedingsbesluit, art. 1.5 lid 2 en lid 3 · ✓ nagelezen_
 
@@ -163,4 +184,11 @@ Niet gebruikt: Kadernota bestuurlijke bandbreedtes digitale voorzieningenplaatsi
 - Zit er AI in de dienst (bijvoorbeeld een taalmodel of automatische classificatie)? **onbekend**
 - Draait de leverancier de dienst in een eigen datacenter, of bij een ander bedrijf (bijvoorbeeld een grote cloudaanbieder)? **onbekend**
 - Wat is de geraamde opdrachtwaarde in euro's, exclusief btw, over de hele looptijd? **onbekend**
+- Is dit proces vitaal of kritiek: valt de organisatie als essentiële entiteit onder de Cyberbeveiligingswet, is zij aangewezen onder de Wwke, of is het een vitaal proces? **onbekend**
+- Gaat het om gerubriceerde informatie of om gegevens die de nationale veiligheid raken? **onbekend**
+- Valt de leverancier, zijn moederbedrijf, een onderaannemer, het beheer of het support onder recht van een land buiten de EU/EER? **onbekend**
+- Bestaat er een reëel alternatief als je van leverancier wilt wisselen? **onbekend**
+- Kun je gegevens en configuratie eenvoudig meenemen naar een andere leverancier? **onbekend**
+- Welke beschikbaarheids- en vertrouwelijkheidsklasse (BBN) heeft het proces? **onbekend**
+- Bevat de scope apparaten of sensoren die gegevens genereren (bijvoorbeeld camera's, verkeerssensoren of energiemeters)? **onbekend**
 
