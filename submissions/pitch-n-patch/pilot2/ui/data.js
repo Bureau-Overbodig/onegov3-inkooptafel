@@ -2673,7 +2673,7 @@ window.DATA = {
       "vervangbaarheid": false
      },
      "dan": "contract",
-     "waarom": "Maatwerk en weinig alternatieven: zonder escrow sta je met lege handen als de leverancier wegvalt (IBD PLC §9.4.2; GIBIT art. 39)."
+     "waarom": "Maatwerk en weinig alternatieven: zonder escrow sta je met lege handen als de leverancier wegvalt (IBD PLC §9.4.2). De GIBIT regelt dit niet: art. 39 noemt alleen data-escrow en art. 29.5 sluit afgifte van broncode uit."
     },
     {
      "als": {
@@ -2690,11 +2690,11 @@ window.DATA = {
       "continuiteit": "hoog"
      },
      "dan": "contract",
-     "waarom": "Weinig alternatieven en ernstige gevolgen bij uitval: het faillissement van de leverancier is dan het grootste risico, ook bij een standaardproduct (GIBIT art. 39 en verder). Toegevoegd na vergelijking met het gouden advies voor de GGD-casus."
+     "waarom": "Weinig alternatieven en ernstige gevolgen bij uitval: het faillissement van de leverancier is dan het grootste risico, ook bij een standaardproduct. GIBIT art. 39 dekt alleen de gegevens (data-escrow); voor software en configuratie is een eigen bepaling nodig. Toegevoegd na vergelijking met het gouden advies voor de GGD-casus."
     }
    ],
    "anders": "Geen maatwerk dat verloren gaat, genoeg alternatieven, of geen ernstige gevolgen bij uitval.",
-   "gibit": null,
+   "gibit": "art. 39 (alleen data-escrow; art. 29.5 sluit afgifte van broncode uit, dus deze bepaling vult aan)",
    "passages": [
     {
      "id": "AUT-02",
