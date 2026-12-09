@@ -174,7 +174,7 @@ Per thema: welke vraag stel je de inkoper, wat volgt eruit, en waar pas je op. D
 | **Exit en overstappen** (V4) | Koop je een dienst waarbij de leverancier gegevens of beheer heeft? (`dienstmodel`, `rol_leverancier`) | Eis: exit-ondersteuning en dataoverdracht; Data Act-minima als wet. Getest exitplan pas bij hoog niveau of lage vervangbaarheid (nieuw) | Bij alleen een on-premise licentie vervalt het. GIBIT 29 dekt de Data Act-minima niet | Data Act H VI; GIBIT 29; IT-sourcing B-3.4; rijksbeleid §3.2; PLC niveau 3; VNG G09, G17, G20 |
 | **Data-export en open standaarden** (V4) | Altijd (ook licenties en maatwerk) | Eis: export in open, machineleesbaar formaat; interoperabiliteit | Pas-toe-of-leg-uit-lijst van het Forum Standaardisatie ontbreekt nog in de bronnen | VNG G06–G08; DICTU 5.3.1; SVB A-TS-06; PLC portabiliteit |
 | **Datalocatie** (V3) | Staan of worden gegevens verwerkt bij de leverancier? | Eis: opslag en verwerking in de EER, **inclusief back-ups, metadata, telemetrie en logs** | AVG verbiedt opslag buiten de EU niet; formuleer als locatie, niet als herkomst. "Nederland" is strenger dan de bronnen voor gemeenten vragen | PLC basisset; VNG G11; DICTU 5.2.1; rijksbeleid §4.6; CADA bijlage II niveau 1; SVB A-DS-03 |
-| **Sleutelbeheer** (V1) | Hoge vertrouwelijkheid? (`bijzondere_persoonsgegevens`; nieuw: `gerubriceerd`) en data bij de leverancier? | Gunningscriterium met de DICTU-schaal (BYOK, HSM, HYOK); eis alleen bij `gerubriceerd` of een hoger profiel | Rijksbeleid zegt "bij voorkeur"; ABRO 5.4.1 is alleen voor Bijzondere Opdrachten | DICTU 5.2.2; rijksbeleid §4.6; ABRO 5.4.1; SVB B-DS-02, C-DS-02 |
+| **Sleutelbeheer** (V1) | Hoge vertrouwelijkheid? (`bijzondere_persoonsgegevens`; nieuw: `gerubriceerd`) en data bij de leverancier? | Gunningscriterium met de DICTU-schaal (BYOK, HSM, HYOK), ook bij bijzondere persoonsgegevens; eis alleen bij `gerubriceerd` | Rijksbeleid zegt "bij voorkeur"; ABRO 5.4.1 is alleen voor Bijzondere Opdrachten | DICTU 5.2.2; rijksbeleid §4.6; ABRO 5.4.1; SVB B-DS-02, C-DS-02 |
 | **Verzoeken van derde landen** (V1, V2) | Valt een deel van de keten onder recht buiten de EU/EER? (nieuw: `jurisdictie_keten`) | Overeenkomst: meld- en betwistplicht. Bij `ja`: ook de SVB-voorvraag J (vier uitkomsten) | Formuleer voor **alle** leveranciers (trede 2 van de herkomstladder) | AVG 48; Data Act 32; DICTU 5.2.3; VNG G14; SVB voorvraag J, C-DS-04; ECSF SOV-2 |
 | **Zeggenschap en change of control** (V2) | Altijd de meldplicht; eisen aan eigendom alleen via trede 3 of 4 | Overeenkomst: melden van overname, wijziging van zeggenschap en vervolgens recht op beëindiging of exit | "EU-eigendom" als eis is herkomst: poort 7 | GIBIT 26; IT-sourcing B-6.2; VNG G12; DICTU 5.1.2; ECSF SOV-1; ABRO 1.3 (alleen gerubriceerd) |
 | **Subverwerkers en keten** (V1) | Data bij de leverancier? `hosting_door_derde`? | Eis: lijst van subverwerkers en cloudketens, melden van wijzigingen, doorleggen van eisen | Voor een hoster bij een derde (`ja`): de eisen moeten door in de keten | AVG 28; Cbw 21 lid 3 d; BIO2 5.21; PLC basisset; GIBIT 7, 25; VNG G03 |
@@ -210,7 +210,7 @@ Een zevende is **afleidbaar** en hoeft niet gevraagd: `gegevens_bij_leverancier`
 
 **A. Rijksbeleid §4.6: sleutelbeheer bij de klant.** Stel: SaaS, persoonsgegevens, geen bijzondere persoonsgegevens, SEAL-3.
 Poort 1 norm · 2 leverancier moet het ondersteunen · 3 rijkskader en "bij voorkeur": `referentie` en geen "moet" (P3a) · 4 data staat bij de leverancier: geldt · 5 niet verplicht: **wens of gunningscriterium** · 6 niet in GIBIT · 7 geen herkomst, wel een functie (BYOK): toegestaan · 8 toetsbaar op ontwerp.
-*Uitkomst:* gunningscriterium met de DICTU-schaal 5.2.2 (BYOK = 3). Bij `bijzondere_persoonsgegevens = ja` of `gerubriceerd = ja`: minimaal BYOK als eis.
+*Uitkomst:* gunningscriterium met de DICTU-schaal 5.2.2 (BYOK = 3), ook bij `bijzondere_persoonsgegevens = ja`: de bron blijft "bij voorkeur". Alleen bij `gerubriceerd = ja` komt er een eis (ABRO 5.4.1).
 
 **B. DICTU 5.4.2: uitsluitend Europees personeel.**
 Poort 1–2 norm voor de leverancier · 3 rijkskader · 4 geldt bij `beheertoegang_leverancier = ja` · 5 niveau 3–4 is 100%: dat is een zwaar niveau · 6 niet geregeld · **7 treft herkomst (P5)** → naar de herkomstladder.
@@ -259,7 +259,13 @@ Voor de challenge-owners of een jurist. Ze bepalen of de poorten hierboven jurid
 
 ## Volgende stap
 
-1. Leg de poorten vast als **testgevallen**: de vier voorbeelden hierboven worden elk een test op de pilot (zelfde passage in, zelfde uitkomst eruit).
-2. Voeg de zes nieuwe scope-feiten toe aan `feiten.yaml`, elk met bron, en laat de kwaliteitscheck de vragen zonder eis weigeren.
-3. Maak van de [thematabel](#regels-per-soevereiniteitsthema) een `regels.yaml` met `als:` per thema, naast de bibliotheek. De pilot kent de velden al (`als`, `basis`, `onderdeel`, `gibit`, `gevoelig`).
-4. Registreer de passages per bron volgens het [formaat hierboven](#vastleggen-per-passage), te beginnen met de bronnen die nog geen eis hebben opgeleverd: rijksbeleid, toezichthouders, CADA, Data Act art. 32.
+Gedaan (zie het CHANGELOG):
+
+1. De vier voorbeelden zijn tests op de pilot: `pilot/tests/test_bronregels.py`.
+2. De zes scope-feiten staan in `pilot/feiten.yaml` (plus `verbonden_apparaten`), elk met eisen in de bibliotheek die ervan afhangen. De kwaliteitscheck weigert een vraag zonder bron.
+
+Nog te doen:
+
+3. Maak van de [thematabel](#regels-per-soevereiniteitsthema) een `regels.yaml` met `als:` per thema, naast de bibliotheek.
+4. Registreer de passages per bron volgens het [formaat hierboven](#vastleggen-per-passage), te beginnen met de bronnen die nog geen eis hebben opgeleverd: rijksbeleid (deels gedaan: KRIT-01), toezichthouders, CADA.
+5. Leg de nieuwe items voor aan een jurist (open vragen 1, 3 en 4) voordat ze buiten het team worden gebruikt.
