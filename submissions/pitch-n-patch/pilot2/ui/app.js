@@ -16,13 +16,14 @@
   const VRAGEN = Object.keys(D.vragen);
   const CASUS = Object.fromEntries(D.casussen.map((c) => [c.id, c]));
   const meervoud = (n, een, veel) => `${n} ${n === 1 ? een : veel}`;
-  const kleineLetter = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+  // Eerste letter klein, behalve bij een afkorting ("AI", "BSN").
+  const kleineLetter = (t) => (/^\p{Lu}{2}/u.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1));
   // In het document staat een tekst al onder zijn stuk: "Vóór publicatie: ..." of "Gunningscriterium: ..." is daar dubbel.
   const kortTitel = (t) => t.replace(/^(Vóór publicatie|Gunningscriterium): /, "").replace(/^./, (c) => c.toUpperCase());
   // Het label van een variant, tenzij het al in de titel staat.
   const eigenLabel = (b, va) => (va.label && !b.titel.toLowerCase().includes(va.label.toLowerCase()) ? va.label : "");
 
-  const state = { view: "start", seal: null, casus: null, antwoorden: {}, huidig: null, effect: null, tab: null, sel: {}, lijstOpen: false };
+  const state = { view: "start", seal: null, casus: null, antwoorden: {}, huidig: null, effect: null, wijziging: null, begripEl: null, tab: null, sel: {}, lijstOpen: false };
 
   // ---------------------------------------------------------------- teksten en labels
 
@@ -62,6 +63,43 @@
   // ---------------------------------------------------------------- de vraagstroom
   // Speel de antwoorden af zoals de wizard ze stelt: steeds de eerste vraag die nog iets beslist.
   // Een eerder antwoord dat door een latere wijziging niet meer nodig is, telt niet mee (en staat zo in het overzicht).
+  // ---------------------------------------------------------------- begrippen (begrippen.yaml)
+  // Elk begrip uit de lijst krijgt in lopende tekst een stippellijn; wijzen of klikken geeft de uitleg. Per tekstblok
+  // alleen de eerste keer, zodat het rustig blijft. Een langer begrip gaat voor een korter.
+  const BEGRIP_VORM = Object.entries(D.begrippen).flatMap(([id, b]) => [b.term, ...b.ook].map((v) => [v.toLowerCase(), id]));
+  const BEGRIP_VAN = Object.fromEntries(BEGRIP_VORM);
+  const BEGRIP_RE = new RegExp(`(?<![\\p{L}\\p{N}-])(${BEGRIP_VORM.map(([v]) => v).sort((a, b) => b.length - a.length)
+    .map((v) => v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}\\p{N}])`, "giu");
+  // Zet platte tekst om naar HTML met de begrippen gemarkeerd. 'gezien' deel je tussen blokken die samen één tekst zijn.
+  function metBegrippen(tekst, gezien = new Set()) {
+    let uit = "", vanaf = 0;
+    for (const m of String(tekst).matchAll(BEGRIP_RE)) {
+      const id = BEGRIP_VAN[m[0].toLowerCase()];
+      if (gezien.has(id)) continue;
+      gezien.add(id);
+      uit += esc(tekst.slice(vanaf, m.index)) + `<span class="begrip" tabindex="0" role="button" data-begrip="${id}" aria-describedby="begrip-pop">${esc(m[0])}</span>`;
+      vanaf = m.index + m[0].length;
+    }
+    return uit + esc(String(tekst).slice(vanaf));
+  }
+  // Welke begrippen komen in een tekst voor? Voor de kantlijn, waar de tekst zelf een knop is.
+  const begrippenIn = (tekst) => [...new Set([...String(tekst).matchAll(BEGRIP_RE)].map((m) => BEGRIP_VAN[m[0].toLowerCase()]))];
+  const bronVanBegrip = (b) => (b.bron ? `<span class="muted small">Bron: ${esc(b.bron.naam)}, ${esc(b.bron.locator)}.</span>` : "");
+
+  function toonBegrip(el) {
+    const b = D.begrippen[el.dataset.begrip];
+    const pop = $("#begrip-pop");
+    pop.innerHTML = `<b>${esc(b.term)}</b> ${esc(b.uitleg)} ${bronVanBegrip(b)}`;
+    pop.hidden = false;
+    const r = el.getBoundingClientRect();
+    const breed = Math.min(360, window.innerWidth - 24);
+    pop.style.width = `${breed}px`;
+    pop.style.left = `${Math.max(12, Math.min(r.left + window.scrollX, window.scrollX + window.innerWidth - breed - 12))}px`;
+    pop.style.top = `${r.bottom + window.scrollY + 6}px`;
+    state.begripEl = el;
+  }
+  function verbergBegrip() { $("#begrip-pop").hidden = true; state.begripEl = null; }
+
   function stroom() {
     const antw = { seal: state.seal };
     const gesteld = [];
@@ -74,6 +112,22 @@
       gesteld.push(q);
     }
   }
+
+  // Alle vragen die nog beantwoord moeten worden, niet alleen de eerstvolgende. Een onbeantwoorde vraag telt daarbij als
+  // "weet ik niet"; de eerste is precies stroom().volgende, de rest is de beste schatting tot die beantwoord is.
+  function volledigeStroom() {
+    const antw = { seal: state.seal }, gevraagd = new Set(), open = [], beantwoord = [];
+    for (;;) {
+      const nodig = E.nogNodig(antw, gevraagd);
+      if (!nodig.length) return { open, beantwoord };
+      const q = nodig[0];
+      gevraagd.add(q);
+      if (q in state.antwoorden) { antw[q] = state.antwoorden[q]; beantwoord.push(q); } else open.push(q);
+    }
+  }
+  const openVragen = () => volledigeStroom().open;
+  // Na een gewijzigd antwoord: welke vragen zijn daardoor nieuw en staan nog open?
+  const nogNieuw = () => (state.wijziging ? state.wijziging.nieuw.filter((q) => !(q in state.antwoorden) && openVragen().includes(q)) : []);
 
   const voorstel = (q) => {
     const c = state.casus && CASUS[state.casus];
@@ -149,16 +203,21 @@
       return `<button class="${cls}" data-antw="${i}" aria-pressed="${gekozen === w}"><span class="k" aria-hidden="true">${i + 1}</span>${esc(tekst)}</button>`;
     }).join("");
     const laatste = !(s.gesteld.indexOf(q) + 1 < s.gesteld.length || s.volgende !== q && s.volgende);
+    const nieuw = nogNieuw();
+    const isNieuw = nieuw.includes(q);
+    const gezien = new Set();
     $("#qcard").innerHTML = `
       ${state.effect && state.effect.q !== q ? effectKort(state.effect) : ""}
-      <p class="qnum">Vraag ${pos + 1}</p>
-      <h2 class="qtext" id="vraagtekst">${esc(d.vraag)}</h2>
+      ${isNieuw ? `<div class="vervolg" role="status"><b>Nieuwe vraag door je wijziging bij "${esc(kleineLetter(D.vragen[state.wijziging.q].kort))}".</b>
+        ${nieuw.length > 1 ? `Nog ${nieuw.length} nieuwe vragen te gaan, deze meegeteld. Daarna is je advies weer compleet.` : "Dit is de laatste; daarna is je advies weer compleet."}</div>` : ""}
+      <p class="qnum">${isNieuw ? "Nieuwe vraag" : `Vraag ${pos + 1}`}</p>
+      <h2 class="qtext" id="vraagtekst">${metBegrippen(d.vraag, gezien)}</h2>
       ${v ? `<p class="prefill">Voorstel uit het voorbeeld: <b>${esc(antwoordTekst(q, v.waarde, true))}</b>${v.herkomst ? `, want <q>${esc(v.herkomst.replace(/^"|"$/g, ""))}</q>` : ""}. Kies het om te bevestigen.</p>` : ""}
       <div class="answers" role="group" aria-labelledby="vraagtekst" aria-describedby="sneltoets">${knoppen}</div>
       <button class="onb ${gekozen === ONBEKEND ? "on" : ""}" data-antw="onb" aria-pressed="${gekozen === ONBEKEND}">Weet ik niet</button>
       <details class="waarom"><summary>Waarom vragen we dit?</summary>
-        ${d.toelichting ? `<p><b>Waar vind je het antwoord?</b> ${esc(d.toelichting)}</p>` : ""}
-        <p>${esc(d.waarom)}</p>
+        ${d.toelichting ? `<p><b>Waar vind je het antwoord?</b> ${metBegrippen(d.toelichting, gezien)}</p>` : ""}
+        <p>${metBegrippen(d.waarom, gezien)}</p>
         <p class="small muted">Dit antwoord beslist mee over:</p>
         <ul class="small">${afh.map((b) => `<li>${esc(b.titel)}</li>`).join("")}</ul>
         <p class="small muted">"Weet ik niet" mag altijd. Wat ervan afhangt, wordt een <button class="link" data-uitleg="open">open punt</button> in het advies.</p>
@@ -178,24 +237,26 @@
       else if (a.status === "op" && b.status === "niet") eraf.push(bid);
       else if (a.status === "op" && b.status === "op" && a.variant !== b.variant) anders.push(bid);
     }
-    return { q, waarde: state.antwoorden[q], erbij, eraf, anders, onbekend: isOnbekend(state.antwoorden[q]) };
+    return { q, waarde: state.antwoorden[q], erbij, eraf, anders, vervallen: [], onbekend: isOnbekend(state.antwoorden[q]) };
   }
 
   // Eén korte regel bovenaan de volgende vraag, alleen als het vorige antwoord het advies veranderde. Het antwoord zelf
   // herhalen we niet (dat staat onder "Je antwoorden"). Bij meer dan drie wijzigingen alleen de aantallen.
   function effectKort(e) {
     const n = e.erbij.length + e.anders.length + e.eraf.length;
-    if (!n) return "";
+    const vervallen = e.vervallen.length
+      ? ` ${e.vervallen.length === 1 ? "Je antwoord bij" : "Je antwoorden bij"} ${e.vervallen.map((q) => `"${esc(kleineLetter(D.vragen[q].kort))}"`).join(", ")} ${e.vervallen.length === 1 ? "doet" : "doen"} er nu niet meer toe.` : "";
+    if (!n) return vervallen ? `<p class="effect" role="status">${vervallen.trim()}</p>` : "";
     if (n > 3) {
       const delen = [e.erbij.length && `${e.erbij.length} erbij`, e.anders.length && `${e.anders.length} in een andere variant`, e.eraf.length && `${e.eraf.length} niet meer nodig`].filter(Boolean);
-      return `<p class="effect" role="status">Het advies is veranderd: ${delen.join(", ")}. <button class="link" data-actie="advies">Bekijk</button></p>`;
+      return `<p class="effect" role="status">Het advies is veranderd: ${delen.join(", ")}.${vervallen} <button class="link" data-actie="advies">Bekijk</button></p>`;
     }
     const titels = (ids) => ids.map((b) => esc(kortTitel(D.bouwstenen[b].titel))).join(", ");
     const delen = [];
     if (e.erbij.length) delen.push(`Erbij in het advies: ${titels(e.erbij)}.`);
     if (e.anders.length) delen.push(`Andere variant: ${titels(e.anders)}.`);
     if (e.eraf.length) delen.push(`Niet meer nodig: ${titels(e.eraf)}.`);
-    return `<p class="effect" role="status">${delen.join(" ")}</p>`;
+    return `<p class="effect" role="status">${delen.join(" ")}${vervallen}</p>`;
   }
 
   // Onder de vraag: je antwoorden (ingeklapt) en hoeveel er tot nu toe in het advies staat.
@@ -209,16 +270,41 @@
       <span class="tussenstand">Tot nu toe ${meervoud(t.op, "onderdeel", "onderdelen")} in het advies${t.open ? `, ${t.open} nog open` : ""}. <button class="link" data-actie="advies">Bekijk</button></span>`;
   }
 
+  // Wijzig je een eerder antwoord, dan kunnen er vervolgvragen bij komen (of afvallen). Je gaat dan meteen naar de eerste
+  // nieuwe vraag, met bovenaan dat die door je wijziging komt. Komt er niets bij, dan ga je verder waar je was.
   function beantwoord(q, waarde) {
-    const oud = E.advies(stroom().antw);
+    const voor = stroom();
+    const wijzigt = q in state.antwoorden && state.antwoorden[q] !== waarde && voor.gesteld.includes(q);
+    const volVoor = volledigeStroom();
+    const openVoor = new Set(volVoor.open);
+    const oud = E.advies(voor.antw);
     state.antwoorden[q] = waarde;
-    const effect = effectBerekenen(q, oud, E.advies(stroom().antw));
+    const na = stroom();
+    const effect = effectBerekenen(q, oud, E.advies(na.antw));
     bewaar();
-    volgende(effect);
+    if (!wijzigt) return volgende(effect);
+    const volNa = volledigeStroom();
+    effect.vervallen = volVoor.beantwoord.filter((x) => !volNa.beantwoord.includes(x));
+    const nieuw = openVragen().filter((x) => !openVoor.has(x));
+    state.wijziging = nieuw.length ? { q, nieuw } : null;
+    state.effect = effect;
+    state.huidig = na.volgende;
+    if (!state.huidig) { $("#qcard").innerHTML = ""; toast("Antwoord gewijzigd, het advies is bijgewerkt"); return ga("advies"); }
+    renderVraag();
+    window.scrollTo({ top: 0 });
   }
 
   function volgende(effect = null) {
     const s = stroom();
+    // Bezig met de nieuwe vragen na een wijziging: door naar de volgende open vraag, of terug naar het advies.
+    if (state.wijziging) {
+      state.effect = effect;
+      if (!nogNieuw().length) state.wijziging = null;
+      if (!state.wijziging && !s.volgende) { $("#qcard").innerHTML = ""; toast("Je advies is weer compleet"); return ga("advies"); }
+      state.huidig = s.volgende;
+      renderVraag();
+      return window.scrollTo({ top: 0 });
+    }
     const i = s.gesteld.indexOf(state.huidig);
     state.effect = effect;
     state.huidig = i >= 0 && i + 1 < s.gesteld.length ? s.gesteld[i + 1] : s.volgende;
@@ -296,7 +382,8 @@
     return `<h4>${esc(kortTitel(b.titel))}</h4>
       <p class="kmeta">${esc(VORM[v.vorm].titel)}${lab ? `, ${esc(lab)}` : ""}. Beantwoordt ${b.v.map(vBadge).join(" ")} <span class="b id" title="Vaste naam in bouwstenen.yaml">${bid}</span></p>
       <button class="ghost kopieer" data-kopieer="${bid}">Kopieer deze tekst</button>
-      <section><b>Waarom</b>${esc(bes.waarom)}</section>
+      <section><b>Waarom</b>${metBegrippen(bes.waarom)}</section>
+      ${(() => { const ids = begrippenIn(`${b.titel} ${v.tekst}`); return ids.length ? `<section><b>Begrippen in deze tekst</b><dl class="begrippen">${ids.map((id) => `<dt>${esc(D.begrippen[id].term)}</dt><dd>${esc(D.begrippen[id].uitleg)}</dd>`).join("")}</dl></section>` : ""; })()}
       <section><b>Bepaald door</b><ul>${bepaaldDoor(b.regels[bes.regel].als, antw)}</ul></section>
       ${gibitHTML(b, v, antw)}
       <section><b>Bronnen</b>${passagesHTML(b)}</section>
@@ -361,7 +448,7 @@
         <p class="lead">${meervoud(nTeksten, "tekst", "teksten")} voor je aanbestedingsstukken${t.perVorm.voorbereiding ? `, en ${meervoud(t.perVorm.voorbereiding, "punt", "punten")} om vóór publicatie zelf vast te leggen` : ""}. Op basis van ${esc(state.seal)} en ${meervoud(s.gesteld.length, "antwoord", "antwoorden")}. Klik op een tekst voor de verantwoording.</p></div>
       <div class="acties"><button class="primary" data-actie="kopieer-alles">Kopieer alle teksten</button><button class="ghost" data-actie="print">Afdrukken</button><button class="ghost" data-actie="vragen">Antwoorden aanpassen</button></div></div>`;
     if (s.volgende || t.open) {
-      html += `<div class="waarschuwing"><b>Nog niet compleet.</b> ${meervoud(t.open, "onderdeel is", "onderdelen zijn")} nog niet besloten. <button class="link" data-tab="open">Bekijk wat je moet uitzoeken</button>${s.volgende ? ` of <button class="link" data-actie="verder">ga verder met de vragen</button>` : ""}.</div>`;
+      html += `<div class="waarschuwing"><b>Nog niet compleet.</b> ${meervoud(t.open, "onderdeel is", "onderdelen zijn")} nog niet besloten. <button class="link" data-tab="open">Bekijk wat je moet uitzoeken</button>${s.volgende ? ` of <button class="link" data-actie="verder">beantwoord ${(() => { const n = openVragen().length, nw = nogNieuw().length; return nw ? `de ${meervoud(nw, "nieuwe vraag", "nieuwe vragen")} door je wijziging` : `de ${meervoud(n, "vraag", "vragen")} die nog open ${n === 1 ? "staat" : "staan"}`; })()}</button>` : ""}.</div>`;
     }
     html += `<div class="tabs" role="tablist">${tabs.map((x) =>
       `<button role="tab" aria-selected="${state.tab === x.id}" class="${state.tab === x.id ? "on" : ""} ${x.cls || ""}" data-tab="${x.id}">${esc(x.titel)}${x.n != null ? `<span class="n">${x.n}</span>` : ""}</button>`).join("")}</div>`;
@@ -424,6 +511,7 @@
     return `<h2 id="uitleg-kop">Wat betekent wat?</h2>
       <h3 id="u-top">Hoe werkt deze tool?</h3>
       <p>Je beantwoordt alleen de vragen die bij jouw inkoop iets uitmaken. Elk antwoord zet <b>bouwstenen</b> aan of uit: onderdelen die een aanbesteding over soevereiniteit kan bevatten, zoals datalocatie of een exitplan. Per bouwsteen beslist een <b>beslistabel</b> of hij erin komt, en in welke <b>variant</b>. Het resultaat is een lijst met teksten per aanbestedingsstuk, elk met waarom, op basis van welke antwoorden, en uit welke bronnen. Er zit geen taalmodel in: dezelfde antwoorden geven altijd hetzelfde advies. <button class="link" data-view="hoe">Bekijk de diagrammen</button></p>
+      <p class="small">Snel naar de <a href="#u-begrippen">begrippenlijst</a>, <a href="#u-seal">SEAL</a>, <a href="#u-v">V1 tot V5</a> of <a href="#u-open">open punten</a>.</p>
       <h3 id="u-seal">SEAL-niveau</h3>
       <p>Sovereignty Effective Assurance Level, uit het ${bronNaam(D.seal.bron.source)}. Het ligt vooraf vast en bepaalt hoe zwaar de eisen zijn.</p>
       <dl>${Object.entries(D.seal.niveaus).map(([s, n]) => `<dt>${s}</dt><dd><b>${esc(n.titel)}</b>: ${esc(n.uitleg)}${n.ook ? `<br><span class="muted small">Vergelijkbaar: ${esc(n.ook)}</span>` : ""}</dd>`).join("")}</dl>
@@ -446,6 +534,10 @@
       <p>Elke tekst rust op passages uit de bronnen (VNG, SVB, IBD, DICTU, GIBIT, wetten, rijksbeleid). <button class="b nagelezen">nagelezen</button> betekent dat het team de passage heeft gecontroleerd tegen de brontekst. <button class="b kandidaat">nog niet nagelezen</button> betekent dat de passage automatisch is ingelezen en door het team nog moet worden gecontroleerd. Vindplaats en naam staan erbij, zodat je het zelf kunt nakijken.</p>
       <h3 id="u-gibit">GIBIT</h3>
       <p>De Gemeentelijke Inkoopvoorwaarden bij IT (VNG). Waar een GIBIT-artikel een bouwsteen deels regelt, staat het erbij: verklaar de GIBIT van toepassing en vul aan met de tekst uit het advies. Voor de rijksdienst geldt de GIBIT niet; het artikel staat er dan alleen ter vergelijking.</p>
+      <h3 id="u-begrippen">Begrippenlijst</h3>
+      <p>De woorden met een stippellijn eronder. Wijs erop of klik voor de uitleg; hier staan ze allemaal.</p>
+      <dl class="begrippen">${Object.entries(D.begrippen).sort((a, b) => a[1].term.localeCompare(b[1].term, "nl")).map(([id, b]) =>
+        `<dt id="u-b-${id}">${esc(b.term)}${b.ook.length ? ` <span class="muted small">(ook: ${b.ook.map(esc).join(", ")})</span>` : ""}</dt><dd>${esc(b.uitleg)} ${bronVanBegrip(b)}</dd>`).join("")}</dl>
       <h3 id="u-herkomst">Waarom staat er nergens "Europese leverancier"?</h3>
       <p>Eisen aan de herkomst van een leverancier (vestiging, nationaliteit, eigendom) zijn bij aanbesteden niet toegestaan als knock-out. Het advies vraagt daarom functionele maatregelen: meld en vecht buitenlandse verzoeken aan, beheer vanuit de EER onder EU-recht, en een gunningscriterium op afscherming.</p>`;
   }
@@ -511,6 +603,20 @@
   }
 
   // ---------------------------------------------------------------- gebeurtenissen
+  // Begrippen: wijzen, focussen of klikken toont de uitleg; weg met Escape, buiten klikken of weggaan.
+  document.addEventListener("click", (ev) => {
+    const bg = ev.target.closest("[data-begrip]");
+    if (bg) { ev.preventDefault(); ev.stopPropagation(); return state.begripEl === bg && !$("#begrip-pop").hidden ? verbergBegrip() : toonBegrip(bg); }
+    if (!ev.target.closest("#begrip-pop")) verbergBegrip();
+  }, true);
+  document.addEventListener("mouseover", (ev) => { const bg = ev.target.closest("[data-begrip]"); if (bg && bg !== state.begripEl) toonBegrip(bg); });
+  document.addEventListener("mouseout", (ev) => { const bg = ev.target.closest("[data-begrip]"); if (bg && !ev.relatedTarget?.closest?.("#begrip-pop,[data-begrip]")) verbergBegrip(); });
+  document.addEventListener("focusin", (ev) => { const bg = ev.target.closest("[data-begrip]"); if (bg) toonBegrip(bg); else if (!ev.target.closest("#begrip-pop")) verbergBegrip(); });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape" && !$("#begrip-pop").hidden) { verbergBegrip(); ev.stopPropagation(); }
+    else if ((ev.key === "Enter" || ev.key === " ") && ev.target.dataset && "begrip" in ev.target.dataset) { ev.preventDefault(); ev.stopPropagation(); toonBegrip(ev.target); }
+  }, true);
+
   document.addEventListener("click", (ev) => {
     const el = ev.target.closest("[data-view],[data-seal],[data-casus],[data-antw],[data-actie],[data-ga],[data-uitleg],[data-kopieer],[data-tab],[data-sel]");
     if (!el) return;
@@ -526,7 +632,7 @@
     if ("antw" in ds) return state.huidig && beantwoord(state.huidig, ds.antw === "onb" ? ONBEKEND : opties(state.huidig)[+ds.antw][0]);
     if ("tab" in ds) return kiesTab(ds.tab);
     if ("sel" in ds) return kiesArtikel(ds.sel);
-    if ("ga" in ds) { $("#uitleg").close(); state.huidig = ds.ga; state.effect = null; return ga("vragen"); }
+    if ("ga" in ds) { $("#uitleg").close(); state.huidig = ds.ga; state.effect = null; state.wijziging = null; return ga("vragen"); }
     if ("kopieer" in ds) {
       const res = E.advies(stroom().antw);
       return kopieer(D.bouwstenen[ds.kopieer].varianten[res[ds.kopieer].variant].tekst, "Tekst gekopieerd");
@@ -539,7 +645,7 @@
     if (actie === "kopieer-alles") return kopieer(alleTeksten(), "Alle teksten gekopieerd");
     if (actie === "print") return window.print();
     if (actie === "opnieuw" && confirm("Alle antwoorden wissen en opnieuw beginnen?")) {
-      Object.assign(state, { seal: null, casus: null, antwoorden: {}, huidig: null, effect: null, tab: null, sel: {} });
+      Object.assign(state, { seal: null, casus: null, antwoorden: {}, huidig: null, effect: null, wijziging: null, tab: null, sel: {} });
       return ga("start");
     }
   });

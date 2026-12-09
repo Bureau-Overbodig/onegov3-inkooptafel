@@ -5334,6 +5334,398 @@ window.DATA = {
    "bestand": "casussen/reseller-standaardprogrammatuur.yaml"
   }
  ],
+ "begrippen": {
+  "persoonsgegevens": {
+   "term": "Persoonsgegevens",
+   "ook": [
+    "persoonsgegeven"
+   ],
+   "uitleg": "Alle informatie over een persoon die je kunt herkennen of terugvinden: een naam, e-mailadres, IP-adres, BSN of een dossier over iemand. Ook gebruikersaccounts en logbestanden met namen tellen mee.",
+   "bron": {
+    "source": "avg",
+    "locator": "art. 4 lid 1",
+    "naam": "Algemene verordening gegevensbescherming (AVG / GDPR)"
+   }
+  },
+  "bijzondere_persoonsgegevens": {
+   "term": "Bijzondere persoonsgegevens",
+   "ook": [],
+   "uitleg": "Extra gevoelige persoonsgegevens, zoals over gezondheid, ras of etniciteit, godsdienst, politieke opvattingen, seksuele leven, of biometrische en genetische gegevens. Strafrechtelijke gegevens en het BSN hebben een vergelijkbare extra bescherming.",
+   "bron": {
+    "source": "avg",
+    "locator": "art. 9 en 10; UAVG art. 46",
+    "naam": "Algemene verordening gegevensbescherming (AVG / GDPR)"
+   }
+  },
+  "bsn": {
+   "term": "BSN",
+   "ook": [
+    "burgerservicenummer"
+   ],
+   "uitleg": "Burgerservicenummer: het unieke persoonsnummer van iedere ingeschreven inwoner. Je mag het alleen gebruiken als een wet dat toestaat.",
+   "bron": {
+    "source": "uavg",
+    "locator": "art. 46",
+    "naam": "Uitvoeringswet Algemene verordening gegevensbescherming (UAVG)"
+   }
+  },
+  "verwerker": {
+   "term": "Verwerker",
+   "ook": [
+    "verwerkersovereenkomst"
+   ],
+   "uitleg": "Een partij die persoonsgegevens verwerkt in opdracht van jouw organisatie, zoals een SaaS-leverancier. Met een verwerker sluit je een verwerkersovereenkomst.",
+   "bron": {
+    "source": "avg",
+    "locator": "art. 4 lid 8 en art. 28",
+    "naam": "Algemene verordening gegevensbescherming (AVG / GDPR)"
+   }
+  },
+  "subverwerker": {
+   "term": "Subverwerker",
+   "ook": [
+    "subverwerkers"
+   ],
+   "uitleg": "Een partij die de verwerker zelf inschakelt, bijvoorbeeld het datacenter of cloudplatform waarop de dienst draait. Ook voor hen gelden de afspraken over je gegevens.",
+   "bron": {
+    "source": "avg",
+    "locator": "art. 28 lid 2 en 4",
+    "naam": "Algemene verordening gegevensbescherming (AVG / GDPR)"
+   }
+  },
+  "gerubriceerd": {
+   "term": "Gerubriceerde informatie",
+   "ook": [
+    "gerubriceerd",
+    "gerubriceerde",
+    "Departementaal Vertrouwelijk"
+   ],
+   "uitleg": "Informatie die de overheid formeel als geheim heeft aangemerkt, van Departementaal Vertrouwelijk tot Staatsgeheim. Voor de meeste gegevens van gemeenten, provincies en waterschappen geldt dit niet.",
+   "bron": {
+    "source": "abro",
+    "locator": "begrippen; VIR-BI",
+    "naam": "Algemene Beveiligingseisen voor Rijksoverheidsopdrachten (ABRO 2026)"
+   }
+  },
+  "saas": {
+   "term": "SaaS",
+   "ook": [
+    "software als dienst"
+   ],
+   "uitleg": "Software als dienst: de leverancier draait de applicatie in zijn eigen omgeving en jij gebruikt hem via internet. Je gegevens staan dan bij de leverancier.",
+   "bron": null
+  },
+  "paas_iaas": {
+   "term": "PaaS en IaaS",
+   "ook": [
+    "PaaS",
+    "IaaS"
+   ],
+   "uitleg": "Platform of infrastructuur als dienst: de leverancier levert rekenkracht, opslag of een platform, en jij (of een ander) draait daar je eigen applicaties op.",
+   "bron": null
+  },
+  "licentie": {
+   "term": "Licentie",
+   "ook": [
+    "licenties"
+   ],
+   "uitleg": "Het recht om software te gebruiken die je zelf installeert en beheert. De software draait bij jou, tenzij de leverancier op afstand meekijkt of gegevens ophaalt.",
+   "bron": null
+  },
+  "reseller": {
+   "term": "Reseller",
+   "ook": [
+    "tussenpartij"
+   ],
+   "uitleg": "Een tussenpartij die software of diensten van een ander doorverkoopt. De reseller draait zelf niets: de eisen moeten bij de maker of aanbieder terechtkomen.",
+   "bron": null
+  },
+  "telemetrie": {
+   "term": "Telemetrie",
+   "ook": [],
+   "uitleg": "Gegevens die software automatisch naar de maker stuurt, bijvoorbeeld over gebruik, fouten of prestaties. Daarin kunnen ook gegevens van jouw organisatie zitten.",
+   "bron": null
+  },
+  "support_op_afstand": {
+   "term": "Support op afstand",
+   "ook": [],
+   "uitleg": "Hulp van de leverancier waarbij die via internet inlogt op jouw systemen. Daarmee kan hij ook bij je gegevens.",
+   "bron": null
+  },
+  "marktverkenning": {
+   "term": "Marktverkenning",
+   "ook": [],
+   "uitleg": "Het onderzoek vóór de aanbesteding naar welke aanbieders en oplossingen er zijn. Daaruit weet je bijvoorbeeld of er genoeg alternatieven zijn en waar de aanbieders hun dienst draaien.",
+   "bron": {
+    "source": "aanbestedingswet",
+    "locator": "art. 2.51 (voorafgaande marktconsultatie)",
+    "naam": "Aanbestedingswet 2012 and Aanbestedingsbesluit"
+   }
+  },
+  "niet_eu_recht": {
+   "term": "Recht van buiten de EU",
+   "ook": [
+    "niet-EU-recht",
+    "buiten de EU"
+   ],
+   "uitleg": "Wetten van een land buiten de Europese Unie die een leverancier kunnen verplichten gegevens af te geven, ook als die in Europa staan. Dat kan gelden via de moedermaatschappij, het cloudplatform of het supportteam.",
+   "bron": {
+    "source": "ecsf",
+    "locator": "SOV-2 en SOV-4",
+    "naam": "European Cloud Sovereignty Framework (SEAL levels)"
+   }
+  },
+  "eer": {
+   "term": "EER",
+   "ook": [],
+   "uitleg": "Europese Economische Ruimte: de EU-landen plus IJsland, Liechtenstein en Noorwegen. Binnen de EER gelden de Europese privacyregels.",
+   "bron": {
+    "source": "avg",
+    "locator": "hoofdstuk V (doorgifte buiten de EER)",
+    "naam": "Algemene verordening gegevensbescherming (AVG / GDPR)"
+   }
+  },
+  "kritiek_proces": {
+   "term": "Kritiek proces",
+   "ook": [
+    "kritieke processen"
+   ],
+   "uitleg": "Een proces waarvan uitval ernstige gevolgen heeft voor inwoners, de veiligheid of de overheid zelf. Voor gemeenten is er de IBD-lijst kritieke processen.",
+   "bron": null
+  },
+  "vitaal": {
+   "term": "Vitaal proces",
+   "ook": [
+    "vitale aanbieder",
+    "vitaal"
+   ],
+   "uitleg": "Een proces dat zo belangrijk is voor de samenleving dat de overheid het als vitaal heeft aangewezen, zoals drinkwater of energie. Na de invoering van de Wwke heten dit kritieke entiteiten.",
+   "bron": {
+    "source": "wwke",
+    "locator": "Wet weerbaarheid kritieke entiteiten",
+    "naam": "Wet weerbaarheid kritieke entiteiten (Wwke, Dutch implementation of the EU CER directive)"
+   }
+  },
+  "essentiele_entiteit": {
+   "term": "Essentiële entiteit",
+   "ook": [
+    "essentiële entiteiten"
+   ],
+   "uitleg": "Een organisatie die onder de zwaarste plichten van de Cyberbeveiligingswet valt, waaronder overheidsorganisaties. Die moet onder meer zorgen voor de beveiliging van haar netwerken en systemen.",
+   "bron": {
+    "source": "cbw",
+    "locator": "Cyberbeveiligingswet",
+    "naam": "Cyberbeveiligingswet (Cbw, Dutch implementation of NIS2)"
+   }
+  },
+  "cbw": {
+   "term": "Cyberbeveiligingswet",
+   "ook": [
+    "Cbw"
+   ],
+   "uitleg": "De Nederlandse wet die de Europese NIS2-richtlijn invoert. Organisaties die eronder vallen, moeten hun digitale risico's beheersen en incidenten melden.",
+   "bron": {
+    "source": "cbw",
+    "locator": "Cyberbeveiligingswet",
+    "naam": "Cyberbeveiligingswet (Cbw, Dutch implementation of NIS2)"
+   }
+  },
+  "ibd": {
+   "term": "IBD",
+   "ook": [],
+   "uitleg": "Informatiebeveiligingsdienst voor gemeenten (onderdeel van de VNG). Maakt onder meer de lijst kritieke processen en de inkoopteksten voor gemeenten.",
+   "bron": null
+  },
+  "basisregistratie": {
+   "term": "Basisregistratie",
+   "ook": [
+    "basisregistraties"
+   ],
+   "uitleg": "Een wettelijk aangewezen registratie met gegevens die de hele overheid moet gebruiken, zoals de BAG (adressen en gebouwen), BRP (personen) en BGT (topografie).",
+   "bron": {
+    "source": "wet-bag",
+    "locator": "Wet basisregistratie adressen en gebouwen",
+    "naam": "Wet basisregistratie adressen en gebouwen (Wet BAG)"
+   }
+  },
+  "rijksdienst": {
+   "term": "Rijksdienst",
+   "ook": [],
+   "uitleg": "De ministeries en de organisaties die eronder vallen, zoals agentschappen. Voor hen zijn het rijksbrede cloudbeleid en de ABRO verplicht; voor andere overheden zijn het voorbeelden.",
+   "bron": {
+    "source": "rijks-cloudbeleid",
+    "locator": "§2 en voetnoot 14",
+    "naam": "Rijksbreed cloudbeleid (revision of 3 July 2026)"
+   }
+  },
+  "decentrale_overheid": {
+   "term": "Decentrale overheid",
+   "ook": [],
+   "uitleg": "Gemeenten, provincies, waterschappen en hun samenwerkingsverbanden (gemeenschappelijke regelingen, zoals een GGD).",
+   "bron": null
+  },
+  "seal": {
+   "term": "SEAL-niveau",
+   "ook": [
+    "SEAL"
+   ],
+   "uitleg": "Sovereignty Effective Assurance Level: een schaal van 1 tot 4 uit het Europese Cloud Sovereignty Framework die aangeeft hoeveel soevereiniteit een dienst moet bieden. Het niveau ligt vooraf vast.",
+   "bron": {
+    "source": "ecsf",
+    "locator": "SEAL-niveaus",
+    "naam": "European Cloud Sovereignty Framework (SEAL levels)"
+   }
+  },
+  "inrichting": {
+   "term": "Inrichting",
+   "ook": [
+    "configuratie",
+    "maatwerk"
+   ],
+   "uitleg": "Alles wat je bovenop de standaardsoftware instelt of laat bouwen: configuratie, koppelingen, scripts en maatwerk. Bij een overstap wil je dat ook kunnen meenemen.",
+   "bron": null
+  },
+  "exitplan": {
+   "term": "Exitplan",
+   "ook": [],
+   "uitleg": "Afspraken over hoe je overstapt naar een andere leverancier of zelf verdergaat: welke gegevens je krijgt, in welk formaat, hoe snel, en hoe de oude leverancier je gegevens wist.",
+   "bron": {
+    "source": "data-act",
+    "locator": "art. 23 tot en met 31 (overstappen)",
+    "naam": "Data Act (EU)"
+   }
+  },
+  "escrow": {
+   "term": "Escrow",
+   "ook": [
+    "data-escrow"
+   ],
+   "uitleg": "Een regeling waarbij een onafhankelijke derde de broncode, gegevens of configuratie bewaart, zodat jij erbij kunt als de leverancier failliet gaat of stopt.",
+   "bron": {
+    "source": "gibit",
+    "locator": "art. 39.2 (data-escrow)",
+    "naam": "GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT)"
+   }
+  },
+  "sbom": {
+   "term": "Softwarestuklijst (SBOM)",
+   "ook": [
+    "SBOM",
+    "softwarestuklijst"
+   ],
+   "uitleg": "Een lijst van alle onderdelen in een softwareproduct, ook van derden en open source. Daarmee zie je snel of een bekend lek jou raakt.",
+   "bron": {
+    "source": "cra",
+    "locator": "bijlage I, deel II",
+    "naam": "Cyber Resilience Act (EU)"
+   }
+  },
+  "sleutelbeheer": {
+   "term": "Sleutelbeheer",
+   "ook": [
+    "sleutels"
+   ],
+   "uitleg": "Wie de sleutels beheert waarmee je gegevens versleuteld zijn. Houd je die zelf, dan kan de leverancier je gegevens niet lezen, ook niet als hij daartoe gedwongen wordt.",
+   "bron": null
+  },
+  "data_act": {
+   "term": "Data Act",
+   "ook": [],
+   "uitleg": "Europese verordening met onder meer het recht om over te stappen naar een andere clouddienst, en het recht op de gegevens die je apparaten maken.",
+   "bron": {
+    "source": "data-act",
+    "locator": "Verordening (EU) 2023/2854",
+    "naam": "Data Act (EU)"
+   }
+  },
+  "avg": {
+   "term": "AVG",
+   "ook": [],
+   "uitleg": "Algemene verordening gegevensbescherming: de Europese privacywet.",
+   "bron": {
+    "source": "avg",
+    "locator": "Verordening (EU) 2016/679",
+    "naam": "Algemene verordening gegevensbescherming (AVG / GDPR)"
+   }
+  },
+  "gibit": {
+   "term": "GIBIT",
+   "ook": [],
+   "uitleg": "Gemeentelijke Inkoopvoorwaarden bij IT van de VNG: standaardvoorwaarden voor IT-contracten van gemeenten. Je verklaart ze van toepassing en vult aan.",
+   "bron": {
+    "source": "gibit",
+    "locator": "GIBIT 2025",
+    "naam": "GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT)"
+   }
+  },
+  "arbit": {
+   "term": "ARBIT",
+   "ook": [
+    "ARVODI"
+   ],
+   "uitleg": "Algemene Rijksvoorwaarden bij IT-overeenkomsten (ARBIT) en voor diensten (ARVODI): de standaardvoorwaarden van de rijksdienst, vergelijkbaar met de GIBIT.",
+   "bron": {
+    "source": "arbit",
+    "locator": "ARBIT-2022",
+    "naam": "ARBIT-2022 (Algemene Rijksvoorwaarden bij IT-overeenkomsten)"
+   }
+  },
+  "abro": {
+   "term": "ABRO",
+   "ook": [],
+   "uitleg": "Algemene Beveiligingseisen voor Rijksoverheidsopdrachten: eisen voor leveranciers die met gerubriceerde informatie werken. Verplicht voor de rijksdienst.",
+   "bron": {
+    "source": "abro",
+    "locator": "ABRO 2026",
+    "naam": "Algemene Beveiligingseisen voor Rijksoverheidsopdrachten (ABRO 2026)"
+   }
+  },
+  "rijksbrede_cloudbeleid": {
+   "term": "Rijksbrede cloudbeleid",
+   "ook": [
+    "rijksbeleid",
+    "cloudbeleid"
+   ],
+   "uitleg": "Het beleid van het Rijk over het gebruik van cloud, onder meer over kritieke processen, basisregistraties en e-mail. Verplicht voor de rijksdienst, een voorbeeld voor andere overheden.",
+   "bron": {
+    "source": "rijks-cloudbeleid",
+    "locator": "Herziening rijksbreed cloudbeleid, juli 2026",
+    "naam": "Rijksbreed cloudbeleid (revision of 3 July 2026)"
+   }
+  },
+  "gunningscriterium": {
+   "term": "Gunningscriterium",
+   "ook": [
+    "gunningscriteria"
+   ],
+   "uitleg": "Een punt waarop je inschrijvingen vergelijkt en scoort. Wie beter scoort, maakt meer kans; het is geen harde eis.",
+   "bron": {
+    "source": "aanbestedingswet",
+    "locator": "art. 2.114 en 2.115",
+    "naam": "Aanbestedingswet 2012 and Aanbestedingsbesluit"
+   }
+  },
+  "programma_van_eisen": {
+   "term": "Programma van Eisen",
+   "ook": [
+    "knock-out"
+   ],
+   "uitleg": "De eisen waaraan elke inschrijving moet voldoen. Voldoet een inschrijving niet, dan valt die af (knock-out).",
+   "bron": null
+  },
+  "open_punt": {
+   "term": "Open punt",
+   "ook": [],
+   "uitleg": "Een onderdeel van het advies dat nog niet besloten is, omdat een antwoord ontbreekt of 'weet ik niet' is. Los het op vóór publicatie.",
+   "bron": null
+  },
+  "uitwijk": {
+   "term": "Uitwijk",
+   "ook": [],
+   "uitleg": "Een tweede locatie of omgeving waar de dienst verder kan draaien als de eerste uitvalt.",
+   "bron": null
+  }
+ },
  "bronnen": {
   "aanbestedingsrichtlijn-2014-24": {
    "name": "Directive 2014/24/EU on public procurement",
