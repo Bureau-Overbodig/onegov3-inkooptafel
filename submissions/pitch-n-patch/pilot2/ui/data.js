@@ -3011,6 +3011,144 @@ window.DATA = {
    ],
    "praktijk": []
   },
+  "B-AFBAKENING": {
+   "titel": "Afbakening: voor welke processen de dienst is, en welke eisen per proces gelden",
+   "v": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5"
+   ],
+   "varianten": {
+    "afbakening": {
+     "label": "processen en hun classificatie",
+     "vorm": "eis",
+     "tekst": "Opdrachtgever gebruikt de dienst voor deze processen: [processen]. In bijlage [nummer] staat per proces de classificatie (proceskritikaliteit, BIV en SEAL-niveau). Een eis in dit programma die een proces noemt, geldt alleen voor de gegevens en functies van dat proces; de andere eisen gelden voor de hele dienst."
+    }
+   },
+   "regels": [
+    {
+     "als": {
+      "processen_verschillend": true
+     },
+     "dan": "afbakening",
+     "waarom": "Processen van verschillende zwaarte: de inschrijver moet weten welke eisen voor welk deel gelden, anders kan hij er niet op inschrijven en kun je ze niet afdwingen."
+    }
+   ],
+   "anders": "Eén soort proces: alle eisen gelden voor de hele dienst.",
+   "gibit": null,
+   "passages": [
+    {
+     "id": "",
+     "titel": "",
+     "nagelezen": true,
+     "source": "svb-handreiking-profielen",
+     "locator": "§2.3 (workloads en componenten afzonderlijk duiden) en §2.4"
+    }
+   ],
+   "praktijk": []
+  },
+  "B-SCHEIDING": {
+   "titel": "Zwaardere maatregelen alleen waar nodig: het zware proces gescheiden houden",
+   "v": [
+    "V1",
+    "V3",
+    "V5"
+   ],
+   "varianten": {
+    "eis": {
+     "label": "scheiding als eis",
+     "vorm": "eis",
+     "tekst": "Opdrachtnemer houdt de gegevens en functies van [het zwaarste proces] aantoonbaar gescheiden van de rest van de dienst: een eigen omgeving of tenant, eigen sleutels, en eigen logging en back-up. De eisen voor dat proces gelden voor dat gescheiden deel. Opdrachtnemer beschrijft in de inschrijving hoe de scheiding werkt en hoe hij die aantoont."
+    },
+    "gunning": {
+     "label": "scheiding als gunningscriterium",
+     "vorm": "gunningscriterium",
+     "tekst": "Gunningscriterium: hoe goed kan de inschrijver de zwaardere maatregelen alleen toepassen op de gegevens en functies van [het zwaarste proces]? Beoordeeld op: scheiding van omgeving, sleutels, logging en back-up, en hoe gedeelde functies (identiteit en toegang, sleutelbeheer, logging, back-up) het zwaarste niveau volgen."
+    }
+   },
+   "regels": [
+    {
+     "als": {
+      "processen_verschillend": true,
+      "seal": "SEAL-4"
+     },
+     "dan": "eis",
+     "waarom": "SEAL-4 (SVB-profiel C) is selectief: het geldt voor de onderdelen die het nodig hebben, en dan moet de scheiding aantoonbaar zijn (SVB C-OS-01)."
+    },
+    {
+     "als": {
+      "processen_verschillend": true,
+      "hoog_risico": true
+     },
+     "dan": "gunning",
+     "waarom": "Zware eisen voor een deel van de processen: beloon de inschrijver die ze gericht kan toepassen, zodat de lichtere processen niet onnodig zwaar worden."
+    }
+   ],
+   "anders": "Eén soort proces, of geen zware eisen: geen scheiding nodig.",
+   "gibit": null,
+   "passages": [
+    {
+     "id": "",
+     "titel": "",
+     "nagelezen": true,
+     "source": "svb-handreiking-profielen",
+     "locator": "§2.3 (workloads en componenten afzonderlijk duiden) en §2.4"
+    },
+    {
+     "id": "",
+     "titel": "",
+     "nagelezen": true,
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "C-OS-01 (vereiste mate van scheiding bij profiel C) en B-DS-06 (scheiding van datasets waar gevoeligheid dat vereist)"
+    }
+   ],
+   "praktijk": []
+  },
+  "B-HERCLASSIFICATIE": {
+   "titel": "Als het gebruik zwaarder wordt: de eisen van het zwaardere niveau gaan gelden",
+   "v": [
+    "V1",
+    "V3",
+    "V5"
+   ],
+   "varianten": {
+    "contract": {
+     "label": "herclassificatie in de overeenkomst",
+     "vorm": "contract",
+     "tekst": "Gaat opdrachtgever de dienst gebruiken voor een proces met een zwaardere classificatie, of wordt een proces zwaarder geclassificeerd, dan gelden voor de gegevens en functies van dat proces de eisen van dat niveau. Opdrachtnemer werkt mee aan de herbeoordeling en past de maatregelen toe tegen de voorwaarden en tarieven in bijlage [nummer]. Gedeelde functies (identiteit en toegang, sleutelbeheer, logging, back-up) volgen steeds het zwaarste proces dat ze gebruikt."
+    }
+   },
+   "regels": [
+    {
+     "als": {
+      "processen_verschillend": true
+     },
+     "dan": "contract",
+     "waarom": "Processen van verschillende zwaarte: het advies is afgestemd op het huidige gebruik. Komt er een zwaarder proces bij, dan moeten de eisen meegroeien zonder nieuwe aanbesteding."
+    }
+   ],
+   "anders": "Eén soort proces: valt onder de gewone wijzigingsafspraken.",
+   "gibit": null,
+   "passages": [
+    {
+     "id": "",
+     "titel": "",
+     "nagelezen": true,
+     "source": "svb-handreiking-profielen",
+     "locator": "§2.3 (workloads en componenten afzonderlijk duiden) en §2.4"
+    },
+    {
+     "id": "",
+     "titel": "",
+     "nagelezen": true,
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "B-DS-10 (classificatie gekoppeld aan de workload-risicoanalyse; wijzigingen beheerst en herleidbaar). Het mechanisme in de overeenkomst is een keuze van het team."
+    }
+   ],
+   "praktijk": []
+  },
   "B-HEROVERWEGING": {
    "titel": "Periodieke heroverweging en informatie over alternatieven",
    "v": [

@@ -137,6 +137,22 @@
     const c = state.casus && CASUS[state.casus];
     return c && q in c.antwoorden && !isOnbekend(c.antwoorden[q]) ? { waarde: c.antwoorden[q], herkomst: c.herkomst[q] || "", casus: c, bron: "het voorbeeld" } : null;
   };
+  // Plaatshouders in de teksten: uit de classificatietoets als die is ingevuld, anders vult de inkoper ze in.
+  function vulIn(tekst) {
+    const t = toetsVoorstel();
+    const met = t ? t.processen.filter((p) => state.toets[t.processen.indexOf(p)].naam) : [];
+    if (!met.length) return tekst;
+    const namen = met.map((p) => p.naam);
+    const lijst = namen.length > 1 ? `${namen.slice(0, -1).join(", ")} en ${namen.at(-1)}` : namen[0];
+    let uit = tekst.replace(/\[processen\]/g, lijst);
+    if (met.length > 1) {
+      const antw = stroom().antw;
+      const niveau = met.map((p) => Number(E.sealVoorstel({ ...antw, ...p.antwoorden }).seal.slice(-1)));
+      const hoogst = Math.max(...niveau);
+      if (niveau.filter((n) => n === hoogst).length === 1) uit = uit.replace(/\[het zwaarste proces\]/g, namen[niveau.indexOf(hoogst)]);
+    }
+    return uit;
+  }
   const herkomstHTML = (v) => (!v.herkomst ? "" : v.toets ? ` (${esc(v.herkomst)})` : `, want <q>${esc(v.herkomst.replace(/^"|"$/g, ""))}</q>`);
 
   function telling(res) {
@@ -453,7 +469,7 @@
     const echt = ps.filter((x) => !x.model), model = ps.filter((x) => x.model);
     $("#anderen-inhoud").innerHTML = `<h2 id="anderen-kop">Zo vragen anderen het</h2>
       <p class="muted">${esc(kortTitel(b.titel))}. Ter inspiratie: het advies rust niet op deze teksten.</p>
-      <div class="jouwtekst"><b>Jouw tekst</b><p>${esc(va.tekst)}</p></div>
+      <div class="jouwtekst"><b>Jouw tekst</b><p>${esc(vulIn(va.tekst))}</p></div>
       ${echt.length ? `<h3>In echte aanbestedingen (${echt.length})</h3>${echt.map(regel).join("")}` : ""}
       ${model.length ? `<h3>In modelvoorwaarden (${model.length})</h3>${model.map(regel).join("")}` : ""}`;
     const dlg = $("#anderen");
@@ -585,7 +601,7 @@
           const va = b.varianten[res[bid].variant];
           const lab = eigenLabel(b, va);
           const og = opdrachtgevers(echtePraktijk(b)).length;
-          return `<li><button class="artikel ${bid === sel ? "sel" : ""}" id="k-${bid}" data-sel="${bid}" data-item="${bid}" aria-pressed="${bid === sel}"><span><span class="atitel">${esc(kortTitel(b.titel))}${lab ? ` <span class="var">(${esc(lab)})</span>` : ""}${og ? ` <span class="ook">ook bij ${meervoud(og, "opdrachtgever", "opdrachtgevers")}</span>` : ""}</span><span class="atekst">${esc(va.tekst)}</span></span></button></li>`;
+          return `<li><button class="artikel ${bid === sel ? "sel" : ""}" id="k-${bid}" data-sel="${bid}" data-item="${bid}" aria-pressed="${bid === sel}"><span><span class="atitel">${esc(kortTitel(b.titel))}${lab ? ` <span class="var">(${esc(lab)})</span>` : ""}${og ? ` <span class="ook">ook bij ${meervoud(og, "opdrachtgever", "opdrachtgevers")}</span>` : ""}</span><span class="atekst">${esc(vulIn(va.tekst))}</span></span></button></li>`;
         }).join("")}</ol></article>
         <aside class="kantlijn" aria-live="polite" aria-label="Verantwoording">${kantlijnHTML(sel, res[sel], s.antw)}</aside></div>`);
     }
@@ -635,7 +651,7 @@
         const a = state.acties[bid] || {};
         return `<li class="actie ${a.klaar ? "klaar" : ""} ${bid === sel ? "sel" : ""}" id="k-${bid}" data-item="${bid}">
           <label class="vink"><input type="checkbox" data-klaar="${bid}" ${a.klaar ? "checked" : ""}><span class="atitel">${esc(kortTitel(b.titel))}</span></label>
-          <p class="atekst">${esc(va.tekst)}</p>
+          <p class="atekst">${esc(vulIn(va.tekst))}</p>
           <div class="velden">
             <label>Wie<input type="text" data-veld="wie" data-bid="${bid}" value="${esc(a.wie || "")}" placeholder="Naam of rol"></label>
             <label>Uiterlijk<input type="date" data-veld="datum" data-bid="${bid}" value="${esc(a.datum || "")}"></label>
@@ -750,7 +766,7 @@
       rij.forEach((bid, i) => {
         const b = D.bouwstenen[bid];
         const va = b.varianten[res[bid].variant];
-        L.push(`${i + 1}. ${b.titel}`, `   ${va.tekst}`, `   Waarom: ${res[bid].waarom}`);
+        L.push(`${i + 1}. ${b.titel}`, `   ${vulIn(va.tekst)}`, `   Waarom: ${res[bid].waarom}`);
         if (v.id === "voorbereiding") {
           const a = state.acties[bid] || {};
           L.push(`   Wie: ${a.wie || `(nog invullen; bijvoorbeeld ${va.wie || "naam of rol"})`}`, `   Uiterlijk: ${a.datum || "(nog invullen)"}${va.wanneer ? `, ${va.wanneer}` : ""}`, `   Status: ${a.klaar ? "afgerond" : "open"}`);
@@ -812,7 +828,7 @@
     if ("ga" in ds) { $("#uitleg").close(); state.huidig = ds.ga; state.effect = null; state.wijziging = null; return ga("vragen"); }
     if ("kopieer" in ds) {
       const res = E.advies(stroom().antw);
-      return kopieer(D.bouwstenen[ds.kopieer].varianten[res[ds.kopieer].variant].tekst, "Tekst gekopieerd");
+      return kopieer(vulIn(D.bouwstenen[ds.kopieer].varianten[res[ds.kopieer].variant].tekst), "Tekst gekopieerd");
     }
     const actie = ds.actie;
     if (actie === "volgende") return volgende();

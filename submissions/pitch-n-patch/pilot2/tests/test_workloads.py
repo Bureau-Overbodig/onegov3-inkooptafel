@@ -53,3 +53,26 @@ def test_verschillende_processen_zonder_zware_eisen_vastleggen():
 def test_verschillende_processen_met_zware_eisen_kiezen():
     bes = beslis({**RUSTIG, "seal": "SEAL-2", "processen_verschillend": True, "kritiek_proces": True})
     assert (bes.status, bes.variant) == ("op", "zwaar")
+
+
+def uitkomst(bid, antw):
+    bes = A.beslis(M, M.bouwstenen[bid], antw)
+    return bes.variant if bes.status == "op" else bes.status
+
+
+def test_verschillende_processen_komen_in_de_aanbestedingsstukken():
+    """Niet alleen een besluit vooraf: de inschrijver moet in de stukken lezen welke eisen voor welk proces gelden."""
+    licht = {**RUSTIG, "seal": "SEAL-2", "processen_verschillend": True}
+    zwaar = {**licht, "kritiek_proces": True}
+    selectief = {**zwaar, "seal": "SEAL-4"}
+    een = {**zwaar, "processen_verschillend": False}
+    assert [uitkomst("B-AFBAKENING", a) for a in (licht, een)] == ["afbakening", "niet"]
+    assert [uitkomst("B-HERCLASSIFICATIE", a) for a in (licht, een)] == ["contract", "niet"]
+    assert [uitkomst("B-SCHEIDING", a) for a in (licht, zwaar, selectief, een)] == ["niet", "gunning", "eis", "niet"]
+
+
+def test_plaatshouders_in_de_teksten():
+    """De UI vult [processen] en [het zwaarste proces] in uit de classificatietoets; anders vult de inkoper ze in."""
+    tekst = lambda bid: " ".join(v["tekst"] for v in M.bouwstenen[bid]["varianten"].values())  # noqa: E731
+    assert "[processen]" in tekst("B-AFBAKENING")
+    assert "[het zwaarste proces]" in tekst("B-SCHEIDING")
