@@ -1,5 +1,31 @@
 // Gegenereerd door ui/build.py uit feiten.yaml, bibliotheek.yaml en data/sources.yaml. Niet wijzigen.
 window.PILOT_DATA = {
+ "onderdelen": {
+  "voorbereiding": {
+   "titel": "Vóór publicatie: zelf regelen",
+   "uitleg": "Wat de organisatie zelf moet uitzoeken of vastleggen voordat de aanbesteding de markt op gaat."
+  },
+  "selectie": {
+   "titel": "Selectieleidraad: geschiktheid van de inschrijver",
+   "uitleg": "Grenzen voor wat je van de inschrijver zelf vraagt, zodat je niet onnodig partijen uitsluit."
+  },
+  "pve": {
+   "titel": "Programma van Eisen",
+   "uitleg": "Eisen waaraan de aangeboden dienst moet voldoen. De inschrijver toont dat aan bij de inschrijving."
+  },
+  "gunning": {
+   "titel": "Gunningscriteria",
+   "uitleg": "Hier kunnen inschrijvers zich onderscheiden. Je beoordeelt een plan of beschrijving; het is geen knock-out."
+  },
+  "overeenkomst": {
+   "titel": "Overeenkomst",
+   "uitleg": "Bepalingen die in het contract komen. Wat al in de GIBIT staat, verklaar je van toepassing in plaats van het opnieuw te eisen."
+  },
+  "verantwoording": {
+   "titel": "Verantwoording voor het aanbestedingsdossier",
+   "uitleg": "Wat je bewust niet vraagt, en waarom. Daarmee onderbouw je dat je eisen proportioneel zijn."
+  }
+ },
  "themas": {
   "koop": {
    "titel": "Wat koop je?",
@@ -439,6 +465,7 @@ window.PILOT_DATA = {
    "id": "WET-BAG-01",
    "titel": "Koppeling met de landelijke voorziening BAG",
    "type": "eis",
+   "onderdeel": "pve",
    "adressaat": "softwaremaker",
    "levels": [
     "SEAL-1",
@@ -461,6 +488,7 @@ window.PILOT_DATA = {
    "id": "WET-BAG-02",
    "titel": "Wijzigingen binnen een werkdag doorgeven",
    "type": "eis",
+   "onderdeel": "pve",
    "adressaat": "dienstverlener",
    "levels": [
     "SEAL-1",
@@ -483,6 +511,7 @@ window.PILOT_DATA = {
    "id": "WET-AVG-01",
    "titel": "Verwerkersovereenkomst",
    "type": "eis",
+   "onderdeel": "overeenkomst",
    "adressaat": "dienstverlener",
    "levels": [
     "SEAL-1",
@@ -506,6 +535,7 @@ window.PILOT_DATA = {
    "id": "WET-AVG-02",
    "titel": "Subverwerkers alleen met toestemming",
    "type": "eis",
+   "onderdeel": "overeenkomst",
    "adressaat": "dienstverlener",
    "levels": [
     "SEAL-1",
@@ -529,6 +559,7 @@ window.PILOT_DATA = {
    "id": "WET-DA-01",
    "titel": "Overstapvoorwaarden in het contract",
    "type": "eis",
+   "onderdeel": "overeenkomst",
    "adressaat": "dienstverlener",
    "levels": [
     "SEAL-1",
@@ -555,6 +586,7 @@ window.PILOT_DATA = {
    "id": "WET-AVG-03",
    "titel": "DPIA vóór contractering, met medewerking van de leverancier",
    "type": "eis",
+   "onderdeel": "pve",
    "adressaat": "dienstverlener",
    "levels": [
     "SEAL-1",
@@ -577,6 +609,7 @@ window.PILOT_DATA = {
    "id": "VNG-G07",
    "titel": "Volledige data-export in een open formaat",
    "type": "eis",
+   "onderdeel": "pve",
    "adressaat": "dienstverlener",
    "levels": [
     "SEAL-2",
@@ -603,6 +636,7 @@ window.PILOT_DATA = {
    "id": "VNG-G09",
    "titel": "Exitplan vooraf geregeld",
    "type": "eis",
+   "onderdeel": "overeenkomst",
    "adressaat": "dienstverlener",
    "levels": [
     "SEAL-2",
@@ -629,6 +663,7 @@ window.PILOT_DATA = {
    "id": "VNG-S05",
    "titel": "Dienst blijft beschikbaar tijdens de exitfase",
    "type": "eis",
+   "onderdeel": "overeenkomst",
    "adressaat": "dienstverlener",
    "levels": [
     "SEAL-3",
@@ -649,6 +684,7 @@ window.PILOT_DATA = {
    "id": "GEZ-01",
    "titel": "Gegevens per deelnemer gescheiden en apart over te dragen",
    "type": "eis",
+   "onderdeel": "pve",
    "adressaat": "dienstverlener",
    "levels": [
     "SEAL-1",
@@ -676,6 +712,7 @@ window.PILOT_DATA = {
    "id": "VNG-S03",
    "titel": "Inzicht in subverwerkers en locaties",
    "type": "eis",
+   "onderdeel": "pve",
    "adressaat": "dienstverlener",
    "levels": [
     "SEAL-2",
@@ -697,6 +734,7 @@ window.PILOT_DATA = {
    "id": "VNG-S09",
    "titel": "Wijzigingen in subverwerkers actief melden",
    "type": "eis",
+   "onderdeel": "overeenkomst",
    "adressaat": "dienstverlener",
    "levels": [
     "SEAL-3",
@@ -717,6 +755,7 @@ window.PILOT_DATA = {
    "id": "KETEN-01",
    "titel": "Eisen gelden ook voor de hoster",
    "type": "eis",
+   "onderdeel": "overeenkomst",
    "adressaat": "dienstverlener",
    "levels": [
     "SEAL-2",
@@ -738,6 +777,7 @@ window.PILOT_DATA = {
    "id": "VNG-G11",
    "titel": "Data en dienstverlening onder EU-recht",
    "type": "eis",
+   "onderdeel": "pve",
    "adressaat": "dienstverlener",
    "levels": [
     "SEAL-3",
@@ -810,6 +850,7 @@ window.PILOT_DATA = {
    "id": "VNG-G26",
    "titel": "Continuïteit en incidentafhandeling met responstijden",
    "type": "eis",
+   "onderdeel": "overeenkomst",
    "adressaat": "dienstverlener",
    "levels": [
     "SEAL-1",
@@ -836,6 +877,7 @@ window.PILOT_DATA = {
    "id": "VNG-G32",
    "titel": "Inzicht in back-up en herstel",
    "type": "eis",
+   "onderdeel": "pve",
    "adressaat": "dienstverlener",
    "levels": [
     "SEAL-1",
@@ -862,6 +904,7 @@ window.PILOT_DATA = {
    "id": "VNG-G35",
    "titel": "Herstel aantoonbaar getest",
    "type": "eis",
+   "onderdeel": "overeenkomst",
    "adressaat": "dienstverlener",
    "levels": [
     "SEAL-2",
@@ -892,6 +935,7 @@ window.PILOT_DATA = {
    "id": "VNG-G29",
    "titel": "Geo-redundantie",
    "type": "eis",
+   "onderdeel": "pve",
    "adressaat": "dienstverlener",
    "levels": [
     "SEAL-3",
@@ -917,6 +961,7 @@ window.PILOT_DATA = {
    "id": "GIBIT-39",
    "titel": "Continuïteit bij faillissement van de leverancier",
    "type": "eis",
+   "onderdeel": "overeenkomst",
    "adressaat": "dienstverlener",
    "levels": [
     "SEAL-2",
@@ -939,6 +984,7 @@ window.PILOT_DATA = {
    "id": "BEV-01",
    "titel": "Informatiebeveiliging aantoonbaar",
    "type": "eis",
+   "onderdeel": "pve",
    "adressaat": "dienstverlener",
    "levels": [
     "SEAL-1",
@@ -960,6 +1006,7 @@ window.PILOT_DATA = {
    "id": "GIBIT-25",
    "titel": "Software Bill of Materials (SBOM)",
    "type": "eis",
+   "onderdeel": "overeenkomst",
    "adressaat": "softwaremaker",
    "levels": [
     "SEAL-3",
@@ -979,6 +1026,7 @@ window.PILOT_DATA = {
    "id": "GIBIT-26",
    "titel": "Overname van de leverancier",
    "type": "eis",
+   "onderdeel": "overeenkomst",
    "adressaat": "dienstverlener",
    "levels": [
     "SEAL-3",
@@ -998,6 +1046,7 @@ window.PILOT_DATA = {
    "id": "VNG-S04",
    "titel": "Toegang van de leverancier beperkt, gecontroleerd en gelogd",
    "type": "eis",
+   "onderdeel": "pve",
    "adressaat": "dienstverlener",
    "levels": [
     "SEAL-2",
@@ -1020,6 +1069,7 @@ window.PILOT_DATA = {
    "id": "SVB-O2",
    "titel": "Privileged access tot infrastructuurbeheer (PAM/PIM)",
    "type": "eis",
+   "onderdeel": "pve",
    "adressaat": "hoster",
    "levels": [
     "SEAL-3",
@@ -1044,6 +1094,7 @@ window.PILOT_DATA = {
    "id": "AI-01",
    "titel": "Geen training op gegevens van de gemeente",
    "type": "eis",
+   "onderdeel": "pve",
    "adressaat": "dienstverlener",
    "levels": [
     "SEAL-2",
@@ -1113,6 +1164,7 @@ window.PILOT_DATA = {
    "id": "VNG-P01",
    "titel": "Infrastructure as Code",
    "type": "eis",
+   "onderdeel": "pve",
    "adressaat": "hoster",
    "levels": [
     "SEAL-2",

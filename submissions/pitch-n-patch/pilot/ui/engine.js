@@ -58,6 +58,7 @@
           source: "aanbestedingswet",
           locator: "art. 2.90 lid 3 en lid 5 onder c en d",
           verified: true,
+          onderdeel: "selectie",
         });
       } else {
         regels.push({
@@ -65,6 +66,7 @@
           source: "aanbestedingswet",
           locator: "art. 2.90 lid 3 en lid 5",
           verified: true,
+          onderdeel: "selectie",
         });
       }
       regels.push({
@@ -72,6 +74,7 @@
         source: "gids-proportionaliteit",
         locator: "voorschrift 3.5 G",
         verified: true,
+        onderdeel: "selectie",
       });
     }
     if (feiten.gezamenlijke_inkoop === true) {
@@ -81,6 +84,7 @@
         source: "aanbestedingswet",
         locator: "art. 1.5 lid 2 en lid 3",
         verified: true,
+        onderdeel: "voorbereiding",
       });
     }
     return regels;
@@ -112,7 +116,26 @@
     return r;
   }
 
-  const api = { ONBEKEND, SEALS, isOnbekend, matches, describe, beoordeel, selecteer, proportionaliteit, euro };
+  // Spiegel van pilot.indeling(): waar komt elk item in de aanbesteding terecht.
+  const ONDERDELEN = ["voorbereiding", "selectie", "pve", "gunning", "overeenkomst", "verantwoording"];
+  function indeling(r) {
+    const d = Object.fromEntries(ONDERDELEN.map((k) => [k, []]));
+    for (const [feit, eisen] of Object.entries(r.open)) d.voorbereiding.push({ soort: "open", feit, eisen });
+    for (const e of r.aandacht) d.voorbereiding.push({ soort: "eis", eis: e });
+    for (const p of r.proportionaliteit) d[p.onderdeel].push({ soort: "regel", regel: p });
+    for (const e of r.eisen) d[e.onderdeel].push({ soort: "eis", eis: e });
+    for (const e of r.gunning) d.gunning.push({ soort: "eis", eis: e });
+    for (const e of r.via_gibit) d.overeenkomst.push({ soort: "gibit", eis: e });
+    for (const w of r.weggelaten) d.verantwoording.push({ soort: "weggelaten", eis: w.eis, reden: w.reden });
+    return d;
+  }
+  function itemSleutel(it) {
+    if (it.soort === "open") return "open:" + it.feit;
+    if (it.soort === "regel") return "regel:" + it.regel.locator;
+    return `${it.soort}:${it.eis.id}`;
+  }
+
+  const api = { ONBEKEND, SEALS, ONDERDELEN, isOnbekend, matches, describe, beoordeel, selecteer, proportionaliteit, indeling, itemSleutel, euro };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.PilotEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -29,7 +29,9 @@ def build_data() -> dict:
     gebruikt |= {e["source"] for e in bibliotheek["eisen"]} | {"aanbestedingswet", "gids-proportionaliteit"}
     bronnen = {i: {"name": alle_bronnen[i]["name"], "url": alle_bronnen[i].get("url")} for i in sorted(gebruikt)}
     casussen = {p.stem: pilot.load_yaml(p) for p in sorted((pilot.HERE / "casussen").glob("*.yaml"))}
+    onderdelen = {k: {"titel": t, "uitleg": u} for k, (t, u) in pilot.ONDERDELEN.items()}
     return {
+        "onderdelen": onderdelen,
         "themas": feitenbestand["themas"],
         "feiten": feiten,
         "eisen": bibliotheek["eisen"],

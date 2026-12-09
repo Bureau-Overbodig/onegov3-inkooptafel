@@ -17,11 +17,16 @@
 #   bewijs, alternatief_bewijs, kan_gunningscriterium
 #   gevoelig    juridisch gevoelig onderwerp (bijv. herkomst); de kwaliteitscheck waarschuwt
 
+# onderdeel (alleen bij type eis): waar de eis in de aanbesteding terechtkomt.
+#   pve          = Programma van Eisen: de inschrijver toont het aan bij de inschrijving
+#   overeenkomst = contractbepaling: geldt vanaf de start van het contract
+# Gunningscriteria en aandachtspunten hebben hun plek al door hun type.
 eisen:
   # ---------- Wettelijke ondergrens ----------
   - id: WET-BAG-01
     titel: Koppeling met de landelijke voorziening BAG
     type: eis
+    onderdeel: pve
     adressaat: softwaremaker
     levels: [SEAL-1, SEAL-2, SEAL-3, SEAL-4]
     als: {wettelijke_registratie: bag}
@@ -36,6 +41,7 @@ eisen:
   - id: WET-BAG-02
     titel: Wijzigingen binnen een werkdag doorgeven
     type: eis
+    onderdeel: pve
     adressaat: dienstverlener
     levels: [SEAL-1, SEAL-2, SEAL-3, SEAL-4]
     als: {wettelijke_registratie: bag}
@@ -50,6 +56,7 @@ eisen:
   - id: WET-AVG-01
     titel: Verwerkersovereenkomst
     type: eis
+    onderdeel: overeenkomst
     adressaat: dienstverlener
     levels: [SEAL-1, SEAL-2, SEAL-3, SEAL-4]
     als: {persoonsgegevens: true}
@@ -65,6 +72,7 @@ eisen:
   - id: WET-AVG-02
     titel: Subverwerkers alleen met toestemming
     type: eis
+    onderdeel: overeenkomst
     adressaat: dienstverlener
     levels: [SEAL-1, SEAL-2, SEAL-3, SEAL-4]
     als: {persoonsgegevens: true}
@@ -80,6 +88,7 @@ eisen:
   - id: WET-DA-01
     titel: Overstapvoorwaarden in het contract
     type: eis
+    onderdeel: overeenkomst
     adressaat: dienstverlener
     levels: [SEAL-1, SEAL-2, SEAL-3, SEAL-4]
     als: {dienstmodel: [saas, paas, iaas]}
@@ -94,6 +103,7 @@ eisen:
   - id: WET-AVG-03
     titel: DPIA vóór contractering, met medewerking van de leverancier
     type: eis
+    onderdeel: pve
     adressaat: dienstverlener
     levels: [SEAL-1, SEAL-2, SEAL-3, SEAL-4]
     als: {bijzondere_persoonsgegevens: true}
@@ -109,6 +119,7 @@ eisen:
   - id: VNG-G07
     titel: Volledige data-export in een open formaat
     type: eis
+    onderdeel: pve
     adressaat: dienstverlener
     levels: [SEAL-2, SEAL-3, SEAL-4]
     als: {dienstmodel: [saas, paas, iaas]}
@@ -124,6 +135,7 @@ eisen:
   - id: VNG-G09
     titel: Exitplan vooraf geregeld
     type: eis
+    onderdeel: overeenkomst
     adressaat: dienstverlener
     levels: [SEAL-2, SEAL-3, SEAL-4]
     als: {dienstmodel: [saas, paas, iaas]}
@@ -139,6 +151,7 @@ eisen:
   - id: VNG-S05
     titel: Dienst blijft beschikbaar tijdens de exitfase
     type: eis
+    onderdeel: overeenkomst
     adressaat: dienstverlener
     levels: [SEAL-3, SEAL-4]
     als: {dienstmodel: saas}
@@ -153,6 +166,7 @@ eisen:
   - id: GEZ-01
     titel: Gegevens per deelnemer gescheiden en apart over te dragen
     type: eis
+    onderdeel: pve
     adressaat: dienstverlener
     levels: [SEAL-1, SEAL-2, SEAL-3, SEAL-4]
     als: {gezamenlijke_inkoop: true, dienstmodel: [saas, paas, iaas]}
@@ -168,6 +182,7 @@ eisen:
   - id: VNG-S03
     titel: Inzicht in subverwerkers en locaties
     type: eis
+    onderdeel: pve
     adressaat: dienstverlener
     levels: [SEAL-2, SEAL-3, SEAL-4]
     als: {dienstmodel: saas}
@@ -182,6 +197,7 @@ eisen:
   - id: VNG-S09
     titel: Wijzigingen in subverwerkers actief melden
     type: eis
+    onderdeel: overeenkomst
     adressaat: dienstverlener
     levels: [SEAL-3, SEAL-4]
     als: {dienstmodel: saas}
@@ -196,6 +212,7 @@ eisen:
   - id: KETEN-01
     titel: Eisen gelden ook voor de hoster
     type: eis
+    onderdeel: overeenkomst
     adressaat: dienstverlener
     levels: [SEAL-2, SEAL-3, SEAL-4]
     als: {hosting_door_derde: true}
@@ -210,6 +227,7 @@ eisen:
   - id: VNG-G11
     titel: Data en dienstverlening onder EU-recht
     type: eis
+    onderdeel: pve
     adressaat: dienstverlener
     levels: [SEAL-3, SEAL-4]
     als: {dienstmodel: [saas, paas, iaas]}
@@ -255,6 +273,7 @@ eisen:
   - id: VNG-G26
     titel: Continuïteit en incidentafhandeling met responstijden
     type: eis
+    onderdeel: overeenkomst
     adressaat: dienstverlener
     levels: [SEAL-1, SEAL-2, SEAL-3, SEAL-4]
     als: {dienstmodel: [saas, paas, iaas]}
@@ -269,6 +288,7 @@ eisen:
   - id: VNG-G32
     titel: Inzicht in back-up en herstel
     type: eis
+    onderdeel: pve
     adressaat: dienstverlener
     levels: [SEAL-1, SEAL-2, SEAL-3, SEAL-4]
     als: {dienstmodel: [saas, paas, iaas]}
@@ -283,6 +303,7 @@ eisen:
   - id: VNG-G35
     titel: Herstel aantoonbaar getest
     type: eis
+    onderdeel: overeenkomst
     adressaat: dienstverlener
     levels: [SEAL-2, SEAL-3, SEAL-4]
     als: {continuiteit: [midden, hoog], dienstmodel: [saas, paas, iaas]}
@@ -298,6 +319,7 @@ eisen:
   - id: VNG-G29
     titel: Geo-redundantie
     type: eis
+    onderdeel: pve
     adressaat: dienstverlener
     levels: [SEAL-3, SEAL-4]
     als: {continuiteit: hoog, dienstmodel: [saas, paas, iaas]}
@@ -312,6 +334,7 @@ eisen:
   - id: GIBIT-39
     titel: Continuïteit bij faillissement van de leverancier
     type: eis
+    onderdeel: overeenkomst
     adressaat: dienstverlener
     levels: [SEAL-2, SEAL-3, SEAL-4]
     als: {dienstmodel: saas}
@@ -328,6 +351,7 @@ eisen:
   - id: BEV-01
     titel: Informatiebeveiliging aantoonbaar
     type: eis
+    onderdeel: pve
     adressaat: dienstverlener
     levels: [SEAL-1, SEAL-2, SEAL-3, SEAL-4]
     als: {}
@@ -343,6 +367,7 @@ eisen:
   - id: GIBIT-25
     titel: Software Bill of Materials (SBOM)
     type: eis
+    onderdeel: overeenkomst
     adressaat: softwaremaker
     levels: [SEAL-3, SEAL-4]
     als: {}
@@ -358,6 +383,7 @@ eisen:
   - id: GIBIT-26
     titel: Overname van de leverancier
     type: eis
+    onderdeel: overeenkomst
     adressaat: dienstverlener
     levels: [SEAL-3, SEAL-4]
     als: {}
@@ -373,6 +399,7 @@ eisen:
   - id: VNG-S04
     titel: Toegang van de leverancier beperkt, gecontroleerd en gelogd
     type: eis
+    onderdeel: pve
     adressaat: dienstverlener
     levels: [SEAL-2, SEAL-3, SEAL-4]
     als: {beheertoegang_leverancier: true, dienstmodel: saas}
@@ -387,6 +414,7 @@ eisen:
   - id: SVB-O2
     titel: Privileged access tot infrastructuurbeheer (PAM/PIM)
     type: eis
+    onderdeel: pve
     adressaat: hoster
     levels: [SEAL-3, SEAL-4]
     als: {beheertoegang_leverancier: true, dienstmodel: [paas, iaas]}
@@ -402,6 +430,7 @@ eisen:
   - id: AI-01
     titel: Geen training op gegevens van de gemeente
     type: eis
+    onderdeel: pve
     adressaat: dienstverlener
     levels: [SEAL-2, SEAL-3, SEAL-4]
     als: {ai: true}
@@ -446,6 +475,7 @@ eisen:
   - id: VNG-P01
     titel: Infrastructure as Code
     type: eis
+    onderdeel: pve
     adressaat: hoster
     levels: [SEAL-2, SEAL-3, SEAL-4]
     als: {dienstmodel: [paas, iaas]}

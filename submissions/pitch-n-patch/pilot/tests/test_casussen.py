@@ -95,3 +95,18 @@ def test_meerdere_registraties():
     assert "WET-BAG-01" in ids(r.eisen)
     r = run("bag-purmerend", wettelijke_registratie=["brp"])
     assert "WET-BAG-01" not in ids(r.eisen)
+
+
+@pytest.mark.parametrize("naam", sorted(CASUSSEN))
+def test_indeling_plaatst_elk_item_precies_een_keer(naam):
+    r = run(naam)
+    sleutels = [pilot.item_sleutel(i) for items in pilot.indeling(r).values() for i in items]
+    assert len(sleutels) == len(set(sleutels))
+    verwacht = len(r.open) + len(r.aandacht) + len(r.proportionaliteit) + len(r.eisen) + len(r.gunning)
+    verwacht += len(r.via_gibit) + len(r.weggelaten)
+    assert len(sleutels) == verwacht
+
+
+def test_eis_zonder_onderdeel_is_een_fout():
+    kapot = {"eisen": [dict(BIB["eisen"][0], onderdeel=None)]}
+    assert any("onderdeel" in p[2] for p in pilot.kwaliteitscheck(kapot, FEITDEFS, pilot.load_sources()))

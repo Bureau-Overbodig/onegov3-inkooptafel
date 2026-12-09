@@ -140,7 +140,8 @@ def test_kwaliteitscheck_vangt_fouten(wijziging, verwacht):
 def test_cli_rendert_casus(capsys):
     assert pilot.main([str(PILOT / "casussen" / "bag-purmerend.yaml")]) == 0
     out = capsys.readouterr().out
-    assert "## Eerst beantwoorden" in out and "## Weggelaten" in out and "Wet BAG" in out
+    for kop in ("Vóór publicatie", "Programma van Eisen", "Overeenkomst", "Verantwoording", "Wet BAG"):
+        assert kop in out
 
 
 # ---------------------------------------------------------------- herkomst van de vragen

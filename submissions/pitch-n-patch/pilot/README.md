@@ -10,7 +10,15 @@ De UI begeleidt je in drie stappen:
 
 1. **Start:** kies een voorbeeldcasus of "Nieuwe inkoop", en het SEAL-niveau. Dat niveau komt uit de classificatie en staat vooraf vast.
 2. **Vragen:** één vraag tegelijk, per thema ("Wat koop je?", "Welke gegevens?", "Wie kan erbij?", "Wat als het stopt?", "Hoe contracteer je?"). Elk thema zegt waarom het voor soevereiniteit telt, en elke vraag waarom hij gesteld wordt en welke eisen en bronnen ervan afhangen. Na elk antwoord zie je meteen het effect ("+2 eisen: Verwerkersovereenkomst; …"). Vragen die bij je antwoorden niets meer uitmaken, slaat de UI over. Een antwoord uit de casus vraagt om bevestiging ("Klopt, volgende"). Rechts groeit de tussenstand mee.
-3. **Advies:** de eisen met tekst, bewijs en bron; wat al in de GIBIT staat; gunningscriteria; proportionaliteit; wat weggelaten is en waarom; en "Jouw antwoorden", met per antwoord een knop om het te wijzigen.
+3. **Wat neem je op in de aanbesteding?** Het advies is ingedeeld naar de aanbestedingsstukken:
+   1. *Vóór publicatie: zelf regelen*: open vragen, aandachtspunten en de motivering bij percelen.
+   2. *Selectieleidraad*: grenzen voor omzet- en referentie-eisen, in euro's.
+   3. *Programma van Eisen*: bestektekst plus het bewijs bij inschrijving.
+   4. *Gunningscriteria*.
+   5. *Overeenkomst*: contractbepalingen, en welke GIBIT-artikelen je van toepassing verklaart.
+   6. *Verantwoording voor het dossier*: wat je bewust niet vraagt, en waarom.
+
+   Met "Kopieer als tekst" neem je het over in je stukken. Onderaan staan de antwoorden waarop het advies rust, elk te wijzigen.
 
 Demoscript van 3 minuten: kies de BAG-casus → loop de vragen door met "Klopt, volgende" → zet persoonsgegevens op "Weet ik niet" en daarna op "Ja" (de AVG-eisen komen erbij) → kies "Ja" bij de GIBIT (4 eisen gaan naar de GIBIT) → open in het advies WET-BAG-01 (Wet BAG art. 31, met link). Doe daarna "Nieuwe inkoop" met "Alleen licenties" en "Reseller": de helft van de vragen vervalt en er blijft 1 eis over.
 
@@ -38,7 +46,7 @@ De uitvoer van deze drie runs staat in [`voorbeelden/`](voorbeelden/).
 | [`casussen/bag-purmerend.yaml`](casussen/bag-purmerend.yaml) | De casus: alleen wat in de openbare aankondiging staat, de rest is "onbekend" |
 | [`pilot.py`](pilot.py) | Selectie, open vragen, GIBIT, proportionaliteit, kwaliteitscheck, Markdown-uitvoer (alleen PyYAML) |
 | [`ui/`](ui/) | De demo: `index.html` + `engine.js` (dezelfde logica in JavaScript) + `data.js` (gegenereerd door `build.py`) |
-| [`tests/`](tests/) | 46 tests: de ideeën, de kwaliteitscheck, en of de UI en Python precies hetzelfde uitkomen |
+| [`tests/`](tests/) | 51 tests: de ideeën, de kwaliteitscheck, en of de UI en Python precies hetzelfde uitkomen |
 
 ## Wat de pilot laat zien (BAG, SEAL-2)
 

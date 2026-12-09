@@ -102,6 +102,27 @@
   .rail .primary { width: 100%; }
 
   /* ---------- advies ---------- */
+  .toc { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 18px 0; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 14.5px; }
+  .toc a { text-decoration: none; }
+  section.onderdeel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 16px; scroll-margin-top: 12px; }
+  section.onderdeel h3 { font-size: 20px; display: flex; align-items: center; gap: 10px; }
+  section.onderdeel .nr { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 15px; flex: none; }
+  section.onderdeel.voorbereiding { border-color: #e8c98f; }
+  section.onderdeel.voorbereiding .nr { background: var(--warn); }
+  .ouitleg { color: var(--muted); margin: 0 0 14px 40px; font-size: 14.5px; }
+  .item { border-top: 1px solid var(--line); padding: 14px 0 12px; }
+  .item:first-of-type { border-top: 0; }
+  .item.open { background: var(--warn-soft); border: 0; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
+  .ihead { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-bottom: 8px; }
+  .ihead .titel { font-weight: 650; font-size: 16.5px; }
+  .item blockquote { margin: 0 0 10px; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 6px 6px 0; font-size: 15.5px; }
+  .item dl { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 12px; margin: 0 0 6px; font-size: 14.5px; }
+  .item dt { color: var(--muted); }
+  .item dd { margin: 0; }
+  details.meer { font-size: 14px; }
+  details.meer summary { cursor: pointer; color: var(--accent); }
+  details.meer p { margin: 6px 0; }
+  @media (max-width: 600px) { .item dl { grid-template-columns: 1fr; } .ouitleg { margin-left: 0; } }
   .summary { display: flex; align-items: stretch; gap: 12px; margin: 18px 0; flex-wrap: wrap; }
   .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; min-width: 110px; }
   .stat b { display: block; font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
@@ -154,7 +175,8 @@
   @media (max-width: 900px) { .qgrid { grid-template-columns: 1fr; } .rail { position: static; } }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
   @media print {
-    header .steps, .acts, footer, details.sec.vragen { display: none !important; }
+    header .steps, .acts, footer, .toc, #o-antwoorden button { display: none !important; }
+    section.onderdeel { break-inside: auto; border: 0; padding: 0; } details.meer { display: block; } details.meer > * { display: block; }
     .wrap { padding: 0; } details.sec { break-inside: avoid; } .card .body { display: block !important; }
   }
 </style>
@@ -202,14 +224,16 @@
   </section>
 
   <section class="view" id="v-advies">
+    <div class="small muted" id="adv-kop"></div>
     <h2 id="adv-titel"></h2>
     <p class="lead" id="adv-lead"></p>
     <div class="acts">
       <button class="ghost" id="terug">← Terug naar de vragen</button>
-      <button class="ghost" id="alles">Alle eisen uitklappen</button>
+      <button class="primary" id="kopieer">Kopieer als tekst</button>
       <button class="ghost" id="print">Afdrukken / PDF</button>
+      <span class="small muted" id="kopieer-status" role="status"></span>
     </div>
-    <div class="summary" id="summary"></div>
+    <nav class="toc" id="toc"></nav>
     <div id="secties"></div>
   </section>
 </div>
@@ -244,7 +268,6 @@
   const VOLGORDE = THEMAS.flatMap((t) => Object.keys(D.feiten).filter((f) => D.feiten[f].thema === t));
 
   const state = { view: "start", casus: null, seal: null, feiten: {}, uitCasus: new Set(), huidig: null, effect: null };
-  const openCards = new Set();
   let vorigeIds = new Set();
 
   // ---------- relevantie: een vraag die bij de huidige antwoorden niets meer uitmaakt, slaan we over ----------
@@ -443,76 +466,97 @@
     const naam = s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name);
     return `${naam}, ${esc(item.locator)}${item.verified ? ' <span class="b ok">✓ nagelezen</span>' : ""}`;
   }
-  function kaart(e, gibitOnbekend) {
-    const open = openCards.has(e.id) ? "open" : "";
-    const rows = [
-      ["Waarom", esc(e.uitleg)], ["Bewijs", esc(e.bewijs)],
-      e.alternatief_bewijs && ["Ook goed", esc(e.alternatief_bewijs)],
-      e.kan_gunningscriterium && ["Gunning", `Kan ook als gunningscriterium: ${esc(e.kan_gunningscriterium)}`],
-      e.gibit && gibitOnbekend && ["GIBIT", `Geregeld in GIBIT ${esc(e.gibit)}, als je de GIBIT gebruikt`],
-      ["Bron", bron(e)],
+  function eisBlok(e, onderdeel, gibitOnb) {
+    const extra = [
+      onderdeel === "pve" && ["Bewijs bij inschrijving", esc(e.bewijs)],
+      onderdeel === "pve" && e.alternatief_bewijs && ["Ook goed", esc(e.alternatief_bewijs)],
+      e.kan_gunningscriterium && ["Ook als gunning", esc(e.kan_gunningscriterium)],
+      e.gibit && gibitOnb && ["Of via de GIBIT", `GIBIT 2025 ${esc(e.gibit)} van toepassing verklaren, als je de GIBIT gebruikt`],
     ].filter(Boolean);
-    return `<div class="card ${open}" data-id="${e.id}">
-      <div class="top"><span class="id">${e.id}</span><span class="titel">${esc(e.titel)}</span>
-        <span class="badges"><span class="b ${BASIS[e.basis] || ""}">${esc(e.basis)}</span><span class="b adr">aan: ${esc(e.adressaat)}</span></span></div>
-      <div class="body"><blockquote>${esc(e.tekst)}</blockquote>
-        <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div></div>`;
+    return `<div class="item eis">
+      <div class="ihead"><span class="titel">${esc(e.titel)}</span><span class="badges"><span class="b ${BASIS[e.basis] || ""}">${esc(e.basis)}</span><span class="b adr">aan: ${esc(e.adressaat)}</span></span></div>
+      <blockquote>${esc(e.tekst)}</blockquote>
+      ${extra.length ? `<dl>${extra.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>` : ""}
+      <details class="meer"><summary>Waarom en bron · <code>${e.id}</code></summary><p>${esc(e.uitleg)}</p><p class="src">${bron(e)}</p></details>
+    </div>`;
   }
-  const sectie = (cls, titel, n, inner, hint, open = true) =>
-    `<details class="sec ${cls}" ${open ? "open" : ""}><summary>${titel} <span class="n">${n}</span>${hint ? `<span class="hint">${hint}</span>` : ""}</summary><div class="sec-body">${inner}</div></details>`;
+
+  function itemHTML(it, onderdeel, gibitOnb) {
+    if (it.soort === "open") {
+      const d = D.feiten[it.feit];
+      return `<div class="item open"><b>Uitzoeken:</b> ${esc(d.vraag)} <button class="link" data-ga="${it.feit}">beantwoorden</button>
+        <div class="src">Hangt ervan af: ${it.eisen.map((e) => esc(e.titel)).join("; ")}</div></div>`;
+    }
+    if (it.soort === "regel") return `<div class="item regel">${md(it.regel.regel)}<div class="src">${bron(it.regel)}</div></div>`;
+    if (it.soort === "gibit") return `<div class="item gibit"><b>GIBIT 2025 ${esc(it.eis.gibit)}</b> van toepassing verklaren<div class="src">Dekt: ${esc(it.eis.titel)} · ${bron(it.eis)}</div></div>`;
+    if (it.soort === "weggelaten") return `<li>${esc(it.eis.titel)} <span class="r">— ${esc(it.reden)}</span></li>`;
+    return eisBlok(it.eis, onderdeel, gibitOnb);
+  }
+
+  // Platte tekst voor in een bestek of mail; zelfde indeling als op het scherm.
+  function alsTekst(r, delen) {
+    const regels = [`Soevereiniteit in de aanbesteding: ${adviesNaam()} (${state.seal})`, ""];
+    let nr = 0;
+    for (const k of E.ONDERDELEN) {
+      const items = delen[k]; if (!items.length) continue;
+      nr++; regels.push(`${nr}. ${D.onderdelen[k].titel}`, "");
+      for (const it of items) {
+        if (it.soort === "open") regels.push(`- Uitzoeken: ${D.feiten[it.feit].vraag}`);
+        else if (it.soort === "regel") regels.push(`- ${it.regel.regel.replace(/\*\*/g, "")} (${(D.bronnen[it.regel.source] || {}).name}, ${it.regel.locator})`);
+        else if (it.soort === "gibit") regels.push(`- GIBIT 2025 ${it.eis.gibit} van toepassing verklaren (${it.eis.titel})`);
+        else if (it.soort === "weggelaten") regels.push(`- Niet gevraagd: ${it.eis.titel}. Reden: ${it.reden}`);
+        else {
+          regels.push(`${it.eis.id} ${it.eis.titel}`, it.eis.tekst);
+          if (k === "pve") regels.push(`Bewijs: ${it.eis.bewijs}`);
+          regels.push(`Bron: ${(D.bronnen[it.eis.source] || {}).name}, ${it.eis.locator}`, "");
+          continue;
+        }
+      }
+      regels.push("");
+    }
+    return regels.join("\n");
+  }
+
+  const adviesNaam = () => (state.casus && state.casus !== "__leeg" ? D.casussen[state.casus].naam : "nieuwe inkoop");
 
   function renderAdvies() {
     const r = E.selecteer(D.eisen, state.seal, state.feiten);
+    const delen = E.indeling(r);
     const gibitOnb = E.isOnbekend(state.feiten.gibit);
     const nOpen = Object.keys(r.open).length;
-    const naam = state.casus && state.casus !== "__leeg" ? D.casussen[state.casus].naam : "Nieuwe inkoop";
-    $("#adv-titel").textContent = `${r.eisen.length} eisen passen bij deze inkoop, in plaats van ${r.naief}`;
-    $("#adv-lead").textContent = `${naam} · ${state.seal} (${SEALINFO[state.seal][0].toLowerCase()}). ` +
-      (nOpen ? `${nOpen} ${nOpen === 1 ? "vraag staat" : "vragen staan"} nog open; die staan bovenaan, met de eisen die ervan afhangen.` : "Alle vragen die ertoe doen zijn beantwoord.");
-    $("#summary").innerHTML = `
-      <div class="stat naief"><b>${r.naief}</b><span>items op ${state.seal}<br>als je alleen naar het niveau kijkt</span></div>
-      <div class="arrow">→</div>
-      <div class="stat eisen"><b>${r.eisen.length}</b><span>eisen</span></div>
-      <div class="stat"><b>${r.via_gibit.length}</b><span>al in de GIBIT</span></div>
-      <div class="stat"><b>${r.gunning.length}</b><span>gunnings&shy;criteria</span></div>
-      <div class="stat"><b>${r.weggelaten.length}</b><span>weggelaten,<br>met reden</span></div>
-      <div class="stat open"><b>${nOpen}</b><span>open vragen</span></div>`;
+    $("#adv-kop").textContent = `${adviesNaam()} · ${state.seal} (${SEALINFO[state.seal][0].toLowerCase()})`;
+    $("#adv-titel").textContent = "Wat neem je op in de aanbesteding?";
+    $("#adv-lead").textContent =
+      `${r.eisen.length} ${r.eisen.length === 1 ? "eis" : "eisen"} en ${r.gunning.length} ${r.gunning.length === 1 ? "gunningscriterium" : "gunningscriteria"}, in plaats van ${r.naief} als je alleen naar het niveau kijkt` +
+      (r.via_gibit.length ? `; ${r.via_gibit.length} geregeld via de GIBIT` : "") + ". " +
+      (nOpen ? `${nOpen} ${nOpen === 1 ? "punt moet" : "punten moet"} je nog uitzoeken vóór publicatie.` : "Alle vragen die ertoe doen zijn beantwoord.");
 
-    let html = "";
-    if (nOpen) {
-      html += sectie("vragen", "Nog uitzoeken", nOpen, Object.entries(r.open).map(([f, eisen]) =>
-        `<div class="vq"><b>${esc(D.feiten[f].vraag)}</b> <button class="link" data-ga="${f}">beantwoorden</button>
-          <div class="dep">Hangt ervan af: ${eisen.map((e) => `<code>${e.id}</code> ${esc(e.titel)}`).join(" · ")}</div></div>`).join(""));
+    let nr = 0, html = "", toc = [];
+    for (const k of E.ONDERDELEN) {
+      const items = delen[k]; if (!items.length) continue;
+      nr++;
+      const o = D.onderdelen[k];
+      toc.push(`<a href="#o-${k}">${nr}. ${esc(o.titel.split(":")[0])} <span class="muted">${items.length}</span></a>`);
+      const inner = k === "verantwoording"
+        ? `<ul class="weg">${items.map((it) => itemHTML(it, k, gibitOnb)).join("")}</ul>`
+        : items.map((it) => itemHTML(it, k, gibitOnb)).join("");
+      html += `<section class="onderdeel ${k}" id="o-${k}"><h3><span class="nr">${nr}</span>${esc(o.titel)}</h3><p class="ouitleg">${esc(o.uitleg)}</p>${inner}</section>`;
     }
-    html += sectie("", "Eisen", r.eisen.length, r.eisen.map((e) => kaart(e, gibitOnb)).join("") || "<p class='src'>Geen.</p>", "klik voor tekst, bewijs en bron");
-    if (r.via_gibit.length) html += sectie("", "Al geregeld in GIBIT 2025: activeren, niet opnieuw eisen", r.via_gibit.length,
-      `<ul class="weg">${r.via_gibit.map((e) => `<li><code>${e.id}</code> <b>${esc(e.titel)}</b>: GIBIT ${esc(e.gibit)}<br><span class="src">Bron van de eis: ${bron(e)}</span></li>`).join("")}</ul>`);
-    if (r.gunning.length) html += sectie("", "Gunningscriteria", r.gunning.length, r.gunning.map((e) => kaart(e, gibitOnb)).join(""));
-    if (r.aandacht.length) html += sectie("", "Let op", r.aandacht.length, r.aandacht.map((e) => kaart(e, gibitOnb)).join(""));
-    if (r.proportionaliteit.length) html += sectie("", "Proportionaliteit", r.proportionaliteit.length,
-      `<ul class="prop">${r.proportionaliteit.map((p) => `<li>${md(p.regel)}<br><span class="src">${bron(p)}</span></li>`).join("")}</ul>`);
-    html += sectie("", "Weggelaten", r.weggelaten.length,
-      `<ul class="weg">${r.weggelaten.map(({ eis, reden }) => `<li><code>${eis.id}</code> ${esc(eis.titel)} <span class="r">— ${esc(reden)}</span></li>`).join("")}</ul>`, "en waarom", false);
-    html += sectie("", "Jouw antwoorden", VOLGORDE.length,
-      `<table class="antw">${VOLGORDE.map((f) => `<tr><td>${esc(D.feiten[f].vraag)}</td><td><b>${esc(relevant(f) ? waardeTekst(f, state.feiten[f]) : "niet nodig")}</b>
+    html += `<section class="onderdeel" id="o-antwoorden"><h3><span class="nr">·</span>Antwoorden waarop dit advies rust</h3>
+      <table class="antw">${VOLGORDE.map((f) => `<tr><td>${esc(D.feiten[f].vraag)}</td><td><b>${esc(relevant(f) ? waardeTekst(f, state.feiten[f]) : "niet nodig")}</b>
         ${state.uitCasus.has(f) ? ' <span class="b casus">uit casus, niet bevestigd</span>' : ""}</td>
-        <td>${relevant(f) ? `<button class="link" data-ga="${f}">wijzig</button>` : ""}</td></tr>`).join("")}</table>`, "zo is dit advies tot stand gekomen", false);
-
+        <td>${relevant(f) ? `<button class="link" data-ga="${f}">wijzig</button>` : ""}</td></tr>`).join("")}</table></section>`;
+    $("#toc").innerHTML = toc.join("");
     const sec = $("#secties");
     sec.innerHTML = html;
     sec.querySelectorAll("[data-ga]").forEach((b) => (b.onclick = () => gaNaar(b.dataset.ga)));
-    sec.querySelectorAll(".card .top").forEach((t) => (t.onclick = () => {
-      const c = t.parentElement; c.classList.toggle("open");
-      c.classList.contains("open") ? openCards.add(c.dataset.id) : openCards.delete(c.dataset.id);
-    }));
+    $("#kopieer").onclick = async () => {
+      try { await navigator.clipboard.writeText(alsTekst(r, delen)); $("#kopieer-status").textContent = "Gekopieerd."; }
+      catch (e) { $("#kopieer-status").textContent = "Kopiëren is hier niet toegestaan; gebruik Afdrukken / PDF."; }
+    };
   }
   $("#terug").onclick = () => toon("vragen");
   $("#print").onclick = () => { try { window.print(); } catch (e) { /* niet toegestaan in een ingesloten weergave */ } };
-  $("#alles").onclick = () => {
-    const alle = [...document.querySelectorAll(".card")];
-    const dicht = alle.some((c) => !c.classList.contains("open"));
-    alle.forEach((c) => { c.classList.toggle("open", dicht); dicht ? openCards.add(c.dataset.id) : openCards.delete(c.dataset.id); });
-  };
 
   document.addEventListener("keydown", (ev) => {
     if (state.view === "vragen" && ev.key === "Enter" && ev.target.tagName !== "INPUT" && ev.target.tagName !== "BUTTON") $("#volgende").click();

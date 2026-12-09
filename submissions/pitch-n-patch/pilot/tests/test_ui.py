@@ -45,6 +45,7 @@ const out = varianten.map(([seal, feiten]) => {
     weggelaten: r.weggelaten.map((w) => [w.eis.id, w.reden]),
     open: Object.fromEntries(Object.entries(r.open).map(([k, v]) => [k, ids(v)])),
     prop: r.proportionaliteit.map((p) => p.regel), naief: r.naief,
+    indeling: Object.fromEntries(Object.entries(E.indeling(r)).map(([k, v]) => [k, v.map(E.itemSleutel)])),
   };
 });
 process.stdout.write(JSON.stringify(out));
@@ -63,6 +64,7 @@ def python_uitkomst(seal, feiten):
         "open": {k: ids(v) for k, v in r.open.items()},
         "prop": [p["regel"] for p in r.proportionaliteit],
         "naief": r.naief,
+        "indeling": {k: [pilot.item_sleutel(i) for i in v] for k, v in pilot.indeling(r).items()},
     }
 
 

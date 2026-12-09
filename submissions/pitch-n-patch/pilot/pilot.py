@@ -149,7 +149,15 @@ def proportionaliteit(feiten: dict) -> list[dict]:
                 f"en vraag ten hoogste driemaal de opdrachtwaarde: **{euro(3 * waarde)}**."
             )
             locator = "art. 2.90 lid 3 en lid 5"
-        regels.append({"regel": omzet, "source": "aanbestedingswet", "locator": locator, "verified": True})
+        regels.append(
+            {
+                "regel": omzet,
+                "source": "aanbestedingswet",
+                "locator": locator,
+                "verified": True,
+                "onderdeel": "selectie",
+            }
+        )
         regels.append(
             {
                 "regel": "Vraag hoogstens één referentie per kerncompetentie, met een omvang van ten hoogste 60% "
@@ -157,6 +165,7 @@ def proportionaliteit(feiten: dict) -> list[dict]:
                 "source": "gids-proportionaliteit",
                 "locator": "voorschrift 3.5 G",
                 "verified": True,
+                "onderdeel": "selectie",
             }
         )
     if feiten.get("gezamenlijke_inkoop") is True:
@@ -167,9 +176,66 @@ def proportionaliteit(feiten: dict) -> list[dict]:
                 "source": "aanbestedingswet",
                 "locator": "art. 1.5 lid 2 en lid 3",
                 "verified": True,
+                "onderdeel": "voorbereiding",
             }
         )
     return regels
+
+
+# ---------------------------------------------------------------- indeling naar aanbestedingsstukken
+
+ONDERDELEN = {
+    "voorbereiding": (
+        "Vóór publicatie: zelf regelen",
+        "Wat de organisatie zelf moet uitzoeken of vastleggen voordat de aanbesteding de markt op gaat.",
+    ),
+    "selectie": (
+        "Selectieleidraad: geschiktheid van de inschrijver",
+        "Grenzen voor wat je van de inschrijver zelf vraagt, zodat je niet onnodig partijen uitsluit.",
+    ),
+    "pve": (
+        "Programma van Eisen",
+        "Eisen waaraan de aangeboden dienst moet voldoen. De inschrijver toont dat aan bij de inschrijving.",
+    ),
+    "gunning": (
+        "Gunningscriteria",
+        "Hier kunnen inschrijvers zich onderscheiden. Je beoordeelt een plan of beschrijving; het is geen knock-out.",
+    ),
+    "overeenkomst": (
+        "Overeenkomst",
+        "Bepalingen die in het contract komen. Wat al in de GIBIT staat, verklaar je van toepassing in plaats van "
+        "het opnieuw te eisen.",
+    ),
+    "verantwoording": (
+        "Verantwoording voor het aanbestedingsdossier",
+        "Wat je bewust niet vraagt, en waarom. Daarmee onderbouw je dat je eisen proportioneel zijn.",
+    ),
+}
+
+
+def indeling(r: Resultaat) -> dict[str, list[dict]]:
+    """Zet de selectie om naar de plek in de aanbesteding. Elk item komt precies één keer voor."""
+    d: dict[str, list[dict]] = {k: [] for k in ONDERDELEN}
+    for feit, eisen in r.open.items():
+        d["voorbereiding"].append({"soort": "open", "feit": feit, "eisen": eisen})
+    d["voorbereiding"] += [{"soort": "eis", "eis": e} for e in r.aandacht]
+    for p in r.proportionaliteit:
+        d[p["onderdeel"]].append({"soort": "regel", "regel": p})
+    for e in r.eisen:
+        d[e["onderdeel"]].append({"soort": "eis", "eis": e})
+    d["gunning"] += [{"soort": "eis", "eis": e} for e in r.gunning]
+    d["overeenkomst"] += [{"soort": "gibit", "eis": e} for e in r.via_gibit]
+    d["verantwoording"] += [{"soort": "weggelaten", "eis": e, "reden": reden} for e, reden in r.weggelaten]
+    return d
+
+
+def item_sleutel(item: dict) -> str:
+    """Korte, vergelijkbare sleutel per item (voor tests en de pariteit met de UI)."""
+    if item["soort"] == "open":
+        return "open:" + item["feit"]
+    if item["soort"] == "regel":
+        return "regel:" + item["regel"]["locator"]
+    return f"{item['soort']}:{item['eis']['id']}"
 
 
 # ---------------------------------------------------------------- herkomst van de vragen
@@ -256,6 +322,10 @@ def kwaliteitscheck(
             out.append(("LET OP", i, "wettelijke eis met beperkte niveaus; de wet geldt op elk niveau"))
         if eis.get("gevoelig") == "herkomst" and eis.get("type") == "eis":
             out.append(("FOUT", i, "eis over herkomst als knock-out: juridisch gevoelig (zie pianoo-derde-landen)"))
+        if eis.get("type") == "eis" and eis.get("onderdeel") not in ("pve", "overeenkomst"):
+            out.append(
+                ("FOUT", i, "geen onderdeel (pve of overeenkomst): onduidelijk waar de eis in de aanbesteding komt")
+            )
         if eis.get("gibit") and "gibit" not in sources:
             out.append(("FOUT", i, "verwijst naar de GIBIT, maar 'gibit' staat niet in data/sources.yaml"))
         bewijs = (eis.get("bewijs") or "").lower()
@@ -307,70 +377,54 @@ def bron(item: dict, sources: dict) -> str:
 
 
 def render(casus: dict, seal: str, feiten: dict, r: Resultaat, feitdefs: dict, sources: dict) -> str:
-    L = [f"# {casus.get('naam', 'Casus')}", ""]
-    L.append(f"**SEAL-niveau:** {seal} · **Scope:** " + ", ".join(f"{k} = {describe(v)}" for k, v in feiten.items()))
-    L.append("")
+    """Wat je in de aanbesteding opneemt over soevereiniteit, per aanbestedingsstuk."""
+    L = [f"# Soevereiniteit in de aanbesteding: {casus.get('naam', 'Casus')}", ""]
     L.append(
-        f"> Op {seal} staan **{r.naief}** items in de bibliotheek. Passend bij deze scope: **{len(r.eisen)}** eisen, "
-        f"**{len(r.via_gibit)}** via GIBIT, **{len(r.gunning)}** gunningscriteria. "
-        f"**{len(r.weggelaten)}** weggelaten met reden, **{len(r.open)}** open vragen."
+        f"**{seal}** · {len(r.eisen)} eisen in plaats van {r.naief} op dit niveau, {len(r.via_gibit)} via de GIBIT, "
+        f"{len(r.gunning)} gunningscriteria, {len(r.open)} open vragen."
     )
     L.append("")
-
-    if r.open:
-        L += ["## Eerst beantwoorden", ""]
-        for f, eisen in r.open.items():
-            d = feitdefs.get(f, {})
-            L.append(f"**{d.get('vraag', f)}**  ")
-            L.append(f"Waarom: {d.get('waarom', '')}  ")
-            L.append("Hangt ervan af: " + ", ".join(f"`{e['id']}`" for e in eisen))
-            L.append("")
-
-    def blok(titel: str, items: list[dict], extra=None) -> None:
+    gibit_onbekend = is_onbekend(feiten.get("gibit", ONBEKEND))
+    nr = 0
+    for key, items in indeling(r).items():
         if not items:
-            return
-        L.extend([f"## {titel} ({len(items)})", ""])
-        for e in items:
-            L.append(f"### {e['id']} {e['titel']}")
-            L.append(f"*Aan: {e['adressaat']}*")
+            continue
+        nr += 1
+        titel, uitleg = ONDERDELEN[key]
+        L += [f"## {nr}. {titel}", "", f"_{uitleg}_", ""]
+        for it in items:
+            soort = it["soort"]
+            if soort == "open":
+                d = feitdefs.get(it["feit"], {})
+                L.append(f"- **Uitzoeken:** {d.get('vraag', it['feit'])}  ")
+                L.append(f"  {d.get('waarom', '')} Hangt ervan af: " + ", ".join(f"`{e['id']}`" for e in it["eisen"]))
+            elif soort == "regel":
+                L.append(f"- {it['regel']['regel']} {bron(it['regel'], sources)}")
+            elif soort == "gibit":
+                e = it["eis"]
+                L.append(
+                    f"- **GIBIT 2025 {e['gibit']}** van toepassing verklaren: {e['titel']}. Bron: {bron(e, sources)}"
+                )
+            elif soort == "weggelaten":
+                L.append(f"- `{it['eis']['id']}` {it['eis']['titel']}: {it['reden']}")
+            else:
+                e = it["eis"]
+                L += [f"### {e['id']} {e['titel']}", "", f"> {e['tekst']}", ""]
+                regels = []
+                if key == "pve":
+                    regels.append(f"Bewijs bij inschrijving: {e['bewijs']}")
+                    if e.get("alternatief_bewijs"):
+                        regels.append(f"Ook goed: {e['alternatief_bewijs']}")
+                if e.get("kan_gunningscriterium"):
+                    regels.append(f"Kan ook als gunningscriterium: {e['kan_gunningscriterium']}")
+                if e.get("gibit") and gibit_onbekend:
+                    regels.append(f"Of: GIBIT {e['gibit']} van toepassing verklaren, als je de GIBIT gebruikt")
+                regels += [f"Waarom: {e['uitleg']}", f"Aan: {e['adressaat']} · Bron: {bron(e, sources)}"]
+                L.append("  \n".join(regels))
             L.append("")
-            L.append(f"> {e['tekst']}")
-            L.append("")
-            regels = [f"Waarom: {e['uitleg']}", f"Bewijs: {e['bewijs']}"]
-            if e.get("alternatief_bewijs"):
-                regels.append(f"Ook goed: {e['alternatief_bewijs']}")
-            if extra and extra(e):
-                regels.append(extra(e))
-            regels.append(f"Bron: {bron(e, sources)}")
-            L.append("  \n".join(regels))
-            L.append("")
-
-    def extra_eis(e: dict) -> str:
-        delen = []
-        if e.get("kan_gunningscriterium"):
-            delen.append(f"Kan ook als gunningscriterium: {e['kan_gunningscriterium']}")
-        if e.get("gibit") and is_onbekend(feiten.get("gibit", ONBEKEND)):
-            delen.append(f"Geregeld in GIBIT {e['gibit']}, als je de GIBIT gebruikt")
-        return ". ".join(delen)
-
-    blok("Eisen", r.eisen, extra_eis)
-    if r.via_gibit:
-        L += [f"## Al geregeld in GIBIT 2025: activeren, niet opnieuw eisen ({len(r.via_gibit)})", ""]
-        for e in r.via_gibit:
-            L.append(f"- **{e['id']} {e['titel']}**: GIBIT {e['gibit']}. Bron van de eis: {bron(e, sources)}")
-        L.append("")
-    blok("Gunningscriteria", r.gunning)
-    blok("Let op", r.aandacht)
-
-    if r.proportionaliteit:
-        L += ["## Proportionaliteit", ""]
-        for p in r.proportionaliteit:
-            L.append(f"- {p['regel']} {bron(p, sources)}")
-        L.append("")
-
-    L += [f"## Weggelaten ({len(r.weggelaten)})", ""]
-    for e, reden in r.weggelaten:
-        L.append(f"- `{e['id']}` {e['titel']}: {reden}")
+    L += ["## Antwoorden waarop dit advies rust", ""]
+    for feit, d in feitdefs.items():
+        L.append(f"- {d['vraag']} **{describe(feiten.get(feit, ONBEKEND))}**")
     L.append("")
     return "\n".join(L)
 
