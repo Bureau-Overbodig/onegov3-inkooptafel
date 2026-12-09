@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkooptafel · pilot</title>
+<meta name="claude:search" content="Een begeleide vragenlijst voor inkopers: kies het SEAL-niveau, beantwoord stap voor stap vragen over wat je koopt, welke gegevens erin gaan en wie erbij kan, en krijg een advies met passende soevereiniteitseisen, wat weggelaten is en waarom. Elke vraag en elke eis verwijst naar een wet, handreiking of inkoopvoorwaarden. Een wizard met voortgang en een live tussenstand.">
+<style>
+  /* VOICE: rustig, zakelijk, begeleidend: een goede ambtelijke vragenlijst, geen dashboard.
+     IDEA: een intakegesprek met een inkoopadviseur: één vraag tegelijk, met uitleg waarom.
+     PICTURE: de vraagkaart zelf, groot in beeld; rechts een tussenstand die meegroeit.
+     COLOUR/TYPE: wit en diep blauw, één warme kleur voor "nog open"; systeemletter.
+     LAYOUT: drie stappen bovenaan; vraag links, tussenstand rechts; onder 900px gestapeld. */
+  :root {
+    --ink: #1b2430; --muted: #5b6573; --line: #e3e6ea; --bg: #f5f6f8; --card: #fff;
+    --accent: #154273; --accent-soft: #e8eef6; --ok: #1e7b4f; --ok-soft: #e6f4ec;
+    --warn: #9a5b00; --warn-soft: #fdf3e2; --law: #7a1f2b; --law-soft: #f8e9eb;
+    --contract: #5b3a8c; --contract-soft: #efe9f7; --radius: 12px;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  button { font: inherit; cursor: pointer; }
+  button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #f4c84a; outline-offset: 2px; }
+
+  header { background: var(--accent); color: #fff; padding: 14px max(4vw, 16px); display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0; font-weight: 650; }
+  header p { margin: 0; opacity: .8; font-size: 13px; }
+  .steps { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+  .steps button { border: 1px solid rgba(255,255,255,.3); background: transparent; color: #fff; border-radius: 999px; padding: 6px 14px; font-size: 14px; opacity: .75; }
+  .steps button.on { background: #fff; color: var(--accent); font-weight: 650; opacity: 1; }
+  .steps button:disabled { cursor: default; opacity: .4; }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 28px max(4vw, 16px) 40px; }
+  .view { display: none; } .view.on { display: block; }
+  h2 { font-size: 28px; line-height: 1.15; margin: 0 0 6px; text-wrap: balance; }
+  h3 { font-size: 18px; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 24px; max-width: 70ch; }
+  .muted { color: var(--muted); }
+  .small { font-size: 13.5px; }
+
+  /* ---------- start ---------- */
+  .block { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-bottom: 18px; }
+  .block .num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; margin-right: 10px; }
+  .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
+  .choice { text-align: left; border: 2px solid var(--line); background: #fff; border-radius: 10px; padding: 14px 16px; color: var(--ink); min-height: 44px; }
+  .choice:hover { border-color: #9fb3cc; }
+  .choice.on { border-color: var(--accent); background: var(--accent-soft); }
+  .choice b { display: block; font-size: 16px; }
+  .choice span { display: block; font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+  .primary { background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 12px 22px; font-weight: 650; font-size: 16px; min-height: 44px; }
+  .primary:disabled { opacity: .4; cursor: default; }
+  .ghost { background: transparent; border: 1px solid var(--line); color: var(--ink); border-radius: 10px; padding: 10px 16px; min-height: 44px; }
+  .ghost:hover { border-color: var(--accent); }
+
+  /* ---------- vragen ---------- */
+  .qgrid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+  .themes { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .themes button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; font-size: 13.5px; color: var(--muted); }
+  .themes button.on { border-color: var(--accent); color: var(--accent); font-weight: 650; }
+  .themes button.klaar::after { content: " ✓"; color: var(--ok); }
+  .bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 18px; }
+  .bar i { display: block; height: 100%; background: var(--accent); transition: width .25s; }
+  .qcard { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(18px, 3vw, 32px); }
+  .kicker { font-size: 14px; color: var(--accent); font-weight: 650; }
+  .tuitleg { font-size: 14px; color: var(--muted); margin: 2px 0 18px; }
+  .qtext { font-size: clamp(20px, 2.4vw, 25px); line-height: 1.25; font-weight: 620; margin: 0 0 18px; text-wrap: balance; }
+  .prefill { background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; font-size: 14.5px; margin-bottom: 14px; }
+  .answers { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .answers button { border: 2px solid var(--line); background: #fff; border-radius: 10px; padding: 12px 14px; min-height: 52px; text-align: left; font-size: 16px; color: var(--ink); }
+  .answers button:hover { border-color: #9fb3cc; }
+  .answers button.on { border-color: var(--accent); background: var(--accent-soft); font-weight: 650; }
+  .answers input { font: inherit; font-size: 18px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 10px; width: 100%; }
+  .onb-row { margin-top: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .onb { border: 1px dashed #d8b46f; background: #fff; color: var(--warn); border-radius: 10px; padding: 8px 14px; min-height: 44px; }
+  .onb.on { background: var(--warn-soft); border-style: solid; font-weight: 650; }
+  .why { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; }
+  .why b { display: block; font-size: 13.5px; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+  details.herkomst { margin-top: 12px; font-size: 14px; }
+  details.herkomst summary { cursor: pointer; color: var(--accent); list-style: none; }
+  details.herkomst summary::before { content: "▸ "; }
+  details.herkomst[open] summary::before { content: "▾ "; }
+  details.herkomst ul { margin: 8px 0 0; padding-left: 18px; }
+  details.herkomst li { margin-bottom: 6px; }
+  .effect { margin-top: 18px; border-radius: 10px; padding: 12px 16px; font-size: 15px; background: var(--ok-soft); color: #134d33; }
+  .effect.neutraal { background: #f1f2f4; color: var(--muted); }
+  .effect.open { background: var(--warn-soft); color: var(--warn); }
+  .nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+  .skipnote { font-size: 13.5px; color: var(--muted); margin-top: 12px; }
+
+  .rail { position: sticky; top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .rail .big { font-size: 44px; font-weight: 700; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .rail .was { color: var(--muted); font-size: 13.5px; margin: 4px 0 12px; }
+  .rail .was s { text-decoration-thickness: 2px; }
+  .mini { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-size: 14px; margin-bottom: 12px; }
+  .mini b { text-align: right; font-variant-numeric: tabular-nums; }
+  .mini .o { color: var(--warn); }
+  .rail ul { list-style: none; margin: 0 0 14px; padding: 0; max-height: 40vh; overflow: auto; border-top: 1px solid var(--line); }
+  .rail li { font-size: 13.5px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .rail li code { font: 600 11.5px ui-monospace, Menlo, monospace; color: var(--muted); margin-right: 4px; }
+  .rail li.nieuw { animation: flash 1.6s ease-out; }
+  @keyframes flash { from { background: #fff1c2; } to { background: transparent; } }
+  .rail .primary { width: 100%; }
+
+  /* ---------- advies ---------- */
+  .toc { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 18px 0; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 14.5px; }
+  .toc a { text-decoration: none; }
+  section.onderdeel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 16px; scroll-margin-top: 12px; }
+  section.onderdeel h3 { font-size: 20px; display: flex; align-items: center; gap: 10px; }
+  section.onderdeel .nr { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 15px; flex: none; }
+  section.onderdeel.voorbereiding { border-color: #e8c98f; }
+  section.onderdeel.voorbereiding .nr { background: var(--warn); }
+  .ouitleg { color: var(--muted); margin: 0 0 14px 40px; font-size: 14.5px; }
+  .item { border-top: 1px solid var(--line); padding: 14px 0 12px; }
+  .item:first-of-type { border-top: 0; }
+  .item.open { background: var(--warn-soft); border: 0; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
+  .ihead { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-bottom: 8px; }
+  .ihead .titel { font-weight: 650; font-size: 16.5px; }
+  .item blockquote { margin: 0 0 10px; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 6px 6px 0; font-size: 15.5px; }
+  .item dl { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 12px; margin: 0 0 6px; font-size: 14.5px; }
+  .item dt { color: var(--muted); }
+  .item dd { margin: 0; }
+  .kand-kop { margin: 18px 0 8px; padding-top: 14px; border-top: 2px solid var(--line); font-weight: 650; }
+  .b.niet { background: #f1f2f4; color: var(--muted); font-weight: 500; }
+  details.thema { border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; padding: 8px 12px; font-size: 14.5px; }
+  details.thema > summary { cursor: pointer; }
+  details.kand { margin: 6px 0 6px 12px; font-size: 14px; }
+  details.kand > summary { cursor: pointer; }
+  details.kand blockquote { margin: 6px 0; padding: 6px 10px; border-left: 3px solid var(--line); background: #fafbfc; }
+  details.kand p { margin: 4px 0; }
+  details.meer { font-size: 14px; }
+  details.meer summary { cursor: pointer; color: var(--accent); }
+  details.meer p { margin: 6px 0; }
+  @media (max-width: 600px) { .item dl { grid-template-columns: 1fr; } .ouitleg { margin-left: 0; } }
+  .summary { display: flex; align-items: stretch; gap: 12px; margin: 18px 0; flex-wrap: wrap; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; min-width: 110px; }
+  .stat b { display: block; font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 13px; color: var(--muted); }
+  .stat.naief { background: transparent; border-style: dashed; }
+  .stat.naief b { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 2px; }
+  .arrow { align-self: center; color: var(--muted); font-size: 22px; }
+  .stat.eisen b { color: var(--accent); }
+  .stat.open b { color: var(--warn); }
+  .acts { display: flex; gap: 10px; flex-wrap: wrap; }
+  details.sec { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 14px; }
+  details.sec > summary { list-style: none; cursor: pointer; padding: 14px 18px; font-weight: 620; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  details.sec > summary::-webkit-details-marker { display: none; }
+  details.sec > summary::before { content: "▸"; color: var(--muted); transition: transform .15s; }
+  details.sec[open] > summary::before { transform: rotate(90deg); }
+  details.sec > summary .n { color: var(--muted); font-weight: 500; }
+  details.sec > summary .hint { color: var(--muted); font-weight: 400; font-size: 13.5px; margin-left: auto; }
+  .sec-body { padding: 0 18px 14px; }
+  details.sec.vragen { border-color: #e8c98f; background: var(--warn-soft); }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; background: #fff; }
+  .card .top { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; cursor: pointer; }
+  .card .id { font: 600 12px ui-monospace, Menlo, monospace; color: var(--muted); }
+  .card .titel { font-weight: 600; }
+  .badges { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+  .b { font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+  .b.wet { background: var(--law-soft); color: var(--law); font-weight: 600; }
+  .b.contract { background: var(--contract-soft); color: var(--contract); }
+  .b.referentie { background: #eef0f2; color: var(--muted); }
+  .b.ok { background: var(--ok-soft); color: var(--ok); }
+  .b.adr { background: #fff; border: 1px solid var(--line); color: var(--muted); }
+  .b.casus { background: var(--warn-soft); color: var(--warn); }
+  .card .body { display: none; margin-top: 10px; font-size: 15px; }
+  .card.open .body { display: block; }
+  .card blockquote { margin: 0 0 10px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 6px 6px 0; }
+  .card dl { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 4px 12px; margin: 0; }
+  .card dt { color: var(--muted); font-size: 13.5px; }
+  .card dd { margin: 0; }
+  a { color: var(--accent); }
+  .vq { background: #fff; border: 1px solid #ecd6a8; border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; }
+  .vq .dep { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+  code { font: 12.5px ui-monospace, Menlo, monospace; background: #f1f2f4; padding: 0 4px; border-radius: 4px; overflow-wrap: anywhere; }
+  ul.weg { margin: 0; padding-left: 18px; } ul.weg li { margin: 5px 0; } ul.weg .r { color: var(--muted); }
+  ul.prop li { margin: 6px 0; }
+  .src { color: var(--muted); font-size: 13.5px; }
+  table.antw { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  table.antw td { padding: 7px 6px; border-top: 1px solid var(--line); vertical-align: top; }
+  table.antw td:last-child { text-align: right; white-space: nowrap; }
+  .link { background: none; border: 0; color: var(--accent); text-decoration: underline; padding: 0; }
+  footer { color: var(--muted); font-size: 13px; max-width: 1240px; margin: 0 auto; padding: 0 max(4vw, 16px) 28px; }
+  @media (max-width: 900px) { .qgrid { grid-template-columns: 1fr; } .rail { position: static; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  @media print {
+    header .steps, .acts, footer, .toc, #o-antwoorden button { display: none !important; }
+    section.onderdeel { break-inside: auto; border: 0; padding: 0; } details.meer { display: block; } details.meer > * { display: block; }
+    .wrap { padding: 0; } details.sec { break-inside: avoid; } .card .body { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Inkooptafel · pilot</h1>
+    <p>Van SEAL-niveau en scope naar passende, herleidbare eisen</p>
+  </div>
+  <nav class="steps" id="steps">
+    <button data-view="start">1 · Start</button>
+    <button data-view="vragen">2 · Vragen</button>
+    <button data-view="advies">3 · Advies</button>
+  </nav>
+</header>
+
+<div class="wrap">
+  <section class="view" id="v-start">
+    <h2>Welke eisen passen bij deze inkoop?</h2>
+    <p class="lead">Je beantwoordt een korte reeks vragen over wat je koopt, welke gegevens erin gaan en wie erbij kan. Daarna krijg je de eisen die bij het SEAL-niveau én bij deze inkoop passen, met de bron van elke eis, en wat je kunt weglaten. Weet je iets niet, dan is dat een goed antwoord: het wordt een open vraag.</p>
+    <div class="block">
+      <h3><span class="num">1</span>Waar begin je?</h3>
+      <p class="muted small">Een voorbeeld vult de antwoorden in uit de casusbeschrijving. Je loopt ze daarna een voor een na.</p>
+      <div class="choices" id="casussen"></div>
+    </div>
+    <div class="block">
+      <h3><span class="num">2</span>Welk SEAL-niveau geldt?</h3>
+      <p class="muted small">Het niveau volgt uit de classificatie van het proces en de gegevens (stap 01). Weet je het niet, vraag het dan aan de proceseigenaar of de informatiebeveiliger.</p>
+      <div class="choices" id="seals"></div>
+    </div>
+    <button class="primary" id="start" disabled>Start de vragen →</button>
+  </section>
+
+  <section class="view" id="v-vragen">
+    <div class="qgrid">
+      <div>
+        <div class="themes" id="themes"></div>
+        <div class="bar"><i id="bar"></i></div>
+        <div class="qcard" id="qcard"></div>
+        <div class="skipnote" id="skipnote"></div>
+      </div>
+      <aside class="rail" id="rail"></aside>
+    </div>
+  </section>
+
+  <section class="view" id="v-advies">
+    <div class="small muted" id="adv-kop"></div>
+    <h2 id="adv-titel"></h2>
+    <p class="lead" id="adv-lead"></p>
+    <div class="acts">
+      <button class="ghost" id="terug">← Terug naar de vragen</button>
+      <button class="primary" id="kopieer">Kopieer als tekst</button>
+      <button class="ghost" id="print">Afdrukken / PDF</button>
+      <span class="small muted" id="kopieer-status" role="status"></span>
+    </div>
+    <nav class="toc" id="toc"></nav>
+    <div id="secties"></div>
+  </section>
+</div>
+
+<footer>
+  Pilot van pitch-n-patch, OneGov #3. Kleine bibliotheek van 30 eisen; de SEAL-niveaus per eis zijn een inschatting van het team. Geen juridisch advies.
+  Dezelfde antwoorden geven altijd dezelfde eisen: de selectie is regels in <code>bibliotheek.yaml</code>, zonder taalmodel. Bronnen: <code>data/sources.yaml</code>.
+</footer>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script>
+{
+  "use strict";
+  const D = window.PILOT_DATA, E = window.PilotEngine;
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  const LABELS = { dienstverlener: "Dienstverlener: levert en draait de dienst", softwaremaker: "Softwaremaker", reseller: "Reseller: verkoopt alleen door",
+    saas: "SaaS: software die de leverancier draait", paas: "PaaS: een platform", iaas: "IaaS / hosting", licentie: "Alleen licenties",
+    geen: "Geen", bag: "BAG", brp: "BRP", woz: "WOZ", bgt: "BGT", laag: "Laag", midden: "Midden", hoog: "Hoog" };
+  const KORT = { dienstverlener: "dienstverlener", reseller: "reseller", saas: "SaaS", paas: "PaaS", iaas: "IaaS", licentie: "licenties" };
+  const SEALINFO = {
+    "SEAL-1": ["Juridische soevereiniteit", "EU-recht is formeel van toepassing, maar beperkt afdwingbaar."],
+    "SEAL-2": ["Datasoevereiniteit", "EU-recht geldt en is afdwingbaar; er blijven wezenlijke afhankelijkheden buiten de EU."],
+    "SEAL-3": ["Digitale weerbaarheid", "Wezenlijke invloed vanuit de EU; zeggenschap van buiten de EU is marginaal."],
+    "SEAL-4": ["Volledige digitale soevereiniteit", "Technologie en beheer volledig onder EU-zeggenschap, alleen onder EU-recht."],
+  };
+  const BASIS = { wet: "wet", baseline: "baseline", contract: "contract", referentie: "referentie", verzwarend: "verzwarend" };
+  const EIS = Object.fromEntries(D.eisen.map((e) => [e.id, e]));
+  const THEMAS = Object.keys(D.themas);
+  const VOLGORDE = THEMAS.flatMap((t) => Object.keys(D.feiten).filter((f) => D.feiten[f].thema === t));
+
+  const state = { view: "start", casus: null, seal: null, feiten: {}, uitCasus: new Set(), huidig: null, effect: null };
+  let vorigeIds = new Set();
+
+  // ---------- relevantie: een vraag die bij de huidige antwoorden niets meer uitmaakt, slaan we over ----------
+  function relevant(f) {
+    const d = D.feiten[f];
+    for (const [k, w] of Object.entries(d.vervalt_als || {})) if (!E.isOnbekend(state.feiten[k]) && E.matches(state.feiten[k], w)) return false;
+    const h = d.herkomst || [];
+    if (h.some((x) => x.id === "regel")) return true;
+    return h.some((x) => {
+      const e = EIS[x.id];
+      // Het BBN bepaalt zelf het niveau van VNG-eisen; anders moet de eis op dit SEAL-niveau (eis of wens) gelden.
+      const opNiveau = e && (e.basis === "wet" || (f === "bbn" && e.bbn) || (e.levels || []).concat(e.wens || []).includes(state.seal));
+      if (!opNiveau) return false;
+      return Object.entries(e.als || {}).every(([k, w]) => k === f || E.isOnbekend(state.feiten[k]) || E.matches(state.feiten[k], w));
+    });
+  }
+  const flow = () => VOLGORDE.filter(relevant);
+  const beantwoord = (f) => !E.isOnbekend(state.feiten[f]) && !state.uitCasus.has(f);
+
+  // ---------- navigatie ----------
+  function toon(view) {
+    if (view !== "start" && !state.seal) return;
+    state.view = view;
+    document.querySelectorAll(".view").forEach((v) => v.classList.toggle("on", v.id === "v-" + view));
+    document.querySelectorAll("#steps button").forEach((b) => { b.classList.toggle("on", b.dataset.view === view); b.disabled = b.dataset.view !== "start" && !state.seal; });
+    render();
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll("#steps button").forEach((b) => (b.onclick = () => toon(b.dataset.view)));
+  function gaNaar(f) { state.huidig = f; state.effect = null; toon("vragen"); }
+  function volgende() {
+    const i = VOLGORDE.indexOf(state.huidig);
+    const nxt = VOLGORDE.slice(i + 1).find(relevant);
+    if (nxt) { state.huidig = nxt; state.effect = null; render(); window.scrollTo(0, 0); } else toon("advies");
+  }
+  function vorige() {
+    const i = VOLGORDE.indexOf(state.huidig);
+    const prv = VOLGORDE.slice(0, i).reverse().find(relevant);
+    if (prv) { state.huidig = prv; state.effect = null; render(); } else toon("start");
+  }
+
+  // ---------- start ----------
+  function renderStart() {
+    const opties = [["__leeg", "Nieuwe inkoop", "Alle vragen staan open."]]
+      .concat(Object.entries(D.casussen).map(([k, c]) => [k, c.naam, `Voorbeeldcasus · ${c.seal}`]));
+    $("#casussen").innerHTML = opties.map(([k, t, s]) =>
+      `<button class="choice ${state.casus === k ? "on" : ""}" data-casus="${k}"><b>${esc(t)}</b><span>${esc(s)}</span></button>`).join("");
+    $("#seals").innerHTML = E.SEALS.map((s) =>
+      `<button class="choice ${state.seal === s ? "on" : ""}" data-seal="${s}"><b>${s} · ${SEALINFO[s][0]}</b><span>${SEALINFO[s][1]}</span></button>`).join("");
+    document.querySelectorAll("[data-casus]").forEach((b) => (b.onclick = () => {
+      const k = b.dataset.casus; state.casus = k;
+      if (k === "__leeg") { state.feiten = {}; state.uitCasus = new Set(); }
+      else {
+        state.feiten = { ...D.casussen[k].feiten }; state.seal = D.casussen[k].seal;
+        state.uitCasus = new Set(Object.keys(state.feiten).filter((f) => !E.isOnbekend(state.feiten[f])));
+      }
+      renderStart();
+    }));
+    document.querySelectorAll("[data-seal]").forEach((b) => (b.onclick = () => { state.seal = b.dataset.seal; renderStart(); }));
+    $("#start").disabled = !(state.seal && state.casus);
+    document.querySelectorAll("#steps button").forEach((b) => (b.disabled = b.dataset.view !== "start" && !state.seal));
+  }
+  $("#start").onclick = () => { state.huidig = flow()[0]; state.effect = null; vorigeIds = new Set(); toon("vragen"); };
+
+  // ---------- antwoorden ----------
+  function waardeTekst(f, v) {
+    if (E.isOnbekend(v)) return "weet ik niet";
+    if (v === true) return "ja"; if (v === false) return "nee";
+    if (Array.isArray(v)) return v.map((x) => LABELS[x] || x).join(", ");
+    if (D.feiten[f].type === "getal") return E.euro(v);
+    return KORT[v] || LABELS[v] || String(v);
+  }
+  function ids(a) { return new Set(a.map((e) => e.id)); }
+  function zet(f, w) {
+    const voor = E.selecteer(D.eisen, state.seal, state.feiten);
+    state.feiten[f] = w; state.uitCasus.delete(f);
+    const na = E.selecteer(D.eisen, state.seal, state.feiten);
+    const a = ids(voor.eisen.concat(voor.via_gibit, voor.gunning, voor.aandacht)), b = ids(na.eisen.concat(na.via_gibit, na.gunning, na.aandacht));
+    state.effect = {
+      plus: [...b].filter((i) => !a.has(i)), min: [...a].filter((i) => !b.has(i)),
+      gibit: [...ids(na.via_gibit)].filter((i) => !ids(voor.via_gibit).has(i)),
+      onb: E.isOnbekend(w),
+    };
+    render();
+  }
+  function effectHTML() {
+    const x = state.effect; if (!x) return "";
+    if (x.onb) return `<div class="effect open">Genoteerd als open vraag. In het advies staat welke eisen ervan afhangen, zodat je het later kunt uitzoeken.</div>`;
+    const naam = (i) => `${esc(EIS[i].titel)}`;
+    const d = [];
+    if (x.gibit.length) d.push(`<b>${x.gibit.length}</b> ${x.gibit.length > 1 ? "eisen zijn" : "eis is"} al geregeld in de GIBIT: ${x.gibit.map(naam).join("; ")}`);
+    const plus = x.plus.filter((i) => !x.gibit.includes(i)), min = x.min.filter((i) => !x.gibit.includes(i));
+    if (plus.length) d.push(`<b>+${plus.length}</b> ${plus.length > 1 ? "eisen" : "eis"}: ${plus.map(naam).join("; ")}`);
+    if (min.length) d.push(`<b>−${min.length}</b> ${min.length > 1 ? "eisen vallen" : "eis valt"} weg: ${min.map(naam).join("; ")}`);
+    if (!d.length) return `<div class="effect neutraal">Dit antwoord verandert niets aan de eisen op ${state.seal}. Het kan wel later meetellen, of de proportionaliteit bepalen.</div>`;
+    return `<div class="effect">${d.join("<br>")}</div>`;
+  }
+
+  function antwoordKnoppen(f, d) {
+    const v = state.feiten[f];
+    const on = (w) => (Array.isArray(v) ? v.includes(w) : v === w) ? "on" : "";
+    if (d.type === "ja_nee") return [[true, "Ja"], [false, "Nee"]].map(([w, l]) => `<button data-a="${w}" class="${on(w)}">${l}</button>`).join("");
+    if (d.type === "getal") return `<input type="number" min="0" step="1000" id="getal" inputmode="numeric" placeholder="bedrag in euro's, zonder btw" value="${E.isOnbekend(v) ? "" : esc(v)}">`;
+    return d.opties.map((o) => `<button data-a="${esc(o)}" class="${on(o)}">${esc(LABELS[o] || o)}</button>`).join("");
+  }
+
+  function herkomstHTML(d) {
+    const h = d.herkomst || [];
+    const ne = h.filter((x) => x.id !== "regel").length, nr = h.length - ne;
+    const tel = [ne ? `${ne} ${ne === 1 ? "eis" : "eisen"}` : "", nr ? `${nr} ${nr === 1 ? "regel" : "regels"}` : ""].filter(Boolean).join(" en ");
+    const items = h.map((x) => `<li>${x.id === "regel" ? "" : `<code>${esc(x.id)}</code> `}${esc(x.titel)}<br><span class="src">${bron(x)}</span></li>`).join("");
+    return `<details class="herkomst"><summary>Dit antwoord bepaalt ${tel}: bekijk welke, en de bron</summary><ul>${items}</ul></details>`;
+  }
+
+  // ---------- vragen ----------
+  function renderVragen() {
+    const fl = flow();
+    if (!fl.includes(state.huidig)) state.huidig = fl.find((f) => VOLGORDE.indexOf(f) > VOLGORDE.indexOf(state.huidig)) || fl[0];
+    const f = state.huidig, d = D.feiten[f], t = D.themas[d.thema];
+    const pos = fl.indexOf(f) + 1;
+
+    $("#themes").innerHTML = THEMAS.map((k) => {
+      const vr = fl.filter((x) => D.feiten[x].thema === k);
+      if (!vr.length) return "";
+      const klaar = vr.every((x) => beantwoord(x) || (E.isOnbekend(state.feiten[x]) && x in state.feiten));
+      return `<button data-thema="${k}" class="${k === d.thema ? "on" : ""} ${klaar ? "klaar" : ""}">${esc(D.themas[k].titel)}</button>`;
+    }).join("");
+    document.querySelectorAll("[data-thema]").forEach((b) => (b.onclick = () => gaNaar(fl.find((x) => D.feiten[x].thema === b.dataset.thema))));
+    $("#bar").style.width = `${Math.round((100 * (pos - 1)) / fl.length)}%`;
+
+    const v = state.feiten[f];
+    const prefill = state.uitCasus.has(f)
+      ? `<div class="prefill">Uit de casusbeschrijving: <b>${esc(waardeTekst(f, v))}</b>. Klopt dat? Kies het antwoord om het te bevestigen, of kies een ander.</div>` : "";
+    const gekozen = !state.uitCasus.has(f) && f in state.feiten;
+    $("#qcard").innerHTML = `
+      <div class="kicker">${esc(t.titel)} · vraag ${pos} van ${fl.length}</div>
+      <div class="tuitleg">${esc(t.uitleg)}</div>
+      <p class="qtext">${esc(d.vraag)}</p>
+      ${prefill}
+      <div class="answers">${antwoordKnoppen(f, d)}</div>
+      ${d.type === "meerkeuze" ? `<p class="small muted">Meerdere antwoorden mogelijk.</p>` : ""}
+      <div class="onb-row"><button class="onb ${gekozen && E.isOnbekend(v) ? "on" : ""}" data-a="__onb">Weet ik niet</button>
+        <span class="small muted">Wordt een open vraag in het advies.</span></div>
+      ${effectHTML()}
+      <div class="why"><b>Waarom vragen we dit?</b>${esc(d.waarom)}${herkomstHTML(d)}</div>
+      <div class="nav"><button class="ghost" id="vorige">← Vorige</button>
+        <button class="primary" id="volgende">${state.uitCasus.has(f) ? "Klopt, volgende →" : pos === fl.length ? "Bekijk het advies →" : gekozen ? "Volgende vraag →" : "Overslaan →"}</button></div>`;
+
+    $("#qcard").querySelectorAll("[data-a]").forEach((b) => (b.onclick = () => {
+      const raw = b.dataset.a;
+      if (raw === "__onb") return zet(f, E.ONBEKEND);
+      if (d.type === "ja_nee") return zet(f, raw === "true");
+      if (d.type === "meerkeuze") {
+        let cur = Array.isArray(v) ? [...v] : [];
+        if (raw === "geen") cur = ["geen"];
+        else { cur = cur.filter((x) => x !== "geen"); cur = cur.includes(raw) ? cur.filter((x) => x !== raw) : cur.concat(raw); }
+        return zet(f, cur.length ? cur : E.ONBEKEND);
+      }
+      zet(f, raw);
+    }));
+    const g = $("#getal");
+    if (g) g.onchange = () => zet(f, g.value === "" ? E.ONBEKEND : Number(g.value));
+    $("#vorige").onclick = vorige;
+    $("#volgende").onclick = () => {
+      if (state.uitCasus.has(f)) state.uitCasus.delete(f); // "Klopt": bevestigd door de gebruiker
+      else if (!(f in state.feiten)) state.feiten[f] = E.ONBEKEND;
+      volgende();
+    };
+
+    const overgeslagen = VOLGORDE.filter((x) => !relevant(x));
+    $("#skipnote").innerHTML = overgeslagen.length
+      ? `${overgeslagen.length} ${overgeslagen.length === 1 ? "vraag wordt" : "vragen worden"} overgeslagen, omdat ${overgeslagen.length === 1 ? "die" : "ze"} bij je antwoorden en ${state.seal} niets uitmaken: ${overgeslagen.map((x) => `<i>${esc(D.feiten[x].vraag.split(/[?:]/)[0])}</i>`).join("; ")}.` : "";
+    renderRail();
+  }
+
+  function renderRail() {
+    const r = E.selecteer(D.eisen, state.seal, state.feiten);
+    const nu = r.eisen.concat(r.gunning);
+    const nieuw = new Set(nu.map((e) => e.id).filter((i) => !vorigeIds.has(i)));
+    if (!vorigeIds.size) nieuw.clear();
+    vorigeIds = new Set(nu.map((e) => e.id));
+    $("#rail").innerHTML = `
+      <div class="small muted">Tussenstand op ${state.seal}</div>
+      <div class="big">${r.eisen.length}</div>
+      <div class="was">eisen, in plaats van <s>${r.naief}</s> als je alleen naar het niveau kijkt</div>
+      <div class="mini"><span>Al geregeld in de GIBIT</span><b>${r.via_gibit.length}</b>
+        <span>Gunningscriteria</span><b>${r.gunning.length}</b>
+        <span>Weggelaten, met reden</span><b>${r.weggelaten.length}</b>
+        <span class="o">Nog open</span><b class="o">${Object.keys(r.open).length}</b></div>
+      <ul>${nu.map((e) => `<li class="${nieuw.has(e.id) ? "nieuw" : ""}"><code>${e.id}</code>${esc(e.titel)}</li>`).join("")}</ul>
+      <button class="primary" id="naar-advies">Naar het advies</button>`;
+    $("#naar-advies").onclick = () => toon("advies");
+  }
+
+  // ---------- advies ----------
+  function bron(item) {
+    const s = D.bronnen[item.source] || { name: item.source };
+    const naam = s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name);
+    return `${naam}, ${esc(item.locator)}${item.verified ? ' <span class="b ok">✓ nagelezen</span>' : ' <span class="b niet">niet nagelezen</span>'}`;
+  }
+  function eisBlok(e, onderdeel, gibitOnb) {
+    const extra = [
+      onderdeel === "pve" && ["Bewijs bij inschrijving", esc(e.bewijs)],
+      onderdeel === "pve" && e.alternatief_bewijs && ["Ook goed", esc(e.alternatief_bewijs)],
+      e.kan_gunningscriterium && ["Ook als gunning", esc(e.kan_gunningscriterium)],
+      e.gibit && gibitOnb && ["Of via de GIBIT", `GIBIT 2025 ${esc(e.gibit)} van toepassing verklaren, als je de GIBIT gebruikt`],
+    ].filter(Boolean);
+    return `<div class="item eis">
+      <div class="ihead"><span class="titel">${esc(e.titel)}</span><span class="badges"><span class="b ${BASIS[e.basis] || ""}">${esc(e.basis)}</span><span class="b adr">aan: ${esc(e.adressaat)}</span></span></div>
+      <blockquote>${esc(e.tekst)}</blockquote>
+      ${extra.length ? `<dl>${extra.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>` : ""}
+      <details class="meer"><summary>Waarom en bron · <code>${e.id}</code></summary><p>${esc(e.uitleg)}</p><p class="src">${bron(e)}</p></details>
+    </div>`;
+  }
+
+  const isKandidaat = (it) => it.eis && it.eis.kandidaat;
+  const bronNaam = (id) => (D.bronnen[id] || { name: id }).name;
+
+  // Kern (nagelezen) volledig; kandidaten per thema compact, uitklapbaar.
+  function onderdeelHTML(k, items, gibitOnb) {
+    if (k === "verantwoording") {
+      const kern = items.filter((it) => !isKandidaat(it)), kand = items.filter(isKandidaat);
+      const perBron = {};
+      for (const it of kand) perBron[it.eis.source] = (perBron[it.eis.source] || 0) + 1;
+      return `<ul class="weg">${kern.map((it) => itemHTML(it, k, gibitOnb)).join("")}</ul>` +
+        (kand.length ? `<details class="thema"><summary>${kand.length} kandidaat-eisen passen niet bij dit niveau of deze scope · ${Object.entries(perBron).map(([b, n]) => `${esc(bronNaam(b))} ${n}`).join(", ")}</summary>
+          <ul class="weg">${kand.map((it) => itemHTML(it, k, gibitOnb)).join("")}</ul></details>` : "");
+    }
+    const kern = items.filter((it) => !isKandidaat(it)), kand = items.filter(isKandidaat);
+    let html = kern.map((it) => itemHTML(it, k, gibitOnb)).join("");
+    if (kand.length) {
+      const perThema = {};
+      for (const it of kand) (perThema[it.eis.thema || "Overig"] = perThema[it.eis.thema || "Overig"] || []).push(it);
+      const themas = Object.keys(perThema).sort((a, b) => (a.startsWith("Overig") - b.startsWith("Overig")) || a.localeCompare(b, "nl"));
+      html += `<div class="kand-kop">Aanvullende kandidaat-eisen uit de bronnen <span class="b niet">nog niet nagelezen</span>
+        <div class="small muted">${kand.length} eisen die volgens de bronnen bij dit niveau en deze scope passen, per thema. Lees ze na en neem over wat past; dubbelingen met de eisen hierboven zijn mogelijk.</div></div>` +
+        themas.map((t) => {
+          const lijst = perThema[t];
+          const bronnen = [...new Set(lijst.map((it) => bronNaam(it.eis.source)))].join(", ");
+          return `<details class="thema"><summary><b>${esc(t)}</b> · ${lijst.length} · <span class="muted">${esc(bronnen)}</span></summary>
+            ${lijst.map((it) => `<details class="kand"><summary><code>${esc(it.eis.id)}</code> ${esc(it.eis.titel)}${it.eis.wens && it.eis.wens.includes(state.seal) && k === "gunning" ? ' <span class="b">wens</span>' : ""}</summary>
+              <blockquote>${esc(it.eis.tekst)}</blockquote>
+              <p class="small"><b>Bewijs:</b> ${esc(it.eis.bewijs)}</p><p class="src">${bron(it.eis)}</p><p class="small muted">${esc(it.eis.uitleg)}</p></details>`).join("")}
+          </details>`;
+        }).join("");
+    }
+    return html;
+  }
+
+  function itemHTML(it, onderdeel, gibitOnb) {
+    if (it.soort === "open") {
+      const d = D.feiten[it.feit];
+      return `<div class="item open"><b>Uitzoeken:</b> ${esc(d.vraag)} <button class="link" data-ga="${it.feit}">beantwoorden</button>
+        <div class="src">Hangt ervan af: ${it.eisen.length} ${it.eisen.length === 1 ? "eis" : "eisen"}, onder meer ${it.eisen.filter((e) => !e.kandidaat).concat(it.eisen.filter((e) => e.kandidaat)).slice(0, 4).map((e) => esc(e.titel)).join("; ")}${it.eisen.length > 4 ? " …" : ""}</div></div>`;
+    }
+    if (it.soort === "regel") return `<div class="item regel">${md(it.regel.regel)}<div class="src">${bron(it.regel)}</div></div>`;
+    if (it.soort === "gibit") return `<div class="item gibit"><b>GIBIT 2025 ${esc(it.eis.gibit)}</b> van toepassing verklaren<div class="src">Dekt: ${esc(it.eis.titel)} · ${bron(it.eis)}</div></div>`;
+    if (it.soort === "weggelaten") return `<li>${esc(it.eis.titel)} <span class="r">— ${esc(it.reden)}</span></li>`;
+    return eisBlok(it.eis, onderdeel, gibitOnb);
+  }
+
+  // Platte tekst voor in een bestek of mail; zelfde indeling als op het scherm.
+  function alsTekst(r, delen) {
+    const regels = [`Soevereiniteit in de aanbesteding: ${adviesNaam()} (${state.seal})`, ""];
+    let nr = 0;
+    for (const k of E.ONDERDELEN) {
+      const items = delen[k]; if (!items.length) continue;
+      nr++; regels.push(`${nr}. ${D.onderdelen[k].titel}`, "");
+      for (const it of items) {
+        if (it.soort === "open") regels.push(`- Uitzoeken: ${D.feiten[it.feit].vraag}`);
+        else if (it.soort === "regel") regels.push(`- ${it.regel.regel.replace(/\*\*/g, "")} (${(D.bronnen[it.regel.source] || {}).name}, ${it.regel.locator})`);
+        else if (it.soort === "gibit") regels.push(`- GIBIT 2025 ${it.eis.gibit} van toepassing verklaren (${it.eis.titel})`);
+        else if (it.soort === "weggelaten") regels.push(`- Niet gevraagd: ${it.eis.titel}. Reden: ${it.reden}`);
+        else {
+          regels.push(`${it.eis.id} ${it.eis.titel}`, it.eis.tekst);
+          if (k === "pve") regels.push(`Bewijs: ${it.eis.bewijs}`);
+          regels.push(`Bron: ${(D.bronnen[it.eis.source] || {}).name}, ${it.eis.locator}`, "");
+          continue;
+        }
+      }
+      regels.push("");
+    }
+    return regels.join("\n");
+  }
+
+  // Welke bronnen dragen dit advies, en welke zijn wel geraadpleegd maar leverden hier niets?
+  function bronnenHTML(r) {
+    const tel = {};
+    const plus = (b, k) => { (tel[b] = tel[b] || { kern: 0, kandidaat: 0, gibit: 0, onderliggend: 0, regels: 0 })[k]++; };
+    for (const e of r.eisen.concat(r.gunning, r.aandacht, r.via_gibit)) {
+      plus(e.source, e.kandidaat ? "kandidaat" : "kern");
+      if (e.gibit) plus("gibit", "gibit");
+      const m = /onderliggend:\s*([^|]+)/.exec(e.locator || "");
+      if (m && D.onderliggend[m[1].trim()]) plus(D.onderliggend[m[1].trim()], "onderliggend");
+    }
+    for (const p of r.proportionaliteit) plus(p.source, "regels");
+    const naam = (id) => { const b = D.bronnen[id] || { name: id }; return b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.name)}</a>` : esc(b.name); };
+    const rijen = Object.entries(tel).sort((a, b) => Object.values(b[1]).reduce((x, y) => x + y) - Object.values(a[1]).reduce((x, y) => x + y)).map(([id, t]) => {
+      const d = [t.kern && `${t.kern} nagelezen`, t.kandidaat && `${t.kandidaat} kandidaat`, t.gibit && `${t.gibit} via een GIBIT-artikel`,
+        t.onderliggend && `onderliggend bij ${t.onderliggend}`, t.regels && `${t.regels} ${t.regels === 1 ? "regel" : "regels"}`].filter(Boolean).join(", ");
+      return `<tr><td>${naam(id)}</td><td>${d}</td></tr>`;
+    }).join("");
+    const overig = Object.entries(D.bronnen).filter(([id, b]) => !tel[id] && b.rol !== "niet");
+    const niet = Object.entries(D.bronnen).filter(([id, b]) => !tel[id] && b.rol === "niet");
+    return `<section class="onderdeel" id="o-bronnen"><h3><span class="nr">·</span>Bronnen van dit advies</h3>
+      <p class="ouitleg">Elke eis en regel hierboven verwijst naar één van deze bronnen, met de vindplaats. ${Object.keys(tel).length} bronnen dragen dit advies; ${overig.length} zijn geraadpleegd zonder bijdrage aan deze inkoop.</p>
+      <table class="antw">${rijen}</table>
+      <details class="thema"><summary>Ook geraadpleegd, zonder bijdrage aan dit advies (${overig.length})</summary>
+        <table class="antw">${overig.map(([id, b]) => `<tr><td>${naam(id)}</td><td>${esc(b.rol)}: ${esc(b.toelichting)}</td></tr>`).join("")}</table></details>
+      <details class="thema"><summary>Niet gebruikt, met reden (${niet.length})</summary>
+        <table class="antw">${niet.map(([id, b]) => `<tr><td>${naam(id)}</td><td>${esc(b.toelichting)}</td></tr>`).join("")}</table></details>
+    </section>`;
+  }
+
+  const adviesNaam = () => (state.casus && state.casus !== "__leeg" ? D.casussen[state.casus].naam : "nieuwe inkoop");
+
+  function renderAdvies() {
+    const r = E.selecteer(D.eisen, state.seal, state.feiten);
+    const delen = E.indeling(r);
+    const gibitOnb = E.isOnbekend(state.feiten.gibit);
+    const nOpen = Object.keys(r.open).length;
+    $("#adv-kop").textContent = `${adviesNaam()} · ${state.seal} (${SEALINFO[state.seal][0].toLowerCase()})`;
+    $("#adv-titel").textContent = "Wat neem je op in de aanbesteding?";
+    const kern = (a) => a.filter((e) => !e.kandidaat).length, kand = (a) => a.filter((e) => e.kandidaat).length;
+    const nk = kern(r.eisen) + kern(r.gunning), nc = kand(r.eisen) + kand(r.gunning);
+    $("#adv-lead").textContent =
+      `${nk} nagelezen ${nk === 1 ? "eis of gunningscriterium" : "eisen en gunningscriteria"}, plus ${nc} kandidaten uit de bronnen om na te lezen` +
+(r.via_gibit.length ? `; ${r.via_gibit.length} geregeld via de GIBIT` : "") + ". " +
+      (nOpen ? `${nOpen} ${nOpen === 1 ? "punt moet" : "punten moet"} je nog uitzoeken vóór publicatie.` : "Alle vragen die ertoe doen zijn beantwoord.");
+
+    let nr = 0, html = "", toc = [];
+    for (const k of E.ONDERDELEN) {
+      const items = delen[k]; if (!items.length) continue;
+      nr++;
+      const o = D.onderdelen[k];
+      toc.push(`<a href="#o-${k}">${nr}. ${esc(o.titel.split(":")[0])} <span class="muted">${items.length}</span></a>`);
+      const inner = onderdeelHTML(k, items, gibitOnb);
+      html += `<section class="onderdeel ${k}" id="o-${k}"><h3><span class="nr">${nr}</span>${esc(o.titel)}</h3><p class="ouitleg">${esc(o.uitleg)}</p>${inner}</section>`;
+    }
+    html += bronnenHTML(r);
+    html += `<section class="onderdeel" id="o-antwoorden"><h3><span class="nr">·</span>Antwoorden waarop dit advies rust</h3>
+      <table class="antw">${VOLGORDE.map((f) => `<tr><td>${esc(D.feiten[f].vraag)}</td><td><b>${esc(relevant(f) ? waardeTekst(f, state.feiten[f]) : "niet nodig")}</b>
+        ${state.uitCasus.has(f) ? ' <span class="b casus">uit casus, niet bevestigd</span>' : ""}</td>
+        <td>${relevant(f) ? `<button class="link" data-ga="${f}">wijzig</button>` : ""}</td></tr>`).join("")}</table></section>`;
+    toc.push(`<a href="#o-bronnen">Bronnen</a>`, `<a href="#o-antwoorden">Antwoorden</a>`);
+    $("#toc").innerHTML = toc.join("");
+    const sec = $("#secties");
+    sec.innerHTML = html;
+    sec.querySelectorAll("[data-ga]").forEach((b) => (b.onclick = () => gaNaar(b.dataset.ga)));
+    $("#kopieer").onclick = async () => {
+      try { await navigator.clipboard.writeText(alsTekst(r, delen)); $("#kopieer-status").textContent = "Gekopieerd."; }
+      catch (e) { $("#kopieer-status").textContent = "Kopiëren is hier niet toegestaan; gebruik Afdrukken / PDF."; }
+    };
+  }
+  $("#terug").onclick = () => toon("vragen");
+  $("#print").onclick = () => { try { window.print(); } catch (e) { /* niet toegestaan in een ingesloten weergave */ } };
+
+  document.addEventListener("keydown", (ev) => {
+    if (state.view === "vragen" && ev.key === "Enter" && ev.target.tagName !== "INPUT" && ev.target.tagName !== "BUTTON") $("#volgende").click();
+  });
+
+  function render() {
+    if (state.view === "start") renderStart();
+    else if (state.view === "vragen") renderVragen();
+    else renderAdvies();
+  }
+  toon("start");
+}
+</script>
+</body>
+</html>

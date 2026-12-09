@@ -1,0 +1,178 @@
+# Scope-feiten: wat de tool aan de inkoper vraagt.
+# Elke vraag is in gewone taal en heeft een "waarom": de inkoper moet zien wat het antwoord doet.
+# Elke vraag moet herleidbaar zijn naar een bron: via de eisen die erop voorwaardelijk zijn (bibliotheek.yaml, "als"),
+# of via een regel hieronder ("regels") die het antwoord gebruikt. Een vraag zonder bron is een FOUT in de
+# kwaliteitscheck: dan hoort hij niet in de lijst, of mist er een eis.
+# "onbekend" is altijd een geldig antwoord; de tool maakt er dan een open vraag van.
+
+
+# De vragen worden per thema gesteld, in deze volgorde. Elk thema zegt in één zin waarom het
+# voor soevereiniteit telt. De tekst is van het team; de bron zit in de eisen per vraag.
+themas:
+  koop:
+    titel: "Wat koop je?"
+    uitleg: "Soevereiniteit begint bij de vraag wie wat draait. Een eis die niet past bij wat je koopt, kan niemand waarmaken of controleren."
+  gegevens:
+    titel: "Welke gegevens gaan erin?"
+    uitleg: "Hoe gevoeliger de gegevens, hoe meer het uitmaakt waar ze staan en wie erbij kan. Een deel van de eisen volgt hier rechtstreeks uit de wet."
+  toegang:
+    titel: "Wie kan erbij?"
+    uitleg: "Zeggenschap raak je kwijt bij wie de dienst host of beheertoegang heeft, ook als het contract iets anders zegt."
+  continuiteit:
+    titel: "Wat als het stopt?"
+    uitleg: "Kun je doorwerken bij een storing, een faillissement of een overstap? Daar zit de afhankelijkheid van één leverancier."
+  contract:
+    titel: "Hoe contracteer je?"
+    uitleg: "Veel is al geregeld in standaardvoorwaarden en in de aanbestedingsregels. Wat daar staat, hoef je niet opnieuw te eisen, en wat je eist moet in verhouding staan."
+
+feiten:
+  dienstmodel:
+    thema: koop
+    vraag: "Wat koop je: software die de leverancier voor je draait (SaaS), een platform of infrastructuur, of alleen licenties?"
+    type: keuze
+    opties: [saas, paas, iaas, licentie]
+    waarom: "Bepaalt welke eisen technisch zinvol zijn. Een SaaS-leverancier vraag je geen Infrastructure as Code."
+
+  persoonsgegevens:
+    thema: gegevens
+    vraag: "Verwerkt de dienst persoonsgegevens? Denk ook aan gebruikersaccounts, dossiers, notities en logbestanden."
+    type: ja_nee
+    waarom: "Bij persoonsgegevens is de leverancier verwerker. De AVG verplicht dan een verwerkersovereenkomst."
+
+  wettelijke_registratie:
+    thema: gegevens
+    vraag: "Worden met deze dienst basisregistraties bijgehouden? Kies alles wat van toepassing is."
+    type: meerkeuze
+    opties: [geen, bag, brp, woz, bgt]
+    waarom: "Voor een basisregistratie schrijft de wet voor hoe en hoe snel gegevens naar de landelijke voorziening gaan."
+
+  rol_leverancier:
+    thema: koop
+    vraag: "Wat doet de partij die je contracteert: levert en draait zij de dienst, maakt zij de software, of verkoopt zij alleen door (reseller)?"
+    type: keuze
+    opties: [dienstverlener, softwaremaker, reseller]
+    waarom: "Een reseller draait niets. Eisen over data, locatie en continuïteit moet je dan bij de softwaremaker of de hoster neerleggen."
+
+  bijzondere_persoonsgegevens:
+    thema: gegevens
+    vervalt_als: {persoonsgegevens: false}
+    vraag: "Gaat het om gevoelige persoonsgegevens: medische gegevens, strafrechtelijke gegevens, of andere bijzondere categorieën?"
+    type: ja_nee
+    waarom: "Bij grootschalige verwerking daarvan is een DPIA verplicht, en vraag je de leverancier daaraan mee te werken."
+
+  beheertoegang_leverancier:
+    thema: toegang
+    vraag: "Krijgt de leverancier beheertoegang tot systemen of gegevens (bijvoorbeeld voor hosting, technisch beheer of support)?"
+    type: ja_nee
+    waarom: "Wie beheertoegang heeft, kan bij de gegevens. Die toegang moet beperkt, gecontroleerd en gelogd zijn."
+
+  raamovereenkomst:
+    thema: contract
+    vraag: "Sluit je een raamovereenkomst waaronder later losse opdrachten (nadere overeenkomsten) worden geplaatst?"
+    type: ja_nee
+    waarom: "Bij een raamovereenkomst reken je de grens voor een omzeteis anders uit."
+    regels:
+      - regel: "Omzetgrens bij een raamovereenkomst"
+        source: aanbestedingswet
+        locator: "art. 2.90 lid 5 onder c en d"
+
+  gezamenlijke_inkoop:
+    thema: contract
+    vraag: "Koop je samen met andere organisaties in (bijvoorbeeld andere gemeenten of GGD's)?"
+    type: ja_nee
+    waarom: "De gegevens van elke deelnemer moeten dan gescheiden blijven, en elke deelnemer moet zelfstandig kunnen uitstappen."
+    regels:
+      - regel: "Motiveren waarom niet in percelen wordt opgedeeld"
+        source: aanbestedingswet
+        locator: "art. 1.5 lid 2 en lid 3"
+
+  gibit:
+    thema: contract
+    vraag: "Neem je de GIBIT 2025 op als inkoopvoorwaarden?"
+    type: ja_nee
+    waarom: "Veel contractafspraken (exit, verwerkersovereenkomst, SBOM, overname) staan al in de GIBIT. Die hoef je niet opnieuw als eis te schrijven, alleen te activeren."
+
+  continuiteit:
+    thema: continuiteit
+    vraag: "Hoe erg is het als de dienst een werkdag niet werkt?"
+    type: keuze
+    opties: [laag, midden, hoog]
+    toelichting: "laag = we merken het nauwelijks; midden = vervelend, een wettelijke termijn of dienstverlening komt in gevaar; hoog = burgers of ketens worden direct geraakt"
+    waarom: "Bepaalt of je uitwijk en geo-redundantie vraagt, of dat back-up en herstel volstaan."
+
+  ai:
+    thema: gegevens
+    vraag: "Zit er AI in de dienst (bijvoorbeeld een taalmodel of automatische classificatie)?"
+    type: ja_nee
+    waarom: "Bij AI vraag je naar training op jouw gegevens, de plek waar de AI draait, en de AI-verordening."
+
+  hosting_door_derde:
+    thema: toegang
+    vraag: "Draait de leverancier de dienst in een eigen datacenter, of bij een ander bedrijf (bijvoorbeeld een grote cloudaanbieder)?"
+    type: ja_nee
+    toelichting: "ja = bij een ander bedrijf"
+    waarom: "Een eis aan 'de leverancier' raakt de hoster niet vanzelf. Je moet dan ook naar de keten vragen."
+
+  opdrachtwaarde:
+    thema: contract
+    vraag: "Wat is de geraamde opdrachtwaarde in euro's, exclusief btw, over de hele looptijd?"
+    type: getal
+    waarom: "Bepaalt wat je van een inschrijver mag vragen. Een omzeteis mag bijvoorbeeld niet hoger zijn dan driemaal de opdrachtwaarde."
+    regels:
+      - regel: "Omzeteis ten hoogste driemaal de opdrachtwaarde"
+        source: aanbestedingswet
+        locator: "art. 2.90 lid 3 en lid 5"
+      - regel: "Referentie ten hoogste 60% van de opdrachtwaarde"
+        source: gids-proportionaliteit
+        locator: "voorschrift 3.5 G"
+
+  # ---------- Zes vragen uit de bronnenanalyse (bronnen/regels-informatie-naar-eis.md) ----------
+  kritieke_entiteit:
+    thema: continuiteit
+    vraag: "Is dit proces kritiek of vitaal: staat het op de IBD-lijst van kritieke processen, of is het een vitaal proces onder de Wwke?"
+    type: ja_nee
+    toelichting: "Het gaat om dit proces, niet om de gemeente als geheel: elke gemeente is essentiële entiteit onder de Cyberbeveiligingswet, dat geldt dus altijd. Gebruik de BIO2-lijst kritieke processen gemeenten van de IBD."
+    waarom: "Voor kritieke processen raadt het rijksbrede cloudbeleid af om diensten af te nemen van een leverancier die onder recht buiten de EU valt. Dat weeg je dan zwaarder mee."
+
+  gerubriceerd:
+    thema: gegevens
+    vraag: "Gaat het om gerubriceerde informatie of om gegevens die de nationale veiligheid raken?"
+    type: ja_nee
+    waarom: "Alleen dan gelden de strengere ABRO-eisen voor datalocatie en sleutelbeheer als referentie. Voor gewone gemeentelijke gegevens horen ze er niet bij."
+
+  jurisdictie_keten:
+    thema: toegang
+    vraag: "Kan de leverancier, zijn moederbedrijf, een onderaannemer, het beheer of het support onder recht van een land buiten de EU/EER vallen?"
+    type: ja_nee
+    toelichting: "Vóór de aanbesteding ken je de leverancier nog niet: beantwoord dit vanuit de marktverkenning. Komen aanbieders met een niet-EU-moeder of een niet-EU-cloud in aanmerking, dan is het antwoord ja. Een datacenter in de EU volstaat niet als vraag: het gaat om wiens recht de leverancier kan dwingen."
+    waarom: "Dan kan een buitenlandse autoriteit de leverancier verplichten gegevens te geven. De leverancier moet zulke verzoeken melden en aanvechten, en jij legt vast hoe je dit restrisico beoordeelt."
+
+  vervangbaarheid:
+    thema: continuiteit
+    vraag: "Bestaat er een reëel alternatief als je van leverancier wilt wisselen?"
+    type: keuze
+    opties: [hoog, midden, laag]
+    toelichting: "hoog = veel concurrerende aanbieders; midden = enkele alternatieven of een lang traject; laag = monopolie of oligopolie, diep verweven, hoge exitkosten"
+    waarom: "Bij lage vervangbaarheid heb je extra borging nodig: escrow ook van configuraties en sleutels."
+
+  portabiliteit:
+    thema: continuiteit
+    vraag: "Kun je gegevens en configuratie eenvoudig meenemen naar een andere leverancier?"
+    type: keuze
+    opties: [hoog, midden, laag]
+    toelichting: "hoog = open standaarden, direct exporteerbaar; midden = export kan maar kost veel inspanning of geld; laag = eigen formaten, geen standaard export, configuratie niet gedocumenteerd"
+    waarom: "Bij lage portabiliteit wil je een uitgewerkt exitplan met datamigratie en export van de configuratie."
+
+  bbn:
+    thema: gegevens
+    vraag: "Welk basisbeveiligingsniveau (BBN) heeft het proces?"
+    type: keuze
+    opties: [bbn1, bbn2, bbn3]
+    toelichting: "Uit de BIV-classificatie: de hoogste score op beschikbaarheid, integriteit of vertrouwelijkheid bepaalt het niveau (VNG Handreiking cloud, §4.3)."
+    waarom: "De VNG-handreiking kiest haar eisen per BBN: wat bij BBN1 een wens is, is bij BBN2 of BBN3 vereist. Ook stelt zij bij BBN2 en BBN3 extra voorwaarden aan diensten die niet onder EU-recht vallen. Het SEAL-niveau is daar niet hetzelfde als."
+
+  verbonden_apparaten:
+    thema: koop
+    vraag: "Bevat de scope apparaten of sensoren die gegevens genereren (bijvoorbeeld camera's, verkeerssensoren of energiemeters)?"
+    type: ja_nee
+    waarom: "Dan geeft de Data Act de gemeente recht op de gegevens van die apparaten, en moet de verkoper vooraf zeggen welke gegevens ze maken."

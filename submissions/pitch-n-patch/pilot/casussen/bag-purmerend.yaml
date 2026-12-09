@@ -1,0 +1,25 @@
+# Casus: SaaS BAG-applicatie, gemeente Purmerend (zie cases/tenderned-bag-purmerend.md).
+# De antwoorden komen uit de openbare aankondiging. Wat daar niet in staat, is "onbekend".
+naam: "SaaS BAG-applicatie, Purmerend (met Oostzaan, Waterland en Wormerland)"
+seal: SEAL-2          # uitkomst van stap 02 (aanname voor de pilot; draai ook met --seal SEAL-3)
+feiten:
+  dienstmodel: saas
+  wettelijke_registratie: [bag]
+  gezamenlijke_inkoop: true      # Purmerend koopt in namens vier gemeenten
+  persoonsgegevens: onbekend     # de casus: "check for yourself": accounts, dossiers?
+  gibit: onbekend                # staat niet in de aankondiging
+  continuiteit: midden           # wettelijke termijn van een werkdag (Wet BAG art. 31)
+  ai: false
+  hosting_door_derde: onbekend   # "cloud hosting" staat in de scope, maar niet door wie
+  opdrachtwaarde: 200000         # geraamde waarde excl. btw
+  rol_leverancier: dienstverlener   # SaaS incl. hosting en beheer
+  bijzondere_persoonsgegevens: false
+  beheertoegang_leverancier: true  # SaaS: de leverancier beheert de omgeving
+  raamovereenkomst: false
+  bbn: onbekend                  # niet in de aankondiging: volgt uit de BIV-classificatie
+  kritieke_entiteit: onbekend    # controleer de IBD-lijst kritieke processen
+  gerubriceerd: false            # adres- en gebouwgegevens, grotendeels openbaar via de landelijke BAG
+  jurisdictie_keten: onbekend    # volgt uit de marktverkenning
+  vervangbaarheid: onbekend
+  portabiliteit: onbekend
+  verbonden_apparaten: false     # de scope is een softwaredienst

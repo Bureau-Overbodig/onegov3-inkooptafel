@@ -1,0 +1,253 @@
+# Welke soevereiniteitsvraag raakt een item? Alleen items met minstens één vraag komen in het advies.
+# De vijf vragen komen uit bronnen/soevereiniteitsrelevantie.md. Gewone informatiebeveiliging (MFA, patchen,
+# pentests, certificaten, SOC), privacy zonder doorgifte en eigen organisatie vallen erbuiten: die horen wel in
+# een aanbesteding, maar niet in dit advies.
+#
+# Volgorde: 'items' (per id) gaat voor 'themas' (per thema van de kruistabel). Een kern-item zonder thema moet
+# in 'items' staan; de kwaliteitscheck faalt anders. [] betekent: bewust buiten soevereiniteit.
+# De indeling is een keuze van het team: na te lopen.
+
+vragen:
+  V1: {titel: "Wie kan erbij?", uitleg: "Toegang tot gegevens en systemen door de leverancier, zijn keten of buitenlandse autoriteiten."}
+  V2: {titel: "Onder welk recht, en bij wie ligt de zeggenschap?", uitleg: "Jurisdictie, vestiging, eigendom en overname van de leverancier en de keten."}
+  V3: {titel: "Waar staan en lopen de gegevens en de controle?", uitleg: "Datalocatie (ook back-ups en metadata), control plane en support."}
+  V4: {titel: "Kun je weg?", uitleg: "Exit, export, open standaarden, vervangbaarheid en lock-in."}
+  V5: {titel: "Kun je doordraaien?", uitleg: "Continuïteit als de leverancier of zijn jurisdictie wegvalt: uitwijk, herstel, faillissement."}
+
+themas:
+  "Exit en migratieplan": [V4]
+  "Data-export en portabiliteit": [V4]
+  "Open standaarden en interoperabiliteit": [V4]
+  "Multi-vendor en concentratie": [V4]
+  "Open source en broncode": [V4]
+  "Data-eigendom bij de gemeente": [V4]
+  "Escrow en continuïteit bij faillissement": [V4, V5]
+  "Eigendom, zeggenschap, change of control": [V2]
+  "Privileged access en personeel": [V1]
+  "Subverwerkers en keten": [V1]
+  "Sleutelbeheer bij de klant": [V1]
+  "Datavorderingen betwisten en melden": [V1, V2]
+  "Auditrecht": [V1]
+  "AI: datagebruik en modellen": [V1]
+  "Datalocatie EU/EER": [V3]
+  "Control plane in de EU": [V3]
+  "Continuïteit en incidentrespons": [V5]
+  "Back-up en onafhankelijk herstel": [V5]
+  "Geo-redundantie en uitwijk": [V5]
+  "Financiële gezondheid leverancier": [V5]
+  # buiten soevereiniteit
+  "Beveiliging (basis)": []
+  "Certificering (ISO 27001, SOC 2)": []
+  "Logging en monitoring voor de klant": []
+  "Eigen organisatie (geen eis aan de leverancier)": []
+  "Lifecycle en roadmap": []
+  "Overig": []
+  "Overig (data)": []
+  "Overig (operationeel)": []
+  "Overig (technologisch)": []
+
+items:
+  # ---- kern (bibliotheek.yaml)
+  WET-BAG-01: []          # koppeling met de landelijke voorziening: wettelijke functie
+  WET-BAG-02: []          # doorlooptijd: dienstverlening
+  WET-AVG-01: [V1]        # verwerkersovereenkomst: wie mag wat met de gegevens
+  WET-AVG-02: [V1]        # subverwerkers alleen met toestemming
+  WET-AVG-03: []          # DPIA: privacy, geen soevereiniteit
+  WET-DA-01: [V4]
+  VNG-G07: [V4]
+  VNG-G09: [V4]
+  VNG-S05: [V4]
+  GEZ-01: [V4]
+  VNG-S03: [V1, V3]
+  VNG-S09: [V1]
+  KETEN-01: [V1]
+  VNG-G11: [V2]
+  VNG-G16: [V2]
+  RES-01: [V1]
+  VNG-G26: []             # responstijden: dienstverlening
+  VNG-G32: [V5]
+  VNG-G35: [V5]
+  VNG-G29: [V5]
+  GIBIT-39: [V4, V5]
+  BEV-01: []              # informatiebeveiliging algemeen
+  GIBIT-25: [V1, V4]      # SBOM: zicht op de herkomst van software (ECSF SOV-5); was [] tot de ECSF-verwerking
+  GIBIT-26: [V2]
+  VNG-S04: [V1]
+  SVB-O2: [V1]
+  AI-01: [V1]
+  EMVI-2: [V4]
+  EMVI-6: [V5]
+  VNG-P01: [V4]           # infrastructure as code: elders opnieuw op te bouwen
+  LOC-01: [V3]
+  KEY-01: [V1]
+  ABRO-01: [V3]
+  ABRO-02: [V1]
+  JUR-01: [V1, V2]
+  JUR-02: [V2]
+  KRIT-01: [V2]
+  BBN-01: [V2]
+  PERS-01: [V1, V3]
+  PERS-02: [V2]
+  AUT-01: [V4]
+  AUT-02: [V4, V5]
+  APP-01: [V4]            # Data Act: de gemeente krijgt de gegevens van haar apparaten
+  # ---- wetten (kandidaat)
+  WET-DA-02: [V1, V2]
+  WET-AVG-04: [V3]
+  WET-CBW-01: []          # eigen zorgplicht
+  WET-ARCH-01: [V4]       # archiefbescheiden bij de leverancier: je moet ze terug kunnen krijgen (B-EXPORT)
+  # ---- uitzonderingen op het thema
+  DICTU-5.1.3: [V2]       # toepasselijk recht
+  DICTU-5.5.2: [V2]       # capaciteit en vaardigheden binnen de EU
+  IBD-N2-03: []           # versleuteling algemeen (sleutelbeheer staat apart)
+  IBD-B06: []
+  IBD-B10: []
+  SVB-A-OS-05: [V2]       # jurisdictionele context
+  SVB-A-TS-03: [V4]       # kritieke koppelingen en platformafhankelijkheden
+  SVB-A-TS-05: [V4]       # leveranciersspecifieke afhankelijkheden
+  SVB-A-OS-08: [V5]
+  SVB-A-OS-01: [V1]
+  SVB-B-OS-06: []         # leveranciersbeoordeling op IB-eisen
+  SVB-B-DS-05: [V1]       # transparantie bij toegang voor support en beheer
+  SVB-B-OS-01: [V2]       # statelijke dreigingen
+  SVB-B-OS-11: [V2]       # security operations onder EU-regie
+  SVB-B-OS-13: [V2]
+  SVB-B-TS-03: [V4]       # beleid voor selectie en beëindiging van clouddiensten
+  SVB-C-DS-05: [V1]
+  SVB-C-OS-01: [V3]
+  SVB-C-OS-08: [V2]
+  SVB-C-OS-09: [V2]
+  SVB-C-OS-10: [V2]
+  SVB-C-OS-11: [V2]
+  SVB-C-OS-15: [V2]
+  SVB-C-OS-19: [V5]
+  SVB-C-TS-05: [V4]       # geen 'sovereign prison'
+  SVB-C-TS-06: [V2]
+  SVB-C-TS-08: [V4]       # overdracht van dienstverlening
+  VNG-G15: [V2, V3]       # EU-by-design
+  VNG-G18: [V4]
+  VNG-G19: [V4]
+  VNG-G21: [V2]
+  VNG-G22: [V1]
+  VNG-G23: [V1]           # logging inzichtelijk voor de gemeente: wie kwam erbij
+  VNG-G24: [V1]
+  VNG-P02: [V4]
+  VNG-P04: [V1]
+  VNG-P07: [V4]
+  VNG-P09: [V4]
+  # ---- aanvullingen van pilot 2 (aanvullingen/*.yaml): bij [] staat de reden
+  ECSF-SOV1-ZEGGENSCHAP: [V2]
+  ECSF-SOV1-ECONOMIE: []            # economische bijdrage aan de EU: herkomst, geen functionele eis (PIANOo derde landen)
+  ECSF-SOV1-DOORDRAAIEN: [V5]
+  ECSF-SOV2-RECHT: [V2]
+  ECSF-SOV2-EXTRATERRITORIAAL: [V1, V2]
+  ECSF-SOV2-EXPORTCONTROLE: [V5]
+  ECSF-SOV2-IP: []                  # plaats van het IP: herkomst, geen functionele eis
+  ECSF-SOV3-SLEUTELS: [V1]
+  ECSF-SOV3-ZICHT: [V1]
+  ECSF-SOV3-VERWIJDEREN: [V4]
+  ECSF-SOV3-LOCATIE: [V3]
+  ECSF-SOV3-AI: [V1]
+  ECSF-SOV4-MIGRATIE: [V4]
+  ECSF-SOV4-BEHEER: [V1, V2]
+  ECSF-SOV4-TALENT: []              # talentpool in de EU: economisch beleid, geen eis aan één opdracht
+  ECSF-SOV4-DOCUMENTATIE: [V4]
+  ECSF-SOV4-ONDERAANNEMERS: [V1, V2]
+  ECSF-SOV5-HARDWARE: [V2]
+  ECSF-SOV5-SOFTWARE: [V1, V4]
+  ECSF-SOV5-KETEN: [V1]
+  ECSF-SOV6-STANDAARDEN: [V4]
+  ECSF-SOV6-LICENTIES: [V4]
+  ECSF-SOV6-ONTWERP: [V1, V4]
+  ECSF-SOV6-CHIPS: []               # Europese capaciteit in HPC en chips: industriebeleid
+  ECSF-SOV7-CERTIFICERING: []       # certificering en wettelijke naleving: beveiliging, geen soevereiniteit
+  ECSF-SOV7-SOC: [V1, V2]
+  ECSF-SOV7-LOGS: [V1]
+  ECSF-SOV7-MELDINGEN: [V2]
+  ECSF-SOV7-PATCHEN: [V5]
+  ECSF-SOV7-AUDIT: [V1]
+  ECSF-SOV8-DUURZAAMHEID: []        # duurzaamheid: hoort wel in een aanbesteding, maar is geen soevereiniteit
+  WET-CRA-SBOM: [V1, V4]
+  WET-CRA-ONDERSTEUNING: [V4, V5]
+  WET-CRA-UPDATES: [V5]
+  WET-CRA-CONFORMITEIT: []          # productveiligheid (CE-markering): beveiliging, geen soevereiniteit
+  WET-WOO-6.1: [V4]
+  WET-AI-26: []                     # AI-compliance van de gemeente zelf: hoort in de aanbesteding, maar is geen soevereiniteit
+  WET-AI-13: []                     # productinformatie onder de AI Act: compliance, geen soevereiniteit
+  CADA-29: [V2]
+  CADA-30: [V2]
+  CADA-32: []                       # toegevoegde waarde voor de Unie: economisch criterium uit een voorstel; geen geldend recht
+  CADA-L1-VESTIGING: [V2]
+  CADA-L1-LOCATIE: [V3]
+  CADA-SUPPORT: [V1, V3]
+  CADA-ONDERAANNEMERS: [V1]
+  CADA-KWETSBAARHEDEN: [V2]
+  CADA-PERSONEEL: [V1]
+  CADA-CERTIFICAAT: []              # cyberbeveiligingscertificaat: beveiliging, geen soevereiniteit
+  CADA-AI: [V1]
+  CADA-DERDELANDCONTROLE: [V1, V2, V5]
+  CADA-SBOM: [V1, V4]
+  CADA-OP-AFSTAND: [V5]
+  CADA-SCHEIDING: [V2]
+  GEMMA-S1-CONTROLE: [V3]
+  GEMMA-S1-EU: [V1, V2]
+  GEMMA-S1-HERSTEL: [V5]
+  GEMMA-S2-LOCATIE: [V3]
+  GEMMA-S2-AFSCHERMING: [V1, V2]
+  GEMMA-S2-SLEUTELS: [V1]
+  GEMMA-S2-KETEN: [V1]
+  GEMMA-S2-MIGRATIE: [V4]
+  GEMMA-S3-LOCATIE: [V3]
+  GEMMA-S3-GIBIT: []                # de GIBIT als geheel: per bouwsteen staat welk GIBIT-artikel geldt
+  GEMMA-S3-EXIT: [V4]
+  GEMMA-S3-STANDAARDEN: [V4]
+  GEMMA-S3-SPREIDING: [V4]
+  GEMMA-S4-TRANSPARANTIE: [V1]
+  GEMMA-S4-EXIT: [V4]
+  GEMMA-S4-RISICO: [V2]
+  GEMMA-S4-COMPLIANCE: []           # AVG en BIO in het algemeen: privacy en beveiliging
+  EMVI-1: [V4, V5]
+  EMVI-3: [V2]
+  EMVI-4: [V4]
+  EMVI-5: [V1]
+  BIO-5.20.02: [V2]
+  BIO-5.20.03: []                   # aantonen van beveiligingseisen: beveiliging
+  BIO-5.20.04: [V1]
+  BIO-5.20.06: [V4]
+  BIO-5.21.02: [V1]
+  BIO-5.21.03: [V1]
+  BIO-5.21.04: [V1]
+  BIO-5.23.01: [V2]
+  BIO-5.30.01: []                   # eigen continuïteitsplannen testen: eigen organisatie
+  BIO-8.13.03: []                   # back-uphygiëne geldt altijd; het soevereiniteitsdeel (herstel zonder de leverancier) is B-BACKUP
+  NORA-NAP07: [V4]
+  NORA-NAP08: [V4]
+  NORA-OVERIG: []                   # dienstverlening, gegevens, risico's en kwaliteit: geen soevereiniteit
+  DORA-30-2B: [V3]
+  DORA-30-2D: [V4, V5]
+  DORA-30-2H: []                    # algemene beëindigingsrechten; het soevereiniteitsdeel (beëindigen bij wijziging van zeggenschap) is B-OVERNAME
+  DORA-30-3B: [V2]
+  DORA-30-3C: [V5]
+  DORA-30-3E: [V1]
+  DORA-30-3F: [V4, V5]
+  RCB-3.1: [V2]
+  RCB-3.2: [V4, V5]
+  RCB-DTIA: [V2, V3]
+  RCB-4.3-ESSENTIEEL: [V2]
+  RCB-4.6-SLEUTELS: [V1]
+  RCB-4.6-BIJZONDER: [V2, V3]
+  RCB-5.2-GERUBRICEERD: [V3]
+  DPIA-DOORGIFTE: [V2, V3]
+  DPIA-OVERIG: []                   # privacy: hoort in een aanbesteding, maar is geen soevereiniteit
+  ES-I-JURISDICTIE: [V2]
+  ES-II-TECHNISCH: [V4]
+  ES-III-OPERATIONEEL: [V1, V3]
+  ES-IV-DATA: [V1, V3]
+  ES-V-ECONOMISCH: []               # economische bijdrage: herkomst, geen functionele eis (PIANOo derde landen)
+  TZ-AANBESTEDING: [V3, V4]
+  TZ-OVERSTAP: [V4]
+  TZ-LOCKIN: [V4]
+  TZ-GEZAMENLIJK: [V4]
+  TZ-BACKUP: [V5]
+  VNG-PP-OPEN: [V4]
+  VNG-PP-EXIT: [V4]

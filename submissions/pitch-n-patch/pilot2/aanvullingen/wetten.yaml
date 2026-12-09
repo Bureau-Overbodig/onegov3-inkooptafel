@@ -1,0 +1,25 @@
+# Wetten die nog niet in de bibliotheek van pilot 1 stonden: CRA, Woo en AI Act. Artikeltekst gelezen op 9 dec 2026
+# (bronnen/documenten, tekst in bronnen/cache/txt); samenvatting en vertaling naar het advies zijn van het team.
+# De labels (raakt het soevereiniteit?) en de redenen staan in soevereiniteit.yaml.
+eisen:
+- {id: WET-CRA-SBOM, source: cra, locator: "bijlage I, deel II, punt 1; bijlage II, punt 9", kandidaat: true, basis: wet,
+   titel: "Softwarestuklijst (SBOM)",
+   tekst: "De fabrikant stelt een softwarestuklijst op in een gangbaar machineleesbaar formaat. Hij hoeft die niet aan de gebruiker te geven: bijlage II noemt het alleen 'indien de fabrikant besluit' hem beschikbaar te stellen. Wie hem wil hebben, moet hem dus vragen."}
+- {id: WET-CRA-ONDERSTEUNING, source: cra, locator: "art. 13 lid 8", kandidaat: true, basis: wet,
+   titel: "Ondersteuningsperiode van ten minste vijf jaar",
+   tekst: "De fabrikant behandelt kwetsbaarheden gedurende een ondersteuningsperiode die hij vooraf vaststelt; die is ten minste vijf jaar, tenzij het product korter meegaat."}
+- {id: WET-CRA-UPDATES, source: cra, locator: "bijlage I, deel II, punt 8", kandidaat: true, basis: wet,
+   titel: "Beveiligingsupdates onverwijld en kosteloos",
+   tekst: "Beveiligingsupdates worden onverwijld verspreid en, tenzij met een zakelijke gebruiker anders afgesproken, kosteloos."}
+- {id: WET-CRA-CONFORMITEIT, source: cra, locator: "art. 6, art. 13 lid 1-2, art. 28-30", kandidaat: true, basis: wet,
+   titel: "Essentiële cyberbeveiligingseisen en CE-markering",
+   tekst: "Producten met digitale elementen voldoen aan de essentiële eisen van bijlage I en dragen een CE-markering."}
+- {id: WET-WOO-6.1, source: woo, locator: "art. 6.1", kandidaat: true, basis: wet,
+   titel: "Digitale documenten duurzaam toegankelijk",
+   tekst: "Het bestuursorgaan treft maatregelen om zijn digitale documenten duurzaam toegankelijk te maken. Dat geldt ook voor documenten in een systeem van een leverancier: de gemeente moet ze kunnen terugvinden en eruit halen."}
+- {id: WET-AI-26, source: ai-act, locator: "art. 26 (gebruiksverantwoordelijken van AI-systemen met een hoog risico)", kandidaat: true, basis: wet,
+   titel: "Plichten van de gebruiksverantwoordelijke bij AI met een hoog risico",
+   tekst: "Gebruik volgens de gebruiksaanwijzing, menselijk toezicht, bewaren van automatisch gegenereerde logs voor zover de gemeente daar controle over heeft, en informeren van betrokkenen."}
+- {id: WET-AI-13, source: ai-act, locator: "art. 13 (transparantie en informatieverstrekking)", kandidaat: true, basis: wet,
+   titel: "Gebruiksaanwijzing en transparantie van de aanbieder",
+   tekst: "De aanbieder van een AI-systeem met een hoog risico levert een gebruiksaanwijzing met de informatie die de gebruiksverantwoordelijke nodig heeft."}

@@ -1,0 +1,1582 @@
+<?xml version="1.0" encoding="utf-8"?>
+<toestand xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" bwb-ng-vast-deel="http://wetten.overheid.nl/id/BWBR0032919/2026-11-06/0" xsi:noNamespaceSchemaLocation="https://repository.officiele-overheidspublicaties.nl/Schema/BWB-toestand/2016-1/xsd/toestand_2016-1.xsd" bwb-id="BWBR0032919" inwerkingtreding="2026-11-06">
+  <bwb-inputbestand />
+  <bwb-wijzigingen />
+  <redactionele-correcties />
+  <wetgeving dtdversie="2.0" soort="AMvB" stam-id="12113043" versie-id="31891202" id="C45497031" label-id="12084674" inwerkingtredingsdatum="2026-10-28">
+    <intitule bwb-ng-variabel-deel="/Intitule" stam-id="12113073" versie-id="20200462" id="C28414121" label-id="12084444" inwerking="2013-04-01" bron="Stb.2013-58" effect="nieuwe-regeling" ondertekening_bron="2013-02-11" publicatie_bron="2013-02-19" publicatie_iwt="2013-02-19" status="goed">Besluit van 11 februari 2013, houdende de regeling van enkele onderwerpen van de Aanbestedingswet 2012 (Aanbestedingsbesluit)<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2013-58"><publicatiejaar>2013</publicatiejaar><publicatienr>58</publicatienr><uitgiftedatum isodatum="2013-02-19">19-02-2013</uitgiftedatum><ondertekeningsdatum isodatum="2013-02-11">11-02-2013</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2013-58"><publicatiejaar>2013</publicatiejaar><publicatienr>58</publicatienr><uitgiftedatum isodatum="2013-02-19">19-02-2013</uitgiftedatum><ondertekeningsdatum isodatum="2013-02-11">11-02-2013</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2013-04-01">01-04-2013</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></intitule>
+    <citeertitel bwb-ng-variabel-deel="/Citeertitel" status="officieel" stam-id="12113083" versie-id="20200472" id="C28414131" label-id="12084454" inwerking="2013-04-01" bron="Stb.2013-58" effect="nieuwe-regeling" ondertekening_bron="2013-02-11" publicatie_bron="2013-02-19" publicatie_iwt="2013-02-19">Aanbestedingsbesluit<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2013-58"><publicatiejaar>2013</publicatiejaar><publicatienr>58</publicatienr><uitgiftedatum isodatum="2013-02-19">19-02-2013</uitgiftedatum><ondertekeningsdatum isodatum="2013-02-11">11-02-2013</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2013-58"><publicatiejaar>2013</publicatiejaar><publicatienr>58</publicatienr><uitgiftedatum isodatum="2013-02-19">19-02-2013</uitgiftedatum><ondertekeningsdatum isodatum="2013-02-11">11-02-2013</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2013-04-01">01-04-2013</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></citeertitel>
+    <wet-besluit>
+      <aanhef bwb-ng-variabel-deel="/Aanhef" stam-id="12113093" versie-id="20200482" id="C28414141" label-id="12084464" inwerking="2013-04-01" bron="Stb.2013-58" effect="nieuwe-regeling" ondertekening_bron="2013-02-11" publicatie_bron="2013-02-19" publicatie_iwt="2013-02-19" status="goed">
+        <wij>Wij Beatrix, bij de gratie Gods, Koningin der Nederlanden, Prinses van Oranje-Nassau, enz. enz. enz.</wij>
+        <considerans>
+          <considerans.al bevat="voordracht">Op de voordracht van Onze Minister van Economische Zaken, Landbouw en Innovatie van 5 november 2012, nr. WJZ / 12338533 gedaan, in overeenstemming met het gevoelen van de Ministerraad;</considerans.al>
+          <considerans.al bevat="grondslag">Gelet op <extref doc="32004L0017" label="richtlijn" reeks="Celex">richtlijn nr. 2004/17/EG</extref> van het Europees parlement en de Raad van de Europese Unie houdende coördinatie van de procedures voor het plaatsten van opdrachten in de sectoren water- en energievoorziening, vervoer en postdiensten (PbEU 2004 L 134), <extref doc="32004L0018" label="richtlijn" reeks="Celex">richtlijn nr. 2004/18/EG</extref> van het Europees Parlement en de Raad van de Europese Unie van 31 maart 2004 betreffende de coördinatie van de procedures voor het plaatsen van overheidsopdrachten voor werken, leveringen en diensten (PbEU 2004 L 134) en de <extref verwijzing-id="2553112" doc="jci1.3:c:BWBR0032203&amp;artikel=1.10" bwb-id="BWBR0032203" label-id="11870894">artikelen 1.10, derde lid</extref>, <extref verwijzing-id="2553113" doc="jci1.3:c:BWBR0032203&amp;artikel=1.13" bwb-id="BWBR0032203" label-id="11870934">1.13, derde lid</extref>, <extref verwijzing-id="2553114" doc="jci1.3:c:BWBR0032203&amp;artikel=1.16" bwb-id="BWBR0032203" label-id="11870974">1.16, derde lid</extref>, <extref verwijzing-id="2553115" doc="jci1.3:c:BWBR0032203&amp;artikel=1.22" bwb-id="BWBR0032203" label-id="11871064">1.22, eerste lid</extref>, <extref verwijzing-id="2553116" doc="jci1.3:c:BWBR0032203&amp;artikel=2.84" bwb-id="BWBR0032203" label-id="11872284">2.84, tweede lid</extref>, <extref verwijzing-id="2553117" doc="jci1.3:c:BWBR0032203&amp;artikel=4.6" bwb-id="BWBR0032203" label-id="11874584">4.6</extref>, <extref verwijzing-id="2553118" doc="jci1.3:c:BWBR0032203&amp;artikel=4.7" bwb-id="BWBR0032203" label-id="11874604">4.7, eerste lid, onder b</extref>, en <extref verwijzing-id="2553119" doc="jci1.3:c:BWBR0032203&amp;artikel=4.12" bwb-id="BWBR0032203" label-id="11874684">4.12, eerste lid, van de Aanbestedingswet 2012</extref>;</considerans.al>
+          <considerans.al bevat="gehoord">De Afdeling advisering van de Raad van State gehoord (advies van 20 december 2012, nr. W15.12.0455/IV);</considerans.al>
+          <considerans.al bevat="gezien">Gezien het nader rapport van Onze Minister van Economische Zaken van 7 februari 2013, nr. WJZ / 13017859;</considerans.al>
+        </considerans>
+        <afkondiging>
+          <al>Hebben goedgevonden en verstaan:</al>
+        </afkondiging>
+        <meta-data>
+          <brondata>
+            <oorspronkelijk>
+              <publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2013-58">
+                <publicatiejaar>2013</publicatiejaar>
+                <publicatienr>58</publicatienr>
+                <uitgiftedatum isodatum="2013-02-19">19-02-2013</uitgiftedatum>
+                <ondertekeningsdatum isodatum="2013-02-11">11-02-2013</ondertekeningsdatum>
+              </publicatie>
+            </oorspronkelijk>
+            <inwerkingtreding>
+              <publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2013-58">
+                <publicatiejaar>2013</publicatiejaar>
+                <publicatienr>58</publicatienr>
+                <uitgiftedatum isodatum="2013-02-19">19-02-2013</uitgiftedatum>
+                <ondertekeningsdatum isodatum="2013-02-11">11-02-2013</ondertekeningsdatum>
+              </publicatie>
+              <inwerkingtreding.datum isodatum="2013-04-01">01-04-2013</inwerkingtreding.datum>
+            </inwerkingtreding>
+          </brondata>
+        </meta-data>
+      </aanhef>
+      <wettekst>
+        <hoofdstuk bwb-ng-variabel-deel="/Hoofdstuk1" stam-id="12113113" versie-id="20200502" id="C28414161" label-id="12084484" inwerking="2013-04-01" label="Hoofdstuk 1" bron="Stb.2013-58" effect="nieuwe-regeling" ondertekening_bron="2013-02-11" publicatie_bron="2013-02-19" publicatie_iwt="2013-02-19" status="goed">
+          <kop>
+            <label>Hoofdstuk</label>
+            <nr status="officieel">1</nr>
+            <titel status="officieel">Begripsbepalingen</titel>
+          </kop>
+          <artikel bwb-ng-variabel-deel="/Hoofdstuk1/Artikel1" stam-id="12113103" versie-id="31891192" id="C45497021" label-id="12084474" inwerking="2026-11-06" label="Artikel 1" bron="Stb.2026-370" effect="wijziging" ondertekening_bron="2026-10-28" publicatie_bron="2026-11-05" publicatie_iwt="2026-11-05" status="goed">
+            <kop>
+              <label>Artikel</label>
+              <nr status="officieel">1</nr>
+            </kop>
+            <al>In dit besluit en de daarop berustende bepalingen wordt verstaan onder:</al>
+            <lijst level="single" nr-sluiting="." start="1" type="ongemarkeerd">
+              <li bwb-ng-variabel-deel="/Hoofdstuk1/Artikel1/Onderdeel_1">
+                <al>
+                  <nadruk type="cur">eidas-verordening:</nadruk> verordening (EU) nr. 910/2014 van het Europees Parlement en de Raad van 23 juli 2014 betreffende elektronische identificatie en vertrouwensdiensten voor elektronische transacties in de interne markt en tot intrekking van richtlijn; 1999/93/EG (PbEU 2014, L 257);</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Hoofdstuk1/Artikel1/Onderdeel_2">
+                <al>
+                  <nadruk type="cur">elektronische handtekening:</nadruk> elektronische handtekening als bedoeld in artikel 3, onderdeel 10, van de eidas-verordening;</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Hoofdstuk1/Artikel1/Onderdeel_3">
+                <al>
+                  <nadruk type="cur">Europese lijst van syntaxen:</nadruk> lijst van syntaxen waarvan het referentienummer op grond van artikel 3 van <extref doc="32014L0055" label="richtlijn" reeks="Celex">richtlijn 2014/55</extref>/EU bekend is gemaakt in het Publicatieblad van de Europese Unie;</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Hoofdstuk1/Artikel1/Onderdeel_4">
+                <al>
+                  <nadruk type="cur">Europese norm voor elektronische facturering:</nadruk> Europese norm als bedoeld in artikel 2, eerste lid, onderdeel b, van verordening (EU) nr. 1025/2012 voor elektronische facturering waarvan het referentienummer op grond van artikel 3 van <extref doc="32014L0055" label="richtlijn" reeks="Celex">richtlijn 2014/55</extref>/EU bekend is gemaakt in het Publicatieblad van de Europese Unie;</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Hoofdstuk1/Artikel1/Onderdeel_5">
+                <al>
+                  <nadruk type="cur">geavanceerde elektronische handtekening:</nadruk> elektronische handtekening als bedoeld in artikel 3, onderdeel 11, van de eidas-verordening;</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Hoofdstuk1/Artikel1/Onderdeel_6">
+                <al>
+                  <nadruk type="cur">syntax:</nadruk> machineleesbare taal of taalvariant die wordt gebruikt om de in een elektronische factuur vervatte gegevenselementen weer te geven;</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Hoofdstuk1/Artikel1/Onderdeel_7">
+                <al>
+                  <nadruk type="cur">verordening (EU) 2022/1031:</nadruk>
+                  <extref doc="32022R1031" label="verordening" reeks="Celex">verordening (EU) 2022/1031</extref> van het Europees Parlement en de Raad van 23 juni 2022 over toegang van ondernemers, goederen en diensten uit derde landen tot de aanbestedings- en concessiemarkten van de Unie en procedures ter ondersteuning van onderhandelingen over toegang van ondernemers, goederen en diensten uit de Unie tot de aanbestedings- en concessiemarkten van derde landen (Instrument voor Internationale Overheidsopdrachten – IIO) (PbEU 2022, L 173);.</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Hoofdstuk1/Artikel1/Onderdeel_8">
+                <al>
+                  <nadruk type="cur">verordening (EU) nr. 1025/2012:</nadruk> Verordening (EU) nr. 1025/2012 van het Europees Parlement en de Raad van 25 oktober 2012 betreffende Europese normalisatie, tot wijziging van de <extref doc="31989L0686" label="richtlijn" reeks="Celex">Richtlijnen 89/686/EEG</extref> en <extref doc="31993L0015" label="richtlijn" reeks="Celex">93/15/EEG</extref> van de Raad alsmede de Richtlijnen <extref doc="31994L0004" label="richtlijn" reeks="Celex">94/4/EG</extref>, <extref doc="31994L0025" label="richtlijn" reeks="Celex">94/25/EG</extref>, <extref doc="31995L0016" label="richtlijn" reeks="Celex">95/16/EG</extref>, <extref doc="31997L0023" label="richtlijn" reeks="Celex">97/23/EG</extref>, <extref doc="31998L0034" label="richtlijn" reeks="Celex">98/34/EG</extref>, <extref doc="32004L0022" label="richtlijn" reeks="Celex">2004/22/EG</extref>, <extref doc="32007L0023" label="richtlijn" reeks="Celex">2007/23/EG</extref>, <extref doc="32009L0023" label="richtlijn" reeks="Celex">2009/23/EG</extref> en <extref doc="32009L0105" label="richtlijn" reeks="Celex">2009/105/EG</extref> van het Europees Parlement en de Raad en tot intrekking van Beschikking <extref doc="31987L0095" label="richtlijn" reeks="Celex">87/95/EEG</extref> van de Raad en Besluit nr. <extref doc="33573L2006" label="richtlijn" reeks="Celex">1673/2006/EG</extref> van het Europees Parlement en de Raad (PbEU 2012, L 316);</al>
+              </li>
+              <li bwb-ng-variabel-deel="/Hoofdstuk1/Artikel1/Onderdeel_9">
+                <al>
+                  <nadruk type="cur">wet:</nadruk> de <extref doc="jci1.3:c:BWBR0032203" label-id="11875094" verwijzing-id="2811616" bwb-id="BWBR0032203">Aanbestedingswet 2012</extref>.</al>
+              </li>
+            </lijst>
+            <meta-data>
+              <brondata>
+                <oorspronkelijk>
+                  <publicatie effect="wijziging" soort="Stb" urlidentifier="stb-2026-370">
+                    <publicatiejaar>2026</publicatiejaar>
+                    <publicatienr>370</publicatienr>
+                    <uitgiftedatum isodatum="2026-11-05">05-11-2026</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2026-10-28">28-10-2026</ondertekeningsdatum>
+                  </publicatie>
+                </oorspronkelijk>
+                <inwerkingtreding>
+                  <publicatie effect="wijziging" soort="Stb" urlidentifier="stb-2026-370">
+                    <publicatiejaar>2026</publicatiejaar>
+                    <publicatienr>370</publicatienr>
+                    <uitgiftedatum isodatum="2026-11-05">05-11-2026</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2026-10-28">28-10-2026</ondertekeningsdatum>
+                  </publicatie>
+                  <inwerkingtreding.datum isodatum="2026-11-06">06-11-2026</inwerkingtreding.datum>
+                </inwerkingtreding>
+              </brondata>
+              <jcis>
+                <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;artikel=1&amp;g=2026-11-06" onderdeel="artikel=1" korte-verwijzing="1.0:c:BWBR0032919&amp;artikel=1" />
+                <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=1&amp;artikel=1&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="artikel=1" korte-verwijzing="jci1.3:c:BWBR0032919&amp;artikel=1" />
+              </jcis>
+            </meta-data>
+          </artikel>
+          <meta-data>
+            <brondata>
+              <oorspronkelijk>
+                <publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2013-58">
+                  <publicatiejaar>2013</publicatiejaar>
+                  <publicatienr>58</publicatienr>
+                  <uitgiftedatum isodatum="2013-02-19">19-02-2013</uitgiftedatum>
+                  <ondertekeningsdatum isodatum="2013-02-11">11-02-2013</ondertekeningsdatum>
+                </publicatie>
+              </oorspronkelijk>
+              <inwerkingtreding>
+                <publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2013-58">
+                  <publicatiejaar>2013</publicatiejaar>
+                  <publicatienr>58</publicatienr>
+                  <uitgiftedatum isodatum="2013-02-19">19-02-2013</uitgiftedatum>
+                  <ondertekeningsdatum isodatum="2013-02-11">11-02-2013</ondertekeningsdatum>
+                </publicatie>
+                <inwerkingtreding.datum isodatum="2013-04-01">01-04-2013</inwerkingtreding.datum>
+              </inwerkingtreding>
+            </brondata>
+            <jcis>
+              <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;hoofdstuk=1&amp;g=2026-11-06" onderdeel="hoofdstuk=1" korte-verwijzing="1.0:c:BWBR0032919&amp;hoofdstuk=1" />
+              <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=1&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="hoofdstuk=1" korte-verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=1" />
+            </jcis>
+          </meta-data>
+        </hoofdstuk>
+        <hoofdstuk bwb-ng-variabel-deel="/Hoofdstuk2" stam-id="12113133" versie-id="20200522" id="C28414181" label-id="12084504" inwerking="2013-04-01" label="Hoofdstuk 2" bron="Stb.2013-58" effect="nieuwe-regeling" ondertekening_bron="2013-02-11" publicatie_bron="2013-02-19" publicatie_iwt="2013-02-19" status="goed">
+          <kop>
+            <label>Hoofdstuk</label>
+            <nr status="officieel">2</nr>
+            <titel status="officieel">Eigen verklaring</titel>
+          </kop>
+          <artikel bwb-ng-variabel-deel="/Hoofdstuk2/Artikel2" stam-id="12113123" versie-id="23393772" id="C33718271" label-id="12084494" inwerking="2016-07-01" label="Artikel 2" bron="Stb.2016-242" effect="wijziging" ondertekening_bron="2016-06-24" publicatie_bron="2016-06-30" publicatie_iwt="2016-06-30" status="goed">
+            <kop>
+              <label>Artikel</label>
+              <nr status="officieel">2</nr>
+            </kop>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk2/Artikel2/Lid1" label-id="12084494L1">
+              <lidnr status="officieel">1</lidnr>
+              <al>In de eigen verklaring, bedoeld in <extref doc="jci1.3:c:BWBR0032203&amp;artikel=2.84" label-id="11872284" verwijzing-id="2553123" bwb-id="BWBR0032203">artikel 2.84 van de wet</extref>, worden ten minste de volgende gegevens opgenomen:</al>
+              <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+                <li bwb-ng-variabel-deel="/Hoofdstuk2/Artikel2/Lid1/Onderdeela:">
+                  <li.nr>a:</li.nr>
+                  <al>gegevens over de aanbestedende dienst of het speciale-sectorbedrijf en over de aanbestedingsprocedure;</al>
+                  <meta-data>
+                    <jcis>
+                      <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=2&amp;artikel=2&amp;lid=1&amp;o=a&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=a" />
+                    </jcis>
+                  </meta-data>
+                </li>
+                <li bwb-ng-variabel-deel="/Hoofdstuk2/Artikel2/Lid1/Onderdeelb:">
+                  <li.nr>b:</li.nr>
+                  <al>gegevens over de onderneming;</al>
+                  <meta-data>
+                    <jcis>
+                      <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=2&amp;artikel=2&amp;lid=1&amp;o=b&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=b" />
+                    </jcis>
+                  </meta-data>
+                </li>
+                <li bwb-ng-variabel-deel="/Hoofdstuk2/Artikel2/Lid1/Onderdeelc:">
+                  <li.nr>c:</li.nr>
+                  <al>een verklaring aangaande uitsluitingsgronden;</al>
+                  <meta-data>
+                    <jcis>
+                      <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=2&amp;artikel=2&amp;lid=1&amp;o=c&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=c" />
+                    </jcis>
+                  </meta-data>
+                </li>
+                <li bwb-ng-variabel-deel="/Hoofdstuk2/Artikel2/Lid1/Onderdeeld:">
+                  <li.nr>d:</li.nr>
+                  <al>een verklaring aangaande de gestelde geschiktheidseisen en een verklaring aangaande technische specificaties en uitvoeringsvoorwaarden die milieu betreffen;</al>
+                  <meta-data>
+                    <jcis>
+                      <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=2&amp;artikel=2&amp;lid=1&amp;o=d&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=d" />
+                    </jcis>
+                  </meta-data>
+                </li>
+                <li bwb-ng-variabel-deel="/Hoofdstuk2/Artikel2/Lid1/Onderdeele:">
+                  <li.nr>e:</li.nr>
+                  <al>een verklaring aangaande de wijze waarop voldaan wordt aan de selectiecriteria;</al>
+                  <meta-data>
+                    <jcis>
+                      <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=2&amp;artikel=2&amp;lid=1&amp;o=e&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=e" />
+                    </jcis>
+                  </meta-data>
+                </li>
+                <li bwb-ng-variabel-deel="/Hoofdstuk2/Artikel2/Lid1/Onderdeelf:">
+                  <li.nr>f:</li.nr>
+                  <al>een verklaring aangaande de juistheid van de ingevulde eigen verklaring en de bevoegdheid van de ondertekenaar;</al>
+                  <meta-data>
+                    <jcis>
+                      <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=2&amp;artikel=2&amp;lid=1&amp;o=f&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=f" />
+                    </jcis>
+                  </meta-data>
+                </li>
+                <li bwb-ng-variabel-deel="/Hoofdstuk2/Artikel2/Lid1/Onderdeelg:">
+                  <li.nr>g:</li.nr>
+                  <al>de datum en de handtekening.</al>
+                  <meta-data>
+                    <jcis>
+                      <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=2&amp;artikel=2&amp;lid=1&amp;o=g&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=g" />
+                    </jcis>
+                  </meta-data>
+                </li>
+              </lijst>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=2&amp;artikel=2&amp;lid=1&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=1" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk2/Artikel2/Lid2" label-id="12084494L2">
+              <lidnr status="officieel">2</lidnr>
+              <al>Het eerste lid, aanhef en onderdeel g, is niet van toepassing, indien de handtekening betrekking heeft op meerdere documenten waarvan de eigen verklaring er één is.</al>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=2&amp;artikel=2&amp;lid=2&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=2" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk2/Artikel2/Lid3" label-id="12084494L3">
+              <lidnr status="officieel">3</lidnr>
+              <al>Het model of de modellen van de eigen verklaring worden vastgesteld bij ministeriële regeling.</al>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=2&amp;artikel=2&amp;lid=3&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=3" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <meta-data>
+              <brondata>
+                <oorspronkelijk>
+                  <publicatie effect="wijziging" soort="Stb" urlidentifier="stb-2016-242">
+                    <publicatiejaar>2016</publicatiejaar>
+                    <publicatienr>242</publicatienr>
+                    <uitgiftedatum isodatum="2016-06-30">30-06-2016</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2016-06-24">24-06-2016</ondertekeningsdatum>
+                  </publicatie>
+                </oorspronkelijk>
+                <inwerkingtreding>
+                  <publicatie effect="wijziging" soort="Stb" urlidentifier="stb-2016-243">
+                    <publicatiejaar>2016</publicatiejaar>
+                    <publicatienr>243</publicatienr>
+                    <uitgiftedatum isodatum="2016-06-30">30-06-2016</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2016-06-24">24-06-2016</ondertekeningsdatum>
+                  </publicatie>
+                  <inwerkingtreding.datum isodatum="2016-07-01">01-07-2016</inwerkingtreding.datum>
+                </inwerkingtreding>
+                <opmerkingen-inhoud>
+                  <al>Treedt volgens Stb. 2016/243 in werking op het tijdstip waarop de
+    Wijzigingswet Aanbestedingswet 2012 i.v.m. implementatie van
+    aanbestedingsrichtlijnen 2014/23/EU, 2014/24/EU en 2014/25/EU (Stb.
+    2016/241) in werking treedt.</al>
+                </opmerkingen-inhoud>
+              </brondata>
+              <jcis>
+                <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;artikel=2&amp;g=2026-11-06" onderdeel="artikel=2" korte-verwijzing="1.0:c:BWBR0032919&amp;artikel=2" />
+                <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=2&amp;artikel=2&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="artikel=2" korte-verwijzing="jci1.3:c:BWBR0032919&amp;artikel=2" />
+              </jcis>
+            </meta-data>
+          </artikel>
+          <meta-data>
+            <brondata>
+              <oorspronkelijk>
+                <publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2013-58">
+                  <publicatiejaar>2013</publicatiejaar>
+                  <publicatienr>58</publicatienr>
+                  <uitgiftedatum isodatum="2013-02-19">19-02-2013</uitgiftedatum>
+                  <ondertekeningsdatum isodatum="2013-02-11">11-02-2013</ondertekeningsdatum>
+                </publicatie>
+              </oorspronkelijk>
+              <inwerkingtreding>
+                <publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2013-58">
+                  <publicatiejaar>2013</publicatiejaar>
+                  <publicatienr>58</publicatienr>
+                  <uitgiftedatum isodatum="2013-02-19">19-02-2013</uitgiftedatum>
+                  <ondertekeningsdatum isodatum="2013-02-11">11-02-2013</ondertekeningsdatum>
+                </publicatie>
+                <inwerkingtreding.datum isodatum="2013-04-01">01-04-2013</inwerkingtreding.datum>
+              </inwerkingtreding>
+            </brondata>
+            <jcis>
+              <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;hoofdstuk=2&amp;g=2026-11-06" onderdeel="hoofdstuk=2" korte-verwijzing="1.0:c:BWBR0032919&amp;hoofdstuk=2" />
+              <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=2&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="hoofdstuk=2" korte-verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=2" />
+            </jcis>
+          </meta-data>
+        </hoofdstuk>
+        <hoofdstuk bwb-ng-variabel-deel="/Hoofdstuk2a" stam-id="13661843" versie-id="23393882" id="C33718381" label-id="13628334" inwerking="2016-07-01" label="Hoofdstuk 2a" bron="Stb.2016-242" effect="nieuw" ondertekening_bron="2016-06-24" publicatie_bron="2016-06-30" publicatie_iwt="2016-06-30" status="goed">
+          <kop>
+            <label>Hoofdstuk</label>
+            <nr status="officieel">2a</nr>
+            <titel status="officieel">Officiële lijsten en certificering</titel>
+          </kop>
+          <artikel bwb-ng-variabel-deel="/Hoofdstuk2a/Artikel2a" stam-id="13661833" versie-id="23393872" id="C33718371" label-id="13628324" inwerking="2016-07-01" label="Artikel 2a" bron="Stb.2016-242" effect="nieuw" ondertekening_bron="2016-06-24" publicatie_bron="2016-06-30" publicatie_iwt="2016-06-30" status="goed">
+            <kop>
+              <label>Artikel</label>
+              <nr status="officieel">2a</nr>
+            </kop>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk2a/Artikel2a/Lid1" label-id="13628324L1">
+              <lidnr status="officieel">1</lidnr>
+              <al>Een ondernemer die beschikt over een bewijs van registratie op een officiële lijst met erkende aannemers, leveranciers of dienstverleners van een instelling die belast is met de vaststelling van die lijst door de lidstaat van de Europese Unie waar hij is gevestigd of die beschikt over een certificaat van een certificeringsinstelling die voldoet aan de Europese certificeringsnormen in de zin van bijlage VII van richtlijn 2014/24/EU, kan bij een overheidsopdracht het bewijs van registratie of het certificaat overleggen, indien:</al>
+              <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+                <li bwb-ng-variabel-deel="/Hoofdstuk2a/Artikel2a/Lid1/Onderdeela">
+                  <li.nr>a.</li.nr>
+                  <al>de vereiste bewijzen waarop de registratie of het certificaat berust, overeenstemmen met uitsluitingsgronden en geschiktheidseisen als bedoeld in de <extref doc="jci1.3:c:BWBR0032203&amp;artikel=2.89" label-id="11872354" verwijzing-id="2771572" bwb-id="BWBR0032203">artikelen 2.89</extref>, <extref doc="jci1.3:c:BWBR0032203&amp;artikel=2.91" label-id="11872394" verwijzing-id="2771573" bwb-id="BWBR0032203">2.91, eerste en derde lid</extref>, <extref doc="jci1.3:c:BWBR0032203&amp;artikel=2.93" label-id="11872414" verwijzing-id="2771574" bwb-id="BWBR0032203">2.93</extref>, <extref doc="jci1.3:c:BWBR0032203&amp;artikel=2.101" label-id="11872524,11872534,13631124" verwijzing-id="2772300" bwb-id="BWBR0032203">2.101 tot en met 2.102a van de wet</extref> en, indien van toepassing, in <extref doc="jci1.3:c:BWBR0032203&amp;artikel=2.96" label-id="11872444" verwijzing-id="2771575" bwb-id="BWBR0032203">2.96</extref> en <extref doc="jci1.3:c:BWBR0032203&amp;artikel=2.97" label-id="11872454" verwijzing-id="2771576" bwb-id="BWBR0032203">2.97</extref>;</al>
+                  <meta-data>
+                    <jcis>
+                      <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=2a&amp;artikel=2a&amp;lid=1&amp;o=a&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=a" />
+                    </jcis>
+                  </meta-data>
+                </li>
+                <li bwb-ng-variabel-deel="/Hoofdstuk2a/Artikel2a/Lid1/Onderdeelb">
+                  <li.nr>b.</li.nr>
+                  <al>het bewijs van registratie of het certificaat de referenties vermeldt die als bewijs zijn overgelegd voor die registratie of afgifte van het certificaat, en het bewijs van registratie tevens de classificatie op de officiële lijst vermeldt.</al>
+                  <meta-data>
+                    <jcis>
+                      <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=2a&amp;artikel=2a&amp;lid=1&amp;o=b&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=b" />
+                    </jcis>
+                  </meta-data>
+                </li>
+              </lijst>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=2a&amp;artikel=2a&amp;lid=1&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=1" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk2a/Artikel2a/Lid2" label-id="13628324L2">
+              <lidnr status="officieel">2</lidnr>
+              <al>De overlegging van een bewijs van registratie of een certificaat als bedoeld in het eerste lid, vormt het vermoeden dat is voldaan aan uitsluitingsgronden en geschiktheidseisen, indien de in de officiële lijst of dat certificaat vervatte eisen overeenstemmen met de op de desbetreffende overheidsopdracht toepasselijke uitsluitingsgronden en geschiktheidseisen.</al>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=2a&amp;artikel=2a&amp;lid=2&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=2" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk2a/Artikel2a/Lid3" label-id="13628324L3">
+              <lidnr status="officieel">3</lidnr>
+              <al>De informatie die de aanbestedende dienst uit registratie op een officiële lijst of certificering als bedoeld in het eerste lid kan afleiden, kan een aanbestedende dienst niet zonder motivering ter discussie stellen.</al>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=2a&amp;artikel=2a&amp;lid=3&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=3" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk2a/Artikel2a/Lid4" label-id="13628324L4">
+              <lidnr status="officieel">4</lidnr>
+              <al>Met betrekking tot de betaling van bijdragen inzake sociale zekerheid en belastingen en heffingen kan een aanbestedende dienst van elke ondernemer bij elke te gunnen overheidsopdracht een aanvullend certificaat eisen.</al>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=2a&amp;artikel=2a&amp;lid=4&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=4" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk2a/Artikel2a/Lid5" label-id="13628324L5">
+              <lidnr status="officieel">5</lidnr>
+              <al>De aanbestedende dienst mag van ondernemers uit andere lidstaten van de Europese Unie die op een officiële lijst van erkenning staan geregistreerd of die gecertificeerd zijn, geen andere bewijzen of verklaringen verzoeken dan die van ondernemers gevestigd in Nederland worden gevraagd.</al>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=2a&amp;artikel=2a&amp;lid=5&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=5" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <meta-data>
+              <brondata>
+                <oorspronkelijk>
+                  <publicatie effect="nieuw" soort="Stb" urlidentifier="stb-2016-242">
+                    <publicatiejaar>2016</publicatiejaar>
+                    <publicatienr>242</publicatienr>
+                    <uitgiftedatum isodatum="2016-06-30">30-06-2016</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2016-06-24">24-06-2016</ondertekeningsdatum>
+                  </publicatie>
+                </oorspronkelijk>
+                <inwerkingtreding>
+                  <publicatie effect="nieuw" soort="Stb" urlidentifier="stb-2016-243">
+                    <publicatiejaar>2016</publicatiejaar>
+                    <publicatienr>243</publicatienr>
+                    <uitgiftedatum isodatum="2016-06-30">30-06-2016</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2016-06-24">24-06-2016</ondertekeningsdatum>
+                  </publicatie>
+                  <inwerkingtreding.datum isodatum="2016-07-01">01-07-2016</inwerkingtreding.datum>
+                </inwerkingtreding>
+                <opmerkingen-inhoud>
+                  <al>Treedt volgens Stb. 2016/243 in werking op het tijdstip waarop de
+    Wijzigingswet Aanbestedingswet 2012 i.v.m. implementatie van
+    aanbestedingsrichtlijnen 2014/23/EU, 2014/24/EU en 2014/25/EU (Stb.
+    2016/241) in werking treedt.</al>
+                </opmerkingen-inhoud>
+              </brondata>
+              <jcis>
+                <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;artikel=2a&amp;g=2026-11-06" onderdeel="artikel=2a" korte-verwijzing="1.0:c:BWBR0032919&amp;artikel=2a" />
+                <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=2a&amp;artikel=2a&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="artikel=2a" korte-verwijzing="jci1.3:c:BWBR0032919&amp;artikel=2a" />
+              </jcis>
+            </meta-data>
+          </artikel>
+          <meta-data>
+            <brondata>
+              <oorspronkelijk>
+                <publicatie effect="nieuw" soort="Stb" urlidentifier="stb-2016-242">
+                  <publicatiejaar>2016</publicatiejaar>
+                  <publicatienr>242</publicatienr>
+                  <uitgiftedatum isodatum="2016-06-30">30-06-2016</uitgiftedatum>
+                  <ondertekeningsdatum isodatum="2016-06-24">24-06-2016</ondertekeningsdatum>
+                </publicatie>
+              </oorspronkelijk>
+              <inwerkingtreding>
+                <publicatie effect="nieuw" soort="Stb" urlidentifier="stb-2016-243">
+                  <publicatiejaar>2016</publicatiejaar>
+                  <publicatienr>243</publicatienr>
+                  <uitgiftedatum isodatum="2016-06-30">30-06-2016</uitgiftedatum>
+                  <ondertekeningsdatum isodatum="2016-06-24">24-06-2016</ondertekeningsdatum>
+                </publicatie>
+                <inwerkingtreding.datum isodatum="2016-07-01">01-07-2016</inwerkingtreding.datum>
+              </inwerkingtreding>
+              <opmerkingen-inhoud>
+                <al>Treedt volgens Stb. 2016/243 in werking op het tijdstip waarop de
+    Wijzigingswet Aanbestedingswet 2012 i.v.m. implementatie van
+    aanbestedingsrichtlijnen 2014/23/EU, 2014/24/EU en 2014/25/EU (Stb.
+    2016/241) in werking treedt.</al>
+              </opmerkingen-inhoud>
+            </brondata>
+            <jcis>
+              <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;hoofdstuk=2a&amp;g=2026-11-06" onderdeel="hoofdstuk=2a" korte-verwijzing="1.0:c:BWBR0032919&amp;hoofdstuk=2a" />
+              <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=2a&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="hoofdstuk=2a" korte-verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=2a" />
+            </jcis>
+          </meta-data>
+        </hoofdstuk>
+        <hoofdstuk bwb-ng-variabel-deel="/Hoofdstuk3" stam-id="12113193" versie-id="25308352" id="C36148381" label-id="12084564" inwerking="2019-04-18" label="Hoofdstuk 3" bron="Stb.2018-321" effect="structuurwijziging" ondertekening_bron="2018-09-06" publicatie_bron="2018-09-21" publicatie_iwt="2018-09-21" status="goed">
+          <kop>
+            <label>Hoofdstuk</label>
+            <nr status="officieel">3</nr>
+            <titel status="officieel">Communicatie</titel>
+          </kop>
+          <artikel bwb-ng-variabel-deel="/Hoofdstuk3/Artikel3" stam-id="12113143" versie-id="23393962" id="C33718461" label-id="12084514" inwerking="2016-07-01" label="Artikel 3" bron="Stb.2016-242" effect="wijziging" ondertekening_bron="2016-06-24" publicatie_bron="2016-06-30" publicatie_iwt="2016-06-30" status="goed">
+            <kop>
+              <label>Artikel</label>
+              <nr status="officieel">3</nr>
+            </kop>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk3/Artikel3/Lid1" label-id="12084514L1">
+              <lidnr status="officieel">1</lidnr>
+              <al>Een aanbestedende dienst of speciale-sectorbedrijf gebruikt voor communicatie langs elektronische weg middelen en instrumenten die, evenals de technische kenmerken daarvan:</al>
+              <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+                <li bwb-ng-variabel-deel="/Hoofdstuk3/Artikel3/Lid1/Onderdeela">
+                  <li.nr>a.</li.nr>
+                  <al>algemeen beschikbaar zijn en waardoor de toegang van de ondernemers tot de aanbestedingsprocedure niet wordt beperkt;</al>
+                  <meta-data>
+                    <jcis>
+                      <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=3&amp;lid=1&amp;o=a&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=a" />
+                    </jcis>
+                  </meta-data>
+                </li>
+                <li bwb-ng-variabel-deel="/Hoofdstuk3/Artikel3/Lid1/Onderdeelb">
+                  <li.nr>b.</li.nr>
+                  <al>niet-discriminerend zijn en welke in combinatie met algemeen gebruikte informatie- en communicatietechnologieproducten kunnen functioneren.</al>
+                  <meta-data>
+                    <jcis>
+                      <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=3&amp;lid=1&amp;o=b&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=b" />
+                    </jcis>
+                  </meta-data>
+                </li>
+              </lijst>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=3&amp;lid=1&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=1" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk3/Artikel3/Lid2" label-id="12084514L2">
+              <lidnr status="officieel">2</lidnr>
+              <al>Een aanbestedende dienst of speciale-sectorbedrijf waarborgt bij de mededelingen, uitwisselingen en opslag van informatie de integriteit van de gegevens en de vertrouwelijkheid van de inschrijvingen en van de verzoeken tot deelneming.</al>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=3&amp;lid=2&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=2" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <meta-data>
+              <brondata>
+                <oorspronkelijk>
+                  <publicatie effect="wijziging" soort="Stb" urlidentifier="stb-2016-242">
+                    <publicatiejaar>2016</publicatiejaar>
+                    <publicatienr>242</publicatienr>
+                    <uitgiftedatum isodatum="2016-06-30">30-06-2016</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2016-06-24">24-06-2016</ondertekeningsdatum>
+                  </publicatie>
+                </oorspronkelijk>
+                <inwerkingtreding>
+                  <publicatie effect="wijziging" soort="Stb" urlidentifier="stb-2016-243">
+                    <publicatiejaar>2016</publicatiejaar>
+                    <publicatienr>243</publicatienr>
+                    <uitgiftedatum isodatum="2016-06-30">30-06-2016</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2016-06-24">24-06-2016</ondertekeningsdatum>
+                  </publicatie>
+                  <inwerkingtreding.datum isodatum="2016-07-01">01-07-2016</inwerkingtreding.datum>
+                </inwerkingtreding>
+                <opmerkingen-inhoud>
+                  <al>Treedt volgens Stb. 2016/243 in werking op het tijdstip waarop de
+    Wijzigingswet Aanbestedingswet 2012 i.v.m. implementatie van
+    aanbestedingsrichtlijnen 2014/23/EU, 2014/24/EU en 2014/25/EU (Stb.
+    2016/241) in werking treedt.</al>
+                </opmerkingen-inhoud>
+              </brondata>
+              <jcis>
+                <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;artikel=3&amp;g=2026-11-06" onderdeel="artikel=3" korte-verwijzing="1.0:c:BWBR0032919&amp;artikel=3" />
+                <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=3&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="artikel=3" korte-verwijzing="jci1.3:c:BWBR0032919&amp;artikel=3" />
+              </jcis>
+            </meta-data>
+          </artikel>
+          <artikel bwb-ng-variabel-deel="/Hoofdstuk3/Artikel3a" stam-id="13661933" versie-id="23393982" id="C33718481" label-id="13628424" inwerking="2016-07-01" label="Artikel 3a" bron="Stb.2016-242" effect="nieuw" ondertekening_bron="2016-06-24" publicatie_bron="2016-06-30" publicatie_iwt="2016-06-30" status="goed">
+            <kop>
+              <label>Artikel</label>
+              <nr status="officieel">3a</nr>
+            </kop>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk3/Artikel3a/Lid1" label-id="13628424L1">
+              <lidnr status="officieel">1</lidnr>
+              <al>In afwijking van <intref doc="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=3&amp;z=2026-11-06&amp;g=2026-11-06" label-id="12084514" verwijzing-id="2771578" bwb-id="BWBR0032919" bwb-ng-variabel-deel="/Hoofdstuk3/Artikel3">artikel 3, eerste lid</intref>, kan een aanbestedende dienst of een speciale-sectorbedrijf het gebruik van een niet algemeen beschikbaar middel of instrument eisen, indien de aanbestedende dienst of het speciale-sectorbedrijf een alternatief toegangsmiddel aanbiedt.</al>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=3a&amp;lid=1&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=1" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk3/Artikel3a/Lid2" label-id="13628424L2">
+              <lidnr status="officieel">2</lidnr>
+              <al>Een aanbestedende dienst of een speciale-sectorbedrijf biedt een passend alternatief toegangsmiddel aan in een geval waarin zij:</al>
+              <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+                <li bwb-ng-variabel-deel="/Hoofdstuk3/Artikel3a/Lid2/Onderdeela">
+                  <li.nr>a.</li.nr>
+                  <al>kosteloos onbeperkte en volledige, rechtstreekse toegang langs elektronische weg aanbiedt tot een niet algemeen beschikbaar middel of instrument vanaf de datum van:</al>
+                  <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+                    <li bwb-ng-variabel-deel="/Hoofdstuk3/Artikel3a/Lid2/Onderdeela/Onderdeel1">
+                      <li.nr>1°.</li.nr>
+                      <al>de bekendmaking van de aankondiging op de bij wet voorgeschreven wijze, of</al>
+                      <meta-data>
+                        <jcis>
+                          <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=3a&amp;lid=2&amp;o=a&amp;o=1&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=1" />
+                        </jcis>
+                      </meta-data>
+                    </li>
+                    <li bwb-ng-variabel-deel="/Hoofdstuk3/Artikel3a/Lid2/Onderdeela/Onderdeel2">
+                      <li.nr>2°.</li.nr>
+                      <al>verzending van de uitnodiging tot bevestiging van belangstelling,</al>
+                      <meta-data>
+                        <jcis>
+                          <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=3a&amp;lid=2&amp;o=a&amp;o=2&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=2" />
+                        </jcis>
+                      </meta-data>
+                    </li>
+                  </lijst>
+                  <meta-data>
+                    <jcis>
+                      <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=3a&amp;lid=2&amp;o=a&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=a" />
+                    </jcis>
+                  </meta-data>
+                </li>
+                <li bwb-ng-variabel-deel="/Hoofdstuk3/Artikel3a/Lid2/Onderdeelb">
+                  <li.nr>b.</li.nr>
+                  <al>ervoor zorgt dat inschrijvers die geen toegang hebben tot een middel of instrument als bedoeld in het eerste lid, of buiten hun toedoen niet in staat zijn die toegang binnen de gestelde termijnen te verkrijgen, toegang hebben tot de aanbestedingsprocedure met behulp van tijdelijke toegangsmiddelen die kosteloos op het internet beschikbaar zijn, of</al>
+                  <meta-data>
+                    <jcis>
+                      <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=3a&amp;lid=2&amp;o=b&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=b" />
+                    </jcis>
+                  </meta-data>
+                </li>
+                <li bwb-ng-variabel-deel="/Hoofdstuk3/Artikel3a/Lid2/Onderdeelc">
+                  <li.nr>c.</li.nr>
+                  <al>een alternatief kanaal voor elektronische indiening van inschrijvingen ondersteunt.</al>
+                  <meta-data>
+                    <jcis>
+                      <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=3a&amp;lid=2&amp;o=c&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=c" />
+                    </jcis>
+                  </meta-data>
+                </li>
+              </lijst>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=3a&amp;lid=2&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=2" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk3/Artikel3a/Lid3" label-id="13628424L3">
+              <lidnr status="officieel">3</lidnr>
+              <al>In een geval als bedoeld in het tweede lid, onderdeel a, vermeldt de aankondiging of uitnodiging tot bevestiging van belangstelling het internetadres waar het middel of instrument beschikbaar is.</al>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=3a&amp;lid=3&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=3" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <meta-data>
+              <brondata>
+                <oorspronkelijk>
+                  <publicatie effect="nieuw" soort="Stb" urlidentifier="stb-2016-242">
+                    <publicatiejaar>2016</publicatiejaar>
+                    <publicatienr>242</publicatienr>
+                    <uitgiftedatum isodatum="2016-06-30">30-06-2016</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2016-06-24">24-06-2016</ondertekeningsdatum>
+                  </publicatie>
+                </oorspronkelijk>
+                <inwerkingtreding>
+                  <publicatie effect="nieuw" soort="Stb" urlidentifier="stb-2016-243">
+                    <publicatiejaar>2016</publicatiejaar>
+                    <publicatienr>243</publicatienr>
+                    <uitgiftedatum isodatum="2016-06-30">30-06-2016</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2016-06-24">24-06-2016</ondertekeningsdatum>
+                  </publicatie>
+                  <inwerkingtreding.datum isodatum="2016-07-01">01-07-2016</inwerkingtreding.datum>
+                </inwerkingtreding>
+                <opmerkingen-inhoud>
+                  <al>Treedt volgens Stb. 2016/243 in werking op het tijdstip waarop de
+    Wijzigingswet Aanbestedingswet 2012 i.v.m. implementatie van
+    aanbestedingsrichtlijnen 2014/23/EU, 2014/24/EU en 2014/25/EU (Stb.
+    2016/241) in werking treedt.</al>
+                </opmerkingen-inhoud>
+              </brondata>
+              <jcis>
+                <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;artikel=3a&amp;g=2026-11-06" onderdeel="artikel=3a" korte-verwijzing="1.0:c:BWBR0032919&amp;artikel=3a" />
+                <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=3a&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="artikel=3a" korte-verwijzing="jci1.3:c:BWBR0032919&amp;artikel=3a" />
+              </jcis>
+            </meta-data>
+          </artikel>
+          <artikel bwb-ng-variabel-deel="/Hoofdstuk3/Artikel4" code="b1-4" stam-id="12113153" versie-id="23393992" id="C33718491" label-id="12084524" inwerking="2016-07-01" label="Artikel 4" bron="Stb.2016-242" effect="vervallen" ondertekening_bron="2016-06-24" publicatie_bron="2016-06-30" publicatie_iwt="2016-06-30" status="vervallen">
+            <kop>
+              <label>Artikel</label>
+              <nr status="officieel">4</nr>
+            </kop>
+            <al>
+              <redactie type="vervanging">Vervallen</redactie>
+            </al>
+            <meta-data>
+              <brondata>
+                <oorspronkelijk>
+                  <publicatie effect="vervallen" soort="Stb" urlidentifier="stb-2016-242">
+                    <publicatiejaar>2016</publicatiejaar>
+                    <publicatienr>242</publicatienr>
+                    <uitgiftedatum isodatum="2016-06-30">30-06-2016</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2016-06-24">24-06-2016</ondertekeningsdatum>
+                  </publicatie>
+                </oorspronkelijk>
+                <inwerkingtreding>
+                  <publicatie effect="vervallen" soort="Stb" urlidentifier="stb-2016-243">
+                    <publicatiejaar>2016</publicatiejaar>
+                    <publicatienr>243</publicatienr>
+                    <uitgiftedatum isodatum="2016-06-30">30-06-2016</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2016-06-24">24-06-2016</ondertekeningsdatum>
+                  </publicatie>
+                  <inwerkingtreding.datum isodatum="2016-07-01">01-07-2016</inwerkingtreding.datum>
+                </inwerkingtreding>
+                <opmerkingen-inhoud>
+                  <al>Treedt volgens Stb. 2016/243 in werking op het tijdstip waarop de
+    Wijzigingswet Aanbestedingswet 2012 i.v.m. implementatie van
+    aanbestedingsrichtlijnen 2014/23/EU, 2014/24/EU en 2014/25/EU (Stb.
+    2016/241) in werking treedt.</al>
+                </opmerkingen-inhoud>
+              </brondata>
+              <jcis>
+                <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;artikel=4&amp;g=2026-11-06" onderdeel="artikel=4" korte-verwijzing="1.0:c:BWBR0032919&amp;artikel=4" />
+                <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=4&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="artikel=4" korte-verwijzing="jci1.3:c:BWBR0032919&amp;artikel=4" />
+              </jcis>
+            </meta-data>
+          </artikel>
+          <artikel bwb-ng-variabel-deel="/Hoofdstuk3/Artikel5" stam-id="12113163" versie-id="23955912" id="C34444731" label-id="12084534" inwerking="2017-03-10" label="Artikel 5" bron="Stb.2017-75" effect="wijziging" ondertekening_bron="2017-02-22" publicatie_bron="2017-03-08" publicatie_iwt="2017-03-09" status="goed">
+            <kop>
+              <label>Artikel</label>
+              <nr status="officieel">5</nr>
+            </kop>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk3/Artikel5/Lid1" label-id="12084534L1">
+              <lidnr status="officieel">1</lidnr>
+              <al>Dit artikel is van toepassing op middelen en instrumenten voor elektronische toezending en ontvangst van inschrijvingen en voor elektronische ontvangst van verzoeken tot deelneming.</al>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=5&amp;lid=1&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=1" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk3/Artikel5/Lid2" label-id="12084534L2">
+              <lidnr status="officieel">2</lidnr>
+              <al>Een aanbestedende dienst of speciale-sectorbedrijf waarborgt dat de informatie betreffende de specificaties die nodig zijn voor de elektronische indiening van inschrijvingen en verzoeken tot deelneming, inclusief de encryptie en diensten betreffende elektronische tijdstempels als bedoeld in artikel 3, onderdeel 33, van de eidas-verordening, voor belanghebbende partijen beschikbaar zijn.</al>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=5&amp;lid=2&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=2" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk3/Artikel5/Lid3" label-id="12084534L3">
+              <lidnr status="officieel">3</lidnr>
+              <al>Een aanbestedende dienst of een speciale-sectorbedrijf eist een veiligheidsniveau met betrekking tot de elektronische middelen die in de verschillende fasen van een aanbestedingsprocedure worden gebruikt, dat in verhouding staat tot de risico’s.</al>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=5&amp;lid=3&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=3" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk3/Artikel5/Lid4" label-id="12084534L4">
+              <lidnr status="officieel">4</lidnr>
+              <al>Een aanbestedende dienst die of een speciale-sectorbedrijf dat op basis van een risicobeoordeling als bedoeld in het derde lid, een geavanceerde elektronische handtekening vereist, erkent in ieder geval geavanceerde elektronische handtekeningen die:</al>
+              <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+                <li bwb-ng-variabel-deel="/Hoofdstuk3/Artikel5/Lid4/Onderdeela">
+                  <li.nr>a.</li.nr>
+                  <al>gebaseerd zijn op een gekwalificeerd certificaat voor elektronische handtekeningen als bedoeld in artikel 3, onderdeel 15 van de eidas-verordening, uitgegeven door een verlener van vertrouwensdiensten als bedoeld in artikel 3, onderdeel 19, van de eidas-verordening die geregistreerd staat op een vertrouwenslijst als bedoeld in besluit nr. 2009/767/EG van de Commissie van 16 oktober 2009 inzake maatregelen voor een gemakkelijker gebruik van elektronische procedures via het één-loket in het kader van Richtlijn 2006/123/EG van het Europees Parlement en de Raad betreffende diensten op de interne markt (PbEU 2009, L 274,), zoals dat laatstelijk gewijzigd is bij besluit nr. 2013/662/EU (PbEU 2013, L 306), en</al>
+                  <meta-data>
+                    <jcis>
+                      <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=5&amp;lid=4&amp;o=a&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=a" />
+                    </jcis>
+                  </meta-data>
+                </li>
+                <li bwb-ng-variabel-deel="/Hoofdstuk3/Artikel5/Lid4/Onderdeelb">
+                  <li.nr>b.</li.nr>
+                  <al>voldoen aan een door een aanbestedende dienst of een speciale-sectorbedrijf vastgesteld format dat met inachtneming van de technische specificaties uit de bijlage van besluit nr. 2011/130/EU van de Commissie van 25 februari 2011 tot vaststelling van minimumvoorschriften voor de grensoverschrijdende verwerking van documenten die door de bevoegde autoriteiten elektronisch zijn ondertekend krachtens Richtlijn 2006/123/EG van het Europees Parlement en de Raad betreffende diensten op de interne markt (PbEU 2011, L 53) is vastgesteld.</al>
+                  <meta-data>
+                    <jcis>
+                      <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=5&amp;lid=4&amp;o=b&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=b" />
+                    </jcis>
+                  </meta-data>
+                </li>
+              </lijst>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=5&amp;lid=4&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=4" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk3/Artikel5/Lid5" label-id="12084534L5">
+              <lidnr status="officieel">5</lidnr>
+              <al>Een aanbestedende dienst of een speciale-sectorbedrijf erkent eveneens een geavanceerde elektronische handtekening gebaseerd op een gekwalificeerd certificaat als bedoeld in het vierde lid, onderdeel a, waarvoor een format wordt vereist dat afwijkt van het format, bedoeld in het vierde lid, onderdeel b, indien:</al>
+              <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+                <li bwb-ng-variabel-deel="/Hoofdstuk3/Artikel5/Lid5/Onderdeela">
+                  <li.nr>a.</li.nr>
+                  <al>de elektronische handtekening of het elektronisch document dat met die elektronische handtekening is ondertekend informatie bevat over de mogelijkheden tot validering van die elektronische handtekening, en</al>
+                  <meta-data>
+                    <jcis>
+                      <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=5&amp;lid=5&amp;o=a&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=a" />
+                    </jcis>
+                  </meta-data>
+                </li>
+                <li bwb-ng-variabel-deel="/Hoofdstuk3/Artikel5/Lid5/Onderdeelb">
+                  <li.nr>b.</li.nr>
+                  <al>de mogelijkheden tot validering de aanbestedende dienst of het speciale-sectorbedrijf in staat stellen de ontvangen elektronische handtekening via internet, kosteloos en op een wijze die begrijpelijk is voor anderstaligen te valideren.</al>
+                  <meta-data>
+                    <jcis>
+                      <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=5&amp;lid=5&amp;o=b&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=b" />
+                    </jcis>
+                  </meta-data>
+                </li>
+              </lijst>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=5&amp;lid=5&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=5" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk3/Artikel5/Lid6" label-id="12084534L6">
+              <lidnr status="officieel">6</lidnr>
+              <al>Een aanbestedende dienst of een speciale-sectorbedrijf stelt geen bijkomende eisen aan de ondertekening van een inschrijving of een verzoek tot deelneming met een geavanceerde elektronische handtekening gebaseerd op een gekwalificeerd certificaat als bedoeld in het vierde lid, onderdeel a, indien dit het gebruik door inschrijvers van die elektronische handtekening kan belemmeren.</al>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=5&amp;lid=6&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=6" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk3/Artikel5/Lid7" label-id="12084534L7">
+              <lidnr status="officieel">7</lidnr>
+              <al>Een aanbestedende dienst of speciale-sectorbedrijf voorziet er in dat de middelen en instrumenten voor de elektronische ontvangst van inschrijvingen, verzoeken tot deelneming, erkenning en plannen en ontwerpen bij prijsvragen door passende technische voorzieningen ten minste de waarborg bieden dat:</al>
+              <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+                <li bwb-ng-variabel-deel="/Hoofdstuk3/Artikel5/Lid7/Onderdeela">
+                  <li.nr>a.</li.nr>
+                  <al>het tijdstip en de datum van ontvangst van inschrijvingen en verzoeken tot deelneming kunnen worden vastgesteld,</al>
+                  <meta-data>
+                    <jcis>
+                      <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=5&amp;lid=7&amp;o=a&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=a" />
+                    </jcis>
+                  </meta-data>
+                </li>
+                <li bwb-ng-variabel-deel="/Hoofdstuk3/Artikel5/Lid7/Onderdeelb">
+                  <li.nr>b.</li.nr>
+                  <al>redelijkerwijs kan worden verzekerd dat niemand vóór de opgegeven uiterste datum toegang kan hebben tot de op grond van onderhavige eisen verstrekte informatie,</al>
+                  <meta-data>
+                    <jcis>
+                      <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=5&amp;lid=7&amp;o=b&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=b" />
+                    </jcis>
+                  </meta-data>
+                </li>
+                <li bwb-ng-variabel-deel="/Hoofdstuk3/Artikel5/Lid7/Onderdeelc">
+                  <li.nr>c.</li.nr>
+                  <al>bij een inbreuk op een toegangsverbod of toegangsvoorwaarde als bedoeld in de onderdelen a, d, e, f en g, of een poging daartoe, redelijkerwijs kan worden verzekerd dat de inbreuk of de poging daartoe zonder problemen kan worden opgespoord,</al>
+                  <meta-data>
+                    <jcis>
+                      <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=5&amp;lid=7&amp;o=c&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=c" />
+                    </jcis>
+                  </meta-data>
+                </li>
+                <li bwb-ng-variabel-deel="/Hoofdstuk3/Artikel5/Lid7/Onderdeeld">
+                  <li.nr>d.</li.nr>
+                  <al>alleen de gemachtigde personen de data voor openbaarmaking van de ontvangen informatie kunnen vaststellen of wijzigen,</al>
+                  <meta-data>
+                    <jcis>
+                      <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=5&amp;lid=7&amp;o=d&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=d" />
+                    </jcis>
+                  </meta-data>
+                </li>
+                <li bwb-ng-variabel-deel="/Hoofdstuk3/Artikel5/Lid7/Onderdeele">
+                  <li.nr>e.</li.nr>
+                  <al>tijdens de verschillende fasen van de aanbestedingsprocedure of van de prijsvraag alleen de gemachtigde personen toegang hebben tot het geheel of een gedeelte van de verstrekte informatie,</al>
+                  <meta-data>
+                    <jcis>
+                      <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=5&amp;lid=7&amp;o=e&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=e" />
+                    </jcis>
+                  </meta-data>
+                </li>
+                <li bwb-ng-variabel-deel="/Hoofdstuk3/Artikel5/Lid7/Onderdeelf">
+                  <li.nr>f.</li.nr>
+                  <al>alleen de gemachtigde personen toegang tot de verstrekte informatie kunnen geven, en slechts na de opgegeven datum, en</al>
+                  <meta-data>
+                    <jcis>
+                      <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=5&amp;lid=7&amp;o=f&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=f" />
+                    </jcis>
+                  </meta-data>
+                </li>
+                <li bwb-ng-variabel-deel="/Hoofdstuk3/Artikel5/Lid7/Onderdeelg">
+                  <li.nr>g.</li.nr>
+                  <al>de ontvangen en openbaar gemaakte informatie uitsluitend toegankelijk blijft voor de tot inzage gemachtigde personen.</al>
+                  <meta-data>
+                    <jcis>
+                      <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=5&amp;lid=7&amp;o=g&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=g" />
+                    </jcis>
+                  </meta-data>
+                </li>
+              </lijst>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=5&amp;lid=7&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=7" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk3/Artikel5/Lid8" label-id="12084534L8">
+              <lidnr status="officieel">8</lidnr>
+              <al>Een wijziging van het besluit, bedoeld in het vierde lid, onderdeel a, of van de bijlage van het besluit, bedoeld in het vierde lid, onderdeel b, gaat voor de toepassing van het vierde lid, onderdeel a respectievelijk onderdeel b, gelden met ingang van de dag waarop aan de betrokken wijziging uitvoering moet zijn gegeven.</al>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=5&amp;lid=8&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=8" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <meta-data>
+              <brondata>
+                <oorspronkelijk>
+                  <publicatie effect="wijziging" soort="Stb" urlidentifier="stb-2017-75">
+                    <publicatiejaar>2017</publicatiejaar>
+                    <publicatienr>75</publicatienr>
+                    <uitgiftedatum isodatum="2017-03-08">08-03-2017</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2017-02-22">22-02-2017</ondertekeningsdatum>
+                  </publicatie>
+                </oorspronkelijk>
+                <inwerkingtreding>
+                  <publicatie effect="wijziging" soort="Stb" urlidentifier="stb-2017-81">
+                    <publicatiejaar>2017</publicatiejaar>
+                    <publicatienr>81</publicatienr>
+                    <uitgiftedatum isodatum="2017-03-09">09-03-2017</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2017-02-22">22-02-2017</ondertekeningsdatum>
+                  </publicatie>
+                  <inwerkingtreding.datum isodatum="2017-03-10">10-03-2017</inwerkingtreding.datum>
+                </inwerkingtreding>
+              </brondata>
+              <jcis>
+                <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;artikel=5&amp;g=2026-11-06" onderdeel="artikel=5" korte-verwijzing="1.0:c:BWBR0032919&amp;artikel=5" />
+                <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=5&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="artikel=5" korte-verwijzing="jci1.3:c:BWBR0032919&amp;artikel=5" />
+              </jcis>
+            </meta-data>
+          </artikel>
+          <artikel bwb-ng-variabel-deel="/Hoofdstuk3/Artikel6" stam-id="14802743" versie-id="25308362" id="C36148391" label-id="12084544" inwerking="2019-04-18" label="Artikel 6" bron="Stb.2018-321" effect="nieuw" ondertekening_bron="2018-09-06" publicatie_bron="2018-09-21" publicatie_iwt="2018-09-21" status="goed">
+            <kop>
+              <label>Artikel</label>
+              <nr status="officieel">6</nr>
+            </kop>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk3/Artikel6/Lid1" label-id="12084544L1">
+              <lidnr status="officieel">1</lidnr>
+              <al>Aanbestedende diensten en speciale-sectorbedrijven ontvangen en verwerken elektronische facturen die worden opgesteld ter uitvoering van overeenkomsten waarop <extref doc="jci1.3:c:BWBR0032203&amp;deel=2" label-id="11873354" verwijzing-id="2902465" bwb-id="BWBR0032203">deel 2</extref>, <extref doc="jci1.3:c:BWBR0032203&amp;deel=2a" label-id="13632464" verwijzing-id="2902466" bwb-id="BWBR0032203">deel 2a</extref> of <extref doc="jci1.3:c:BWBR0032203&amp;deel=3" label-id="11874524" verwijzing-id="2902467" bwb-id="BWBR0032203">deel 3 van de wet</extref> van toepassing is en die voldoen aan de Europese norm voor elektronische facturering en aan syntaxen die zijn opgenomen in de Europese lijst van syntaxen.</al>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=6&amp;lid=1&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=1" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk3/Artikel6/Lid2" label-id="12084544L2">
+              <lidnr status="officieel">2</lidnr>
+              <al>Een actualisatie of herziening van de Europese norm voor elektronische facturering of de Europese lijst van syntaxen als bedoeld in artikel 5 van <extref doc="32014L0055" label="richtlijn" reeks="Celex">richtlijn 2014/55</extref>/EU gaat voor de toepassing van dit artikel gelden met ingang van de dag waarop aan de betrokken actualisatie of herziening uitvoering moet zijn gegeven.</al>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=6&amp;lid=2&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=2" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk3/Artikel6/Lid3" label-id="12084544L3">
+              <lidnr status="officieel">3</lidnr>
+              <al>Onze Minister doet mededeling in de Staatscourant van een actualisatie of herziening als bedoeld in het tweede lid.</al>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=6&amp;lid=3&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=3" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <meta-data>
+              <brondata>
+                <oorspronkelijk>
+                  <publicatie effect="nieuw" soort="Stb" urlidentifier="stb-2018-321">
+                    <publicatiejaar>2018</publicatiejaar>
+                    <publicatienr>321</publicatienr>
+                    <uitgiftedatum isodatum="2018-09-21">21-09-2018</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2018-09-06">06-09-2018</ondertekeningsdatum>
+                  </publicatie>
+                </oorspronkelijk>
+                <inwerkingtreding>
+                  <publicatie effect="nieuw" soort="Stb" urlidentifier="stb-2018-321">
+                    <publicatiejaar>2018</publicatiejaar>
+                    <publicatienr>321</publicatienr>
+                    <uitgiftedatum isodatum="2018-09-21">21-09-2018</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2018-09-06">06-09-2018</ondertekeningsdatum>
+                  </publicatie>
+                  <inwerkingtreding.datum isodatum="2019-04-18">18-04-2019</inwerkingtreding.datum>
+                </inwerkingtreding>
+              </brondata>
+              <jcis>
+                <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;artikel=6&amp;g=2026-11-06" onderdeel="artikel=6" korte-verwijzing="1.0:c:BWBR0032919&amp;artikel=6" />
+                <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=6&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="artikel=6" korte-verwijzing="jci1.3:c:BWBR0032919&amp;artikel=6" />
+              </jcis>
+            </meta-data>
+          </artikel>
+          <artikel bwb-ng-variabel-deel="/Hoofdstuk3/Artikel7" code="b1-7" stam-id="12113183" versie-id="23394292" id="C33718791" label-id="12084554" inwerking="2016-07-01" label="Artikel 7" bron="Stb.2016-242" effect="vervallen" ondertekening_bron="2016-06-24" publicatie_bron="2016-06-30" publicatie_iwt="2016-06-30" status="vervallen">
+            <kop>
+              <label>Artikel</label>
+              <nr status="officieel">7</nr>
+            </kop>
+            <al>
+              <redactie type="vervanging">Vervallen</redactie>
+            </al>
+            <meta-data>
+              <brondata>
+                <oorspronkelijk>
+                  <publicatie effect="vervallen" soort="Stb" urlidentifier="stb-2016-242">
+                    <publicatiejaar>2016</publicatiejaar>
+                    <publicatienr>242</publicatienr>
+                    <uitgiftedatum isodatum="2016-06-30">30-06-2016</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2016-06-24">24-06-2016</ondertekeningsdatum>
+                  </publicatie>
+                </oorspronkelijk>
+                <inwerkingtreding>
+                  <publicatie effect="vervallen" soort="Stb" urlidentifier="stb-2016-243">
+                    <publicatiejaar>2016</publicatiejaar>
+                    <publicatienr>243</publicatienr>
+                    <uitgiftedatum isodatum="2016-06-30">30-06-2016</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2016-06-24">24-06-2016</ondertekeningsdatum>
+                  </publicatie>
+                  <inwerkingtreding.datum isodatum="2016-07-01">01-07-2016</inwerkingtreding.datum>
+                </inwerkingtreding>
+                <opmerkingen-inhoud>
+                  <al>Treedt volgens Stb. 2016/243 in werking op het tijdstip waarop de
+    Wijzigingswet Aanbestedingswet 2012 i.v.m. implementatie van
+    aanbestedingsrichtlijnen 2014/23/EU, 2014/24/EU en 2014/25/EU (Stb.
+    2016/241) in werking treedt.</al>
+                </opmerkingen-inhoud>
+              </brondata>
+              <jcis>
+                <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;artikel=7&amp;g=2026-11-06" onderdeel="artikel=7" korte-verwijzing="1.0:c:BWBR0032919&amp;artikel=7" />
+                <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;artikel=7&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="artikel=7" korte-verwijzing="jci1.3:c:BWBR0032919&amp;artikel=7" />
+              </jcis>
+            </meta-data>
+          </artikel>
+          <meta-data>
+            <brondata>
+              <oorspronkelijk>
+                <publicatie effect="structuurwijziging" soort="Stb" urlidentifier="stb-2018-321">
+                  <publicatiejaar>2018</publicatiejaar>
+                  <publicatienr>321</publicatienr>
+                  <uitgiftedatum isodatum="2018-09-21">21-09-2018</uitgiftedatum>
+                  <ondertekeningsdatum isodatum="2018-09-06">06-09-2018</ondertekeningsdatum>
+                </publicatie>
+              </oorspronkelijk>
+              <inwerkingtreding>
+                <publicatie effect="structuurwijziging" soort="Stb" urlidentifier="stb-2018-321">
+                  <publicatiejaar>2018</publicatiejaar>
+                  <publicatienr>321</publicatienr>
+                  <uitgiftedatum isodatum="2018-09-21">21-09-2018</uitgiftedatum>
+                  <ondertekeningsdatum isodatum="2018-09-06">06-09-2018</ondertekeningsdatum>
+                </publicatie>
+                <inwerkingtreding.datum isodatum="2019-04-18">18-04-2019</inwerkingtreding.datum>
+              </inwerkingtreding>
+            </brondata>
+            <jcis>
+              <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;hoofdstuk=3&amp;g=2026-11-06" onderdeel="hoofdstuk=3" korte-verwijzing="1.0:c:BWBR0032919&amp;hoofdstuk=3" />
+              <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="hoofdstuk=3" korte-verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=3" />
+            </jcis>
+          </meta-data>
+        </hoofdstuk>
+        <hoofdstuk bwb-ng-variabel-deel="/Hoofdstuk4" stam-id="12113223" versie-id="20200612" id="C28414271" label-id="12084594" inwerking="2013-04-01" label="Hoofdstuk 4" bron="Stb.2013-58" effect="nieuwe-regeling" ondertekening_bron="2013-02-11" publicatie_bron="2013-02-19" publicatie_iwt="2013-02-19" status="goed">
+          <kop>
+            <label>Hoofdstuk</label>
+            <nr status="officieel">4</nr>
+            <titel status="officieel">Gedragsverklaring aanbesteden</titel>
+          </kop>
+          <artikel bwb-ng-variabel-deel="/Hoofdstuk4/Artikel8" stam-id="12113203" versie-id="23394302" id="C33718801" label-id="12084574" inwerking="2016-07-01" label="Artikel 8" bron="Stb.2016-242" effect="wijziging" ondertekening_bron="2016-06-24" publicatie_bron="2016-06-30" publicatie_iwt="2016-06-30" status="goed">
+            <kop>
+              <label>Artikel</label>
+              <nr status="officieel">8</nr>
+            </kop>
+            <al>Als misdrijven als bedoeld in <extref doc="jci1.3:c:BWBR0032203&amp;artikel=4.7" label-id="11874604" verwijzing-id="2553127" bwb-id="BWBR0032203">artikel 4.7, eerste lid, onderdeel b, van de wet</extref> worden aangewezen de misdrijven omschreven in:</al>
+            <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+              <li bwb-ng-variabel-deel="/Hoofdstuk4/Artikel8/Onderdeela">
+                <li.nr>a.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0001854&amp;artikel=92" label-id="2964944,2964954,2964964,2964974,2964984,2964994" verwijzing-id="2553128" bwb-id="BWBR0001854">artikelen 92 tot en met 96</extref>, <extref doc="jci1.3:c:BWBR0001854&amp;artikel=108" label-id="2965194" verwijzing-id="2553129" bwb-id="BWBR0001854">108</extref>, <extref doc="jci1.3:c:BWBR0001854&amp;artikel=115" label-id="2965274" verwijzing-id="2553130" bwb-id="BWBR0001854">115</extref>, <extref doc="jci1.3:c:BWBR0001854&amp;artikel=117" label-id="2965294" verwijzing-id="2553131" bwb-id="BWBR0001854">117</extref>, <extref doc="jci1.3:c:BWBR0001854&amp;artikel=121" label-id="2965364" verwijzing-id="2553132" bwb-id="BWBR0001854">121</extref>, <extref doc="jci1.3:c:BWBR0001854&amp;artikel=122" label-id="2965374" verwijzing-id="2553133" bwb-id="BWBR0001854">122</extref>, <extref doc="jci1.3:c:BWBR0001854&amp;artikel=157" label-id="2965954,2965964,2965974,2965984,2965994,2966004,2966014,2966024,2966034,2966044,2966054,2966064,2966074,2966084,2966094,2966104,2966114,2966124,2966134,2966144,2966154,2966164,2966174,2966184,2966194,2966204,2966214,2966224,2966234,2966244" verwijzing-id="2553134" bwb-id="BWBR0001854">157 tot en met 175b</extref>, <extref doc="jci1.3:c:BWBR0001854&amp;artikel=179" label-id="2966294" verwijzing-id="2553135" bwb-id="BWBR0001854">179</extref>, <extref doc="jci1.3:c:BWBR0001854&amp;artikel=180" label-id="2966304" verwijzing-id="2553136" bwb-id="BWBR0001854">180</extref>, <extref doc="jci1.3:c:BWBR0001854&amp;artikel=182" label-id="2966324" verwijzing-id="2553137" bwb-id="BWBR0001854">182</extref>, <extref doc="jci1.3:c:BWBR0001854&amp;artikel=194" label-id="2966464" verwijzing-id="2553138" bwb-id="BWBR0001854">194</extref>, <extref doc="jci1.3:c:BWBR0001854&amp;artikel=197a" label-id="2966504,2966514,2966524" verwijzing-id="2553139" bwb-id="BWBR0001854">197a tot en met 197c</extref>, <extref doc="jci1.3:c:BWBR0001854&amp;artikel=198" label-id="2966544" verwijzing-id="2553140" bwb-id="BWBR0001854">198</extref>, <extref doc="jci1.3:c:BWBR0001854&amp;artikel=272" label-id="2967504,2967514,6461044,8487454,8487464,8487474,8487484" verwijzing-id="2771595" bwb-id="BWBR0001854">272 tot en met 273e</extref>, <extref doc="jci1.3:c:BWBR0001854&amp;artikel=274" label-id="2967534,2967544,2967554,2967564,2967574,2967584,2967594,2967604,2967614,2967624,2967634,2967644,2967654,5923594,5923604" verwijzing-id="2771596" bwb-id="BWBR0001854">274 tot en met 284a</extref>, <extref doc="jci1.3:c:BWBR0001854&amp;artikel=285" label-id="2967664" verwijzing-id="2771600" bwb-id="BWBR0001854">285, eerste, tweede en vierde lid</extref>, <extref doc="jci1.3:c:BWBR0001854&amp;artikel=286" label-id="2967674,2967684,2967704,2967714,2967724,2984114,5923614,5923624,13269254,14778984,16737674" verwijzing-id="2771597" bwb-id="BWBR0001854">285a tot en met 289a</extref>, <extref doc="jci1.3:c:BWBR0001854&amp;artikel=307" label-id="2967934,2967944,2967954,2967974,2967984,2967994,2968004,2968014,2968024,2968034,2968054,2968064,2968074,2968084,2968104,2968114,2968124,10043314" verwijzing-id="2553142" bwb-id="BWBR0001854">307 tot en met 323</extref>, <extref doc="jci1.3:c:BWBR0001854&amp;artikel=326" label-id="2968164,2968174,2968184,2968194,2968204,2968214,2968224,2968234,13418344,14756054" verwijzing-id="2771598" bwb-id="BWBR0001854">326 tot en met 328bis</extref>, <extref doc="jci1.3:c:BWBR0001854&amp;artikel=328ter" label-id="2968244" verwijzing-id="2771601" bwb-id="BWBR0001854">328ter, eerste, vierde en vijfde lid</extref>, <extref doc="jci1.3:c:BWBR0001854&amp;artikel=329" label-id="2968254,2968264,2968274,2968284,2968294,2968304,2968314,2968324,2968334,2968344,2968354,2968364,2968374,2968384,2968404,2968414,2968424,2968434,2968444,2968454,2968464,2968474,2968484,2968494,2968504,2968514,2968524,2968544,2968554,2968564,2968574,2968584,2968594,13116974,13116984,13448504,13448514,13448524" verwijzing-id="2771599" bwb-id="BWBR0001854">328quater tot en met 352</extref> en <extref doc="jci1.3:c:BWBR0001854&amp;artikel=416" label-id="2969374,2969384,2969394,5923664,14779024" verwijzing-id="2553144" bwb-id="BWBR0001854">415b tot en met 417bis van het Wetboek van Strafrecht</extref>;</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=4&amp;artikel=8&amp;o=a&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=a" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Hoofdstuk4/Artikel8/Onderdeelb">
+                <li.nr>b.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0002320&amp;artikel=69" label-id="2874704" verwijzing-id="2553145" bwb-id="BWBR0002320">artikel 69 van de Algemene wet inzake rijksbelastingen</extref>;</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=4&amp;artikel=8&amp;o=b&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=b" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Hoofdstuk4/Artikel8/Onderdeelc">
+                <li.nr>c.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0008804&amp;artikel=9" label-id="2710224" verwijzing-id="2553146" bwb-id="BWBR0008804">artikelen 9</extref>, <extref doc="jci1.3:c:BWBR0008804&amp;artikel=13" label-id="2710274" verwijzing-id="2553147" bwb-id="BWBR0008804">13</extref>, <extref doc="jci1.3:c:BWBR0008804&amp;artikel=14" label-id="2710294" verwijzing-id="2553148" bwb-id="BWBR0008804">14, eerste lid</extref>, <extref doc="jci1.3:c:BWBR0008804&amp;artikel=22" label-id="2710384" verwijzing-id="2553149" bwb-id="BWBR0008804">22</extref>, <extref doc="jci1.3:c:BWBR0008804&amp;artikel=26" label-id="2710434" verwijzing-id="2553150" bwb-id="BWBR0008804">26, eerste lid</extref>, en <extref doc="jci1.3:c:BWBR0008804&amp;artikel=31" label-id="2710504" verwijzing-id="2553151" bwb-id="BWBR0008804">31, eerste lid, van de Wet wapens en munitie</extref>;</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=4&amp;artikel=8&amp;o=c&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=c" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Hoofdstuk4/Artikel8/Onderdeeld">
+                <li.nr>d.</li.nr>
+                <al>de <extref doc="jci1.3:c:BWBR0001941&amp;artikel=2" label-id="2936804" verwijzing-id="2553152" bwb-id="BWBR0001941">artikelen 2</extref> en <extref doc="jci1.3:c:BWBR0001941&amp;artikel=3" label-id="2936814" verwijzing-id="2553153" bwb-id="BWBR0001941">3</extref> jo. <extref doc="jci1.3:c:BWBR0001941&amp;artikel=10" label-id="2936904" verwijzing-id="2553154" bwb-id="BWBR0001941">10, derde, vierde en vijfde lid</extref>, en <extref doc="jci1.3:c:BWBR0001941&amp;artikel=11" label-id="2936924" verwijzing-id="2553155" bwb-id="BWBR0001941">11, tweede en derde lid, van de Opiumwet</extref>;</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=4&amp;artikel=8&amp;o=d&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=d" />
+                  </jcis>
+                </meta-data>
+              </li>
+              <li bwb-ng-variabel-deel="/Hoofdstuk4/Artikel8/Onderdeele">
+                <li.nr>e.</li.nr>
+                <al>
+                  <extref doc="jci1.3:c:BWBR0023746&amp;artikel=10:5" label-id="9453374" verwijzing-id="2553156" bwb-id="BWBR0023746">artikel 10:5, derde lid, van de Algemene douanewet</extref>.</al>
+                <meta-data>
+                  <jcis>
+                    <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=4&amp;artikel=8&amp;o=e&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="o=e" />
+                  </jcis>
+                </meta-data>
+              </li>
+            </lijst>
+            <meta-data>
+              <brondata>
+                <oorspronkelijk>
+                  <publicatie effect="wijziging" soort="Stb" urlidentifier="stb-2016-242">
+                    <publicatiejaar>2016</publicatiejaar>
+                    <publicatienr>242</publicatienr>
+                    <uitgiftedatum isodatum="2016-06-30">30-06-2016</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2016-06-24">24-06-2016</ondertekeningsdatum>
+                  </publicatie>
+                </oorspronkelijk>
+                <inwerkingtreding>
+                  <publicatie effect="wijziging" soort="Stb" urlidentifier="stb-2016-243">
+                    <publicatiejaar>2016</publicatiejaar>
+                    <publicatienr>243</publicatienr>
+                    <uitgiftedatum isodatum="2016-06-30">30-06-2016</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2016-06-24">24-06-2016</ondertekeningsdatum>
+                  </publicatie>
+                  <inwerkingtreding.datum isodatum="2016-07-01">01-07-2016</inwerkingtreding.datum>
+                </inwerkingtreding>
+                <opmerkingen-inhoud>
+                  <al>Treedt volgens Stb. 2016/243 in werking op het tijdstip waarop de
+    Wijzigingswet Aanbestedingswet 2012 i.v.m. implementatie van
+    aanbestedingsrichtlijnen 2014/23/EU, 2014/24/EU en 2014/25/EU (Stb.
+    2016/241) in werking treedt.</al>
+                </opmerkingen-inhoud>
+              </brondata>
+              <jcis>
+                <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;artikel=8&amp;g=2026-11-06" onderdeel="artikel=8" korte-verwijzing="1.0:c:BWBR0032919&amp;artikel=8" />
+                <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=4&amp;artikel=8&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="artikel=8" korte-verwijzing="jci1.3:c:BWBR0032919&amp;artikel=8" />
+              </jcis>
+            </meta-data>
+          </artikel>
+          <artikel bwb-ng-variabel-deel="/Hoofdstuk4/Artikel9" code="b1-9" stam-id="12113213" versie-id="20200602" id="C29765281" label-id="12084584" inwerking="2013-04-01" label="Artikel 9" bron="Stb.2013-58" effect="nieuwe-regeling" ondertekening_bron="2013-02-11" publicatie_bron="2013-02-19" publicatie_iwt="2013-02-19" status="goed">
+            <kop>
+              <label>Artikel</label>
+              <nr status="officieel">9</nr>
+            </kop>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk4/Artikel9/Lid1" label-id="12084584L1">
+              <lidnr status="officieel">1</lidnr>
+              <al>Bij regeling van Onze Minister van Veiligheid en Justitie wordt de vergoeding vastgesteld die de aanvrager is verschuldigd voor de behandeling van een aanvraag om de afgifte van een gedragsverklaring aanbesteden.</al>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=4&amp;artikel=9&amp;lid=1&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=1" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk4/Artikel9/Lid2" label-id="12084584L2">
+              <lidnr status="officieel">2</lidnr>
+              <al>Onze Minister van Veiligheid en Justitie neemt een aanvraag als bedoeld in het eerste lid eerst in behandeling nadat de krachtens het eerste lid vastgestelde vergoeding is ontvangen.</al>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=4&amp;artikel=9&amp;lid=2&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=2" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <meta-data>
+              <brondata>
+                <oorspronkelijk>
+                  <publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2013-58">
+                    <publicatiejaar>2013</publicatiejaar>
+                    <publicatienr>58</publicatienr>
+                    <uitgiftedatum isodatum="2013-02-19">19-02-2013</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2013-02-11">11-02-2013</ondertekeningsdatum>
+                  </publicatie>
+                </oorspronkelijk>
+                <inwerkingtreding>
+                  <publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2013-58">
+                    <publicatiejaar>2013</publicatiejaar>
+                    <publicatienr>58</publicatienr>
+                    <uitgiftedatum isodatum="2013-02-19">19-02-2013</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2013-02-11">11-02-2013</ondertekeningsdatum>
+                  </publicatie>
+                  <inwerkingtreding.datum isodatum="2013-04-01">01-04-2013</inwerkingtreding.datum>
+                </inwerkingtreding>
+              </brondata>
+              <jcis>
+                <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;artikel=9&amp;g=2026-11-06" onderdeel="artikel=9" korte-verwijzing="1.0:c:BWBR0032919&amp;artikel=9" />
+                <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=4&amp;artikel=9&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="artikel=9" korte-verwijzing="jci1.3:c:BWBR0032919&amp;artikel=9" />
+              </jcis>
+            </meta-data>
+          </artikel>
+          <meta-data>
+            <brondata>
+              <oorspronkelijk>
+                <publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2013-58">
+                  <publicatiejaar>2013</publicatiejaar>
+                  <publicatienr>58</publicatienr>
+                  <uitgiftedatum isodatum="2013-02-19">19-02-2013</uitgiftedatum>
+                  <ondertekeningsdatum isodatum="2013-02-11">11-02-2013</ondertekeningsdatum>
+                </publicatie>
+              </oorspronkelijk>
+              <inwerkingtreding>
+                <publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2013-58">
+                  <publicatiejaar>2013</publicatiejaar>
+                  <publicatienr>58</publicatienr>
+                  <uitgiftedatum isodatum="2013-02-19">19-02-2013</uitgiftedatum>
+                  <ondertekeningsdatum isodatum="2013-02-11">11-02-2013</ondertekeningsdatum>
+                </publicatie>
+                <inwerkingtreding.datum isodatum="2013-04-01">01-04-2013</inwerkingtreding.datum>
+              </inwerkingtreding>
+            </brondata>
+            <jcis>
+              <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;hoofdstuk=4&amp;g=2026-11-06" onderdeel="hoofdstuk=4" korte-verwijzing="1.0:c:BWBR0032919&amp;hoofdstuk=4" />
+              <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=4&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="hoofdstuk=4" korte-verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=4" />
+            </jcis>
+          </meta-data>
+        </hoofdstuk>
+        <hoofdstuk bwb-ng-variabel-deel="/Hoofdstuk5" stam-id="12113253" versie-id="20200642" id="C28414301" label-id="12084624" inwerking="2013-04-01" label="Hoofdstuk 5" bron="Stb.2013-58" effect="nieuwe-regeling" ondertekening_bron="2013-02-11" publicatie_bron="2013-02-19" publicatie_iwt="2013-02-19" status="goed">
+          <kop>
+            <label>Hoofdstuk</label>
+            <nr status="officieel">5</nr>
+            <titel status="officieel">Aanwijzing richtsnoeren</titel>
+          </kop>
+          <artikel bwb-ng-variabel-deel="/Hoofdstuk5/Artikel10" stam-id="12113233" versie-id="28079532" id="C39601341" label-id="12084604" inwerking="2022-01-01" label="Artikel 10" bron="Stb.2021-464" effect="wijziging" ondertekening_bron="2021-09-30" publicatie_bron="2021-10-12" publicatie_iwt="2021-10-12" status="goed">
+            <kop>
+              <label>Artikel</label>
+              <nr status="officieel">10</nr>
+            </kop>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk5/Artikel10/Lid1" label-id="12084604L1">
+              <lidnr status="officieel">1</lidnr>
+              <al>Als richtsnoer, bedoeld in de <extref doc="jci1.3:c:BWBR0032203&amp;artikel=1.10" label-id="11870894" verwijzing-id="2553157" bwb-id="BWBR0032203">artikelen 1.10, derde lid</extref>, <extref doc="jci1.3:c:BWBR0032203&amp;artikel=1.13" label-id="11870934" verwijzing-id="2553158" bwb-id="BWBR0032203">1.13, derde lid</extref>, en <extref doc="jci1.3:c:BWBR0032203&amp;artikel=1.16" label-id="11870974" verwijzing-id="2553159" bwb-id="BWBR0032203">artikel 1.16, derde lid, van de wet</extref> wordt aangewezen: de Gids proportionaliteit, zoals gepubliceerd in Staatscourant 2021, nr. 41481.</al>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=5&amp;artikel=10&amp;lid=1&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=1" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk5/Artikel10/Lid2" label-id="12084604L2">
+              <lidnr status="officieel">2</lidnr>
+              <al>Als aanbestedende diensten en speciale-sectorbedrijven, bedoeld in de <extref doc="jci1.3:c:BWBR0032203&amp;artikel=1.10" label-id="11870894" verwijzing-id="2553160" bwb-id="BWBR0032203">artikelen 1.10, derde lid</extref>, <extref doc="jci1.3:c:BWBR0032203&amp;artikel=1.13" label-id="11870934" verwijzing-id="2553161" bwb-id="BWBR0032203">1.13, derde lid</extref>, en <extref doc="jci1.3:c:BWBR0032203&amp;artikel=1.16" label-id="11870974" verwijzing-id="2553162" bwb-id="BWBR0032203">1.16, derde lid, van de wet</extref> worden aangewezen: alle aanbestedende diensten en speciale-sectorbedrijven als bedoeld in <extref doc="jci1.3:c:BWBR0032203&amp;artikel=1.1" label-id="11870784" verwijzing-id="2553163" bwb-id="BWBR0032203">artikel 1.1 van de wet</extref>.</al>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=5&amp;artikel=10&amp;lid=2&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=2" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <meta-data>
+              <brondata>
+                <oorspronkelijk>
+                  <publicatie effect="wijziging" soort="Stb" urlidentifier="stb-2021-464">
+                    <publicatiejaar>2021</publicatiejaar>
+                    <publicatienr>464</publicatienr>
+                    <uitgiftedatum isodatum="2021-10-12">12-10-2021</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2021-09-30">30-09-2021</ondertekeningsdatum>
+                  </publicatie>
+                </oorspronkelijk>
+                <inwerkingtreding>
+                  <publicatie effect="wijziging" soort="Stb" urlidentifier="stb-2021-464">
+                    <publicatiejaar>2021</publicatiejaar>
+                    <publicatienr>464</publicatienr>
+                    <uitgiftedatum isodatum="2021-10-12">12-10-2021</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2021-09-30">30-09-2021</ondertekeningsdatum>
+                  </publicatie>
+                  <inwerkingtreding.datum isodatum="2022-01-01">01-01-2022</inwerkingtreding.datum>
+                </inwerkingtreding>
+              </brondata>
+              <jcis>
+                <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;artikel=10&amp;g=2026-11-06" onderdeel="artikel=10" korte-verwijzing="1.0:c:BWBR0032919&amp;artikel=10" />
+                <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=5&amp;artikel=10&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="artikel=10" korte-verwijzing="jci1.3:c:BWBR0032919&amp;artikel=10" />
+              </jcis>
+            </meta-data>
+          </artikel>
+          <artikel bwb-ng-variabel-deel="/Hoofdstuk5/Artikel11" stam-id="12113243" versie-id="26812052" id="C37989881" label-id="12084614" inwerking="2020-07-01" label="Artikel 11" bron="Stb.2020-217" effect="wijziging" ondertekening_bron="2020-06-22" publicatie_bron="2020-06-29" publicatie_iwt="2020-06-29" status="goed">
+            <kop>
+              <label>Artikel</label>
+              <nr status="officieel">11</nr>
+            </kop>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk5/Artikel11/Lid1" label-id="12084614L1">
+              <lidnr status="officieel">1</lidnr>
+              <al>Als richtsnoer bedoeld in <extref doc="jci1.3:c:BWBR0032203&amp;artikel=1.22" label-id="11871064" verwijzing-id="2553164" bwb-id="BWBR0032203">artikel 1.22, eerste lid, van de wet</extref> wordt aangewezen het Aanbestedingsreglement Werken 2016, zoals gepubliceerd in Staatscourant 2020, nr. 30657.</al>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=5&amp;artikel=11&amp;lid=1&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=1" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <lid bwb-ng-variabel-deel="/Hoofdstuk5/Artikel11/Lid2" label-id="12084614L2">
+              <lidnr status="officieel">2</lidnr>
+              <al>Als aanbestedende diensten, bedoeld in <extref doc="jci1.3:c:BWBR0032203&amp;artikel=1.22" label-id="11871064" verwijzing-id="2553165" bwb-id="BWBR0032203">artikel 1.22, van de wet</extref>, worden aangewezen: alle aanbestedende diensten als bedoeld in <extref doc="jci1.3:c:BWBR0032203&amp;artikel=1.1" label-id="11870784" verwijzing-id="2553166" bwb-id="BWBR0032203">artikel 1.1 van de wet</extref>.</al>
+              <meta-data>
+                <jcis>
+                  <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=5&amp;artikel=11&amp;lid=2&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="lid=2" />
+                </jcis>
+              </meta-data>
+            </lid>
+            <meta-data>
+              <brondata>
+                <oorspronkelijk>
+                  <publicatie effect="wijziging" soort="Stb" urlidentifier="stb-2020-217">
+                    <publicatiejaar>2020</publicatiejaar>
+                    <publicatienr>217</publicatienr>
+                    <uitgiftedatum isodatum="2020-06-29">29-06-2020</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2020-06-22">22-06-2020</ondertekeningsdatum>
+                  </publicatie>
+                </oorspronkelijk>
+                <inwerkingtreding>
+                  <publicatie effect="wijziging" soort="Stb" urlidentifier="stb-2020-217">
+                    <publicatiejaar>2020</publicatiejaar>
+                    <publicatienr>217</publicatienr>
+                    <uitgiftedatum isodatum="2020-06-29">29-06-2020</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2020-06-22">22-06-2020</ondertekeningsdatum>
+                  </publicatie>
+                  <inwerkingtreding.datum isodatum="2020-07-01">01-07-2020</inwerkingtreding.datum>
+                </inwerkingtreding>
+              </brondata>
+              <jcis>
+                <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;artikel=11&amp;g=2026-11-06" onderdeel="artikel=11" korte-verwijzing="1.0:c:BWBR0032919&amp;artikel=11" />
+                <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=5&amp;artikel=11&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="artikel=11" korte-verwijzing="jci1.3:c:BWBR0032919&amp;artikel=11" />
+              </jcis>
+            </meta-data>
+          </artikel>
+          <meta-data>
+            <brondata>
+              <oorspronkelijk>
+                <publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2013-58">
+                  <publicatiejaar>2013</publicatiejaar>
+                  <publicatienr>58</publicatienr>
+                  <uitgiftedatum isodatum="2013-02-19">19-02-2013</uitgiftedatum>
+                  <ondertekeningsdatum isodatum="2013-02-11">11-02-2013</ondertekeningsdatum>
+                </publicatie>
+              </oorspronkelijk>
+              <inwerkingtreding>
+                <publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2013-58">
+                  <publicatiejaar>2013</publicatiejaar>
+                  <publicatienr>58</publicatienr>
+                  <uitgiftedatum isodatum="2013-02-19">19-02-2013</uitgiftedatum>
+                  <ondertekeningsdatum isodatum="2013-02-11">11-02-2013</ondertekeningsdatum>
+                </publicatie>
+                <inwerkingtreding.datum isodatum="2013-04-01">01-04-2013</inwerkingtreding.datum>
+              </inwerkingtreding>
+            </brondata>
+            <jcis>
+              <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;hoofdstuk=5&amp;g=2026-11-06" onderdeel="hoofdstuk=5" korte-verwijzing="1.0:c:BWBR0032919&amp;hoofdstuk=5" />
+              <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=5&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="hoofdstuk=5" korte-verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=5" />
+            </jcis>
+          </meta-data>
+        </hoofdstuk>
+        <hoofdstuk bwb-ng-variabel-deel="/Hoofdstuk5a" stam-id="18027523" versie-id="31891232" id="C45497061" label-id="17921804" inwerking="2026-11-06" label="Hoofdstuk 5a" bron="Stb.2026-370" effect="nieuw" ondertekening_bron="2026-10-28" publicatie_bron="2026-11-05" publicatie_iwt="2026-11-05" status="goed">
+          <kop>
+            <label>Hoofdstuk</label>
+            <nr status="officieel">5a</nr>
+            <titel status="officieel">Uitvoering <extref doc="32022R1031" label="verordening" reeks="Celex">verordening (EU) 2022/1031</extref></titel>
+          </kop>
+          <artikel bwb-ng-variabel-deel="/Hoofdstuk5a/Artikel11a" stam-id="18027503" versie-id="31891212" id="C45497041" label-id="17921784" inwerking="2026-11-06" label="Artikel 11a" bron="Stb.2026-370" effect="nieuw" ondertekening_bron="2026-10-28" publicatie_bron="2026-11-05" publicatie_iwt="2026-11-05" status="goed">
+            <kop>
+              <label>Artikel</label>
+              <nr status="officieel">11a</nr>
+            </kop>
+            <al>De in artikel 9, tweede lid, van <extref doc="32022R1031" label="verordening" reeks="Celex">verordening (EU) 2022/1031</extref> bedoelde informatieverstrekking aan de Europese Commissie geschiedt met gebruikmaking van het daartoe door middel van het elektronische systeem voor aanbestedingen beschikbaar gestelde formulier.</al>
+            <meta-data>
+              <brondata>
+                <oorspronkelijk>
+                  <publicatie effect="nieuw" soort="Stb" urlidentifier="stb-2026-370">
+                    <publicatiejaar>2026</publicatiejaar>
+                    <publicatienr>370</publicatienr>
+                    <uitgiftedatum isodatum="2026-11-05">05-11-2026</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2026-10-28">28-10-2026</ondertekeningsdatum>
+                  </publicatie>
+                </oorspronkelijk>
+                <inwerkingtreding>
+                  <publicatie effect="nieuw" soort="Stb" urlidentifier="stb-2026-370">
+                    <publicatiejaar>2026</publicatiejaar>
+                    <publicatienr>370</publicatienr>
+                    <uitgiftedatum isodatum="2026-11-05">05-11-2026</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2026-10-28">28-10-2026</ondertekeningsdatum>
+                  </publicatie>
+                  <inwerkingtreding.datum isodatum="2026-11-06">06-11-2026</inwerkingtreding.datum>
+                </inwerkingtreding>
+              </brondata>
+              <jcis>
+                <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;artikel=11a&amp;g=2026-11-06" onderdeel="artikel=11a" korte-verwijzing="1.0:c:BWBR0032919&amp;artikel=11a" />
+                <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=5a&amp;artikel=11a&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="artikel=11a" korte-verwijzing="jci1.3:c:BWBR0032919&amp;artikel=11a" />
+              </jcis>
+            </meta-data>
+          </artikel>
+          <artikel bwb-ng-variabel-deel="/Hoofdstuk5a/Artikel11b" stam-id="18027513" versie-id="31891222" id="C45497051" label-id="17921794" inwerking="2026-11-06" label="Artikel 11b" bron="Stb.2026-370" effect="nieuw" ondertekening_bron="2026-10-28" publicatie_bron="2026-11-05" publicatie_iwt="2026-11-05" status="goed">
+            <kop>
+              <label>Artikel</label>
+              <nr status="officieel">11b</nr>
+            </kop>
+            <al>Op verzoek van Onze Minister verstrekken aanbestedende diensten en speciale-sectorbedrijven informatie benodigd ter voldoening aan de artikelen 9, tweede lid, en 13 van <extref doc="32022R1031" label="verordening" reeks="Celex">verordening (EU) 2022/1031</extref>.</al>
+            <meta-data>
+              <brondata>
+                <oorspronkelijk>
+                  <publicatie effect="nieuw" soort="Stb" urlidentifier="stb-2026-370">
+                    <publicatiejaar>2026</publicatiejaar>
+                    <publicatienr>370</publicatienr>
+                    <uitgiftedatum isodatum="2026-11-05">05-11-2026</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2026-10-28">28-10-2026</ondertekeningsdatum>
+                  </publicatie>
+                </oorspronkelijk>
+                <inwerkingtreding>
+                  <publicatie effect="nieuw" soort="Stb" urlidentifier="stb-2026-370">
+                    <publicatiejaar>2026</publicatiejaar>
+                    <publicatienr>370</publicatienr>
+                    <uitgiftedatum isodatum="2026-11-05">05-11-2026</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2026-10-28">28-10-2026</ondertekeningsdatum>
+                  </publicatie>
+                  <inwerkingtreding.datum isodatum="2026-11-06">06-11-2026</inwerkingtreding.datum>
+                </inwerkingtreding>
+              </brondata>
+              <jcis>
+                <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;artikel=11b&amp;g=2026-11-06" onderdeel="artikel=11b" korte-verwijzing="1.0:c:BWBR0032919&amp;artikel=11b" />
+                <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=5a&amp;artikel=11b&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="artikel=11b" korte-verwijzing="jci1.3:c:BWBR0032919&amp;artikel=11b" />
+              </jcis>
+            </meta-data>
+          </artikel>
+          <meta-data>
+            <brondata>
+              <oorspronkelijk>
+                <publicatie effect="nieuw" soort="Stb" urlidentifier="stb-2026-370">
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienr>370</publicatienr>
+                  <uitgiftedatum isodatum="2026-11-05">05-11-2026</uitgiftedatum>
+                  <ondertekeningsdatum isodatum="2026-10-28">28-10-2026</ondertekeningsdatum>
+                </publicatie>
+              </oorspronkelijk>
+              <inwerkingtreding>
+                <publicatie effect="nieuw" soort="Stb" urlidentifier="stb-2026-370">
+                  <publicatiejaar>2026</publicatiejaar>
+                  <publicatienr>370</publicatienr>
+                  <uitgiftedatum isodatum="2026-11-05">05-11-2026</uitgiftedatum>
+                  <ondertekeningsdatum isodatum="2026-10-28">28-10-2026</ondertekeningsdatum>
+                </publicatie>
+                <inwerkingtreding.datum isodatum="2026-11-06">06-11-2026</inwerkingtreding.datum>
+              </inwerkingtreding>
+            </brondata>
+            <jcis>
+              <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;hoofdstuk=5a&amp;g=2026-11-06" onderdeel="hoofdstuk=5a" korte-verwijzing="1.0:c:BWBR0032919&amp;hoofdstuk=5a" />
+              <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=5a&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="hoofdstuk=5a" korte-verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=5a" />
+            </jcis>
+          </meta-data>
+        </hoofdstuk>
+        <hoofdstuk bwb-ng-variabel-deel="/Hoofdstuk6" stam-id="12113283" versie-id="20200672" id="C28414331" label-id="12084654" inwerking="2013-04-01" label="Hoofdstuk 6" bron="Stb.2013-58" effect="nieuwe-regeling" ondertekening_bron="2013-02-11" publicatie_bron="2013-02-19" publicatie_iwt="2013-02-19" status="goed">
+          <kop>
+            <label>Hoofdstuk</label>
+            <nr status="officieel">6</nr>
+            <titel status="officieel">Slotbepalingen</titel>
+          </kop>
+          <artikel bwb-ng-variabel-deel="/Hoofdstuk6/Artikel12" code="b1-12" stam-id="12113263" versie-id="20200652" id="C29765311" label-id="12084634" inwerking="2013-04-01" label="Artikel 12" bron="Stb.2013-58" effect="nieuwe-regeling" ondertekening_bron="2013-02-11" publicatie_bron="2013-02-19" publicatie_iwt="2013-02-19" status="goed">
+            <kop>
+              <label>Artikel</label>
+              <nr status="officieel">12</nr>
+            </kop>
+            <al>Dit besluit treedt in werking op 1 april 2013.</al>
+            <meta-data>
+              <brondata>
+                <oorspronkelijk>
+                  <publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2013-58">
+                    <publicatiejaar>2013</publicatiejaar>
+                    <publicatienr>58</publicatienr>
+                    <uitgiftedatum isodatum="2013-02-19">19-02-2013</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2013-02-11">11-02-2013</ondertekeningsdatum>
+                  </publicatie>
+                </oorspronkelijk>
+                <inwerkingtreding>
+                  <publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2013-58">
+                    <publicatiejaar>2013</publicatiejaar>
+                    <publicatienr>58</publicatienr>
+                    <uitgiftedatum isodatum="2013-02-19">19-02-2013</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2013-02-11">11-02-2013</ondertekeningsdatum>
+                  </publicatie>
+                  <inwerkingtreding.datum isodatum="2013-04-01">01-04-2013</inwerkingtreding.datum>
+                </inwerkingtreding>
+              </brondata>
+              <jcis>
+                <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;artikel=12&amp;g=2026-11-06" onderdeel="artikel=12" korte-verwijzing="1.0:c:BWBR0032919&amp;artikel=12" />
+                <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=6&amp;artikel=12&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="artikel=12" korte-verwijzing="jci1.3:c:BWBR0032919&amp;artikel=12" />
+              </jcis>
+            </meta-data>
+          </artikel>
+          <artikel bwb-ng-variabel-deel="/Hoofdstuk6/Artikel13" code="b1-13" stam-id="12113273" versie-id="20200662" id="C29765321" label-id="12084644" inwerking="2013-04-01" label="Artikel 13" bron="Stb.2013-58" effect="nieuwe-regeling" ondertekening_bron="2013-02-11" publicatie_bron="2013-02-19" publicatie_iwt="2013-02-19" status="goed">
+            <kop>
+              <label>Artikel</label>
+              <nr status="officieel">13</nr>
+            </kop>
+            <al>Dit besluit wordt aangehaald als: Aanbestedingsbesluit.</al>
+            <meta-data>
+              <brondata>
+                <oorspronkelijk>
+                  <publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2013-58">
+                    <publicatiejaar>2013</publicatiejaar>
+                    <publicatienr>58</publicatienr>
+                    <uitgiftedatum isodatum="2013-02-19">19-02-2013</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2013-02-11">11-02-2013</ondertekeningsdatum>
+                  </publicatie>
+                </oorspronkelijk>
+                <inwerkingtreding>
+                  <publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2013-58">
+                    <publicatiejaar>2013</publicatiejaar>
+                    <publicatienr>58</publicatienr>
+                    <uitgiftedatum isodatum="2013-02-19">19-02-2013</uitgiftedatum>
+                    <ondertekeningsdatum isodatum="2013-02-11">11-02-2013</ondertekeningsdatum>
+                  </publicatie>
+                  <inwerkingtreding.datum isodatum="2013-04-01">01-04-2013</inwerkingtreding.datum>
+                </inwerkingtreding>
+              </brondata>
+              <jcis>
+                <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;artikel=13&amp;g=2026-11-06" onderdeel="artikel=13" korte-verwijzing="1.0:c:BWBR0032919&amp;artikel=13" />
+                <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=6&amp;artikel=13&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="artikel=13" korte-verwijzing="jci1.3:c:BWBR0032919&amp;artikel=13" />
+              </jcis>
+            </meta-data>
+          </artikel>
+          <meta-data>
+            <brondata>
+              <oorspronkelijk>
+                <publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2013-58">
+                  <publicatiejaar>2013</publicatiejaar>
+                  <publicatienr>58</publicatienr>
+                  <uitgiftedatum isodatum="2013-02-19">19-02-2013</uitgiftedatum>
+                  <ondertekeningsdatum isodatum="2013-02-11">11-02-2013</ondertekeningsdatum>
+                </publicatie>
+              </oorspronkelijk>
+              <inwerkingtreding>
+                <publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2013-58">
+                  <publicatiejaar>2013</publicatiejaar>
+                  <publicatienr>58</publicatienr>
+                  <uitgiftedatum isodatum="2013-02-19">19-02-2013</uitgiftedatum>
+                  <ondertekeningsdatum isodatum="2013-02-11">11-02-2013</ondertekeningsdatum>
+                </publicatie>
+                <inwerkingtreding.datum isodatum="2013-04-01">01-04-2013</inwerkingtreding.datum>
+              </inwerkingtreding>
+            </brondata>
+            <jcis>
+              <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;hoofdstuk=6&amp;g=2026-11-06" onderdeel="hoofdstuk=6" korte-verwijzing="1.0:c:BWBR0032919&amp;hoofdstuk=6" />
+              <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=6&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="hoofdstuk=6" korte-verwijzing="jci1.3:c:BWBR0032919&amp;hoofdstuk=6" />
+            </jcis>
+          </meta-data>
+        </hoofdstuk>
+      </wettekst>
+      <wetsluiting bwb-ng-variabel-deel="/SlotformulierEnOndertekening" stam-id="12113293" versie-id="20200682" id="C28414341" label-id="12084664" inwerking="2013-04-01" bron="Stb.2013-58" effect="nieuwe-regeling" ondertekening_bron="2013-02-11" publicatie_bron="2013-02-19" publicatie_iwt="2013-02-19" status="goed">
+        <slotformulering>
+          <al>Lasten en bevelen dat dit besluit met de daarbij behorende nota van toelichting in het Staatsblad zal worden geplaatst.</al>
+        </slotformulering>
+        <gegeven>
+          <dagtekening>
+            <plaats>’s-Gravenhage</plaats>
+            <datum isodatum="2013-02-11">11 februari 2013</datum>
+          </dagtekening>
+          <koning>Beatrix</koning>
+        </gegeven>
+        <ondertekening>
+          <functie>De Minister van Economische Zaken,</functie>
+          <naam>
+            <voornaam>H.G.J.</voornaam>
+            <achternaam>Kamp</achternaam>
+          </naam>
+        </ondertekening>
+        <uitgifte>
+          <datum isodatum="2013-02-19">de <nadruk type="cur">negentiende</nadruk> februari 2013</datum>
+          <ondertekening>
+            <functie>De Minister van Veiligheid en Justitie,</functie>
+            <naam>
+              <voornaam>I.W.</voornaam>
+              <achternaam>Opstelten</achternaam>
+            </naam>
+          </ondertekening>
+        </uitgifte>
+        <meta-data>
+          <brondata>
+            <oorspronkelijk>
+              <publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2013-58">
+                <publicatiejaar>2013</publicatiejaar>
+                <publicatienr>58</publicatienr>
+                <uitgiftedatum isodatum="2013-02-19">19-02-2013</uitgiftedatum>
+                <ondertekeningsdatum isodatum="2013-02-11">11-02-2013</ondertekeningsdatum>
+              </publicatie>
+            </oorspronkelijk>
+            <inwerkingtreding>
+              <publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2013-58">
+                <publicatiejaar>2013</publicatiejaar>
+                <publicatienr>58</publicatienr>
+                <uitgiftedatum isodatum="2013-02-19">19-02-2013</uitgiftedatum>
+                <ondertekeningsdatum isodatum="2013-02-11">11-02-2013</ondertekeningsdatum>
+              </publicatie>
+              <inwerkingtreding.datum isodatum="2013-04-01">01-04-2013</inwerkingtreding.datum>
+            </inwerkingtreding>
+          </brondata>
+        </meta-data>
+      </wetsluiting>
+    </wet-besluit>
+    <meta-data>
+      <brondata>
+        <oorspronkelijk>
+          <publicatie effect="structuurwijziging" soort="Stb" urlidentifier="stb-2026-370">
+            <publicatiejaar>2026</publicatiejaar>
+            <publicatienr>370</publicatienr>
+            <uitgiftedatum isodatum="2026-11-05">05-11-2026</uitgiftedatum>
+            <ondertekeningsdatum isodatum="2026-10-28">28-10-2026</ondertekeningsdatum>
+          </publicatie>
+        </oorspronkelijk>
+        <inwerkingtreding>
+          <publicatie effect="structuurwijziging" soort="Stb" urlidentifier="stb-2026-370">
+            <publicatiejaar>2026</publicatiejaar>
+            <publicatienr>370</publicatienr>
+            <uitgiftedatum isodatum="2026-11-05">05-11-2026</uitgiftedatum>
+            <ondertekeningsdatum isodatum="2026-10-28">28-10-2026</ondertekeningsdatum>
+          </publicatie>
+          <inwerkingtreding.datum isodatum="2026-10-28">28-10-2026</inwerkingtreding.datum>
+        </inwerkingtreding>
+      </brondata>
+      <jcis>
+        <jci versie="1.0" verwijzing="1.0:c:BWBR0032919&amp;g=2026-11-06" onderdeel="wetgeving" korte-verwijzing="1.0:c:BWBR0032919" />
+        <jci versie="1.3" verwijzing="jci1.3:c:BWBR0032919&amp;z=2026-11-06&amp;g=2026-11-06" onderdeel="wetgeving" korte-verwijzing="jci1.3:c:BWBR0032919" />
+      </jcis>
+    </meta-data>
+  </wetgeving>
+</toestand>

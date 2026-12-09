@@ -1,0 +1,27 @@
+# Voorgestelde antwoorden uit cases/tenderned-hent-amsterdam.md.
+naam: "HenT: hosting en technisch applicatiebeheer, Amsterdam"
+seal: SEAL-3   # aanname van het team: groot deel van het applicatielandschap, kritieke processen
+antwoorden:
+  dienstmodel: beheer
+  via_reseller: false
+  keten_derde: true
+  persoonsgegevens: true
+  bijzondere_persoonsgegevens: true
+  kritiek_proces: true
+  continuiteit: hoog
+  vervangbaarheid: false
+  inrichting: true
+  gezamenlijk: false
+  apparaten: false
+herkomst:
+  dienstmodel: "\"Outsourced hosting and technical application management\""
+  via_reseller: "de opdrachtnemer levert zelf hosting en beheer"
+  keten_derde: "\"cloud integration\"; applicaties bij een hyperscaler moeten terug kunnen"
+  persoonsgegevens: "\"it will include applications with personal data\""
+  bijzondere_persoonsgegevens: "\"likely, special categories of personal data\" (waarschijnlijk: bevestigen)"
+  kritiek_proces: "\"some of which will be on the IBD list of critical processes\""
+  continuiteit: "\"an outage affects many processes at once\""
+  vervangbaarheid: "126 applicaties, contract tot 13 jaar: een overstap kost jaren"
+  inrichting: "migratie, build en beheer van 126 applicaties"
+  gezamenlijk: "alleen de gemeente Amsterdam"
+  apparaten: "hosting en beheer, geen apparaten"

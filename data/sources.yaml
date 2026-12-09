@@ -104,7 +104,10 @@ sources:
     name: DPIA framework
     category: framework
     origin: icbr-werksessie
-    url: null
+    url: https://www.kcbr.nl/sites/default/files/2026-08/088_T1_20260818%20Model%20DPIA%20Rijksdienst.pdf
+    notes: "Model DPIA Rijksdienst (KCBR), newest file on kcbr.nl (August 2026, version not stated in the document).\
+  \ Previous: v3.0 (2023), https://www.kcbr.nl/sites/default/files/2023-09/Model%20DPIA%20Rijksdienst%20v3.0.pdf.\
+  \ Link added by pitch-n-patch; check with the challenge owners that this is the framework meant."
   - id: ibd-plc
     name: "Proportioneel Leveranciers- en Contractmanagement (PLC), IBD"
     category: framework
@@ -129,6 +132,8 @@ sources:
     category: guidance
     origin: icbr-werksessie
     url: null
+    notes: "Not found online (searched 9 Dec 2026). Exit is covered by Rijksbrede Handreiking IT-sourcing\
+  \ (annex B 3.4, 6.1-6.3), VNG handreiking-cloud and GIBIT 2025 art. 29."
 
   # Practice
   - id: hent-amsterdam
@@ -356,3 +361,72 @@ sources:
     origin: team
     url: https://www.tenderned.nl/aankondigingen/overzicht/342423
     notes: "TenderNed kenmerk TN-437943, publicatie 342423. Added by inkooptafel.voorwaarden."
+
+  # Added by pitch-n-patch (see submissions/pitch-n-patch/bronnen/manifest.yaml)
+  - id: aanbestedingswet
+    name: Aanbestedingswet 2012 and Aanbestedingsbesluit
+    category: nl-law
+    origin: team
+    url: https://wetten.overheid.nl/BWBR0032203
+    notes: "Aanbestedingsbesluit: https://wetten.overheid.nl/BWBR0032919. Proportionality: art. 1.10, 1.5, 2.90."
+  - id: aanbestedingsrichtlijn-2014-24
+    name: Directive 2014/24/EU on public procurement
+    category: eu-law
+    origin: team
+    url: https://eur-lex.europa.eu/eli/dir/2014/24/oj
+    notes: "Art. 25 on third-country access (see PIANOo, aanbesteden en derde landen)."
+  - id: nis2
+    name: NIS2 directive (EU) 2022/2555
+    category: eu-law
+    origin: team
+    url: https://eur-lex.europa.eu/eli/dir/2022/2555/oj
+    notes: Implemented in the Netherlands by the Cbw.
+  - id: cer-richtlijn
+    name: Critical Entities Resilience directive (EU) 2022/2557
+    category: eu-law
+    origin: team
+    url: https://eur-lex.europa.eu/eli/dir/2022/2557/oj
+    notes: Implemented in the Netherlands by the Wwke.
+  - id: uavg
+    name: Uitvoeringswet Algemene verordening gegevensbescherming (UAVG)
+    category: nl-law
+    origin: team
+    url: https://wetten.overheid.nl/BWBR0040940
+  - id: gids-proportionaliteit
+    name: Gids Proportionaliteit, 3e herziening
+    category: guidance
+    origin: team
+    url: https://www.pianoo.nl/sites/default/files/media/documents/2021-10/gids_proportionaliteit_3e_herziening-januari2022.pdf
+    notes: "Binding through Aanbestedingswet art. 1.10 (apply or explain). Rules on turnover, references, liability."
+  - id: pianoo-derde-landen
+    name: "PIANOo: Aanbesteden en derde landen"
+    category: guidance
+    origin: team
+    url: https://www.pianoo.nl/nl/inkoopproces/fase-1-voorbereiden/inkoopstrategie/aanbesteden-en-derde-landen
+    notes: "Admitting or excluding third-country suppliers; CJEU Kolin (C-652/22) and Qingdao (C-266/22). Relevant\
+  \ for origin requirements (headquarters, ownership)."
+  - id: abro
+    name: Algemene Beveiligingseisen voor Rijksoverheidsopdrachten (ABRO 2026)
+    category: framework
+    origin: team
+    url: https://open.overheid.nl/details/a13699d9-fcf4-43ef-b282-ece9519e9b81
+    notes: "In force 1 January 2026, for central-government contracts with national-security risks. Cited by the\
+  \ SVB library (e.g. 5.1.4, 5.4.1). For municipalities a reference, not an obligation."
+  - id: eurostack-buy-european
+    name: "EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement"
+    category: framework
+    origin: team
+    url: https://eurostack.eu/wp-content/uploads/2025/09/a-proposed-framework-for-a-buy-european-regulation-of-strategic-digital-procurement-29-09-25.pdf
+    notes: "Industry initiative (29 Sep 2025), not government policy. Cited by the SVB as 'strategisch verzwarend'."
+  - id: vng-position-paper-digitale-autonomie
+    name: VNG position paper Digitale autonomie
+    category: policy
+    origin: team
+    url: https://vng.nl/sites/default/files/2025-10/position-paper-digitale-autonomie.pdf
+    notes: October 2025.
+  - id: wet-bag
+    name: Wet basisregistratie adressen en gebouwen (Wet BAG)
+    category: nl-law
+    origin: team
+    url: https://wetten.overheid.nl/BWBR0023466
+    notes: "Art. 31: changes to the national register within one working day, using the prescribed interface (art. 17)."

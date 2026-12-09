@@ -1,0 +1,361 @@
+# Bronnenmanifest: welke documenten, waarvandaan, en de hash van de versie die wij gelezen hebben.
+# Documenten die we zeker mogen verspreiden (in_repo: true, met de grondslag in 'licentie') staan in documenten/.
+# De rest haalt `fetch.py` op naar cache/ (staat in .gitignore): CONTRIBUTING zegt "link to them; do not copy
+# protected texts". fetch.py maakt van alles tekst in cache/txt/.
+# opgehaald: 2026-12-09
+
+documents:
+  - file: vng-handreiking-cloud-2026-07.pdf
+    in_repo: false
+    licentie: "auteursrecht van de uitgever; geen open licentie vermeld"
+    source_id: handreiking-cloud
+    kind: url
+    url: "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf"
+    version: "jul 2026"
+    sha256: 606fd27f6d411982ae27e028911b59cc34eac409ec3ff43ad90f6ac2775c3d8a
+  - file: ecsf-1.2.1.pdf
+    in_repo: true
+    licentie: "Besluit 2011/833/EU: hergebruik van documenten van de Commissie toegestaan met bronvermelding"
+    source_id: ecsf
+    kind: url
+    url: "https://commission.europa.eu/document/download/09579818-64a6-4dd5-9577-446ab6219113_en?filename=Cloud-Sovereignty-Framework.pdf"
+    version: "1.2.1"
+    sha256: aa5b6ad10e534332c4f001c5e4dbfc3aebb5073946157f9039e84056756e82cc
+  - file: dictu-toetsingsinstrument-1.0.1.pdf
+    in_repo: true
+    licentie: "Auteurswet art. 15b: openbaar gemaakt overheidswerk zonder voorbehoud van auteursrecht"
+    source_id: dictu-toetsingsinstrument
+    kind: url
+    url: "https://www.dictu.nl/sites/default/files/bestanden/website/DICTU%20Toetsingsinstrument%20Soevereiniteit%20Clouddiensten%20v1.0.1.pdf"
+    version: "1.0.1"
+    sha256: 6a6a1535436ad0af3ac2aaa3bbe4f5bf5518a66fe0737b50eebecc95bf0c7d46
+  - file: rijksbrede-handreiking-it-sourcing.pdf
+    in_repo: true
+    licentie: "Auteurswet art. 15b: openbaar gemaakt overheidswerk zonder voorbehoud van auteursrecht"
+    source_id: handreikingen-ict-sourcing
+    kind: url
+    url: "https://www.digitaleoverheid.nl/wp-content/uploads/sites/8/2026/02/85096-BZK-Rijksbrede-Handreiking-IT-sourcing-TG.pdf"
+    version: "1.0 (11-10-2025)"
+    sha256: eff188891413f080a4eef2ac0647eaa4bafb8e5789e0e2e9759cb3f703e9ca5c
+  - file: gids-proportionaliteit-3e-herziening-2022.pdf
+    in_repo: false
+    licentie: "bevat werk van derden (© Bizob)"
+    source_id: gids-proportionaliteit
+    kind: url
+    url: "https://www.pianoo.nl/sites/default/files/media/documents/2021-10/gids_proportionaliteit_3e_herziening-januari2022.pdf"
+    version: "3e herziening 2022"
+    sha256: 27b2e4028df7c9a27ee5d3c8dea440cdfc0f9f3d6125d37b63defb73447be3ee
+  - file: gibit-2025-artikelen.pdf
+    in_repo: false
+    licentie: "auteursrecht van de uitgever; geen open licentie vermeld"
+    source_id: gibit
+    kind: url
+    url: "https://vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf"
+    version: "GIBIT 2025 (vng.nl, ModDate 2026-03-19)"
+    sha256: 9c928dfd686a734dcc04f0fd2e4845634a52a47091473cf14289a3dcf1e174a9
+  - file: gibit-2025-toelichting-per-artikel.pdf
+    in_repo: false
+    licentie: "auteursrecht van de uitgever; geen open licentie vermeld"
+    source_id: gibit
+    kind: url
+    url: "https://vng.nl/sites/default/files/2026-03/gibit-2025-toelichting-per-artikel.pdf"
+    version: "GIBIT 2025"
+    sha256: 0d10b8d8588fe17b32499a2ea51f4689459999bf5d74d560f40bdd8265d8fb13
+  - file: ibd-plc-introductie-v1.0-2026-09.pdf
+    in_repo: true
+    licentie: "CC BY-NC-SA 4.0 (vermeld op het document)"
+    source_id: ibd-plc
+    kind: url
+    url: "https://www.informatiebeveiligingsdienst.nl/wp-content/uploads/2026/10/202609-Introductie-PLC_-_Grip_op_de_Digitale_Keten_v1_0.pdf"
+    version: "1.0 sep 2026"
+    sha256: eb03932258a4d85b0fe29ddaf3893ddc979d946295944ae3b245bbbdfd1c7a0d
+  - file: ibd-plc-contracteisen-v1.0-2026-09.pdf
+    in_repo: true
+    licentie: "CC BY-NC-SA 4.0 (vermeld op het document)"
+    source_id: ibd-plc
+    kind: url
+    url: "https://www.informatiebeveiligingsdienst.nl/wp-content/uploads/2026/10/202609-Contracteisen-PLC_-_Grip_op_de_Digitale_Keten_v1_0.pdf"
+    version: "1.0 sep 2026"
+    sha256: d194201f78f77395fd0c3718c3177d94da5251da5322df28a32f76de7b0fd2ed
+  - file: ibd-plc-classificatieproces-v1.0-2026-09.pdf
+    in_repo: true
+    licentie: "CC BY-NC-SA 4.0 (vermeld op het document)"
+    source_id: ibd-plc
+    kind: url
+    url: "https://www.informatiebeveiligingsdienst.nl/wp-content/uploads/2026/10/202609-Classificatieproces-PLC-Grip_op_de_digitale_keten_v1_0.pdf"
+    version: "1.0 sep 2026"
+    sha256: c146bbae2d0d42c817ddb641a66aa8224b1ac75e69b29b1b180a63b8b6a9cf6a
+  - file: ibd-plc-gibit-activeringstemplates-v1.0.docx
+    in_repo: false
+    licentie: "geen licentie vermeld"
+    source_id: ibd-plc
+    kind: url
+    url: "https://www.informatiebeveiligingsdienst.nl/wp-content/uploads/2026/10/202609-GIBIT-Activeringstemplates-PLC-v1_0.docx"
+    version: "1.0 sep 2026"
+    sha256: 9ce56fd45ace3593b68302c4f910eb7a84533ec54630e79e71cd97b5f0228cc8
+  - file: ibd-plc-register-leveranciersclassificatie-v1.0.xlsx
+    in_repo: false
+    licentie: "geen licentie vermeld"
+    source_id: ibd-plc
+    kind: url
+    url: "https://www.informatiebeveiligingsdienst.nl/wp-content/uploads/2026/10/202609-Register-Leveranciersclassificatie-PLC-v1_0.xlsx"
+    version: "1.0 sep 2026"
+    sha256: fb1f4721ceb8486da01d8e567aeaaf9917a62d237a35edbe081ed9ba0fee160a
+  - file: ibd-bio2-kritieke-processen-gemeenten-v1.1.xlsx
+    in_repo: true
+    licentie: "CC BY-NC-SA 4.0 (vermeld op het document)"
+    source_id: ibd-bio2-kritieke-processen
+    kind: url
+    url: "https://www.informatiebeveiligingsdienst.nl/wp-content/uploads/2026/01/202512-BIO2-Kritieke-processen-gemeenten-V1.1.xlsx"
+    version: "1.1 dec 2025"
+    sha256: 596f2881f5dfe446fdb0cf2581ed78b83a1c64ddd612dd96f0d720d9729a0b43
+  - file: bio2-v1.3-2026-01.pdf
+    in_repo: false
+    licentie: "auteursrechtelijk beschermd (ISO-teksten, zie de copyright-notitie)"
+    source_id: bio2
+    kind: url
+    url: "https://www.bio-overheid.nl/media/dr4inbhc/20260109-baseline-informatiebeveiliging-overheid-2-bio2-v13-def.pdf"
+    manual: true
+    page: "https://www.bio-overheid.nl/bio2/bio-producten/baseline-informatiebeveiliging-overheid-2-bio2/"
+    version: "1.3 (9 jan 2026)"
+    sha256: c216672fec6424c79d6cc05561288aa7b51b13abd8c3f2ffe77e7cd389799ec5
+  - file: herziening-rijksbreed-cloudbeleid-2026-07.pdf
+    in_repo: true
+    licentie: "Auteurswet art. 15b: openbaar gemaakt overheidswerk zonder voorbehoud van auteursrecht"
+    source_id: rijks-cloudbeleid
+    kind: url
+    url: "https://www.tweedekamer.nl/downloads/document?id=2026D35295"
+    version: "3 jul 2026"
+    sha256: 908ca8dba331ceff42d7aead5c8ff643d31ca3bfa978f18ecf629a67cd14f197
+  - file: toezichthouders-route-naar-digitale-autonomie-2026-06.pdf
+    in_repo: false
+    licentie: "mede gemaakt door DNB en AFM; licentie niet vastgesteld"
+    source_id: toezichthouders-digitale-autonomie
+    kind: url
+    url: "https://www.acm.nl/system/files/documents/de-route-naar-digitale-autonomie.pdf"
+    version: "jun 2026"
+    sha256: 04cc08f49fa7a7cf8e83a483c62c7002d5e23981b2f9d05728039949af05e5f7
+  - file: vng-position-paper-digitale-autonomie-2025-10.pdf
+    in_repo: false
+    licentie: "auteursrecht van de uitgever; geen open licentie vermeld"
+    source_id: vng-position-paper-digitale-autonomie
+    kind: url
+    url: "https://vng.nl/sites/default/files/2025-10/position-paper-digitale-autonomie.pdf"
+    version: "okt 2025"
+    sha256: 71106bcd876c16457842c0dfd2daaa313a8c3bd539619815cf06a343dd56f25e
+  - file: cada-voorstel-com-2026-502.pdf
+    in_repo: true
+    licentie: "Besluit 2011/833/EU: hergebruik van documenten van de Commissie toegestaan met bronvermelding"
+    source_id: cada
+    kind: url
+    url: "https://ec.europa.eu/newsroom/dae/redirection/document/129111"
+    version: "COM(2026) 502"
+    sha256: 90bd330b5c239ff95409d7f960fcb17120cc896cc0531046dad56346352a61ec
+  - file: cada-bijlagen-com-2026-502.pdf
+    in_repo: true
+    licentie: "Besluit 2011/833/EU: hergebruik van documenten van de Commissie toegestaan met bronvermelding"
+    source_id: cada
+    kind: url
+    url: "https://ec.europa.eu/newsroom/dae/redirection/document/129112"
+    version: "COM(2026) 502 annexes"
+    sha256: e78b70d88d21e86d3651877e9214963cd0df1a98be43e3464ce57311542352a9
+  - file: abro-2026.pdf
+    in_repo: true
+    licentie: "Auteurswet art. 15b: openbaar gemaakt overheidswerk zonder voorbehoud van auteursrecht"
+    source_id: abro
+    kind: url
+    url: "https://open.overheid.nl/documenten/a13699d9-fcf4-43ef-b282-ece9519e9b81/file"
+    version: "ABRO 2026"
+    sha256: 4f7ea9eb08e4b30d5cae209ff67ea1361c55150ab098e7bf2328192ff7af3bde
+  - file: abro-2026-faq.pdf
+    in_repo: true
+    licentie: "Auteurswet art. 15b: openbaar gemaakt overheidswerk zonder voorbehoud van auteursrecht"
+    source_id: abro
+    kind: url
+    url: "https://open.overheid.nl/documenten/58eba12d-0008-4b90-85df-15e88898fb5d/file"
+    version: ""
+    sha256: 4da87b8e179e061619228fc860207a1b694cec3b839a35da207ade7a250b5943
+  - file: eurostack-buy-european-framework-2025-09.pdf
+    in_repo: false
+    licentie: "auteursrecht van de uitgever; geen open licentie vermeld"
+    source_id: eurostack-buy-european
+    kind: url
+    url: "https://eurostack.eu/wp-content/uploads/2025/09/a-proposed-framework-for-a-buy-european-regulation-of-strategic-digital-procurement-29-09-25.pdf"
+    version: "29 sep 2025"
+    sha256: 0bb50bfc00c9f30f71b868310e743dfa09e9678cb81e5ba78948a9cf5ba2ab98
+    note: "belangenorganisatie van de industrie, geen overheid"
+  - file: eurostack-buy-european-strategic-procurement-2025-09.pdf
+    in_repo: false
+    licentie: "auteursrecht van de uitgever; geen open licentie vermeld"
+    source_id: eurostack-buy-european
+    kind: url
+    url: "https://eurostack.eu/wp-content/uploads/2025/09/buy-european-a-framework-for-strategic-procurement-29-september-25.pdf"
+    version: "29 sep 2025"
+    sha256: fa12e58ddb39ac99130c2120689b7c68d9b33ac0c10f23b252f41248278fba1b
+  - file: model-dpia-rijksdienst-2026-08.pdf
+    in_repo: true
+    licentie: "Auteurswet art. 15b: openbaar gemaakt overheidswerk zonder voorbehoud van auteursrecht"
+    source_id: dpia-framework
+    kind: url
+    url: "https://www.kcbr.nl/sites/default/files/2026-08/088_T1_20260818%20Model%20DPIA%20Rijksdienst.pdf"
+    version: "18 aug 2026"
+  # Webpagina's: geen vaste versie, dus geen hash; de tekst is gelezen op de datum hierboven.
+  - file: pianoo-aanbesteden-en-derde-landen.html
+    in_repo: false
+    licentie: "licentie van de pagina niet vastgesteld"
+    source_id: pianoo-derde-landen
+    kind: page
+    url: "https://www.pianoo.nl/nl/inkoopproces/fase-1-voorbereiden/inkoopstrategie/aanbesteden-en-derde-landen"
+  - file: pianoo-sector-ict.html
+    in_repo: false
+    licentie: "licentie van de pagina niet vastgesteld"
+    source_id: pianoo
+    kind: page
+    url: "https://www.pianoo.nl/nl/sectoren/ict"
+  - file: vng-digitale-autonomie-nu-al-doen.html
+    in_repo: false
+    licentie: "auteursrecht van de uitgever; geen open licentie vermeld"
+    source_id: quickscan-soevereiniteit
+    kind: page
+    url: "https://vng.nl/artikelen/digitale-autonomie-wat-kunnen-gemeenten-nu-al-doen"
+    note: "de quickscan zelf vraagt aanmelding per e-mail; deze pagina beschrijft hem"
+  - file: vng-nieuws-volwassenheidsmodel.html
+    in_repo: false
+    licentie: "auteursrecht van de uitgever; geen open licentie vermeld"
+    source_id: dacc-volwassenheidsmodel
+    kind: page
+    url: "https://vng.nl/nieuws/nieuw-model-geeft-gemeenten-meer-grip-op-digitale-autonomie"
+    note: "het model zelf (volwassenheidsmodel.digitaal-autonoom.nl) vraagt inloggen"
+  - file: nora-architectuurprincipes.html
+    in_repo: false
+    licentie: "licentie van de wiki niet vastgesteld"
+    source_id: nora
+    kind: page
+    url: "https://www.noraonline.nl/wiki/Alle_Architectuurprincipes"
+  - file: tenderned-391737-hent.json
+    in_repo: true
+    licentie: "Auteurswet art. 15b: openbaar gemaakt overheidswerk zonder voorbehoud van auteursrecht"
+    source_id: hent-amsterdam
+    kind: page
+    url: "https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties/391737"
+
+# Nederlandse wet- en regelgeving: BWB-repository (KOOP open data). fetch.py pakt de nieuwste geldende versie via manifest.xml.
+laws_nl:
+  - file: aanbestedingswet-2012.xml
+    in_repo: true
+    licentie: "Auteurswet art. 11: geen auteursrecht op wetten en besluiten"
+    source_id: aanbestedingswet
+    bwb_id: BWBR0032203
+    sha256_seen: 8eb512bfba370a92f3f8d57a5405d10e84504945edc2e9667ebd879b7492bd62
+  - file: aanbestedingsbesluit.xml
+    in_repo: true
+    licentie: "Auteurswet art. 11: geen auteursrecht op wetten en besluiten"
+    source_id: aanbestedingswet
+    bwb_id: BWBR0032919
+    sha256_seen: 41a03e86398a9ce21bfaf12185f8a6455b621980badba33778f98833084e2062
+  - file: cyberbeveiligingswet.xml
+    in_repo: true
+    licentie: "Auteurswet art. 11: geen auteursrecht op wetten en besluiten"
+    source_id: cbw
+    bwb_id: BWBR0052872
+    sha256_seen: 6796004172683b8ad6a15844360f9bba5f8b134161bc01b975116830373e4794
+  - file: cyberbeveiligingsbesluit.xml
+    in_repo: true
+    licentie: "Auteurswet art. 11: geen auteursrecht op wetten en besluiten"
+    source_id: cbw
+    bwb_id: BWBR0052875
+    sha256_seen: 06e429c1580d7f44f11467d9129050c71bb0260a512d96363083cf5011daa8ac
+  - file: wet-weerbaarheid-kritieke-entiteiten.xml
+    in_repo: true
+    licentie: "Auteurswet art. 11: geen auteursrecht op wetten en besluiten"
+    source_id: wwke
+    bwb_id: BWBR0052871
+    sha256_seen: bf0c4e2ce65ce56c602fb1917f5063fe4a45a714b65e6d1d7cd17fb81d977ed5
+  - file: besluit-weerbaarheid-kritieke-entiteiten.xml
+    in_repo: true
+    licentie: "Auteurswet art. 11: geen auteursrecht op wetten en besluiten"
+    source_id: wwke
+    bwb_id: BWBR0052874
+    sha256_seen: eb6bee95d4dc88f7ddd12332759cbcbc99065698af3a487e0ad5d0ef4ad7a4ff
+  - file: uitvoeringswet-algemene-verordening-gegevensbescherming.xml
+    in_repo: true
+    licentie: "Auteurswet art. 11: geen auteursrecht op wetten en besluiten"
+    source_id: uavg
+    bwb_id: BWBR0040940
+    sha256_seen: 3c251b75faaa79bf1c356cb55550f9c1745ac47398438f5da18734642b6b8d3a
+  - file: wet-open-overheid.xml
+    in_repo: true
+    licentie: "Auteurswet art. 11: geen auteursrecht op wetten en besluiten"
+    source_id: woo
+    bwb_id: BWBR0045754
+    sha256_seen: b4b778b9610b7447ae2fdaf875cce2a69629e8767e9adcde59fdf2b2a59086e0
+  - file: wet-basisregistratie-adressen-en-gebouwen.xml
+    in_repo: true
+    licentie: "Auteurswet art. 11: geen auteursrecht op wetten en besluiten"
+    source_id: wet-bag
+    bwb_id: BWBR0023466
+  - file: archiefwet-1995.xml
+    in_repo: true
+    licentie: "Auteurswet art. 11: geen auteursrecht op wetten en besluiten"
+    source_id: archiefwet
+    bwb_id: BWBR0007376
+    sha256_seen: d8af6d7e4b6e20d9d7a3da21a3cac69c4da5b8f4afb361a3646bfb89f3190b1f
+
+# EU-wetgeving, NL-taalversie: Publicatiebureau (Cellar), content negotiation. Oorspronkelijke tekst, niet geconsolideerd.
+laws_eu:
+  - file: eu-avg.xhtml
+    in_repo: true
+    licentie: "Besluit 2011/833/EU: hergebruik van EU-documenten toegestaan met bronvermelding"
+    source_id: avg
+    celex: 32016R0679
+    sha256_seen: 47da4f0697695d87067c6a2ed58659768adce12b0657da9efc51c3a8a305f37d
+  - file: eu-data-act.xhtml
+    in_repo: true
+    licentie: "Besluit 2011/833/EU: hergebruik van EU-documenten toegestaan met bronvermelding"
+    source_id: data-act
+    celex: 32023R2854
+    sha256_seen: 8db9840e53b76ff82062a86ff3e4216aa12a7e2e61a2803906a2de574dd62c23
+  - file: eu-ai-act.xhtml
+    in_repo: true
+    licentie: "Besluit 2011/833/EU: hergebruik van EU-documenten toegestaan met bronvermelding"
+    source_id: ai-act
+    celex: 32024R1689
+    sha256_seen: f054eff05f18abc2415bca1391f0bd01586698ba8f42ff37713b68dcae359f94
+  - file: eu-nis2.xhtml
+    in_repo: true
+    licentie: "Besluit 2011/833/EU: hergebruik van EU-documenten toegestaan met bronvermelding"
+    source_id: nis2
+    celex: 32022L2555
+    sha256_seen: 3938f718af01dbffb17f0b2e21d771b70f618e34c068f7f350c52e008ac19144
+  - file: eu-cyber-resilience-act.xhtml
+    in_repo: true
+    licentie: "Besluit 2011/833/EU: hergebruik van EU-documenten toegestaan met bronvermelding"
+    source_id: cra
+    celex: 32024R2847
+    sha256_seen: 79c61c8a137562a1845bc2e8fe42336cd7ca04defc1ffed5732c333ce0f5dae6
+  - file: eu-dora.xhtml
+    in_repo: true
+    licentie: "Besluit 2011/833/EU: hergebruik van EU-documenten toegestaan met bronvermelding"
+    source_id: dora
+    celex: 32022R2554
+    sha256_seen: 689afc8eafe0243ee051906024cb503a474a7ccea5419e68ea6b4d6f3478048f
+  - file: eu-cer-richtlijn.xhtml
+    in_repo: true
+    licentie: "Besluit 2011/833/EU: hergebruik van EU-documenten toegestaan met bronvermelding"
+    source_id: cer-richtlijn
+    celex: 32022L2557
+    sha256_seen: a49891f06c205eabbcd4ae706ee64e3ba56c2c2482465fa035e55c48c802246d
+  - file: eu-aanbestedingsrichtlijn-2014-24.xhtml
+    in_repo: true
+    licentie: "Besluit 2011/833/EU: hergebruik van EU-documenten toegestaan met bronvermelding"
+    source_id: aanbestedingsrichtlijn-2014-24
+    celex: 32014L0024
+    sha256_seen: 43455f0d585cb497042f83c37d49334cfb0d8b233a6d72d459b116bf48825616
+
+# Already in this repository (SVB material); fetch.py only extracts text to cache/txt/svb-*.txt
+repo_files:
+  - resources/svb/Handreiking_Soevereiniteitsprofielen.pdf
+  - resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf
+  - resources/svb/Checklist_Profiel_A.pdf
+  - resources/svb/Checklist_Profiel_B.pdf
+  - resources/svb/Checklist_Profiel_C.pdf

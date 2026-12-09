@@ -1,0 +1,140 @@
+# Kaders en beleid die nog niet als passage in de bibliotheek stonden: GEMMA-soevereiniteitsniveaus, VNG EMVI-criteria,
+# BIO2, NORA, DORA (referentie), rijksbreed cloudbeleid (referentie), Model DPIA Rijksdienst.
+# Samenvatting in eigen woorden. Labels en redenen: soevereiniteit.yaml.
+eisen:
+# ---------------------------------------------------------------- GEMMA S1-S4 (VNG Handreiking cloud, bijlage 8)
+- {id: GEMMA-S1-CONTROLE, source: gemma, locator: "S1 Hoog geclassificeerd (VNG Handreiking cloud, bijlage 8)", kandidaat: true, basis: kader,
+   titel: "S1: volledige operationele controle, geen externe control planes",
+   tekst: "Volledige operationele controle bij de overheid, geen afhankelijkheid van een externe beheeromgeving."}
+- {id: GEMMA-S1-EU, source: gemma, locator: "S1 Hoog geclassificeerd (VNG Handreiking cloud, bijlage 8)", kandidaat: true, basis: kader,
+   titel: "S1: hardware, software en beheer binnen EU- of nationale controle",
+   tekst: "Hardware, software en beheer vallen onder EU- of nationale controle."}
+- {id: GEMMA-S1-HERSTEL, source: gemma, locator: "S1 Hoog geclassificeerd (VNG Handreiking cloud, bijlage 8)", kandidaat: true, basis: kader,
+   titel: "S1: maximale isolatie en volledig autonoom herstel",
+   tekst: "Maximale isolatie van externe invloeden; herstel volledig zonder de leverancier."}
+- {id: GEMMA-S2-LOCATIE, source: gemma, locator: "S2 Soevereine overheidscloud (VNG Handreiking cloud, bijlage 8)", kandidaat: true, basis: kader,
+   titel: "S2: verwerking volledig binnen de EU/EER", tekst: "Verwerking volledig binnen de EU/EER."}
+- {id: GEMMA-S2-AFSCHERMING, source: gemma, locator: "S2 Soevereine overheidscloud (VNG Handreiking cloud, bijlage 8)", kandidaat: true, basis: kader,
+   titel: "S2: juridische afscherming tegen extraterritoriale claims", tekst: "Juridische afscherming tegen claims onder recht van buiten de EU."}
+- {id: GEMMA-S2-SLEUTELS, source: gemma, locator: "S2 Soevereine overheidscloud (VNG Handreiking cloud, bijlage 8)", kandidaat: true, basis: kader,
+   titel: "S2: encryptiesleutels onder gemeentelijke controle", tekst: "De gemeente beheert de encryptiesleutels."}
+- {id: GEMMA-S2-KETEN, source: gemma, locator: "S2 Soevereine overheidscloud (VNG Handreiking cloud, bijlage 8)", kandidaat: true, basis: kader,
+   titel: "S2: transparantie in de keten", tekst: "Transparantie over de toeleveringsketen."}
+- {id: GEMMA-S2-MIGRATIE, source: gemma, locator: "S2 Soevereine overheidscloud (VNG Handreiking cloud, bijlage 8)", kandidaat: true, basis: kader,
+   titel: "S2: migratie moet mogelijk blijven", tekst: "Migratie naar een andere aanbieder blijft mogelijk."}
+- {id: GEMMA-S3-LOCATIE, source: gemma, locator: "S3 EU/NL cloud met eisen (VNG Handreiking cloud, bijlage 8)", kandidaat: true, basis: kader,
+   titel: "S3: datalocatie binnen de EU", tekst: "Gegevens staan binnen de EU."}
+- {id: GEMMA-S3-GIBIT, source: gemma, locator: "S3 EU/NL cloud met eisen (VNG Handreiking cloud, bijlage 8)", kandidaat: true, basis: kader,
+   titel: "S3: contractuele bescherming via de GIBIT", tekst: "De GIBIT is van toepassing."}
+- {id: GEMMA-S3-EXIT, source: gemma, locator: "S3 EU/NL cloud met eisen (VNG Handreiking cloud, bijlage 8)", kandidaat: true, basis: kader,
+   titel: "S3: exitstrategie verplicht", tekst: "Er is een exitstrategie."}
+- {id: GEMMA-S3-STANDAARDEN, source: gemma, locator: "S3 EU/NL cloud met eisen (VNG Handreiking cloud, bijlage 8)", kandidaat: true, basis: kader,
+   titel: "S3: open standaarden aanbevolen", tekst: "Open standaarden worden aanbevolen."}
+- {id: GEMMA-S3-SPREIDING, source: gemma, locator: "S3 EU/NL cloud met eisen (VNG Handreiking cloud, bijlage 8)", kandidaat: true, basis: kader,
+   titel: "S3: spreiding verplicht (R1)", tekst: "Spreiding over leveranciers is verplicht om het concentratierisico (R1) te beperken."}
+- {id: GEMMA-S4-TRANSPARANTIE, source: gemma, locator: "S4 Marktcloud (VNG Handreiking cloud, bijlage 8)", kandidaat: true, basis: kader,
+   titel: "S4: transparantie van de leverancier", tekst: "De leverancier is transparant over zijn dienst en keten."}
+- {id: GEMMA-S4-EXIT, source: gemma, locator: "S4 Marktcloud (VNG Handreiking cloud, bijlage 8)", kandidaat: true, basis: kader,
+   titel: "S4: exitmogelijkheid (basis)", tekst: "Er is een basale exitmogelijkheid."}
+- {id: GEMMA-S4-RISICO, source: gemma, locator: "S4 Marktcloud (VNG Handreiking cloud, bijlage 8)", kandidaat: true, basis: kader,
+   titel: "S4: jurisdictierisico (R3) expliciet accepteren", tekst: "Het risico van recht van buiten de EU wordt uitdrukkelijk geaccepteerd."}
+- {id: GEMMA-S4-COMPLIANCE, source: gemma, locator: "S4 Marktcloud (VNG Handreiking cloud, bijlage 8)", kandidaat: true, basis: kader,
+   titel: "S4: minimale compliance (AVG, BIO)", tekst: "De dienst voldoet aan AVG en BIO."}
+# ---------------------------------------------------------------- VNG EMVI (bijlage 11): de criteria die nog niet als passage bestonden
+- {id: EMVI-1, source: handreiking-cloud, locator: "bijlage 11, EMVI1 Marktspreiding en afhankelijkheden", kandidaat: true, basis: kader,
+   titel: "EMVI1: marktspreiding en afhankelijkheden",
+   tekst: "Beoordeeld op multi-vendor-inzet, inzicht in ketenafhankelijkheden en spreiding van workloads met failover."}
+- {id: EMVI-3, source: handreiking-cloud, locator: "bijlage 11, EMVI3 Juridische soevereiniteit", kandidaat: true, basis: kader,
+   titel: "EMVI3: juridische soevereiniteit",
+   tekst: "Beoordeeld op EU-jurisdictie inclusief control plane en governance, datacontrole en eigenaarschap, en transparantie in de keten."}
+- {id: EMVI-4, source: handreiking-cloud, locator: "bijlage 11, EMVI4 Toekomstvastheid en flexibiliteit", kandidaat: true, basis: kader,
+   titel: "EMVI4: toekomstvastheid en flexibiliteit",
+   tekst: "Beoordeeld op een uitvoerbaar migratiepad, contractuele flexibiliteit zonder blokkades en een transparante roadmap en levenscyclus."}
+- {id: EMVI-5, source: handreiking-cloud, locator: "bijlage 11, EMVI5 Governance en transparantie", kandidaat: true, basis: kader,
+   titel: "EMVI5: governance en transparantie",
+   tekst: "Beoordeeld op onafhankelijke auditmogelijkheden, inzage in logging en scheiding van beheer en control plane."}
+# ---------------------------------------------------------------- BIO2 v1.3 (overheidsmaatregelen bij leveranciersrelaties)
+- {id: BIO-5.20.02, source: bio2, locator: "overheidsmaatregel 5.20.02", kandidaat: true, basis: kader,
+   titel: "Algemene voorwaarden van de leverancier uitsluiten",
+   tekst: "Waar mogelijk worden de algemene voorwaarden van de leverancier uitgesloten; anders worden de risico's beoordeeld."}
+- {id: BIO-5.20.03, source: bio2, locator: "overheidsmaatregel 5.20.03", kandidaat: true, basis: kader,
+   titel: "Leverancier toont naleving jaarlijks aan met onderzoek van onafhankelijke derden",
+   tekst: "De leverancier toont met onafhankelijke onderzoeken aan dat hij aan de beveiligingseisen voldoet."}
+- {id: BIO-5.20.04, source: bio2, locator: "overheidsmaatregel 5.20.04", kandidaat: true, basis: kader,
+   titel: "Mogelijkheid voor een externe audit",
+   tekst: "Het contract regelt dat de entiteit een externe audit kan laten uitvoeren."}
+- {id: BIO-5.20.06, source: bio2, locator: "overheidsmaatregel 5.20.06", kandidaat: true, basis: kader,
+   titel: "Afhankelijkheid vooraf beoordelen; exitstrategie in het contract",
+   tekst: "Vóór het contract wordt beoordeeld of de afhankelijkheid beheersbaar is; de exitstrategie is een vast onderdeel van het contract."}
+- {id: BIO-5.21.02, source: bio2, locator: "overheidsmaatregel 5.21.02", kandidaat: true, basis: kader,
+   titel: "Inzicht in de keten van toeleveranciers vóór het contract",
+   tekst: "De leverancier geeft vooraf inzicht in zijn keten van toeleveranciers en de risico's daarin."}
+- {id: BIO-5.21.03, source: bio2, locator: "overheidsmaatregel 5.21.03", kandidaat: true, basis: kader,
+   titel: "Eisen gelden onverminderd in de keten",
+   tekst: "De eisen aan de leverancier gelden ook voor zijn toeleveranciers, tenzij niet relevant."}
+- {id: BIO-5.21.04, source: bio2, locator: "overheidsmaatregel 5.21.04", kandidaat: true, basis: kader,
+   titel: "Wijzigingen in de keten doorgeven",
+   tekst: "De leverancier meldt veranderingen in zijn keten van toeleveranciers, met de risico's."}
+- {id: BIO-5.23.01, source: bio2, locator: "overheidsmaatregel 5.23.01", kandidaat: true, basis: kader,
+   titel: "Clouddiensten: ontbindingsgronden en belangrijke wijzigingen bij de leverancier",
+   tekst: "Het contract noemt de situaties die tot ontbinding kunnen leiden; bij belangrijke wijzigingen bij de leverancier worden de risico's beoordeeld."}
+- {id: BIO-5.30.01, source: bio2, locator: "overheidsmaatregel 5.30.01", kandidaat: true, basis: kader,
+   titel: "Continuïteitsplannen jaarlijks testen",
+   tekst: "De proceseigenaar test de continuïteitsplannen jaarlijks."}
+- {id: BIO-8.13.03, source: bio2, locator: "overheidsmaatregel 8.13.03", kandidaat: true, basis: kader,
+   titel: "Back-up op een gescheiden locatie",
+   tekst: "De back-up staat op een locatie waar een incident op de andere locatie geen schade kan doen."}
+# ---------------------------------------------------------------- NORA-architectuurprincipes
+- {id: NORA-NAP07, source: nora, locator: "NAP07 Bouw diensten modulair op", kandidaat: true, basis: kader,
+   titel: "Modulair, met minimale externe koppelingen", tekst: "Diensten zijn modulair opgebouwd en ontkoppeld, zodat onderdelen vervangbaar zijn."}
+- {id: NORA-NAP08, source: nora, locator: "NAP08 Standaardiseer waar mogelijk", kandidaat: true, basis: kader,
+   titel: "Standaardiseer waar mogelijk", tekst: "Standaardisatie voor interoperabiliteit en wendbaarheid."}
+- {id: NORA-OVERIG, source: nora, locator: "NAP01-06, NAP09-17", kandidaat: true, basis: kader,
+   titel: "Overige architectuurprincipes (dienstverlening, gegevens, risico's, kwaliteit)",
+   tekst: "Principes over gebruikersgerichtheid, kanalen, gegevens, risicobeheersing, schaalbaarheid en kwaliteitssturing."}
+# ---------------------------------------------------------------- DORA art. 30: geldt niet voor gemeenten, gebruikt als referentie voor contractbepalingen
+- {id: DORA-30-2B, source: dora, locator: "art. 30 lid 2 onder b", kandidaat: true, basis: referentie,
+   titel: "Locaties van levering en gegevensverwerking, en melding van wijzigingen",
+   tekst: "Het contract noemt de regio's of landen van levering en verwerking, en de plicht om een voorgenomen wijziging vooraf te melden."}
+- {id: DORA-30-2D, source: dora, locator: "art. 30 lid 2 onder d", kandidaat: true, basis: referentie,
+   titel: "Toegang, herstel en teruggave van gegevens, ook bij insolventie of beëindiging",
+   tekst: "De klant krijgt zijn gegevens terug in een toegankelijk formaat, ook bij insolventie, afwikkeling of beëindiging."}
+- {id: DORA-30-2H, source: dora, locator: "art. 30 lid 2 onder h", kandidaat: true, basis: referentie,
+   titel: "Beëindigingsrechten en opzegtermijnen", tekst: "Beëindigingsrechten en minimale opzegtermijnen."}
+- {id: DORA-30-3B, source: dora, locator: "art. 30 lid 3 onder b", kandidaat: true, basis: referentie,
+   titel: "Melding van ontwikkelingen met materiële gevolgen", tekst: "De aanbieder meldt ontwikkelingen die de dienstverlening materieel kunnen raken."}
+- {id: DORA-30-3C, source: dora, locator: "art. 30 lid 3 onder c", kandidaat: true, basis: referentie,
+   titel: "Bedrijfsnoodplannen invoeren en testen", tekst: "De aanbieder heeft geteste bedrijfsnoodplannen."}
+- {id: DORA-30-3E, source: dora, locator: "art. 30 lid 3 onder e", kandidaat: true, basis: referentie,
+   titel: "Onbeperkte rechten van toegang, inspectie en audit, ook door een derde", tekst: "De klant of een aangewezen derde mag inspecteren en auditen."}
+- {id: DORA-30-3F, source: dora, locator: "art. 30 lid 3 onder f", kandidaat: true, basis: referentie,
+   titel: "Exitstrategie met een verplichte overgangsperiode",
+   tekst: "Een overgangsperiode waarin de aanbieder de dienst voortzet en de klant kan overstappen."}
+# ---------------------------------------------------------------- Herziening rijksbreed cloudbeleid (juli 2026): referentie voor gemeenten
+- {id: RCB-3.1, source: rijks-cloudbeleid, locator: "§3.1 Risicoafweging", kandidaat: true, basis: referentie,
+   titel: "Risicoanalyse vooraf; restrisico formeel accepteren",
+   tekst: "Vóór cloudgebruik een risicoanalyse, met aandacht voor toegang door de leverancier; het restrisico wordt vastgelegd en formeel geaccepteerd."}
+- {id: RCB-3.2, source: rijks-cloudbeleid, locator: "§3.2 Exit-plan", kandidaat: true, basis: referentie,
+   titel: "Getoetst exitplan met twee scenario's",
+   tekst: "Een getoetst exitplan voor een geplande exit en voor een plotselinge onderbreking."}
+- {id: RCB-DTIA, source: rijks-cloudbeleid, locator: "§3.1 Risicoafweging (DPIA en DTIA)", kandidaat: true, basis: referentie,
+   titel: "DTIA bij doorgifte naar een land zonder adequaatheidsbesluit",
+   tekst: "Bij persoonsgegevens een DPIA; bij doorgifte naar een land zonder adequaatheidsbesluit ook een DTIA."}
+- {id: RCB-4.3-ESSENTIEEL, source: rijks-cloudbeleid, locator: "§4.3 Kritieke of essentiële entiteiten", kandidaat: true, basis: referentie,
+   titel: "Publieke cloud van niet-EU-aanbieders afgeraden voor onder meer essentiële entiteiten (Cbw)",
+   tekst: "Voor onder meer essentiële entiteiten onder de Cbw wordt publieke cloud van aanbieders onder recht van buiten de EU afgeraden."}
+- {id: RCB-4.6-SLEUTELS, source: rijks-cloudbeleid, locator: "§4.6 Opslag en verwerking van belangrijke gegevens", kandidaat: true, basis: referentie,
+   titel: "Versleuteling; bij vertrouwelijke gegevens sleutelbeheer bij voorkeur niet bij de leverancier",
+   tekst: "Gegevens worden versleuteld; bij vertrouwelijke gegevens ligt het sleutelbeheer bij voorkeur niet bij de cloudleverancier."}
+- {id: RCB-4.6-BIJZONDER, source: rijks-cloudbeleid, locator: "§4.6 Opslag en verwerking van belangrijke gegevens", kandidaat: true, basis: referentie,
+   titel: "Bijzondere persoonsgegevens bij voorkeur niet in de publieke cloud",
+   tekst: "Bijzondere persoonsgegevens bij voorkeur niet in de publieke cloud; anders aanvullende maatregelen."}
+- {id: RCB-5.2-GERUBRICEERD, source: rijks-cloudbeleid, locator: "§5.2 Gerubriceerde data", kandidaat: true, basis: referentie,
+   titel: "Geen publieke cloud voor staatsgeheimen en TBB 1-3",
+   tekst: "Publieke clouddiensten zijn niet toegestaan voor staatsgeheime informatie en Te Beschermen Belangen niveau 1-3."}
+# ---------------------------------------------------------------- Model DPIA Rijksdienst (aug 2026)
+- {id: DPIA-DOORGIFTE, source: dpia-framework, locator: "3.8 Verwerkingslocaties", kandidaat: true, basis: kader,
+   titel: "DPIA beschrijft doorgifte buiten de EER en de risico's",
+   tekst: "De DPIA beschrijft of persoonsgegevens buiten de EER terechtkomen, op welke grondslag, en welke risico's dat geeft."}
+- {id: DPIA-OVERIG, source: dpia-framework, locator: "overige onderdelen", kandidaat: true, basis: kader,
+   titel: "Overige onderdelen van de DPIA", tekst: "Doelen, grondslagen, bewaartermijnen, rechten van betrokkenen, beveiliging."}

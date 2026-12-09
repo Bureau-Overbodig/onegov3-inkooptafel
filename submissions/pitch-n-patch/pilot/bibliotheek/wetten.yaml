@@ -1,0 +1,87 @@
+# Kandidaat-eisen uit wetgeving: artikeltekst gelezen, vertaling naar een eis door het team.
+eisen:
+- id: WET-DA-02
+  titel: Maatregelen tegen toegang door overheden van derde landen
+  type: eis
+  onderdeel: overeenkomst
+  adressaat: dienstverlener
+  levels: &id001
+  - SEAL-1
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  als:
+    dienstmodel: &id002
+    - saas
+    - paas
+    - iaas
+  basis: wet
+  source: data-act
+  locator: art. 32 lid 1 en lid 5
+  thema: Datavorderingen betwisten en melden
+  verified: false
+  kandidaat: true
+  tekst: De leverancier neemt adequate technische, organisatorische en juridische maatregelen om toegang door overheden van
+    derde landen tot niet-persoonsgebonden gegevens van de gemeente te voorkomen als die in strijd is met het Unierecht, en
+    informeert de gemeente over een verzoek voordat hij eraan voldoet (tenzij dat voor rechtshandhaving niet mag).
+  uitleg: De Data Act legt dit op aan aanbieders van dataverwerkingsdiensten. Neem het op zodat je het kunt toetsen en handhaven.
+    Artikeltekst gelezen op 9 dec 2026 (bronnen/cache/txt); de vertaling naar een eis is van het team en moet nog worden bevestigd.
+  bewijs: Beschrijving van de maatregelen en van de procedure bij verzoeken van autoriteiten.
+- id: WET-AVG-04
+  titel: Doorgifte buiten de EU alleen onder de voorwaarden van de AVG
+  type: eis
+  onderdeel: overeenkomst
+  adressaat: dienstverlener
+  levels: *id001
+  als:
+    persoonsgegevens: true
+  basis: wet
+  source: avg
+  locator: art. 44 (algemeen beginsel inzake doorgiften)
+  thema: Datalocatie EU/EER
+  verified: false
+  kandidaat: true
+  tekst: Persoonsgegevens worden alleen naar een land buiten de EU/EER of een internationale organisatie doorgegeven als aan
+    de voorwaarden van hoofdstuk V AVG is voldaan (adequaatheidsbesluit of passende waarborgen), ook bij verdere doorgifte
+    door subverwerkers.
+  uitleg: Doorgifte is alleen toegestaan onder de voorwaarden van hoofdstuk V; de gemeente blijft daarvoor verantwoordelijk.
+    Artikeltekst gelezen op 9 dec 2026 (bronnen/cache/txt); de vertaling naar een eis is van het team en moet nog worden bevestigd.
+  bewijs: Overzicht van doorgiften met de grondslag per doorgifte.
+- id: WET-CBW-01
+  titel: Leverancier past in je zorgplicht voor de toeleveringsketen
+  type: aandachtspunt
+  adressaat: gemeente
+  levels: *id001
+  als: {}
+  basis: wet
+  source: cbw
+  locator: art. 8 onder h (gemeenten essentiële entiteit) jo. art. 21 lid 3 onder d (toeleveringsketen)
+  thema: Eigen organisatie (geen eis aan de leverancier)
+  verified: false
+  kandidaat: true
+  tekst: Leg vast welke beveiligingsrisico's deze leverancier meebrengt en welke maatregelen je afspreekt. Gemeenten zijn
+    essentiële entiteit onder de Cbw; de zorgplicht omvat de beveiliging van de toeleveringsketen.
+  uitleg: Dit is een plicht van de gemeente zelf, geen eis aan de leverancier. De IBD-contracteisen werken uit wat je daarvoor
+    bedingt. Artikeltekst gelezen op 9 dec 2026 (bronnen/cache/txt); de vertaling naar een eis is van het team en moet nog
+    worden bevestigd.
+  bewijs: n.v.t.
+- id: WET-ARCH-01
+  titel: Gegevens blijven toegankelijk en duurzaam te bewaren
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels: *id001
+  als:
+    dienstmodel: *id002
+  basis: wet
+  source: archiefwet
+  locator: art. 3
+  thema: Data-export en portabiliteit
+  verified: false
+  kandidaat: true
+  tekst: De dienst maakt het mogelijk dat archiefbescheiden van de gemeente in goede, geordende en toegankelijke staat worden
+    bewaard, inclusief metadata, en dat vernietiging volgens de geldende selectielijst kan plaatsvinden.
+  uitleg: De Archiefwet verplicht de gemeente haar archiefbescheiden goed, geordend en toegankelijk te bewaren. Dat geldt
+    ook als die bij een leverancier staan. Artikeltekst gelezen op 9 dec 2026 (bronnen/cache/txt); de vertaling naar een eis
+    is van het team en moet nog worden bevestigd.
+  bewijs: Beschrijving van bewaren, exporteren met metadata en vernietigen.

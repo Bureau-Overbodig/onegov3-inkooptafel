@@ -1,0 +1,63 @@
+casus: bag-purmerend.yaml
+aannames:
+  persoonsgegevens: true          # accounts van medewerkers en dossiers met aanvragers; de casus vraagt dit te controleren
+  bijzondere_persoonsgegevens: false
+  gerubriceerd: false             # adres- en gebouwgegevens, grotendeels openbaar
+  keten_derde: true               # SaaS-aanbieders van BAG-software draaien meestal bij een cloud- of hostingpartij
+  kritiek_proces: false           # wettelijke taak, maar een dag uitval is op te vangen
+  niet_eu_markt: true             # een aanbieder kan op een niet-Europese cloud draaien
+  continuiteit: midden            # mutaties moeten binnen een werkdag naar de landelijke voorziening (Wet BAG art. 31)
+  vervangbaarheid: true           # er zijn meerdere aanbieders van BAG-software
+  inrichting: false               # standaardproduct; conversie is eenmalig
+  ai: false
+verwacht:
+  B-LOCATIE: eer
+  B-CONTROLPLANE: niet
+  B-VERWERKER: contract
+  B-SUBVERWERKERS: eis
+  B-KETEN: contract
+  B-RESELLER: niet
+  B-VORDERINGEN: contract
+  B-BEHEERTOEGANG: eis
+  B-BEHEER-EER: gunning
+  B-SLEUTELS: niet
+  B-AUDIT: contract
+  B-AI: niet
+  B-OVERNAME: contract
+  B-JURISDICTIE-INFO: eis
+  B-JURISDICTIE-GUNNING: niet
+  B-RECHT: contract
+  B-RESTRISICO: afweging
+  B-HEROVERWEGING: niet
+  B-EXPORT: eis
+  B-STANDAARDEN: eis
+  B-EXIT: basis
+  B-OVERSTAP-DATAACT: contract
+  B-EXIT-CONTINUITEIT: contract
+  B-INRICHTING: niet
+  B-ESCROW: niet
+  B-GEZAMENLIJK: eis
+  B-APPARATEN: niet
+  B-LOCKIN-GUNNING: niet
+  B-SPREIDING: niet
+  B-BACKUP: inzicht
+  B-UITWIJK: niet
+  B-NOODSCENARIO: niet
+  B-FAILLISSEMENT: contract
+  B-CONTINUITEIT-GUNNING: niet
+  B-BASISREGISTRATIE: afweging
+  B-SBOM: niet
+  B-UPDATES: niet
+  B-OP-AFSTAND: niet
+redenering: |
+  Een kleine opdracht met grotendeels openbare gegevens: het advies moet sober zijn. Wat er wel in hoort, komt
+  doordat de leverancier de gegevens en het beheer heeft (SaaS): locatie in de EER, wie erbij kan (subverwerkers,
+  beheertoegang, audit), de meld- en betwistplicht en een exit. Omdat de aanbieder bij een derde kan draaien, moeten
+  de eisen door de keten. Vier gemeenten: elke gemeente moet apart weg kunnen. Basisregistratie: de afweging over de
+  publieke cloud hoort vóór publicatie. Beheer vanuit de EER is op SEAL-2 een wens, geen eis. Niet nodig: sleutels
+  bij de gemeente, uitwijk, escrow, een getest exitplan, gunningscriteria op lock-in of continuïteit: daarvoor is
+  het risico te laag en de markt groot genoeg. Met mogelijk niet-Europese aanbieders leg je vooraf het restrisico vast.
+
+  Na de verwerking van alle bronnen (ECSF, CADA, CRA): geen SBOM, geen ondersteuningstermijn, geen verbod op
+  uitschakeling op afstand. Het is SaaS zonder hoog risico: de leverancier houdt de software bij en de keten zie je via
+  de subverwerkers.

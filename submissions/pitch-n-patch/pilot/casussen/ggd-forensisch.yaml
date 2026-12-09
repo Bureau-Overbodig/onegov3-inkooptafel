@@ -1,0 +1,24 @@
+# Casus: forensische applicatie GGD (zie cases/ggd-forensische-geneeskunde.md). Kort beschreven; veel is onbekend.
+naam: "Forensische applicatie, GGD (vervanging eigenbouw)"
+seal: SEAL-3          # aanname: bijzondere persoonsgegevens, arrestantenzorg
+feiten:
+  dienstmodel: onbekend          # "kopen van een marktpartij": SaaS of software? marktverkenning loopt
+  persoonsgegevens: true         # medische gegevens, bijzondere categorieën
+  wettelijke_registratie: [geen]
+  gezamenlijke_inkoop: true      # meerdere GGD's gebruiken dezelfde applicatie
+  gibit: onbekend
+  continuiteit: onbekend         # niet gespecificeerd door de challenge-owners
+  ai: onbekend
+  hosting_door_derde: onbekend
+  opdrachtwaarde: onbekend
+  rol_leverancier: onbekend
+  bijzondere_persoonsgegevens: true   # medische en strafrechtelijke gegevens
+  beheertoegang_leverancier: onbekend
+  raamovereenkomst: onbekend
+  bbn: onbekend
+  kritieke_entiteit: onbekend
+  gerubriceerd: onbekend         # medische gegevens van arrestanten: wel vertrouwelijk, gerubriceerd is niet gezegd
+  jurisdictie_keten: onbekend
+  vervangbaarheid: onbekend      # vervanging van eigenbouw: is er een markt?
+  portabiliteit: onbekend
+  verbonden_apparaten: false     # de scope is een applicatie

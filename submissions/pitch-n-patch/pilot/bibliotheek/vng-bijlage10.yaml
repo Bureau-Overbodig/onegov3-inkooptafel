@@ -1,0 +1,1320 @@
+# GEGENEREERD door bibliotheek/importeer.py. Niet met de hand wijzigen: pas het script aan.
+# Bron: VNG Handreiking cloud, bijlage 10 en §4.3.
+eisen:
+- id: VNG-G01
+  titel: Contract laat andere leveranciers toe, geen afhankelijkheid van één partij
+  type: eis
+  onderdeel: overeenkomst
+  adressaat: dienstverlener
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
+  als:
+    dienstmodel: &id001
+    - saas
+    - paas
+    - iaas
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G01 (risico R1); selectie per BBN §4.3
+  thema: Multi-vendor en concentratie
+  verified: false
+  kandidaat: true
+  tekst: Contract laat andere leveranciers toe, geen afhankelijkheid van één partij.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Conceptcontract
+- id: VNG-G02
+  titel: Meerdere leveranciers gelijktijdig in te zetten
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G02 (risico R1); selectie per BBN §4.3
+  thema: Multi-vendor en concentratie
+  verified: false
+  kandidaat: true
+  tekst: Meerdere leveranciers gelijktijdig in te zetten.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Architectuurbeschrijving
+- id: VNG-G03
+  titel: Volledig inzicht in infrastructuur, subverwerkers en afhankelijkheden
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G03 (risico R1); selectie per BBN §4.3
+  thema: Subverwerkers en keten
+  verified: false
+  kandidaat: true
+  tekst: Volledig inzicht in infrastructuur, subverwerkers en afhankelijkheden.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Subverwerkersoverzicht
+- id: VNG-G04
+  titel: Kritieke workloads technisch te spreiden over omgevingen
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G04 (risico R1); selectie per BBN §4.3
+  thema: Multi-vendor en concentratie
+  verified: false
+  kandidaat: true
+  tekst: Kritieke workloads technisch te spreiden over omgevingen.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Architectuurprincipe
+- id: VNG-G05
+  titel: Verkaveling over logisch gescheiden omgevingen (tegen cascade failures)
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G05 (risico R1); selectie per BBN §4.3
+  thema: Multi-vendor en concentratie
+  verified: false
+  kandidaat: true
+  tekst: Verkaveling over logisch gescheiden omgevingen (tegen cascade failures).
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Ontwerpbeschrijving
+- id: VNG-G06
+  titel: Open standaarden
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G06 (risico R2); selectie per BBN §4.3
+  thema: Open standaarden en interoperabiliteit
+  verified: false
+  kandidaat: true
+  tekst: Open standaarden.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Technische beschrijving
+- id: VNG-G08
+  titel: Toegang tot configuraties, scripts en technische documentatie
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G08 (risico R2); selectie per BBN §4.3
+  thema: Data-export en portabiliteit
+  verified: false
+  kandidaat: true
+  tekst: Toegang tot configuraties, scripts en technische documentatie.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Verklaring toegang
+- id: VNG-G10
+  titel: Geen afhankelijkheid van leveranciersspecifieke componenten
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G10 (risico R2); selectie per BBN §4.3
+  thema: Open standaarden en interoperabiliteit
+  verified: false
+  kandidaat: true
+  tekst: Geen afhankelijkheid van leveranciersspecifieke componenten.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Architectuurtoelichting
+- id: VNG-G12
+  titel: Inzicht in eigendom en zeggenschap
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-2
+  bbn:
+    eis:
+    - bbn3
+    wens:
+    - bbn2
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G12 (risico R3); selectie per BBN §4.3
+  thema: Eigendom, zeggenschap, change of control
+  verified: false
+  kandidaat: true
+  tekst: Inzicht in eigendom en zeggenschap.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Eigendomsstructuur
+- id: VNG-G13
+  titel: Alle data blijft eigendom van de gemeente
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-2
+  bbn:
+    eis:
+    - bbn3
+    wens:
+    - bbn2
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G13 (risico R3); selectie per BBN §4.3
+  thema: Data-eigendom bij de gemeente
+  verified: false
+  kandidaat: true
+  tekst: Alle data blijft eigendom van de gemeente.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Verklaring
+- id: VNG-G14
+  titel: Leverancier betwist externe datavorderingen juridisch en informeert de gemeente
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-2
+  bbn:
+    eis:
+    - bbn3
+    wens:
+    - bbn2
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G14 (risico R3); selectie per BBN §4.3
+  thema: Datavorderingen betwisten en melden
+  verified: false
+  kandidaat: true
+  tekst: Leverancier betwist externe datavorderingen juridisch en informeert de gemeente.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Leveranciersverklaring
+- id: VNG-G15
+  titel: EU-by-design als uitgangspunt bij architectuurkeuzes
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-2
+  bbn:
+    eis:
+    - bbn3
+    wens:
+    - bbn2
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G15 (risico R3); selectie per BBN §4.3
+  thema: Overig
+  verified: false
+  kandidaat: true
+  tekst: EU-by-design als uitgangspunt bij architectuurkeuzes.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Architectuurkeuze
+- id: VNG-G17
+  titel: Geen contractuele blokkades voor overstap
+  type: eis
+  onderdeel: overeenkomst
+  adressaat: dienstverlener
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G17 (risico R4); selectie per BBN §4.3
+  thema: Exit en migratieplan
+  verified: false
+  kandidaat: true
+  tekst: Geen contractuele blokkades voor overstap.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Contract
+- id: VNG-G18
+  titel: Recht op periodieke heroverweging
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  wens:
+  - SEAL-1
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  bbn:
+    eis: []
+    wens:
+    - bbn1
+    - bbn2
+    - bbn3
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G18 (risico R4); selectie per BBN §4.3
+  thema: Overig
+  verified: false
+  kandidaat: true
+  tekst: Recht op periodieke heroverweging.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf. De VNG noemt dit een wens.
+  bewijs: Herijkingsmechanisme
+- id: VNG-G19
+  titel: Leverancier levert informatie om alternatieven te vergelijken
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  wens:
+  - SEAL-1
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  bbn:
+    eis: []
+    wens:
+    - bbn1
+    - bbn2
+    - bbn3
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G19 (risico R4); selectie per BBN §4.3
+  thema: Overig
+  verified: false
+  kandidaat: true
+  tekst: Leverancier levert informatie om alternatieven te vergelijken.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf. De VNG noemt dit een wens.
+  bewijs: Beschrijving aanpak
+- id: VNG-G20
+  titel: Toetsbaar en uitvoerbaar migratieplan
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G20 (risico R4); selectie per BBN §4.3
+  thema: Exit en migratieplan
+  verified: false
+  kandidaat: true
+  tekst: Toetsbaar en uitvoerbaar migratieplan.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Migratieplan
+- id: VNG-G21
+  titel: Niet-EU-oplossing expliciet tijdelijk, periodiek heroverwogen ⚠️
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G21 (risico R4); selectie per BBN §4.3
+  thema: Overig
+  verified: false
+  kandidaat: true
+  tekst: Niet-EU-oplossing expliciet tijdelijk, periodiek heroverwogen ⚠️.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Motivatie
+- id: VNG-G22
+  titel: Audit door onafhankelijke partijen
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G22 (risico R5); selectie per BBN §4.3
+  thema: Auditrecht
+  verified: false
+  kandidaat: true
+  tekst: Audit door onafhankelijke partijen.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Auditafspraken
+- id: VNG-G23
+  titel: Logging en processen volledig inzichtelijk
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G23 (risico R5); selectie per BBN §4.3
+  thema: Logging en monitoring voor de klant
+  verified: false
+  kandidaat: true
+  tekst: Logging en processen volledig inzichtelijk.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Loggingbeschrijving
+- id: VNG-G24
+  titel: Geen beperkingen op toezicht door derden
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G24 (risico R5); selectie per BBN §4.3
+  thema: Auditrecht
+  verified: false
+  kandidaat: true
+  tekst: Geen beperkingen op toezicht door derden.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Verklaring
+- id: VNG-G25
+  titel: Beheer kan onafhankelijk van de leverancier (gescheiden control-plane)
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G25 (risico R5); selectie per BBN §4.3
+  thema: Control plane in de EU
+  verified: false
+  kandidaat: true
+  tekst: Beheer kan onafhankelijk van de leverancier (gescheiden control-plane).
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Beheermodel
+- id: VNG-G27
+  titel: Herstel en uitwijk periodiek getest
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-1
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  bbn:
+    eis:
+    - bbn1
+    - bbn2
+    - bbn3
+    wens: []
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G27 (risico R6); selectie per BBN §4.3
+  thema: Geo-redundantie en uitwijk
+  verified: false
+  kandidaat: true
+  tekst: Herstel en uitwijk periodiek getest.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Verklaring
+- id: VNG-G28
+  titel: Tijdige informatie bij verstoringen
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-1
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  bbn:
+    eis:
+    - bbn1
+    - bbn2
+    - bbn3
+    wens: []
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G28 (risico R6); selectie per BBN §4.3
+  thema: Continuïteit en incidentrespons
+  verified: false
+  kandidaat: true
+  tekst: Tijdige informatie bij verstoringen.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Procesbeschrijving
+- id: VNG-G30
+  titel: Spreiding over gescheiden regio's (binnen de EU, volgens H6)
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-1
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  bbn:
+    eis:
+    - bbn1
+    - bbn2
+    - bbn3
+    wens: []
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G30 (risico R6); selectie per BBN §4.3
+  thema: Geo-redundantie en uitwijk
+  verified: false
+  kandidaat: true
+  tekst: Spreiding over gescheiden regio's (binnen de EU, volgens H6).
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Ontwerp
+- id: VNG-G31
+  titel: Crisis- en escalatieprocedures
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-1
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  bbn:
+    eis:
+    - bbn1
+    - bbn2
+    - bbn3
+    wens: []
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G31 (risico R6); selectie per BBN §4.3
+  thema: Continuïteit en incidentrespons
+  verified: false
+  kandidaat: true
+  tekst: Crisis- en escalatieprocedures.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Procedures
+- id: VNG-G33
+  titel: Back-up en herstel niet afhankelijk van één leverancier
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-1
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  bbn:
+    eis:
+    - bbn1
+    - bbn2
+    - bbn3
+    wens: []
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G33 (risico R7); selectie per BBN §4.3
+  thema: Back-up en onafhankelijk herstel
+  verified: false
+  kandidaat: true
+  tekst: Back-up en herstel niet afhankelijk van één leverancier.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Beschrijving
+- id: VNG-G34
+  titel: Back-up gescheiden van productie
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-1
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  bbn:
+    eis:
+    - bbn1
+    - bbn2
+    - bbn3
+    wens: []
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G34 (risico R7); selectie per BBN §4.3
+  thema: Back-up en onafhankelijk herstel
+  verified: false
+  kandidaat: true
+  tekst: Back-up gescheiden van productie.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Ontwerpbeschrijving
+- id: VNG-G36
+  titel: Data shattering (gescheiden opslag)
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-1
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  bbn:
+    eis:
+    - bbn1
+    - bbn2
+    - bbn3
+    wens: []
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G36 (risico R7); selectie per BBN §4.3
+  thema: Back-up en onafhankelijk herstel
+  verified: false
+  kandidaat: true
+  tekst: Data shattering (gescheiden opslag).
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Beschrijving
+- id: VNG-G37
+  titel: Herstel zonder de oorspronkelijke leverancier
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-1
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  bbn:
+    eis:
+    - bbn1
+    - bbn2
+    - bbn3
+    wens: []
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G37 (risico R7); selectie per BBN §4.3
+  thema: Back-up en onafhankelijk herstel
+  verified: false
+  kandidaat: true
+  tekst: Herstel zonder de oorspronkelijke leverancier.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Beschrijving
+- id: VNG-G38
+  titel: Herstel getest buiten de leveranciersomgeving
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-1
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  bbn:
+    eis:
+    - bbn1
+    - bbn2
+    - bbn3
+    wens: []
+  als:
+    dienstmodel: *id001
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, G38 (risico R7); selectie per BBN §4.3
+  thema: Back-up en onafhankelijk herstel
+  verified: false
+  kandidaat: true
+  tekst: Herstel getest buiten de leveranciersomgeving.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Rapport
+- id: VNG-S01
+  titel: Data logisch gescheiden van de applicatie
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
+  als:
+    dienstmodel: saas
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, S01 (risico R2); selectie per BBN §4.3
+  thema: Data-export en portabiliteit
+  verified: false
+  kandidaat: true
+  tekst: Data logisch gescheiden van de applicatie.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Datamodel
+- id: VNG-S02
+  titel: Data blijft bruikbaar na export
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
+  als:
+    dienstmodel: saas
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, S02 (risico R2); selectie per BBN §4.3
+  thema: Data-export en portabiliteit
+  verified: false
+  kandidaat: true
+  tekst: Data blijft bruikbaar na export.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Exportbeschrijving
+- id: VNG-S06
+  titel: Gemeente houdt toegang tot data tijdens migratie
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-2
+  bbn:
+    eis:
+    - bbn3
+    wens:
+    - bbn2
+  als:
+    dienstmodel: saas
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, S06 (risico R6); selectie per BBN §4.3
+  thema: Exit en migratieplan
+  verified: false
+  kandidaat: true
+  tekst: Gemeente houdt toegang tot data tijdens migratie.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Transitieplan
+- id: VNG-S07
+  titel: Inzicht in roadmap en lifecycle
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  wens:
+  - SEAL-1
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  bbn:
+    eis: []
+    wens:
+    - bbn1
+    - bbn2
+    - bbn3
+  als:
+    dienstmodel: saas
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, S07 (risico R4); selectie per BBN §4.3
+  thema: Lifecycle en roadmap
+  verified: false
+  kandidaat: true
+  tekst: Inzicht in roadmap en lifecycle.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf. De VNG noemt dit een wens.
+  bewijs: Roadmap
+- id: VNG-S08
+  titel: Data te hergebruiken zonder de applicatie
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
+  als:
+    dienstmodel: saas
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, S08 (risico R2); selectie per BBN §4.3
+  thema: Data-export en portabiliteit
+  verified: false
+  kandidaat: true
+  tekst: Data te hergebruiken zonder de applicatie.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Beschrijving
+- id: VNG-S10
+  titel: Escrow of een vergelijkbare regeling bij faillissement
+  type: eis
+  onderdeel: pve
+  adressaat: dienstverlener
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
+  als:
+    dienstmodel: saas
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, S10 (risico R1); selectie per BBN §4.3
+  thema: Escrow en continuïteit bij faillissement
+  verified: false
+  kandidaat: true
+  tekst: Escrow of een vergelijkbare regeling bij faillissement.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Escrowregeling
+- id: VNG-P02
+  titel: Toegang tot alle configuraties
+  type: eis
+  onderdeel: pve
+  adressaat: hoster
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens: []
+  als:
+    dienstmodel:
+    - paas
+    - iaas
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, P02 (risico R2); selectie per BBN §4.3
+  thema: Overig
+  verified: false
+  kandidaat: true
+  tekst: Toegang tot alle configuraties.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Toegangsmodel
+- id: VNG-P03
+  titel: Control-plane onder EU-jurisdictie
+  type: eis
+  onderdeel: pve
+  adressaat: hoster
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens: []
+  als:
+    dienstmodel:
+    - paas
+    - iaas
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, P03 (risico R3); selectie per BBN §4.3
+  thema: Control plane in de EU
+  verified: false
+  kandidaat: true
+  tekst: Control-plane onder EU-jurisdictie.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Architectuur
+- id: VNG-P04
+  titel: Logging en monitoring volledig inzichtelijk
+  type: eis
+  onderdeel: pve
+  adressaat: hoster
+  levels:
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-2
+  bbn:
+    eis:
+    - bbn3
+    wens:
+    - bbn2
+  als:
+    dienstmodel:
+    - paas
+    - iaas
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, P04 (risico R5); selectie per BBN §4.3
+  thema: Logging en monitoring voor de klant
+  verified: false
+  kandidaat: true
+  tekst: Logging en monitoring volledig inzichtelijk.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Toolingbeschrijving
+- id: VNG-P05
+  titel: Geo-redundantie
+  type: eis
+  onderdeel: pve
+  adressaat: hoster
+  levels:
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-2
+  bbn:
+    eis:
+    - bbn3
+    wens:
+    - bbn2
+  als:
+    dienstmodel:
+    - paas
+    - iaas
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, P05 (risico R6); selectie per BBN §4.3
+  thema: Geo-redundantie en uitwijk
+  verified: false
+  kandidaat: true
+  tekst: Geo-redundantie.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: DR-ontwerp
+- id: VNG-P06
+  titel: Hersteltests
+  type: eis
+  onderdeel: pve
+  adressaat: hoster
+  levels:
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-2
+  bbn:
+    eis:
+    - bbn3
+    wens:
+    - bbn2
+  als:
+    dienstmodel:
+    - paas
+    - iaas
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, P06 (risico R6); selectie per BBN §4.3
+  thema: Back-up en onafhankelijk herstel
+  verified: false
+  kandidaat: true
+  tekst: Hersteltests.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Verklaring
+- id: VNG-P07
+  titel: Beheer door derden mogelijk
+  type: eis
+  onderdeel: pve
+  adressaat: hoster
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
+  als:
+    dienstmodel:
+    - paas
+    - iaas
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, P07 (risico R5); selectie per BBN §4.3
+  thema: Overig
+  verified: false
+  kandidaat: true
+  tekst: Beheer door derden mogelijk.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Beheermodel
+- id: VNG-P08
+  titel: Inzicht in de onderliggende infrastructuur
+  type: eis
+  onderdeel: pve
+  adressaat: hoster
+  wens:
+  - SEAL-1
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  bbn:
+    eis: []
+    wens:
+    - bbn1
+    - bbn2
+    - bbn3
+  als:
+    dienstmodel:
+    - paas
+    - iaas
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, P08 (risico R1); selectie per BBN §4.3
+  thema: Multi-vendor en concentratie
+  verified: false
+  kandidaat: true
+  tekst: Inzicht in de onderliggende infrastructuur.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf. De VNG noemt dit een wens.
+  bewijs: Infrastructuuroverzicht
+- id: VNG-P09
+  titel: Omgevingen opnieuw op te bouwen
+  type: eis
+  onderdeel: pve
+  adressaat: hoster
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
+  als:
+    dienstmodel:
+    - paas
+    - iaas
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, P09 (risico R2); selectie per BBN §4.3
+  thema: Overig
+  verified: false
+  kandidaat: true
+  tekst: Omgevingen opnieuw op te bouwen.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Beschrijving
+- id: VNG-P10
+  titel: Herstel zonder leverancier
+  type: eis
+  onderdeel: pve
+  adressaat: hoster
+  levels:
+  - SEAL-3
+  - SEAL-4
+  bbn:
+    eis:
+    - bbn3
+    wens: []
+  als:
+    dienstmodel:
+    - paas
+    - iaas
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, P10 (risico R6); selectie per BBN §4.3
+  thema: Back-up en onafhankelijk herstel
+  verified: false
+  kandidaat: true
+  tekst: Herstel zonder leverancier.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Beschrijving
+- id: VNG-P11
+  titel: Parallelle multi-stack voor directe failover
+  type: eis
+  onderdeel: pve
+  adressaat: hoster
+  levels:
+  - SEAL-2
+  - SEAL-3
+  - SEAL-4
+  wens:
+  - SEAL-1
+  bbn:
+    eis:
+    - bbn2
+    - bbn3
+    wens:
+    - bbn1
+  als:
+    dienstmodel:
+    - paas
+    - iaas
+  basis: baseline
+  source: handreiking-cloud
+  locator: bijlage 10, P11 (risico R6); selectie per BBN §4.3
+  thema: Geo-redundantie en uitwijk
+  verified: false
+  kandidaat: true
+  tekst: Parallelle multi-stack voor directe failover.
+  uitleg: Kandidaat uit VNG Handreiking cloud, bijlage 10 (samengevat door het team). Formuleer de bestektekst op basis van
+    de handreiking zelf.
+  bewijs: Architectuurbeschrijving

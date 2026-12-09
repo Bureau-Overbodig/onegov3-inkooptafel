@@ -1,0 +1,98 @@
+# EU Cloud Sovereignty Framework 1.2.1: de "contributing factors" per soevereiniteitsdoel (SOV-1 t/m SOV-8, §2 en §4).
+# Het ECSF geeft geen eisteksten, alleen factoren om op te beoordelen. Elke factor is hier een passage, zodat de
+# volledigheidstest controleert dat het advies hem afdekt of hem met reden buiten soevereiniteit laat
+# (labels en redenen: soevereiniteit.yaml). Samenvatting in eigen woorden; bron: bronnen/cache/txt/ecsf-1.2.1.txt.
+eisen:
+- {id: ECSF-SOV1-ZEGGENSCHAP, source: ecsf, locator: "§2, SOV-1", kandidaat: true, basis: kader,
+   titel: "Zeggenschap binnen de EU en waarborgen tegen wijziging van zeggenschap",
+   tekst: "Waar ligt de zeggenschap over de aanbieder, en wat gebeurt er bij een overname of wijziging van zeggenschap?"}
+- {id: ECSF-SOV1-ECONOMIE, source: ecsf, locator: "§2, SOV-1", kandidaat: true, basis: kader,
+   titel: "EU-financiering, investeringen en banen in de EU, aansluiting bij EU-initiatieven",
+   tekst: "Economische bijdrage van de aanbieder aan de EU."}
+- {id: ECSF-SOV1-DOORDRAAIEN, source: ecsf, locator: "§2, SOV-1", kandidaat: true, basis: kader,
+   titel: "Doordraaien bij een verzoek tot staken of opschorten, of als de leverancier de support intrekt",
+   tekst: "Kan de klant doorwerken als de dienst op last van een (buitenlandse) overheid wordt gestaakt, of als de leverancier de ondersteuning intrekt?"}
+- {id: ECSF-SOV2-RECHT, source: ecsf, locator: "§2, SOV-2", kandidaat: true, basis: kader,
+   titel: "Recht dat geldt voor de aanbieder en het contract",
+   tekst: "Onder welk recht vallen de aanbieder en de overeenkomst?"}
+- {id: ECSF-SOV2-EXTRATERRITORIAAL, source: ecsf, locator: "§2, SOV-2", kandidaat: true, basis: kader,
+   titel: "Blootstelling aan niet-EU-wetten met extraterritoriale werking",
+   tekst: "Kunnen autoriteiten van buiten de EU via wetgeving (de US CLOUD Act als voorbeeld) of andere kanalen toegang tot gegevens afdwingen?"}
+- {id: ECSF-SOV2-EXPORTCONTROLE, source: ecsf, locator: "§2, SOV-2", kandidaat: true, basis: kader,
+   titel: "Internationale regimes zoals exportcontrole",
+   tekst: "Kan exportcontrole of een vergelijkbaar regime van buiten de EU de levering van de dienst of technologie blokkeren?"}
+- {id: ECSF-SOV2-IP, source: ecsf, locator: "§2, SOV-2", kandidaat: true, basis: kader,
+   titel: "Plaats waar het intellectueel eigendom ontstaat",
+   tekst: "Waar wordt de technologie ontwikkeld en ligt het IP?"}
+- {id: ECSF-SOV3-SLEUTELS, source: ecsf, locator: "§2, SOV-3", kandidaat: true, basis: kader,
+   titel: "Alleen de klant heeft effectieve controle over de cryptografische sleutels",
+   tekst: "De klant beheert de sleutels; de aanbieder kan niet bij onversleutelde gegevens."}
+- {id: ECSF-SOV3-ZICHT, source: ecsf, locator: "§2, SOV-3", kandidaat: true, basis: kader,
+   titel: "Zicht op wie wanneer en waar gegevens benadert, ook bij AI-gebruik",
+   tekst: "De klant kan zien wie wanneer en vanwaar toegang had tot zijn gegevens."}
+- {id: ECSF-SOV3-VERWIJDEREN, source: ecsf, locator: "§2, SOV-3", kandidaat: true, basis: kader,
+   titel: "Aantoonbaar onomkeerbaar verwijderen",
+   tekst: "Bij beëindiging worden gegevens onomkeerbaar verwijderd, met bewijs."}
+- {id: ECSF-SOV3-LOCATIE, source: ecsf, locator: "§2, SOV-3", kandidaat: true, basis: kader,
+   titel: "Opslag en verwerking strikt in Europese jurisdicties, zonder terugval naar derde landen",
+   tekst: "Gegevens blijven binnen de EU, ook bij storingen of ondersteuning."}
+- {id: ECSF-SOV3-AI, source: ecsf, locator: "§2, SOV-3", kandidaat: true, basis: kader,
+   titel: "AI-modellen en pipelines onder EU-controle",
+   tekst: "Welke AI-modellen verwerken de gegevens, van wie, en waar?"}
+- {id: ECSF-SOV4-MIGRATIE, source: ecsf, locator: "§2, SOV-4", kandidaat: true, basis: kader,
+   titel: "Migreren of integreren met EU-alternatieven zonder lock-in",
+   tekst: "De klant kan overstappen naar een alternatief zonder onevenredige drempels."}
+- {id: ECSF-SOV4-BEHEER, source: ecsf, locator: "§2, SOV-4", kandidaat: true, basis: kader,
+   titel: "Beheer en support vanuit de EU, onder EU-recht",
+   tekst: "Operators in de EU kunnen de dienst beheren zonder een leverancier van buiten de EU; support komt uit de EU en valt alleen onder EU-recht."}
+- {id: ECSF-SOV4-TALENT, source: ecsf, locator: "§2, SOV-4", kandidaat: true, basis: kader,
+   titel: "Een talentpool in de EU",
+   tekst: "Beschikbaarheid van vakmensen in de EU."}
+- {id: ECSF-SOV4-DOCUMENTATIE, source: ecsf, locator: "§2, SOV-4", kandidaat: true, basis: kader,
+   titel: "Volledige documentatie, broncode en know-how",
+   tekst: "De klant (of een opvolger) beschikt over de documentatie, broncode en kennis om de dienst over te nemen."}
+- {id: ECSF-SOV4-ONDERAANNEMERS, source: ecsf, locator: "§2, SOV-4", kandidaat: true, basis: kader,
+   titel: "Locatie en zeggenschap van kritieke onderaannemers",
+   tekst: "Waar zitten de kritieke onderaannemers en onder welk recht vallen ze?"}
+- {id: ECSF-SOV5-HARDWARE, source: ecsf, locator: "§2, SOV-5", kandidaat: true, basis: kader,
+   titel: "Herkomst van hardware en jurisdictie van firmware",
+   tekst: "Van wie komen hardware en firmware, en onder welk recht vallen die makers?"}
+- {id: ECSF-SOV5-SOFTWARE, source: ecsf, locator: "§2, SOV-5", kandidaat: true, basis: kader,
+   titel: "Herkomst van software, packaging en updates",
+   tekst: "Uit welke componenten bestaat de software, van wie komen ze en via welke weg komen updates binnen?"}
+- {id: ECSF-SOV5-KETEN, source: ecsf, locator: "§2, SOV-5", kandidaat: true, basis: kader,
+   titel: "Zicht op de hele keten van (sub)leveranciers, met auditrecht",
+   tekst: "De klant ziet de hele keten van toeleveranciers en kan die laten auditen."}
+- {id: ECSF-SOV6-STANDAARDEN, source: ecsf, locator: "§2, SOV-6", kandidaat: true, basis: kader,
+   titel: "Gedocumenteerde, niet-propriëtaire API's en protocollen, open standaarden",
+   tekst: "De dienst gebruikt open standaarden en gedocumenteerde koppelvlakken."}
+- {id: ECSF-SOV6-LICENTIES, source: ecsf, locator: "§2, SOV-6", kandidaat: true, basis: kader,
+   titel: "Open licenties met recht op auditen, aanpassen en herdistribueren",
+   tekst: "De software valt onder een licentie die de klant toestaat de code te bekijken, aan te passen en verder te verspreiden."}
+- {id: ECSF-SOV6-ONTWERP, source: ecsf, locator: "§2, SOV-6", kandidaat: true, basis: kader,
+   titel: "Zicht op ontwerp, datastromen en afhankelijkheden",
+   tekst: "De klant heeft inzicht in de architectuur, de datastromen en de technische afhankelijkheden."}
+- {id: ECSF-SOV6-CHIPS, source: ecsf, locator: "§2, SOV-6", kandidaat: true, basis: kader,
+   titel: "Onafhankelijkheid van de EU in HPC en chips",
+   tekst: "Bijdrage aan Europese capaciteit in rekenkracht en halfgeleiders."}
+- {id: ECSF-SOV7-CERTIFICERING, source: ecsf, locator: "§2, SOV-7", kandidaat: true, basis: kader,
+   titel: "Certificeringen en naleving van AVG, NIS2 en DORA",
+   tekst: "ISO-, ENISA-certificaten en wettelijke naleving."}
+- {id: ECSF-SOV7-SOC, source: ecsf, locator: "§2, SOV-7", kandidaat: true, basis: kader,
+   titel: "SOC en responsteams alleen onder EU-jurisdictie",
+   tekst: "Beveiligingsmonitoring en incidentrespons met toegang tot de omgeving vallen onder EU-recht."}
+- {id: ECSF-SOV7-LOGS, source: ecsf, locator: "§2, SOV-7", kandidaat: true, basis: kader,
+   titel: "Klant of EU-autoriteit kan logs en monitoring zelf inzien",
+   tekst: "De klant kan de logs van toegang en beheer zelf inzien."}
+- {id: ECSF-SOV7-MELDINGEN, source: ecsf, locator: "§2, SOV-7", kandidaat: true, basis: kader,
+   titel: "Meldingen van lekken en kwetsbaarheden volgens EU-regels",
+   tekst: "Kwetsbaarheden en incidenten worden gemeld volgens EU-recht, niet eerst aan autoriteiten van buiten de EU."}
+- {id: ECSF-SOV7-PATCHEN, source: ecsf, locator: "§2, SOV-7", kandidaat: true, basis: kader,
+   titel: "Zelf kunnen patchen zonder leverancier van buiten de EU",
+   tekst: "De klant of een EU-partij kan beveiligingsupdates aanbrengen als de leverancier wegvalt."}
+- {id: ECSF-SOV7-AUDIT, source: ecsf, locator: "§2, SOV-7", kandidaat: true, basis: kader,
+   titel: "Onafhankelijke audits met volledige toegang",
+   tekst: "Een onafhankelijke auditor krijgt volledige toegang."}
+- {id: ECSF-SOV8-DUURZAAMHEID, source: ecsf, locator: "§2, SOV-8", kandidaat: true, basis: kader,
+   titel: "Energie-efficiëntie, circulaire hardware, transparantie over CO₂ en water",
+   tekst: "Milieuprestaties van de dienst."}
