@@ -5,52 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Soevereiniteit in je aanbesteding · pilot 2</title>
 <meta name="description" content="Beantwoord een handvol vragen en zie welke teksten over soevereiniteit in je aanbesteding horen, met bron en redenering.">
+<link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <!-- Opbouw van de pagina. Inhoud komt uit data.js (gegenereerd uit de YAML), de beslissingen uit engine.js,
      de interactie uit app.js. Hier staan alleen de vaste delen. -->
 <header>
-  <div>
-    <h1>Soevereiniteit in je aanbesteding</h1>
-    <p>Een handvol vragen. Daarna weet je welke teksten erin horen, en waarom.</p>
-  </div>
+  <h1>Soevereiniteit in je aanbesteding</h1>
   <nav class="steps" aria-label="Stappen">
-    <button data-view="start" class="on">1 · Uitgangspunt</button>
-    <button data-view="vragen" disabled>2 · Vragen</button>
-    <button data-view="advies" disabled>3 · Advies</button>
+    <button data-view="start" class="on">Uitgangspunt</button>
+    <button data-view="vragen" disabled>Vragen</button>
+    <button data-view="advies" disabled>Advies</button>
   </nav>
-  <button class="uitlegknop" data-view="hoe">Hoe werkt het?</button>
-  <button class="uitlegknop" data-uitleg="top" aria-haspopup="dialog">Wat betekent wat?</button>
+  <button class="hulp" data-uitleg="top" aria-haspopup="dialog">Hulp</button>
 </header>
 
 <main class="wrap">
-  <section class="view on" id="v-start" aria-labelledby="start-kop">
-    <h2 id="start-kop">Waar begin je?</h2>
-    <p class="lead"><button class="link" data-view="hoe">Eerst zien hoe het werkt?</button></p>
-    <p class="lead">Deze tool vertelt welke teksten over <b>soevereiniteit</b> in je aanbesteding horen: eisen, gunningscriteria en contractbepalingen, plus wat je vóór publicatie zelf vastlegt. Gewone beveiliging en privacy horen er ook in, maar vallen buiten dit advies.</p>
-    <div class="block">
-      <h3><span class="num">1</span>Welk SEAL-niveau geldt voor deze inkoop?</h3>
-      <p class="muted small">Het niveau ligt vooraf vast: het volgt uit de classificatie van je proces en gegevens. Het bepaalt hoe zwaar de eisen zijn. <button class="link" data-uitleg="seal">Wat is SEAL?</button></p>
-      <div class="choices" id="seals"></div>
-    </div>
-    <div class="block">
-      <h3><span class="num">2</span>Wil je antwoorden laten voorstellen?</h3>
-      <p class="muted small">Heb je al een stuk, zoals een aankondiging of casusbeschrijving? Dan stellen we per vraag een antwoord voor, met de zin waar het vandaan komt. Een voorstel is nooit een besluit: jij bevestigt of wijzigt elk antwoord. <button class="link" data-uitleg="voorstel">Hoe werkt een voorstel?</button></p>
-      <div class="choices" id="casussen"></div>
-    </div>
-    <p><button class="primary" id="start" disabled>Start de vragen →</button>
+  <section class="view on smal" id="v-start" aria-labelledby="start-kop">
+    <h2 id="start-kop">Wat neem je over soevereiniteit op in je aanbesteding?</h2>
+    <p class="lead">Beantwoord een handvol vragen. Je krijgt de teksten voor je aanbestedingsstukken, met bij elke tekst waarom. <button class="link" data-view="hoe">Zo werkt het</button></p>
+
+    <h3 class="stap">Welk SEAL-niveau geldt voor deze inkoop?</h3>
+    <div class="schaal" id="seals" role="group" aria-label="SEAL-niveau"></div>
+    <p class="seal-uitleg" id="seal-uitleg">Het niveau ligt vooraf vast: het volgt uit de classificatie van je proces en gegevens. <button class="link" data-uitleg="seal">Wat is SEAL?</button></p>
+
+    <details class="voorbeeld" id="voorbeeld">
+      <summary>Antwoorden laten voorstellen uit een voorbeeld <span class="muted">(optioneel)</span></summary>
+      <p class="muted small">Per vraag een voorgesteld antwoord, met de zin waar het vandaan komt. Jij bevestigt of wijzigt elk antwoord.</p>
+      <div class="lijstkeuze" id="casussen"></div>
+    </details>
+
+    <p class="startrij"><button class="primary" id="start" disabled>Start de vragen</button>
       <span class="muted small" id="start-hint">Kies eerst een SEAL-niveau.</span></p>
   </section>
 
-  <section class="view" id="v-vragen" aria-label="Vragen">
-    <div class="qgrid">
-      <div>
-        <div class="bar" aria-hidden="true"><i id="bar"></i></div>
-        <article class="qcard" id="qcard" aria-live="polite"></article>
-      </div>
-      <aside class="rail" id="rail" aria-label="Tussenstand"></aside>
-    </div>
+  <section class="view smal" id="v-vragen" aria-label="Vragen">
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <article class="qcard" id="qcard" aria-live="polite"></article>
+    <div class="onder" id="onder"></div>
   </section>
 
   <section class="view" id="v-advies" aria-label="Advies"></section>
@@ -72,7 +65,7 @@
     </figure>
     <h3 id="bronnen-kop">4. Alle bronnen, en wat ermee is gedaan</h3>
     <div id="bronnenlijst"></div>
-    <p><button class="primary" data-view="start">Naar het begin →</button></p>
+    <p><button class="primary" data-view="start">Naar het begin</button></p>
   </section>
 </main>
 

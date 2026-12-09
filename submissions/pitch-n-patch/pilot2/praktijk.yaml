@@ -1,0 +1,42 @@
+# Wat inkopers in de praktijk vragen: de voorwaardendatabank (data/voorwaarden.yaml, 88 voorwaarden uit 11 echte
+# aanbestedingen op TenderNed en uit ARBIT-2022 en ARVODI-2025) gekoppeld aan de bouwstenen.
+#
+# Rol in het advies: bij elke opgenomen bouwsteen laat het advies zien hoe anderen dit al hebben geformuleerd,
+# met opdrachtgever, document en link. Het is een voorbeeld, geen norm en geen bron van het advies: de
+# beslistabellen veranderen er niet door. Een mens beslist welke formulering past.
+#
+# Opzet:
+#   bouwstenen  per bouwsteen de ids uit de databank (volgorde = volgorde in het advies; de eerste drie worden
+#               getoond, de rest staat achter 'toon alle'). Een voorwaarde mag bij meer bouwstenen staan.
+#   let_op      waar een voorbeeld afwijkt van wat dit model adviseert, met reden. Staat bij het voorbeeld.
+#   buiten      voorwaarden die we niet koppelen, met reden. De test eist dat elke voorwaarde ergens staat,
+#               zodat een nieuwe voorwaarde in de databank niet ongemerkt blijft.
+
+bouwstenen:
+  B-LOCATIE: [VW-TN-440652-E58, VW-TN-415883-01, VW-TN-415883-02, VW-TN-343710-04, VW-TN-372209-02, VW-TN-451800-01, VW-TN-427069-02, VW-TN-339749-02, VW-TN-339749-03, VW-TN-339749-04, VW-TN-343710-4-3]
+  B-BEHEER-EER: [VW-TN-440652-8-3]
+  B-SUBVERWERKERS: [VW-TN-339749-05, VW-TN-343710-4-5, VW-TN-427069-02, VW-TN-339749-06, VW-TN-339749-07, VW-TN-342423-10-4]
+  B-KETEN: [VW-ARBIT-23-1, VW-ARBIT-23-2, VW-ARVODI-6-1, VW-ARVODI-6-2, VW-TN-339749-06]
+  B-AUDIT: [VW-ARBIT-5-2, VW-ARBIT-5-3, VW-ARBIT-5-5, VW-TN-410389-08]
+  B-OVERNAME: [VW-ARBIT-30-3, VW-ARVODI-21-3]
+  B-JURISDICTIE-INFO: [VW-TN-343710-03, VW-TN-427069-02]
+  B-JURISDICTIE-GUNNING: [VW-TN-440652-02, VW-TN-451800-02]
+  B-RECHT: [VW-ARVODI-32-2, VW-ARBIT-37-2]
+  B-EXPORT: [VW-TN-451800-04, VW-ARBIT-32-3, VW-ARBIT-32-4]
+  B-STANDAARDEN: [VW-TN-440652-E44, VW-TN-451800-05, VW-TN-412980-01, VW-TN-410389-01, VW-TN-440652-01, VW-TN-343710-02, VW-TN-412980-05, VW-TN-342423-T-E11, VW-TN-451800-06, VW-TN-426720-6-1, VW-TN-451800-03]
+  B-EXIT: [VW-TN-451800-4-1, VW-TN-440652-14-1, VW-TN-372209-01, VW-TN-451800-07, VW-TN-451800-08, VW-TN-451800-09, VW-TN-451800-4-2, VW-TN-451800-4-3, VW-TN-451800-4-4, VW-TN-427069-10-1, VW-TN-427069-10-2, VW-TN-427069-03, VW-TN-339749-01, VW-TN-410389-02, VW-TN-410389-03, VW-TN-410389-04, VW-TN-410389-05, VW-TN-410389-07, VW-TN-412980-02, VW-TN-412980-03, VW-TN-412980-04, VW-TN-412980-10-1, VW-TN-343710-01, VW-TN-343710-06, VW-TN-372209-15-4, VW-TN-426720-01, VW-TN-342423-T-E40, VW-TN-342423-9-1, VW-TN-342423-11-5, VW-ARBIT-32-1, VW-ARBIT-32-2]
+  B-EXIT-CONTINUITEIT: [VW-TN-410389-06, VW-ARBIT-32-5]
+  B-ESCROW: [VW-TN-440652-E77, VW-TN-440652-6-3, VW-ARBIT-47-1, VW-ARBIT-47-2, VW-ARBIT-47-3, VW-ARBIT-47-4, VW-TN-427069-01, VW-TN-343710-05]
+  B-FAILLISSEMENT: [VW-TN-343710-05, VW-TN-427069-01, VW-ARBIT-30-3, VW-ARVODI-21-3]
+
+let_op:
+  VW-TN-451800-01: "De eis 'geen vestiging in de Verenigde Staten' is een herkomsteis. Dit advies neemt dat niet op: de datalocatie in de EER blijft een eis, en de afscherming tegen toegang onder niet-EU-recht vraagt het functioneel (beheer vanuit de EER, sleutels, meld- en betwistplicht)."
+  VW-TN-451800-02: "Hier als eis geformuleerd en niet toetsbaar zonder naar herkomst te kijken ('vrij van extraterritoriale claims'). Dit advies maakt er een gunningscriterium van op functionele maatregelen, en bij een hoog risico een eis voor beheer vanuit de EER."
+  VW-TN-440652-02: "Als gunningscriterium: sluit aan bij dit advies. Let op dat de beoordeling over functionele maatregelen gaat en niet over de herkomst van de inschrijver."
+  VW-TN-451800-03: "Dit gaat over ondersteuning van open kantoorformaten, een functionele eis rond interoperabiliteit. Bij soevereiniteit hoort het alleen voor zover het overstappen makkelijker maakt."
+  VW-TN-427069-02: "Combineert subverwerkers, locatie en jurisdictie in één eis. Dit advies scheidt ze, zodat elk onderdeel een eigen toets en beslissing heeft."
+  VW-TN-440652-E58: "Nauwkeurig over wat onder de locatie valt: ook ruwe en gevalideerde data, back-ups en logs. Dat is wat de bouwsteen ook vraagt."
+
+buiten:
+  VW-TN-372209-03:
+    reden: "Open source als eis voor de hele applicatie. Het model kent geen bouwsteen die open source eist: het vraagt bij maatwerk en weinig alternatieven escrow van de broncode (B-ESCROW), omdat open source als eis de markt sterk beperkt (Aw 1.10). De praktijk gaat hier verder dan het advies."

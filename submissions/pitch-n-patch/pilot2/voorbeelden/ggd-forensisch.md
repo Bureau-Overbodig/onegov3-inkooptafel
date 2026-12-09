@@ -14,6 +14,14 @@ _Eisen waaraan de oplossing moet voldoen (knock-out)._
 
 **Bronnen:** Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Contracteisen PLC, H4 normatieve basisset, ketentransparantie (locatie dataverwerking EER); Algemene Beveiligingseisen voor Rijksoverheidsopdrachten (ABRO 2026), H5, 5.1.4 en 5.1.5; Algemene verordening gegevensbescherming (AVG / GDPR): 1 passage(s), nog niet nagelezen; Cloud and AI Development Act (CADA, EU proposal): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; Digital Operational Resilience Act (DORA): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen; EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement: 1 passage(s), nog niet nagelezen; GEMMA (Gemeentelijke Model Architectuur): 2 passage(s), nog niet nagelezen; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD: 1 passage(s), nog niet nagelezen; Rijksbreed cloudbeleid (revision of 3 July 2026): 1 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 5 passage(s), nog niet nagelezen; De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI): 1 passage(s), nog niet nagelezen
 
+**Zo vragen anderen het** (11 voorbeelden uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
+
+- _Gemeente Den Helder, Datafundament gemeente Den Helder_ (eis): “De Opdrachtnemer waarborgt datasoevereiniteit. Alle gegevens binnen het datafundament, inclusief ruwe, gevalideerde en gebruiksklare data, back-ups, logbestanden en tijdelijke verwerkingsdata, worden fysiek opgeslagen binnen de Europese Economische Ruimte (EER). Verwerking van gegevens vindt eveneens plaats binnen de EER, tenzij de Opdrachtgever hiervoor vooraf schriftelijk toestemming heeft gegeven. De …” [bron](https://www.tenderned.nl/aankondigingen/overzicht/440652)
+  - **Let op:** Nauwkeurig over wat onder de locatie valt: ook ruwe en gevalideerde data, back-ups en logs. Dat is wat de bouwsteen ook vraagt.
+- _Gemeente Noordwijk, Raads en Bestuursinformatiesysteem (RIS/BIS)_ (eis): “Het RIS/BIS dient te worden geleverd vanuit een datacenter dat is ondergebracht binnen de (West)- Europese Unie. Ook de opslag en het (data) transport van gegevens vindt plaats binnen de(West)-Europese Unie.Tevens alle subverwerkers, subleveranciers of ketenpartners die toegang hebben tot persoonsgegevens of bedrijfsdata in het kader van deze opdracht, eveneens binnen de Europese Unie zijn gevestigd én de gegevens …” [bron](https://www.tenderned.nl/aankondigingen/overzicht/415883)
+- _Gemeente Noordwijk, Raads en Bestuursinformatiesysteem (RIS/BIS)_ (eis): “Als data, bijvoorbeeld om back-up-redenen, op een andere geografische locatie (maar wel altijd binnen de Europese Unie) wordt opgeslagen dan de locatie van waaruit het RIS/BIS wordt aangeboden, dan dient dit expliciet te worden gemeld.” [bron](https://www.tenderned.nl/aankondigingen/overzicht/415883)
+- _… en 8 meer in de voorwaardendatabank (`data/voorwaarden.yaml`)._
+
 ### Beheeromgeving (control plane) en support in de EER  `B-CONTROLPLANE` · V3 Waar staan en lopen de gegevens en de controle?
 
 > De beheeromgeving (control plane) en de support die toegang heeft tot de omgeving van opdrachtgever bevinden zich binnen de EER.
@@ -29,6 +37,14 @@ _Eisen waaraan de oplossing moet voldoen (knock-out)._
 **Waarom:** Wie erbij kan, gaat verder dan je contractpartij (VNG S03, S09; AVG art. 28 lid 2).
 
 **Bronnen:** Handreiking Cloud, bijlage 10, S03; Handreiking Cloud, bijlage 10, S09; Baseline Informatiebeveiliging Overheid 2 (BIO2): 2 passage(s), nog niet nagelezen; Cloud and AI Development Act (CADA, EU proposal): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 3 passage(s), nog niet nagelezen; GEMMA (Gemeentelijke Model Architectuur): 2 passage(s), nog niet nagelezen; Handreiking Cloud: 1 passage(s), nog niet nagelezen; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD: 2 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 5 passage(s), nog niet nagelezen
+
+**Zo vragen anderen het** (6 voorbeelden uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
+
+- _Koning Willem I College, Datacenter_ (contractclausule): “Tijdens de duur van de Verwerkersovereenkomst licht Verwerker Onderwijsinstelling in over een voorgenomen toevoeging van een nieuwe Subverwerker of wijziging in de samenstelling van de bestaande Subverwerkers, waarbij Onderwijsinstelling de mogelijkheid wordt geboden tegen deze veranderingen bezwaar te maken. De bezwaartermijn bedraagt 6 weken volgend op schriftelijke inlichting aan Onderwijsinstelling over de …” [bron](https://www.tenderned.nl/aankondigingen/overzicht/339749)
+- _Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW), Hosting, storage en kantoorinfrastructuur voor Belastingsamenwerking Gemeenten en Waterschappen (BsGW)_ (contractclausule): “De ten tijde van het afsluiten van deze Verwerkersovereenkomst bekende subverwerkers vermeldt Verwerker in tabel 3 van Bijlage 1. Verwerkingsverantwoordelijke verleent hierbij algemene toestemming voor de inschakeling van subverwerkers. Verwerker houdt na de start van de werkzaamheden Verwerkingsverantwoordelijke op de hoogte van de beoogde inschakeling van nieuwe subverwerkers. Bij de inschakeling van subverwerkers …” [bron](https://www.tenderned.nl/aankondigingen/overzicht/343710)
+- _Gemeenschappelijke Regeling Belastingsamenwerking SaBeWa Zeeland, Beeldmateriaal  Sabewa Zeeland en deelnemende gemeenten_ (eis): “Opdrachtnemer verstrekt en actualiseert een overzicht van alle subverwerkers, hun rol en de gebruikte hostinglocaties. Data wordt uitsluitend opgeslagen en verwerkt binnen de EU/EER en valt niet onder jurisdictie buiten de EU/EER, tenzij Opdrachtgever vooraf schriftelijk anders instemt.” [bron](https://www.tenderned.nl/aankondigingen/overzicht/427069)
+  - **Let op:** Combineert subverwerkers, locatie en jurisdictie in één eis. Dit advies scheidt ze, zodat elk onderdeel een eigen toets en beslissing heeft.
+- _… en 3 meer in de voorwaardendatabank (`data/voorwaarden.yaml`)._
 
 ### Softwarestuklijst (SBOM) en afhankelijkheden  `B-SBOM` · V1 Wie kan erbij? V4 Kun je weg?
 
@@ -54,6 +70,10 @@ _Eisen waaraan de oplossing moet voldoen (knock-out)._
 
 **Bronnen:** Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU), 5.4.2, functioneel geherformuleerd (zie bronnen/regels-informatie-naar-eis.md, herkomstladder, trede 1); Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU), 5.4.2 Exclusief Europees personeel (niveau 3 tot 5); Cloud and AI Development Act (CADA, EU proposal): 2 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 2 passage(s), nog niet nagelezen; EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement: 1 passage(s), nog niet nagelezen; GEMMA (Gemeentelijke Model Architectuur): 1 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 4 passage(s), nog niet nagelezen
 
+**Zo vragen anderen het** (1 voorbeeld uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
+
+- _Gemeente Den Helder, Datafundament gemeente Den Helder_ (contractclausule): “Alle gegevens (inclusief back-ups en logs) worden uitsluitend binnen de EER opgeslagen en verwerkt. Beheer vindt uitsluitend plaats onder EU-jurisdictie; toegang of doorgifte van buiten de EER is niet toegestaan.” [bron](https://www.tenderned.nl/aankondigingen/overzicht/440652)
+
 ### Inschrijver legt de jurisdictie per schakel in de keten vast  `B-JURISDICTIE-INFO` · V2 Onder welk recht, en bij wie ligt de zeggenschap?
 
 > De inschrijver geeft per schakel in de keten (eigen organisatie, moeder, hosting, platform, support) aan onder welk recht die valt, welke wetgeving van buiten de EU toegang tot gegevens kan afdwingen, en of die wetgeving verplicht kwetsbaarheden te melden aan autoriteiten van buiten de EU voordat ze bekend zijn.
@@ -61,6 +81,12 @@ _Eisen waaraan de oplossing moet voldoen (knock-out)._
 **Waarom:** Je kunt het jurisdictierisico alleen wegen als je het kent (SVB-voorvraag J). Het is informatie, geen uitsluitingsgrond.
 
 **Bronnen:** Checklists soevereiniteit Profiel A, B en C (SVB, concept), Voorvraag J, jurisdictie en zeggenschap; Cloud and AI Development Act (CADA, EU proposal): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 4 passage(s), nog niet nagelezen; GEMMA (Gemeentelijke Model Architectuur): 1 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 1 passage(s), nog niet nagelezen
+
+**Zo vragen anderen het** (2 voorbeelden uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
+
+- _Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW), Hosting, storage en kantoorinfrastructuur voor Belastingsamenwerking Gemeenten en Waterschappen (BsGW)_ (eis): “Wanneer bedrijfsonderdelen onderhevig zijn aan wet- en regelgeving uit landen buiten de EER c.q. landen waarover de Europese Commissie geen positief adequaatheidsbesluit heeft genomen, heeft Dienstverlener daarvoor een risicoanalyse uitgevoerd t.a.v. de risico's voor de rechten en vrijheden van betrokkenen waarvan gegevens worden verwerkt in de voorziening en neemt Dienstverlener in overleg met de opdrachtgever …” [bron](https://www.tenderned.nl/aankondigingen/overzicht/343710)
+- _Gemeenschappelijke Regeling Belastingsamenwerking SaBeWa Zeeland, Beeldmateriaal  Sabewa Zeeland en deelnemende gemeenten_ (eis): “Opdrachtnemer verstrekt en actualiseert een overzicht van alle subverwerkers, hun rol en de gebruikte hostinglocaties. Data wordt uitsluitend opgeslagen en verwerkt binnen de EU/EER en valt niet onder jurisdictie buiten de EU/EER, tenzij Opdrachtgever vooraf schriftelijk anders instemt.” [bron](https://www.tenderned.nl/aankondigingen/overzicht/427069)
+  - **Let op:** Combineert subverwerkers, locatie en jurisdictie in één eis. Dit advies scheidt ze, zodat elk onderdeel een eigen toets en beslissing heeft.
 
 ### Volledige export in een open formaat, op elk moment  `B-EXPORT` · V4 Kun je weg?
 
@@ -70,6 +96,12 @@ _Eisen waaraan de oplossing moet voldoen (knock-out)._
 
 **Bronnen:** Handreiking Cloud, bijlage 10, G07; Archiefwet: 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; Digital Operational Resilience Act (DORA): 1 passage(s), nog niet nagelezen; Handreiking Cloud: 5 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 2 passage(s), nog niet nagelezen; Wet open overheid (Woo): 1 passage(s), nog niet nagelezen
 
+**Zo vragen anderen het** (3 voorbeelden uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
+
+- _Gemeente Montfoort, Gemeente Montfoort - Financieel Systeem_ (eis): “Opdrachtnemer moet de opdrachtgever de mogelijkheid bieden alle gegevens die worden bewaard in de SaaS-applicatie geautomatiseerd, middels standaard functionaliteit (dus geen aanvullend maatwerk) en zonder tussenkomst van de aanbieder te kunnen ophalen gebruikmakend van open standaarden. (zie https://www.forumstandaardisatie.nl/open-standaarden) De actualiteit van deze beschikbaar gestelde gegevens komt overeen met …” [bron](https://www.tenderned.nl/aankondigingen/overzicht/451800)
+- _ARBIT-2022 art. 32.3_ (contractclausule): “Na afloop van de Overeenkomst retourneert of vernietigt Wederpartij, dit naar keuze van Opdrachtgever, onverwijld alle haar door Opdrachtgever ter hand gestelde documenten, boeken, bescheiden en andere zaken (waaronder begrepen gegevensdragers). Wederpartij informeert Opdrachtgever indien wettelijke voorschriften het onverwijld vernietigen naar haar mening verhinderen.” [bron](https://wetten.overheid.nl/BWBR0047124/2022-09-10)
+- _ARBIT-2022 art. 32.4_ (contractclausule): “Na afloop van de Overeenkomst retourneert of wist Wederpartij, dit naar keuze van Opdrachtgever, onverwijld alle haar door Opdrachtgever verstrekte, en op basis daarvan in opdracht van Opdrachtgever, gegenereerde gegevens, inclusief persoonsgegevens. Wederpartij zorgt ervoor dat, vanaf het door Opdrachtgever bepaalde moment en, indien toepasselijk, niet eerder dan na retournering, deze gegevens van haar systemen en …” [bron](https://wetten.overheid.nl/BWBR0047124/2022-09-10)
+
 ### Open standaarden en interoperabiliteit  `B-STANDAARDEN` · V4 Kun je weg?
 
 > De oplossing ondersteunt de open standaarden die voor dit domein gelden (pas-toe-of-leg-uit-lijst van het Forum Standaardisatie) en biedt gedocumenteerde koppelvlakken zonder extra licentie.
@@ -77,6 +109,13 @@ _Eisen waaraan de oplossing moet voldoen (knock-out)._
 **Waarom:** Open standaarden maken overstappen en koppelen mogelijk; ze verminderen lock-in.
 
 **Bronnen:** European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen; EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement: 1 passage(s), nog niet nagelezen; GEMMA (Gemeentelijke Model Architectuur): 1 passage(s), nog niet nagelezen; Handreiking Cloud: 2 passage(s), nog niet nagelezen; NORA (Nederlandse Overheid Referentie Architectuur): 2 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 2 passage(s), nog niet nagelezen; De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI): 1 passage(s), nog niet nagelezen; VNG position paper Digitale autonomie: 1 passage(s), nog niet nagelezen
+
+**Zo vragen anderen het** (11 voorbeelden uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
+
+- _Gemeente Den Helder, Datafundament gemeente Den Helder_ (eis): “De Opdrachtnemer past de relevante open standaarden van Forum Standaardisatie toe volgens het geldende ‘’pas toe of leg uit’’-regime.” [bron](https://www.tenderned.nl/aankondigingen/overzicht/440652)
+- _Gemeente Montfoort, Gemeente Montfoort - Financieel Systeem_ (eis): “Binnen de architectuur van opdrachtgever wordt gebruik gemaakt van de 'Pas toe of leg uit'-lijst van het forum standaardisatie (zie https://www.forumstandaardisatie.nl/open-standaarden/verplicht). Voor zover voor de SaaS-applicatie van toepassing is, dient te worden voldaan aan deze standaarden.” [bron](https://www.tenderned.nl/aankondigingen/overzicht/451800)
+- _Gemeente Zevenaar, Applicatie Schuldhulpverlening  _ (eis): “De applicatie moet voldoen aan de relevante open standaarden zoals opgenomen op de 'pas toe of leg uit'-lijst van het Forum Standaardisatie (https://www.forumstandaardisatie.nl/).” [bron](https://www.tenderned.nl/aankondigingen/overzicht/412980)
+- _… en 8 meer in de voorwaardendatabank (`data/voorwaarden.yaml`)._
 
 ### Gegevens per deelnemer gescheiden en apart over te dragen  `B-GEZAMENLIJK` · V4 Kun je weg?
 
@@ -122,6 +161,13 @@ _Waarop je inschrijvingen onderscheidt; geen knock-out._
 
 **Bronnen:** Handreiking Cloud, bijlage 10, G11; Cloud and AI Development Act (CADA, EU proposal): 3 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen; EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement: 1 passage(s), nog niet nagelezen; GEMMA (Gemeentelijke Model Architectuur): 1 passage(s), nog niet nagelezen; Handreiking Cloud: 1 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 3 passage(s), nog niet nagelezen
 
+**Zo vragen anderen het** (2 voorbeelden uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
+
+- _Gemeente Den Helder, Datafundament gemeente Den Helder_ (gunningscriterium): “A. Beschrijf uw mogelijkheden en groeipad om een geheel autonome oplossing te creëren (hieronder verstaan wij bijvoorbeeld een oplossing die diensten van die volledig onder Europese jurisdictie opereren, ook al zijn die aangeboden in de vorm van een 'soevereine' cloud). B. Beschrijf op welke wijze beheerrechten binnen uw organisatie zijn ingericht voor de aangeboden ICT-prestatie. C. Beschrijf op welke wijze uw …” [bron](https://www.tenderned.nl/aankondigingen/overzicht/440652)
+  - **Let op:** Als gunningscriterium: sluit aan bij dit advies. Let op dat de beoordeling over functionele maatregelen gaat en niet over de herkomst van de inschrijver.
+- _Gemeente Montfoort, Gemeente Montfoort - Financieel Systeem_ (eis): “De applicatie en de bijbehorende data moeten volledig soeverein kunnen functioneren. Dit houdt in dat de opdrachtgever te allen tijde de volledige juridische, organisatorische en technische controle behoudt over alle data, metadata en de software. De oplossing dient vrij te zijn van extraterritoriale claims en mag geen technische of operationele barrières bevatten (vendor lock-in) die een migratie naar een andere …” [bron](https://www.tenderned.nl/aankondigingen/overzicht/451800)
+  - **Let op:** Hier als eis geformuleerd en niet toetsbaar zonder naar herkomst te kijken ('vrij van extraterritoriale claims'). Dit advies maakt er een gunningscriterium van op functionele maatregelen, en bij een hoog risico een eis voor beheer vanuit de EER.
+
 ### Gunningscriterium: portabiliteit en lock-in  `B-LOCKIN-GUNNING` · V4 Kun je weg?
 
 > Gunningscriterium: hoe eenvoudig kan opdrachtgever overstappen? Beoordeeld op exportmogelijkheden, open standaarden en open licenties, overstapkosten, een uitvoerbaar migratiepad, contractuele flexibiliteit en afhankelijkheden van eigen (propriëtaire) diensten (VNG bijlage 11, EMVI2 en EMVI4).
@@ -160,6 +206,13 @@ _Bepalingen in de (concept)overeenkomst._
 
 **Bronnen:** Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Classificatieproces PLC, §2.2 Ketenpositie; Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Cloud and AI Development Act (CADA, EU proposal): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen
 
+**Zo vragen anderen het** (5 voorbeelden uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
+
+- _ARBIT-2022 art. 23.1_ (contractclausule): “Bij het uitvoeren van de Overeenkomst mag Wederpartij alleen met voorafgaande toestemming van Opdrachtgever gebruik maken van de diensten van derden. Deze toestemming, waaraan door Opdrachtgever nadere voorwaarden kunnen worden verbonden, wordt niet zonder redelijke grond geweigerd.” [bron](https://wetten.overheid.nl/BWBR0047124/2022-09-10)
+- _ARBIT-2022 art. 23.2_ (contractclausule): “Toestemming van Opdrachtgever laat de eigen verantwoordelijkheid en aansprakelijkheid van Wederpartij voor de nakoming van de krachtens de Overeenkomst op hem rustende verplichtingen en de krachtens de belasting-, zorgverzekerings- en sociale verzekeringswetgeving op hem als werkgever rustende verplichtingen, onverlet.” [bron](https://wetten.overheid.nl/BWBR0047124/2022-09-10)
+- _ARVODI-2025 art. 6.1_ (contractclausule): “Opdrachtnemer kan voor het uitvoeren van de Diensten alleen na toestemming van Opdrachtgever onderaannemers inschakelen of vervangen. Opdrachtgever weigert deze toestemming niet op onredelijke gronden. Opdrachtgever kan hieraan voorwaarden verbinden.” [bron](https://wetten.overheid.nl/BWBR0050901/2025-03-29)
+- _… en 2 meer in de voorwaardendatabank (`data/voorwaarden.yaml`)._
+
 ### Verzoeken van buitenlandse autoriteiten melden en aanvechten  `B-VORDERINGEN` · V1 Wie kan erbij? V2 Onder welk recht, en bij wie ligt de zeggenschap?
 
 > Opdrachtnemer meldt ieder verzoek of bevel van een autoriteit buiten de EU om gegevens van opdrachtgever te verstrekken direct aan opdrachtgever (tenzij dat wettelijk verboden is), toetst het aan het EU-recht, vecht het aan waar mogelijk en verstrekt niet meer dan strikt nodig. Hij neemt redelijke technische, juridische en organisatorische maatregelen om onrechtmatige toegang te voorkomen (Data Act art. 32).
@@ -176,6 +229,13 @@ _Bepalingen in de (concept)overeenkomst._
 
 **Bronnen:** Baseline Informatiebeveiliging Overheid 2 (BIO2), BIO2 v1.3, overheidsmaatregel 5.20.04; vgl. GIBIT 2025 art. 28.3 en IBD GIBIT-activeringstemplates PLC v1.0, brief D; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Register leveranciersclassificatie PLC v1.0, legenda (ketenpositie, borgingsniveau 3); GIBIT-activeringstemplates PLC v1.0, brief D; Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Digital Operational Resilience Act (DORA): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 2 passage(s), nog niet nagelezen; Handreiking Cloud: 3 passage(s), nog niet nagelezen; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD: 3 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 1 passage(s), nog niet nagelezen
 
+**Zo vragen anderen het** (4 voorbeelden uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
+
+- _ARBIT-2022 art. 5.2_ (contractclausule): “Wederpartij stelt op verzoek van Opdrachtgever alle informatie ter beschikking die nodig is om aan te tonen dat de verplichtingen uit de Overeenkomst zijn en worden nagekomen.” [bron](https://wetten.overheid.nl/BWBR0047124/2022-09-10)
+- _ARBIT-2022 art. 5.3_ (contractclausule): “Opdrachtgever kan een audit (laten) uitvoeren als concrete omstandigheden daartoe aanleiding geven. Wederpartij verleent alle medewerking aan audits, waaronder begrepen audits bij personeel van Wederpartij, tenzij dit redelijkerwijs niet van haar kan worden verwacht.” [bron](https://wetten.overheid.nl/BWBR0047124/2022-09-10)
+- _ARBIT-2022 art. 5.5_ (contractclausule): “Opdrachtgever is steeds bevoegd om naar aanleiding van op grond van dit artikel verkregen informatie maatregelen voor te stellen. Wederpartij is gehouden aan die maatregelen in redelijkheid uitvoering te geven.” [bron](https://wetten.overheid.nl/BWBR0047124/2022-09-10)
+- _… en 1 meer in de voorwaardendatabank (`data/voorwaarden.yaml`)._
+
 ### Overname of wijziging van zeggenschap melden, met recht op beëindiging  `B-OVERNAME` · V2 Onder welk recht, en bij wie ligt de zeggenschap?
 
 > Opdrachtnemer meldt een voorgenomen overname of wijziging in zeggenschap (ook van zijn moeder of een kritieke onderaannemer) vooraf. Als daardoor de soevereiniteitseisen niet meer worden nageleefd of het risico op toegang onder niet-EU-recht toeneemt, mag opdrachtgever de overeenkomst beëindigen en de exitregeling inroepen.
@@ -186,6 +246,11 @@ _Bepalingen in de (concept)overeenkomst._
 
 **Bronnen:** GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), GIBIT 2025, art. 26.1; Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 2 passage(s), nog niet nagelezen; Digital Operational Resilience Act (DORA): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen; Handreiking Cloud: 1 passage(s), nog niet nagelezen; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD: 2 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 6 passage(s), nog niet nagelezen
 
+**Zo vragen anderen het** (2 voorbeelden uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
+
+- _ARBIT-2022 art. 30.3_ (contractclausule): “Opdrachtgever kan zonder voorafgaande aanmaning of ingebrekestelling met onmiddellijke ingang buiten rechte de Overeenkomst schriftelijk ontbinden, indien Wederpartij (voorlopige) surseance van betaling aanvraagt, Wederpartij zijn faillissement aanvraagt of in staat van faillissement wordt verklaard, de onderneming van Wederpartij wordt ontbonden, Wederpartij zijn onderneming staakt, sprake is van een ingrijpende …” [bron](https://wetten.overheid.nl/BWBR0047124/2022-09-10)
+- _ARVODI-2025 art. 21.3_ (contractclausule): “Opdrachtgever kan zonder voorafgaande aanmaning of ingebrekestelling met onmiddellijke ingang buiten rechte de Overeenkomst schriftelijk of per e-mail ontbinden, als: a. Opdrachtnemer (voorlopige) surseance van betaling aanvraagt of Opdrachtnemer (voorlopige) surseance van betaling wordt verleend, b. Opdrachtnemer faillissement aanvraagt of in staat van faillissement wordt verklaard, c. de onderneming van …” [bron](https://wetten.overheid.nl/BWBR0050901/2025-03-29)
+
 ### Nederlands recht en Nederlandse rechter  `B-RECHT` · V2 Onder welk recht, en bij wie ligt de zeggenschap?
 
 > Op de overeenkomst is Nederlands recht van toepassing; geschillen worden voorgelegd aan de bevoegde Nederlandse rechter. Algemene voorwaarden van opdrachtnemer zijn niet van toepassing.
@@ -193,6 +258,11 @@ _Bepalingen in de (concept)overeenkomst._
 **Waarom:** Het recht van het contract bepaalt waar je je recht haalt (DICTU 5.1.3). Standaard bij iedere aanbesteding, maar bij leveranciersvoorwaarden van buiten de EU geen vanzelfsprekendheid.
 
 **Bronnen:** Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen
+
+**Zo vragen anderen het** (2 voorbeelden uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
+
+- _ARVODI-2025 art. 32.2_ (contractclausule): “Op de Overeenkomst is uitsluitend Nederlands recht van toepassing.” [bron](https://wetten.overheid.nl/BWBR0050901/2025-03-29)
+- _ARBIT-2022 art. 37.2_ (contractclausule): “Op de Overeenkomst is Nederlands recht van toepassing met uitdrukkelijke uitsluiting van regels van internationaal privaatrecht waaronder het Weens Koopverdrag.” [bron](https://wetten.overheid.nl/BWBR0047124/2022-09-10)
 
 ### Exitplan en exitondersteuning  `B-EXIT` · V4 Kun je weg?
 
@@ -203,6 +273,13 @@ _Bepalingen in de (concept)overeenkomst._
 **GIBIT:** art. 29 (Exit-plan, overstap, beperkte voortzetting) regelt dit deels: verklaar het van toepassing en vul aan.
 
 **Bronnen:** Handreiking Cloud, bijlage 10, G09; Baseline Informatiebeveiliging Overheid 2 (BIO2), BIO2 v1.3, overheidsmaatregel 5.20.06; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Contracteisen PLC, §6.3 borgingsniveau 3; Introductie PLC, §9.4.1 en tabel 6; Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; Digital Operational Resilience Act (DORA): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 2 passage(s), nog niet nagelezen; GEMMA (Gemeentelijke Model Architectuur): 3 passage(s), nog niet nagelezen; Handreiking Cloud: 3 passage(s), nog niet nagelezen; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD: 2 passage(s), nog niet nagelezen; Rijksbreed cloudbeleid (revision of 3 July 2026): 1 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 10 passage(s), nog niet nagelezen; De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI): 2 passage(s), nog niet nagelezen; VNG position paper Digitale autonomie: 1 passage(s), nog niet nagelezen
+
+**Zo vragen anderen het** (31 voorbeelden uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
+
+- _Gemeente Montfoort, Gemeente Montfoort - Financieel Systeem_ (contractclausule): “Opdrachtnemer stelt uiterlijk binnen drie (3) maanden na inwerkingtreding van de Overeenkomst, in overleg met Opdrachtgever, een definitief exitplan op. Het exitplan wordt opgesteld met inachtneming van Bijlage L – Exitplan en artikel 29 van de GIBIT 2025.” [bron](https://www.tenderned.nl/aankondigingen/overzicht/451800)
+- _Gemeente Den Helder, Datafundament gemeente Den Helder_ (contractclausule): “Uiterlijk 8 weken na inwerkingtreding van de Overeenkomst stelt Opdrachtnemer een eerste versie van het Exit-plan op conform artikel 29 GIBIT 2025.” [bron](https://www.tenderned.nl/aankondigingen/overzicht/440652)
+- _Omgevingsdienst Noord-Holland Noord, Zaak- en VTH applicatie op basis van open source software_ (contractclausule): “Opdrachtnemer verplicht zich om binnen 8 weken na ondertekening een exit-plan als bedoeld in artikel 26 GIBIT op te stellen. De overstap van Opdrachtgever naar een ander systeem, afschaling en/of overdracht wordt nader uitgewerkt in dat Exit-plan.” [bron](https://www.tenderned.nl/aankondigingen/overzicht/372209)
+- _… en 28 meer in de voorwaardendatabank (`data/voorwaarden.yaml`)._
 
 ### Overstapvoorwaarden volgens de Data Act  `B-OVERSTAP-DATAACT` · V4 Kun je weg?
 
@@ -220,6 +297,11 @@ _Bepalingen in de (concept)overeenkomst._
 
 **Bronnen:** Handreiking Cloud, bijlage 10, S05; Digital Operational Resilience Act (DORA): 1 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 1 passage(s), nog niet nagelezen
 
+**Zo vragen anderen het** (2 voorbeelden uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
+
+- _Gemeente Purmerend, SaaS BAG applicatie gemeente Purmerend_ (eis): “De opdrachtnemer is verantwoordelijk voor een ongestoorde dienstverlening. Deze eindigt op het moment dat de opdrachtgever expliciet aangeeft dat de dienstverlening overgenomen en geaccepteerd is volgens de opgestelde acceptatiecriteria in het exitplan.” [bron](https://www.tenderned.nl/aankondigingen/overzicht/410389)
+- _ARBIT-2022 art. 32.5_ (contractclausule): “Gedurende de transitie of re-transitie garandeert Wederpartij de in lid 4 bedoelde gegevens beschikbaar te houden voor een onbelemmerde inzage door Opdrachtgever tot het moment dat deze gegevens zijn geretourneerd aan Opdrachtgever, dan wel na afstemming met Opdrachtgever zijn gewist.” [bron](https://wetten.overheid.nl/BWBR0047124/2022-09-10)
+
 ### Escrow of broncode bij faillissement of stoppen  `B-ESCROW` · V4 Kun je weg? V5 Kun je doordraaien?
 
 > Er geldt een escrowregeling (of overdracht van broncode) voor de software, het maatwerk en de configuratie, opeisbaar bij faillissement of het stoppen van de dienst, inclusief de middelen om ze te gebruiken.
@@ -230,6 +312,13 @@ _Bepalingen in de (concept)overeenkomst._
 
 **Bronnen:** Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Contracteisen PLC, §6.3 borgingsniveau 3; Introductie PLC, §9.4.2 en tabel 7; Cloud and AI Development Act (CADA, EU proposal): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 2 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 3 passage(s), nog niet nagelezen; Handreiking Cloud: 1 passage(s), nog niet nagelezen; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD: 1 passage(s), nog niet nagelezen
 
+**Zo vragen anderen het** (8 voorbeelden uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
+
+- _Gemeente Den Helder, Datafundament gemeente Den Helder_ (eis): “Opdrachtnemer beschikt, uiterlijk bij Acceptatie, over een voorziening voor SaaS‐ escrow ten behoeve van de componenten die gehost worden aangeboden en sluit hiertoe een driepartijenovereenkomst met de hostingpartij en een onafhankelijke escrow-agent die zorgdraagt voor continuïteit van de beschikbaarheid van en toegang tot de Oplossing in geval van faillissement van de softwareleverancier.” [bron](https://www.tenderned.nl/aankondigingen/overzicht/440652)
+- _Gemeente Den Helder, Datafundament gemeente Den Helder_ (contractclausule): “Opdrachtnemer beschikt uiterlijk bij Acceptatie over een werkende SaaS-escrow (driepartijenovereenkomst) voor minimaal de IaC, de opgeslagen data en de ETL-pipelines, ter borging van de continuïteit bij faillissement.” [bron](https://www.tenderned.nl/aankondigingen/overzicht/440652)
+- _ARBIT-2022 art. 47.1_ (contractclausule): “Opdrachtgever heeft er te allen tijde aanspraak op dat Leverancier in Escrow voorziet, ook indien dat aanvankelijk niet is overeengekomen.” [bron](https://wetten.overheid.nl/BWBR0047124/2022-09-10)
+- _… en 5 meer in de voorwaardendatabank (`data/voorwaarden.yaml`)._
+
 ### Continuïteit bij faillissement of stoppen van de leverancier  `B-FAILLISSEMENT` · V5 Kun je doordraaien?
 
 > Bij faillissement, surseance of het stoppen van de dienst heeft opdrachtgever recht op zijn gegevens en op voortzetting gedurende een overgangsperiode.
@@ -239,6 +328,13 @@ _Bepalingen in de (concept)overeenkomst._
 **GIBIT:** art. 39 (Waarborgen continuïteit) regelt dit deels: verklaar het van toepassing en vul aan.
 
 **Bronnen:** GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), GIBIT 2025, art. 39 (Waarborgen continuïteit); vgl. VNG bijlage 10, S10 (escrow); Digital Operational Resilience Act (DORA): 1 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 1 passage(s), nog niet nagelezen
+
+**Zo vragen anderen het** (4 voorbeelden uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
+
+- _Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW), Hosting, storage en kantoorinfrastructuur voor Belastingsamenwerking Gemeenten en Waterschappen (BsGW)_ (eis): “Dienstverlener stelt data en systemen op een gestructureerde wijze veilig zodat in geval van onvermogen van de Dienstverlener (zoals faillissement) Opdrachtgever deze zonder tussenkomst van derden ter beschikking heeft (Escrow)” [bron](https://www.tenderned.nl/aankondigingen/overzicht/343710)
+- _Gemeenschappelijke Regeling Belastingsamenwerking SaBeWa Zeeland, Beeldmateriaal  Sabewa Zeeland en deelnemende gemeenten_ (eis): “Opdrachtnemer beschikt over een continuïteitsregeling, waaronder escrow of een gelijkwaardige voorziening, zodat Opdrachtgever bij uitval of beëindiging toegang behoudt tot data, documentatie en noodzakelijke overdrachtsmiddelen.” [bron](https://www.tenderned.nl/aankondigingen/overzicht/427069)
+- _ARBIT-2022 art. 30.3_ (contractclausule): “Opdrachtgever kan zonder voorafgaande aanmaning of ingebrekestelling met onmiddellijke ingang buiten rechte de Overeenkomst schriftelijk ontbinden, indien Wederpartij (voorlopige) surseance van betaling aanvraagt, Wederpartij zijn faillissement aanvraagt of in staat van faillissement wordt verklaard, de onderneming van Wederpartij wordt ontbonden, Wederpartij zijn onderneming staakt, sprake is van een ingrijpende …” [bron](https://wetten.overheid.nl/BWBR0047124/2022-09-10)
+- _… en 1 meer in de voorwaardendatabank (`data/voorwaarden.yaml`)._
 
 ## Overwogen en niet nodig
 
@@ -299,3 +395,4 @@ _Bepalingen in de (concept)overeenkomst._
 - Cyber Resilience Act (EU): 1
 - Archiefwet: 1
 - Wet open overheid (Woo): 1
+

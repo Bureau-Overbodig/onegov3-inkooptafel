@@ -73,6 +73,37 @@ def bibliotheek() -> list[dict]:
     return items
 
 
+def praktijk() -> dict:
+    """Wat inkopers in de praktijk vragen: voorwaarden uit echte aanbestedingen (data/voorwaarden.yaml), per
+    bouwsteen gekoppeld in praktijk.yaml. Een voorbeeld bij het advies, geen bron ervan: de beslissingen
+    veranderen er niet door."""
+    vw = {x["id"]: x for x in load_yaml(REPO / "data" / "voorwaarden.yaml")["voorwaarden"]}
+    koppel = load_yaml(HERE / "praktijk.yaml")
+    let_op = koppel.get("let_op") or {}
+    per: dict[str, list[dict]] = {}
+    for bid, ids in koppel["bouwstenen"].items():
+        per[bid] = [voorbeeld(vw[i], let_op.get(i)) for i in ids]
+    return {"per": per, "buiten": koppel.get("buiten") or {}, "totaal": len(vw), "voorwaarden": vw}
+
+
+def voorbeeld(x: dict, let_op: str | None) -> dict:
+    v = x["vindplaats"]
+    return {
+        "id": x["id"],
+        "soort": x["soort"],
+        "titel": x.get("title") or "",
+        "tekst": " ".join(x["text"].split()),
+        "opdrachtgever": v.get("opdrachtgever") or v["document"],
+        "aanbesteding": v.get("aanbesteding") or "",
+        "document": v["document"],
+        "artikel": v.get("artikel") or "",
+        "url": v["url"],
+        "datum": str(v.get("datum") or ""),
+        "model": x["herkomst"] == "modelvoorwaarde",
+        "let_op": let_op,
+    }
+
+
 def sources() -> dict[str, dict]:
     return {s["id"]: s for s in load_yaml(REPO / "data" / "sources.yaml")["sources"]}
 
@@ -278,6 +309,35 @@ def bronnen_van(model: Model, bid: str, per: dict, srcs: dict) -> list[str]:
     return list(dict.fromkeys(regels))
 
 
+VOORBEELDEN_ZICHTBAAR = 3
+VOORBEELD_MAX = 420
+SOORT_KORT = {"eis": "eis", "gunningscriterium": "gunningscriterium", "contractclausule": "contractclausule"}
+
+
+def voorbeeld_regel(x: dict) -> str:
+    plek = x["opdrachtgever"] if not x["model"] else f"{x['document']} art. {x['artikel']}"
+    if not x["model"] and x["aanbesteding"]:
+        plek += f", {x['aanbesteding']}"
+    tekst = x["tekst"] if len(x["tekst"]) <= VOORBEELD_MAX else x["tekst"][:VOORBEELD_MAX].rsplit(" ", 1)[0] + " …"
+    regel = f"- _{plek}_ ({SOORT_KORT[x['soort']]}): \u201c{tekst}\u201d [bron]({x['url']})"
+    return regel + (f"\n  - **Let op:** {x['let_op']}" if x["let_op"] else "")
+
+
+def voorbeelden_blok(voorbeelden: list[dict]) -> list[str]:
+    if not voorbeelden:
+        return []
+    n = len(voorbeelden)
+    L = [
+        f"**Zo vragen anderen het** ({n} voorbeeld{'en' if n > 1 else ''} uit echte aanbestedingen en "
+        "modelvoorwaarden; ter inspiratie, geen norm):",
+        "",
+    ]
+    L += [voorbeeld_regel(x) for x in voorbeelden[:VOORBEELDEN_ZICHTBAAR]]
+    if n > VOORBEELDEN_ZICHTBAAR:
+        L.append(f"- _… en {n - VOORBEELDEN_ZICHTBAAR} meer in de voorwaardendatabank (`data/voorwaarden.yaml`)._")
+    return L + [""]
+
+
 def antwoord_tekst(model: Model, k: str, v) -> str:
     if is_onbekend(v):
         return "weet ik niet"
@@ -304,6 +364,7 @@ def render(model: Model, antw: dict, titel: str = "Nieuwe inkoop") -> str:
     items = bibliotheek()
     srcs = sources()
     per = dekking(model, items)
+    prak = praktijk()["per"]
     res = advies(model, antw)
     vr = model.soevereiniteit["vragen"]
     op = {k: v for k, v in res.items() if v.status == "op"}
@@ -330,6 +391,7 @@ def render(model: Model, antw: dict, titel: str = "Nieuwe inkoop") -> str:
             if b.get("gibit") and vorm == "contract":
                 L += [gibit_regel(b, antw), ""]
             L += ["**Bronnen:** " + "; ".join(bronnen_van(model, bid, per, srcs)), ""]
+            L += voorbeelden_blok(prak.get(bid, []))
     if open_:
         L += ["## Nog uitzoeken vóór publicatie", ""]
         for bid, bes in open_.items():

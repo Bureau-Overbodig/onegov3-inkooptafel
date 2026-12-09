@@ -16,8 +16,13 @@
   const VRAGEN = Object.keys(D.vragen);
   const CASUS = Object.fromEntries(D.casussen.map((c) => [c.id, c]));
   const meervoud = (n, een, veel) => `${n} ${n === 1 ? een : veel}`;
+  const kleineLetter = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+  // In het document staat een tekst al onder zijn stuk: "Vóór publicatie: ..." of "Gunningscriterium: ..." is daar dubbel.
+  const kortTitel = (t) => t.replace(/^(Vóór publicatie|Gunningscriterium): /, "").replace(/^./, (c) => c.toUpperCase());
+  // Het label van een variant, tenzij het al in de titel staat.
+  const eigenLabel = (b, va) => (va.label && !b.titel.toLowerCase().includes(va.label.toLowerCase()) ? va.label : "");
 
-  const state = { view: "start", seal: null, casus: null, antwoorden: {}, huidig: null, effect: null };
+  const state = { view: "start", seal: null, casus: null, antwoorden: {}, huidig: null, effect: null, tab: null, sel: {}, lijstOpen: false };
 
   // ---------------------------------------------------------------- teksten en labels
 
@@ -101,27 +106,35 @@
   // ---------------------------------------------------------------- stap 1: start
   function renderStart() {
     $("#seals").innerHTML = Object.entries(D.seal.niveaus).map(([s, n]) =>
-      `<button class="choice ${state.seal === s ? "on" : ""}" data-seal="${s}" aria-pressed="${state.seal === s}"><b>${s} · ${esc(n.titel)}</b><span>${esc(n.uitleg)}</span></button>`).join("");
+      `<button class="${state.seal === s ? "on" : ""}" data-seal="${s}" aria-pressed="${state.seal === s}"><b>${s}</b><span>${esc(n.titel)}</span></button>`).join("");
+    const n = state.seal && D.seal.niveaus[state.seal];
+    $("#seal-uitleg").innerHTML = n
+      ? `<b>${esc(n.titel)}.</b> ${esc(n.uitleg)} <button class="link" data-uitleg="seal">Meer over SEAL</button>`
+      : `Het niveau ligt vooraf vast: het volgt uit de classificatie van je proces en gegevens. <button class="link" data-uitleg="seal">Wat is SEAL?</button>`;
     $("#casussen").innerHTML =
-      `<button class="choice ${!state.casus ? "on" : ""}" data-casus="" aria-pressed="${!state.casus}"><b>Nee, begin leeg</b><span>Je beantwoordt elke vraag zelf.</span></button>` +
+      `<button class="${!state.casus ? "on" : ""}" data-casus="" aria-pressed="${!state.casus}">Geen voorbeeld: ik beantwoord alles zelf</button>` +
       D.casussen.map((c) =>
-        `<button class="choice ${state.casus === c.id ? "on" : ""}" data-casus="${c.id}" aria-pressed="${state.casus === c.id}"><b>Voorbeeld: ${esc(c.naam)}</b><span>${meervoud(Object.keys(c.antwoorden).length, "antwoord", "antwoorden")} voorgesteld uit de casusbeschrijving · voorgesteld niveau ${c.seal}</span></button>`).join("");
+        `<button class="${state.casus === c.id ? "on" : ""}" data-casus="${c.id}" aria-pressed="${state.casus === c.id}">${esc(c.naam)}<span>${c.seal}, ${meervoud(Object.keys(c.antwoorden).length, "antwoord", "antwoorden")} voorgesteld</span></button>`).join("");
+    if (state.casus) $("#voorbeeld").open = true;
     $("#start").disabled = !state.seal;
-    const n = Object.keys(state.antwoorden).length;
-    $("#start-hint").textContent = state.seal && n ? `Je antwoorden van de vorige keer (${n}) zijn bewaard in deze browser. Ga verder, of kies "Opnieuw beginnen" in de vragen.` : state.seal ? `Je begint met ${state.seal}${state.casus ? ", met voorstellen uit de casus" : ""}. Je krijgt alleen de vragen die bij jouw inkoop iets uitmaken.` : "Kies eerst een SEAL-niveau.";
+    const aantal = Object.keys(state.antwoorden).length;
+    $("#start-hint").textContent = !state.seal ? "Kies eerst een SEAL-niveau."
+      : aantal ? `Je ${aantal} antwoorden van de vorige keer zijn bewaard; je gaat verder waar je was.`
+      : "Je krijgt alleen de vragen die bij jouw inkoop iets uitmaken.";
   }
 
   // ---------------------------------------------------------------- stap 2: vragen
+  // Eén vraag tegelijk. Een antwoord brengt je meteen naar de volgende vraag; wat het antwoord deed, staat daar bovenaan.
   function renderVraag() {
     const s = stroom();
     if (!state.huidig || (!s.gesteld.includes(state.huidig) && state.huidig !== s.volgende)) state.huidig = s.volgende;
     const q = state.huidig;
-    renderRail(s);
+    renderOnder(s);
     if (!q) {
       $("#bar").style.width = "100%";
-      $("#qcard").innerHTML = `<p class="kicker">Klaar</p><h2 class="qtext">Alle vragen die bij jouw inkoop iets uitmaken, zijn beantwoord.</h2>
+      $("#qcard").innerHTML = `${state.effect ? effectKort(state.effect) : ""}<h2 class="qtext">Alle vragen die bij jouw inkoop iets uitmaken, zijn beantwoord.</h2>
         <p class="muted">${meervoud(s.gesteld.length, "vraag", "vragen")} gesteld; de andere ${VRAGEN.length - s.gesteld.length} deden er bij jouw antwoorden niet toe.</p>
-        <div class="nav"><button class="ghost" data-actie="vorige">← Vorige</button><button class="primary" data-actie="advies">Bekijk het advies →</button></div>`;
+        <div class="nav"><button class="ghost" data-actie="vorige">Vorige</button><button class="primary" data-actie="advies">Bekijk het advies</button></div>`;
       return;
     }
     const d = D.vragen[q];
@@ -130,97 +143,91 @@
     $("#bar").style.width = `${Math.round((100 * pos) / (pos + resterend + 1))}%`;
     const v = voorstel(q);
     const gekozen = q in state.antwoorden ? state.antwoorden[q] : undefined;
-    const afh = Object.entries(D.bouwstenen).filter(([, b]) => E.afhankelijk(b).has(q));
+    const afh = Object.values(D.bouwstenen).filter((b) => E.afhankelijk(b).has(q));
     const knoppen = opties(q).map(([w, tekst], i) => {
       const cls = [gekozen === w ? "on" : "", v && v.waarde === w && gekozen === undefined ? "voorstel" : ""].join(" ");
-      return `<button class="${cls}" data-antw="${i}" aria-pressed="${gekozen === w}"><span class="muted small">${i + 1}</span> ${esc(tekst)}</button>`;
+      return `<button class="${cls}" data-antw="${i}" aria-pressed="${gekozen === w}"><span class="k" aria-hidden="true">${i + 1}</span>${esc(tekst)}</button>`;
     }).join("");
+    const laatste = !(s.gesteld.indexOf(q) + 1 < s.gesteld.length || s.volgende !== q && s.volgende);
     $("#qcard").innerHTML = `
-      <p class="kicker">Vraag ${pos + 1} <span>${resterend ? `daarna nog hooguit ${meervoud(resterend, "vraag", "vragen")}` : "mogelijk de laatste vraag"}</span></p>
+      ${state.effect && state.effect.q !== q ? effectKort(state.effect) : ""}
+      <p class="qnum">Vraag ${pos + 1}</p>
       <h2 class="qtext" id="vraagtekst">${esc(d.vraag)}</h2>
-      ${d.toelichting ? `<div class="tip"><b>Waar vind je het antwoord?</b>${esc(d.toelichting)}</div>` : ""}
-      ${v ? `<div class="prefill">Voorstel uit <b>${esc(v.casus.naam)}</b>: <b>${esc(antwoordTekst(q, v.waarde, true))}</b>${v.herkomst ? `<br><span class="small">Gebaseerd op: <q>${esc(v.herkomst.replace(/^"|"$/g, ""))}</q></span>` : ""}<br><span class="small">Klopt dat? Kies het antwoord om het te bevestigen, of kies een ander.</span></div>` : ""}
-      <div class="answers" role="group" aria-labelledby="vraagtekst">${knoppen}</div>
-      <div class="onb-row"><button class="onb ${gekozen === ONBEKEND ? "on" : ""}" data-antw="onb" aria-pressed="${gekozen === ONBEKEND}">? Weet ik niet</button>
-        <span>Dan wordt wat ervan afhangt een <button class="link" data-uitleg="open">open punt</button> in het advies.</span></div>
-      ${state.effect && state.effect.q === q ? effectHTML(state.effect) : ""}
-      <div class="why"><b>Waarom we dit vragen</b>${esc(d.waarom)}
-        <details class="meer"><summary>Dit antwoord beslist mee over ${meervoud(afh.length, "onderdeel", "onderdelen")} van het advies</summary>
-          <ul>${afh.map(([bid, b]) => `<li>${esc(b.titel)} ${b.v.map(vBadge).join(" ")}</li>`).join("")}</ul></details></div>
-      <div class="nav"><button class="ghost" data-actie="vorige" ${pos === 0 ? "disabled" : ""}>← Vorige</button>
-        <button class="primary" data-actie="volgende" ${gekozen === undefined ? "disabled" : ""}>${gekozen === undefined || s.gesteld.indexOf(q) + 1 < s.gesteld.length || s.volgende ? "Volgende vraag →" : "Bekijk het advies →"}</button></div>
-      <p class="muted small">Sneltoetsen: 1–${opties(q).length} kiest een antwoord, ? is weet ik niet, Enter gaat verder.</p>`;
+      ${v ? `<p class="prefill">Voorstel uit het voorbeeld: <b>${esc(antwoordTekst(q, v.waarde, true))}</b>${v.herkomst ? `, want <q>${esc(v.herkomst.replace(/^"|"$/g, ""))}</q>` : ""}. Kies het om te bevestigen.</p>` : ""}
+      <div class="answers" role="group" aria-labelledby="vraagtekst" aria-describedby="sneltoets">${knoppen}</div>
+      <button class="onb ${gekozen === ONBEKEND ? "on" : ""}" data-antw="onb" aria-pressed="${gekozen === ONBEKEND}">Weet ik niet</button>
+      <details class="waarom"><summary>Waarom vragen we dit?</summary>
+        ${d.toelichting ? `<p><b>Waar vind je het antwoord?</b> ${esc(d.toelichting)}</p>` : ""}
+        <p>${esc(d.waarom)}</p>
+        <p class="small muted">Dit antwoord beslist mee over:</p>
+        <ul class="small">${afh.map((b) => `<li>${esc(b.titel)}</li>`).join("")}</ul>
+        <p class="small muted">"Weet ik niet" mag altijd. Wat ervan afhangt, wordt een <button class="link" data-uitleg="open">open punt</button> in het advies.</p>
+      </details>
+      <div class="nav"><button class="ghost" data-actie="vorige" ${pos === 0 ? "disabled" : ""}>Vorige</button>
+        ${gekozen !== undefined ? `<button class="primary" data-actie="volgende">${laatste ? "Bekijk het advies" : "Volgende vraag"}</button>` : ""}</div>
+      <p class="verborgen" id="sneltoets">Sneltoetsen: 1 tot ${opties(q).length} kiest een antwoord, vraagteken is weet ik niet.</p>`;
   }
 
   // Wat verandert er in het advies door dit antwoord?
   function effectBerekenen(q, oud, nieuw) {
     const erbij = [], eraf = [], anders = [];
-    let besloten = 0;
     for (const bid of Object.keys(D.bouwstenen)) {
       const a = oud[bid], b = nieuw[bid];
       if (b.status === "op" && a.status !== "op") erbij.push(bid);
       else if (a.status === "op" && b.status !== "op") eraf.push(bid);
       else if (a.status === "op" && b.status === "op" && a.variant !== b.variant) anders.push(bid);
-      else if (a.status === "open" && b.status === "niet") besloten++;
     }
-    const open = Object.values(nieuw).filter((x) => x.status === "open" && x.ontbreekt.length === 0).length;
-    return { q, erbij, eraf, anders, besloten, onbekend: isOnbekend(state.antwoorden[q]), open };
+    return { q, waarde: state.antwoorden[q], erbij, eraf, anders, onbekend: isOnbekend(state.antwoorden[q]) };
   }
 
-  function effectHTML(e) {
-    const item = (bid, res) => {
-      const b = D.bouwstenen[bid];
-      const bes = res[bid];
-      return `<li>${esc(b.titel)} ${bes && bes.variant ? variantHTML(b, bes.variant) : ""}</li>`;
-    };
-    const res = E.advies(stroom().antw);
-    if (e.onbekend) return `<div class="effect open">Genoteerd als <b>weet ik niet</b>. Wat hiervan afhangt, komt in het advies onder "Nog uitzoeken", met deze vraag erbij.</div>`;
+  // Eén regel bovenaan de volgende vraag, alleen als het vorige antwoord het advies veranderde. Het antwoord zelf
+  // herhalen we niet: dat staat onder "Je antwoorden".
+  function effectKort(e) {
+    const titels = (ids) => ids.map((b) => esc(D.bouwstenen[b].titel)).join(", ");
     const delen = [];
-    if (e.erbij.length) delen.push(`<b>Komt in het advies:</b><ul>${e.erbij.map((b) => item(b, res)).join("")}</ul>`);
-    if (e.anders.length) delen.push(`<b>Andere variant:</b><ul>${e.anders.map((b) => item(b, res)).join("")}</ul>`);
-    if (e.eraf.length) delen.push(`<b>Valt weg:</b><ul>${e.eraf.map((b) => `<li>${esc(D.bouwstenen[b].titel)}</li>`).join("")}</ul>`);
-    if (e.besloten) delen.push(`${meervoud(e.besloten, "onderdeel is", "onderdelen zijn")} nu besloten als <b>niet nodig</b>.`);
-    if (!delen.length) return `<div class="effect neutraal">Dit antwoord verandert nog niets zichtbaars: het werkt samen met een volgende vraag.</div>`;
-    return `<div class="effect">${delen.join("<br>")}</div>`;
+    if (e.erbij.length) delen.push(`Toegevoegd aan het advies: ${titels(e.erbij)}.`);
+    if (e.anders.length) delen.push(`Andere variant: ${titels(e.anders)}.`);
+    if (e.eraf.length) delen.push(`Uit het advies: ${titels(e.eraf)}.`);
+    return delen.length ? `<p class="effect" role="status">${delen.join(" ")}</p>` : "";
   }
 
-  function renderRail(s) {
+  // Onder de vraag: je antwoorden (ingeklapt) en hoeveel er tot nu toe in het advies staat.
+  function renderOnder(s) {
     const t = telling(E.advies(s.antw));
     const lijst = s.gesteld.map((q) =>
-      `<li class="${q === state.huidig ? "nu" : ""}"><span>${esc(D.vragen[q].kort)}: <b>${esc(antwoordTekst(q, state.antwoorden[q]))}</b></span><button class="link small" data-ga="${q}">wijzig</button></li>`).join("");
-    $("#rail").innerHTML = `<h3>Tussenstand</h3>
-      <p class="muted small">Op basis van ${state.seal} en je antwoorden tot nu toe.</p>
-      <div class="tel">${D.vormen.map((v) => `<span>${esc(v.titel)}</span><b>${t.perVorm[v.id]}</b>`).join("")}
-        <span class="o">Nog niet besloten</span><b class="o">${t.open}</b><span class="muted">Niet nodig</span><b class="muted">${t.niet}</b></div>
-      <h3>Je antwoorden</h3>
-      <ol>${lijst || '<li class="muted">Nog geen antwoorden.</li>'}</ol>
-      <button class="primary" data-actie="advies">${s.volgende ? "Bekijk het advies tot nu toe" : "Bekijk het advies"}</button>
-      <p class="small muted">${state.casus ? `Voorstellen uit: ${esc(CASUS[state.casus].naam)}. ` : ""}<button class="link" data-actie="opnieuw">Opnieuw beginnen</button></p>`;
+      `<li><span>${esc(D.vragen[q].kort)}: <b>${esc(antwoordTekst(q, state.antwoorden[q]))}</b></span><button class="link small" data-ga="${q}">wijzig</button></li>`).join("");
+    $("#onder").innerHTML = `<details id="antw-lijst" ${state.lijstOpen ? "open" : ""}><summary>Je antwoorden (${s.gesteld.length})</summary>
+        <ol>${lijst || '<li class="muted">Nog geen antwoorden.</li>'}</ol>
+        <p class="small muted">${state.casus ? `Voorstellen uit: ${esc(CASUS[state.casus].naam)}. ` : ""}<button class="link" data-actie="opnieuw">Opnieuw beginnen</button></p></details>
+      <span class="tussenstand">Tot nu toe ${meervoud(t.op, "onderdeel", "onderdelen")} in het advies${t.open ? `, ${t.open} nog open` : ""}. <button class="link" data-actie="advies">Bekijk</button></span>`;
   }
 
   function beantwoord(q, waarde) {
     const oud = E.advies(stroom().antw);
     state.antwoorden[q] = waarde;
-    state.effect = effectBerekenen(q, oud, E.advies(stroom().antw));
-    renderVraag();
+    const effect = effectBerekenen(q, oud, E.advies(stroom().antw));
     bewaar();
+    volgende(effect);
   }
 
-  function volgende() {
+  function volgende(effect = null) {
     const s = stroom();
     const i = s.gesteld.indexOf(state.huidig);
-    state.effect = null;
+    state.effect = effect;
     state.huidig = i >= 0 && i + 1 < s.gesteld.length ? s.gesteld[i + 1] : s.volgende;
-    if (!state.huidig) { $("#qcard").innerHTML = ""; ga("advies"); } else renderVraag();
+    if (!state.huidig) { $("#qcard").innerHTML = ""; ga("advies"); } else { renderVraag(); window.scrollTo({ top: 0 }); }
   }
 
   function vorige() {
     const s = stroom();
-    const i = state.huidig ? s.gesteld.indexOf(state.huidig) : s.gesteld.length;
+    // Een vraag die nog niet beantwoord is, staat niet in 'gesteld': dan is de vorige de laatst gestelde.
+    const i = state.huidig && s.gesteld.includes(state.huidig) ? s.gesteld.indexOf(state.huidig) : s.gesteld.length;
     if (i > 0) { state.huidig = s.gesteld[i - 1]; state.effect = null; renderVraag(); }
   }
 
   // ---------------------------------------------------------------- stap 3: advies
+  // Het advies als document: per stuk een tab, de teksten als genummerde artikelen, en de verantwoording van het
+  // gekozen artikel in de kantlijn. Afdrukken geeft alle stukken achter elkaar, zonder kantlijn.
 
   // Welke antwoorden besloten dit? De voorwaarden van de beslissende regel, met jouw antwoord erbij.
   function bepaaldDoor(als, antw) {
@@ -228,7 +235,7 @@
       if (k === "seal") return `<li>SEAL-niveau: <b>${esc(antw.seal)}</b> <span class="muted">(vooraf bepaald)</span></li>`;
       if (D.afgeleid[k]) {
         const conj = D.afgeleid[k].of.find((c) => E.voldoet(c, antw)[0] === true);
-        const omdat = conj ? Object.keys(conj).map((x) => `${esc(labelVan(x))}: ${esc(antwoordTekst(x, antw[x]))}`).join(" en ") : "";
+        const omdat = conj ? Object.keys(conj).map((x) => `${esc(kleineLetter(labelVan(x)))}: ${esc(antwoordTekst(x, antw[x]))}`).join(" en ") : "";
         return `<li>${esc(D.afgeleid[k].uitleg)}: <b>${E.feit(k, antw)[0] ? "ja" : "nee"}</b>${omdat ? ` <span class="muted">want ${omdat}</span>` : ""} <button class="link small" data-uitleg="afgeleid">wat is dit?</button></li>`;
       }
       return `<li>${esc(D.vragen[k].kort)}: <b>${esc(antwoordTekst(k, antw[k]))}</b> <button class="link small" data-ga="${k}">wijzig</button></li>`;
@@ -238,7 +245,7 @@
   function beslistabel(b, bes) {
     const rijen = b.regels.map((r, i) =>
       `<tr class="${bes.regel === i ? "hier" : ""}"><td>${esc(regelTekst(r.als))}</td><td>${variantHTML(b, r.dan)}</td></tr>`).join("");
-    return `<details class="meer"><summary>Wanneer komt dit erin? De hele beslistabel (${b.regels.length} ${b.regels.length === 1 ? "regel" : "regels"})</summary>
+    return `<details><summary>De beslistabel (${meervoud(b.regels.length, "regel", "regels")})</summary>
       <p class="small muted">De eerste regel die klopt, beslist. ${bes.status === "niet" ? "Bij jou klopte geen enkele regel." : bes.status === "open" ? "Bij de gemarkeerde regel ontbreekt nog een antwoord." : "Bij jou is dat de gemarkeerde regel."} <button class="link" data-uitleg="beslistabel">Uitleg</button></p>
       <table class="tabel"><tr><th>Als</th><th>Dan</th></tr>${rijen}<tr class="${bes.regel === null ? "hier" : ""}"><td>anders</td><td>niet opnemen: ${esc(b.anders)}</td></tr></table></details>`;
   }
@@ -247,25 +254,47 @@
     const ps = b.passages;
     const bronnen = new Set(ps.map((p) => p.source));
     const nagelezen = ps.filter((p) => p.nagelezen).length;
-    return `<details class="meer"><summary>${meervoud(ps.length, "passage", "passages")} uit ${meervoud(bronnen.size, "bron", "bronnen")} · ${nagelezen} nagelezen</summary>
+    return `<details><summary>${meervoud(ps.length, "passage", "passages")} uit ${meervoud(bronnen.size, "bron", "bronnen")}, ${nagelezen} nagelezen</summary>
       <ul class="passages">${ps.map((p) => `<li>${p.nagelezen ? '<button class="b nagelezen" data-uitleg="nagelezen">nagelezen</button>' : '<button class="b kandidaat" data-uitleg="nagelezen">nog niet nagelezen</button>'}
         ${bronNaam(p.source)}, ${esc(p.locator)}${p.titel ? `: <i>${esc(p.titel)}</i>` : ""} ${p.id ? `<span class="b id">${esc(p.id)}</span>` : ""}</li>`).join("")}</ul></details>`;
   }
 
-  function kaart(bid, bes, antw) {
+  function praktijkHTML(b) {
+    const ps = b.praktijk || [];
+    if (!ps.length) return "";
+    const rij = (x) => {
+      const plek = x.model ? `${esc(x.document)} art. ${esc(x.artikel)}` : `${esc(x.opdrachtgever)}${x.aanbesteding ? `, ${esc(x.aanbesteding)}` : ""}`;
+      return `<li><div class="small muted">${plek}, ${esc(x.soort)} (<a href="${esc(x.url)}" target="_blank" rel="noopener">bron</a>) <span class="b id">${esc(x.id)}</span></div>
+        <blockquote class="voorbeeldtekst">${esc(x.tekst)}</blockquote>
+        ${x.let_op ? `<p class="small letop"><b>Let op:</b> ${esc(x.let_op)}</p>` : ""}</li>`;
+    };
+    return `<section><b>Zo vragen anderen het</b><details><summary>${meervoud(ps.length, "voorbeeld", "voorbeelden")} uit echte aanbestedingen en modelvoorwaarden</summary>
+      <p class="small muted">Ter inspiratie, geen norm: het advies rust niet op deze teksten.</p>
+      <ul class="passages">${ps.map(rij).join("")}</ul></details></section>`;
+  }
+
+  function gibitHTML(b, v, antw) {
+    if (!b.gibit || v.vorm !== "contract") return "";
+    const tekst = antw.organisatie === "rijk"
+      ? `De GIBIT is opgesteld voor gemeenten; de rijksdienst werkt met de ${bronNaam("arbit")} of de ${bronNaam("arvodi")}. Neem deze tekst op en kijk of je rijksvoorwaarden het al (deels) regelen. Ter vergelijking: de GIBIT noemt ${esc(b.gibit)}.`
+      : `${esc(b.gibit)} regelt dit deels. Verklaar het van toepassing en vul aan met deze tekst.`;
+    return `<section><b><button class="link" data-uitleg="gibit">GIBIT</button></b>${tekst}</section>`;
+  }
+
+  // De verantwoording van één artikel, voor de kantlijn.
+  function kantlijnHTML(bid, bes, antw) {
     const b = D.bouwstenen[bid];
     const v = b.varianten[bes.variant];
-    return `<article class="kaart" id="k-${bid}">
-      <div class="khead"><span class="titel">${esc(b.titel)}</span>${variantHTML(b, bes.variant)} ${b.v.map(vBadge).join(" ")} <span class="b id" title="Vaste naam van deze bouwsteen in bouwstenen.yaml">${bid}</span></div>
-      <blockquote class="tekst">${esc(v.tekst)}<button class="kopieer" data-kopieer="${bid}" aria-label="Kopieer de tekst van ${esc(b.titel)}">Kopieer</button></blockquote>
-      <dl>
-        <dt>Waarom</dt><dd>${esc(bes.waarom)}</dd>
-        <dt>Bepaald door</dt><dd><ul>${bepaaldDoor(b.regels[bes.regel].als, antw)}</ul></dd>
-        ${b.gibit && v.vorm === "contract" ? `<dt><button class="link" data-uitleg="gibit">GIBIT</button></dt><dd>${antw.organisatie === "rijk"
-          ? `De GIBIT is opgesteld voor gemeenten; de rijksdienst werkt met de ${bronNaam("arbit")} of de ${bronNaam("arvodi")}. Neem deze tekst op en kijk of je rijksvoorwaarden het al (deels) regelen. Ter vergelijking: de GIBIT noemt ${esc(b.gibit)}.`
-          : `${esc(b.gibit)} regelt dit deels. Verklaar het van toepassing en vul aan met deze tekst.`}</dd>` : ""}
-        <dt>Bronnen</dt><dd>${passagesHTML(b)}</dd>
-      </dl>${beslistabel(b, bes)}</article>`;
+    const lab = eigenLabel(b, v);
+    return `<h4>${esc(kortTitel(b.titel))}</h4>
+      <p class="kmeta">${esc(VORM[v.vorm].titel)}${lab ? `, ${esc(lab)}` : ""}. Beantwoordt ${b.v.map(vBadge).join(" ")} <span class="b id" title="Vaste naam in bouwstenen.yaml">${bid}</span></p>
+      <button class="ghost kopieer" data-kopieer="${bid}">Kopieer deze tekst</button>
+      <section><b>Waarom</b>${esc(bes.waarom)}</section>
+      <section><b>Bepaald door</b><ul>${bepaaldDoor(b.regels[bes.regel].als, antw)}</ul></section>
+      ${gibitHTML(b, v, antw)}
+      <section><b>Bronnen</b>${passagesHTML(b)}</section>
+      ${praktijkHTML(b)}
+      <section><b>Wanneer komt dit erin?</b>${beslistabel(b, bes)}</section>`;
   }
 
   function antwoordenHTML(s) {
@@ -274,15 +303,15 @@
       const a = state.antwoorden[q];
       let herkomst = "Jij";
       if (isOnbekend(a)) herkomst = "Jij: weet ik niet";
-      else if (v && v.waarde === a) herkomst = `Voorstel uit de casus, door jou bevestigd${v.herkomst ? ` <span class="muted small">(<q>${esc(v.herkomst.replace(/^"|"$/g, ""))}</q>)</span>` : ""}`;
+      else if (v && v.waarde === a) herkomst = `Voorstel uit het voorbeeld, door jou bevestigd${v.herkomst ? ` <span class="muted small">(<q>${esc(v.herkomst.replace(/^"|"$/g, ""))}</q>)</span>` : ""}`;
       else if (v) herkomst = `Jij (het voorstel was: ${esc(antwoordTekst(q, v.waarde))})`;
       return `<tr><td>${esc(D.vragen[q].vraag)}</td><td><b>${esc(antwoordTekst(q, a, true))}</b></td><td>${herkomst}</td><td><button class="link" data-ga="${q}">wijzig</button></td></tr>`;
     }).join("");
     const nietGevraagd = VRAGEN.filter((q) => !s.gesteld.includes(q) && q !== s.volgende);
-    return `<section class="stuk" id="s-antwoorden"><h3>Je antwoorden</h3>
+    return `<h3 id="s-antwoorden">Je antwoorden</h3>
       <p class="suitleg">Het advies rust uitsluitend op het SEAL-niveau (<b>${esc(state.seal)}</b>, vooraf bepaald) en deze antwoorden.</p>
       <table class="tabel"><tr><th>Vraag</th><th>Antwoord</th><th>Waar komt het vandaan?</th><th></th></tr>${rijen}</table>
-      ${nietGevraagd.length ? `<p class="small muted">Niet gevraagd, want bij jouw antwoorden maakt het niets uit: ${nietGevraagd.map((q) => esc(D.vragen[q].kort)).join(" · ")}.</p>` : ""}</section>`;
+      ${nietGevraagd.length ? `<p class="small muted">Niet gevraagd, want bij jouw antwoorden maakt het niets uit: ${nietGevraagd.map((q) => esc(D.vragen[q].kort)).join(", ")}.</p>` : ""}`;
   }
 
   function bronnenHTML(res) {
@@ -297,50 +326,88 @@
     }
     const rijen = Object.entries(tel).sort((a, b) => b[1].n - a[1].n)
       .map(([id, t]) => `<tr><td>${bronNaam(id)}</td><td>${t.n}</td><td>${t.nagelezen}</td></tr>`).join("");
-    return `<section class="stuk" id="s-bronnen"><h3>Bronnen van dit advies</h3>
-      <p class="suitleg">Per bron het aantal passages waarop de opgenomen teksten rusten. Per tekst zie je ze terug onder "Bronnen". <button class="link" data-uitleg="nagelezen">Wat betekent nagelezen?</button></p>
-      <table class="tabel"><tr><th>Bron</th><th>Passages</th><th>Waarvan nagelezen</th></tr>${rijen}</table></section>`;
+    return `<h3 id="s-bronnen" style="margin-top:32px">Bronnen van dit advies</h3>
+      <p class="suitleg">Per bron het aantal passages waarop de opgenomen teksten rusten. <button class="link" data-uitleg="nagelezen">Wat betekent nagelezen?</button></p>
+      <table class="tabel"><tr><th>Bron</th><th>Passages</th><th>Waarvan nagelezen</th></tr>${rijen}</table>`;
   }
+
+  const vormVan = (bid, res) => D.bouwstenen[bid].varianten[res[bid].variant].vorm;
 
   function renderAdvies() {
     const s = stroom();
     const res = E.advies(s.antw);
     const t = telling(res);
     const ids = Object.keys(res);
-    const nTeksten = t.op - t.perVorm.voorbereiding;
-    const tegels = D.vormen.filter((v) => t.perVorm[v.id]).map((v) =>
-      `<a href="#s-${v.id}"><b>${t.perVorm[v.id]}</b><span>${esc(v.titel)}</span></a>`).join("");
-    let html = `<h2>Wat neem je op in de aanbesteding?</h2>
-      <p class="lead">${meervoud(nTeksten, "tekst", "teksten")} voor je aanbestedingsstukken${t.perVorm.voorbereiding ? `, en ${meervoud(t.perVorm.voorbereiding, "punt", "punten")} om vóór publicatie zelf vast te leggen` : ""}. Alleen over soevereiniteit. Op basis van ${esc(state.seal)} en ${meervoud(s.gesteld.length, "antwoord", "antwoorden")} (<a href="#s-antwoorden">bekijk</a>).</p>`;
-    if (s.volgende || t.open) {
-      html += `<div class="waarschuwing"><b>Nog niet compleet.</b> ${meervoud(t.open, "onderdeel is", "onderdelen zijn")} nog niet besloten, omdat een antwoord ontbreekt of "weet ik niet" is. <a href="#s-open">Bekijk wat je moet uitzoeken</a>${s.volgende ? ` of <button class="link" data-actie="verder">ga verder met de vragen</button>` : ""}.</div>`;
-    }
-    html += `<div class="samenvatting">${tegels}${t.open ? `<a href="#s-open"><b style="color:var(--warn)">${t.open}</b><span>Nog uitzoeken</span></a>` : ""}<a href="#s-niet"><b class="muted">${t.niet}</b><span>Overwogen, niet nodig</span></a></div>
-      <div class="acties"><button class="primary" data-actie="kopieer-alles">Kopieer alle teksten</button><button class="ghost" data-actie="print">Afdrukken of PDF</button><button class="ghost" data-actie="vragen">Antwoorden aanpassen</button><button class="ghost" data-uitleg="top">Wat betekent wat?</button></div>`;
-    for (const v of D.vormen) {
-      const rij = ids.filter((bid) => res[bid].status === "op" && D.bouwstenen[bid].varianten[res[bid].variant].vorm === v.id);
-      if (!rij.length) continue;
-      html += `<section class="stuk vorm-${v.id}" id="s-${v.id}"><h3>${esc(v.titel)} <span class="muted small">${rij.length}</span> <button class="link small" data-uitleg="vorm-${v.id}">wat is dit?</button></h3>
-        <p class="suitleg">${esc(v.uitleg)}</p>${rij.map((bid) => kaart(bid, res[bid], s.antw)).join("")}</section>`;
-    }
+    const perVorm = Object.fromEntries(D.vormen.map((v) => [v.id, ids.filter((bid) => res[bid].status === "op" && vormVan(bid, res) === v.id)]));
     const open = ids.filter((bid) => res[bid].status === "open");
+    const niet = ids.filter((bid) => res[bid].status === "niet");
+    const tabs = [
+      ...D.vormen.filter((v) => perVorm[v.id].length).map((v) => ({ id: v.id, titel: v.titel, n: perVorm[v.id].length })),
+      ...(open.length ? [{ id: "open", titel: "Nog uitzoeken", n: open.length, cls: "open" }] : []),
+      { id: "niet", titel: "Niet nodig", n: niet.length },
+      { id: "verantwoording", titel: "Je antwoorden en bronnen", cls: "rechts" },
+    ];
+    // Standaard het Programma van Eisen: daar staat de kern. Anders het eerste stuk met teksten.
+    if (!tabs.some((x) => x.id === state.tab)) state.tab = (tabs.find((x) => x.id === "eis") || tabs[0]).id;
+    const nTeksten = t.op - t.perVorm.voorbereiding;
+    let html = `<div class="adkop"><div><h2>Je advies</h2>
+        <p class="lead">${meervoud(nTeksten, "tekst", "teksten")} voor je aanbestedingsstukken${t.perVorm.voorbereiding ? `, en ${meervoud(t.perVorm.voorbereiding, "punt", "punten")} om vóór publicatie zelf vast te leggen` : ""}. Op basis van ${esc(state.seal)} en ${meervoud(s.gesteld.length, "antwoord", "antwoorden")}. Klik op een tekst voor de verantwoording.</p></div>
+      <div class="acties"><button class="primary" data-actie="kopieer-alles">Kopieer alle teksten</button><button class="ghost" data-actie="print">Afdrukken</button><button class="ghost" data-actie="vragen">Antwoorden aanpassen</button></div></div>`;
+    if (s.volgende || t.open) {
+      html += `<div class="waarschuwing"><b>Nog niet compleet.</b> ${meervoud(t.open, "onderdeel is", "onderdelen zijn")} nog niet besloten. <button class="link" data-tab="open">Bekijk wat je moet uitzoeken</button>${s.volgende ? ` of <button class="link" data-actie="verder">ga verder met de vragen</button>` : ""}.</div>`;
+    }
+    html += `<div class="tabs" role="tablist">${tabs.map((x) =>
+      `<button role="tab" aria-selected="${state.tab === x.id}" class="${state.tab === x.id ? "on" : ""} ${x.cls || ""}" data-tab="${x.id}">${esc(x.titel)}${x.n != null ? `<span class="n">${x.n}</span>` : ""}</button>`).join("")}</div>`;
+    const paneel = (id, inhoud) => `<div class="paneel" data-paneel="${id}" ${state.tab === id ? "" : 'style="display:none"'}>${inhoud}</div>`;
+    for (const v of D.vormen) {
+      const rij = perVorm[v.id];
+      if (!rij.length) continue;
+      const sel = rij.includes(state.sel[v.id]) ? state.sel[v.id] : rij[0];
+      state.sel[v.id] = sel;
+      html += paneel(v.id, `<div class="blad"><article class="papier"><h3>${esc(v.titel)}</h3><p class="suitleg">${esc(v.uitleg)}</p>
+        <ol class="artikelen">${rij.map((bid) => {
+          const b = D.bouwstenen[bid];
+          const va = b.varianten[res[bid].variant];
+          const lab = eigenLabel(b, va);
+          return `<li><button class="artikel ${bid === sel ? "sel" : ""}" id="k-${bid}" data-sel="${bid}" aria-pressed="${bid === sel}"><span><span class="atitel">${esc(kortTitel(b.titel))}${lab ? ` <span class="var">(${esc(lab)})</span>` : ""}</span><span class="atekst">${esc(va.tekst)}</span></span></button></li>`;
+        }).join("")}</ol></article>
+        <aside class="kantlijn" aria-live="polite" aria-label="Verantwoording">${kantlijnHTML(sel, res[sel], s.antw)}</aside></div>`);
+    }
     if (open.length) {
-      html += `<section class="stuk" id="s-open"><h3><span class="b open">open</span> Nog uitzoeken vóór publicatie <span class="muted small">${open.length}</span></h3>
+      html += paneel("open", `<div class="blad"><article class="papier" style="grid-column:1/-1"><h3>Nog uitzoeken vóór publicatie</h3>
         <p class="suitleg">Deze onderdelen hangen af van een vraag die nog niet (zeker) beantwoord is. <button class="link" data-uitleg="open">Uitleg</button></p>
-        <ul class="open-lijst">${open.map((bid) => {
+        <ul class="lijst">${open.map((bid) => {
           const bes = res[bid];
           const b = D.bouwstenen[bid];
-          return `<li><b>${esc(b.titel)}</b> ${b.v.map(vBadge).join(" ")}<br>Hangt af van: ${bes.ontbreekt.map((q) => `${esc(D.vragen[q].kort)} <button class="link small" data-ga="${q}">beantwoord</button>`).join(", ")}.
+          return `<li><b>${esc(b.titel)}</b><br>Hangt af van: ${bes.ontbreekt.map((q) => `${esc(D.vragen[q].kort)} <button class="link small" data-ga="${q}">beantwoord</button>`).join(", ")}.
             Mogelijke uitkomst: ${bes.mogelijk.map((m) => variantHTML(b, m)).join(", ")}${bes.mogelijk.length ? ", of" : ""} niet nodig.${beslistabel(b, bes)}</li>`;
-        }).join("")}</ul></section>`;
+        }).join("")}</ul></article></div>`);
     }
-    const niet = ids.filter((bid) => res[bid].status === "niet");
-    html += `<section class="stuk" id="s-niet"><h3>Overwogen en niet nodig <span class="muted small">${niet.length}</span></h3>
-      <p class="suitleg">Zo zie je dat niets vergeten is: elk onderdeel is bekeken. Dit zet je in je aanbestedingsdossier als verantwoording.</p>
-      <ul class="niet-lijst">${niet.map((bid) => `<li><b>${esc(D.bouwstenen[bid].titel)}</b> ${D.bouwstenen[bid].v.map(vBadge).join(" ")}: ${esc(res[bid].waarom)}${beslistabel(D.bouwstenen[bid], res[bid])}</li>`).join("")}</ul></section>`;
-    html += antwoordenHTML(s) + bronnenHTML(res);
-    html += `<p class="small muted">Dit advies komt uit vaste beslisregels (bouwstenen.yaml), niet uit een taalmodel: dezelfde antwoorden geven altijd hetzelfde advies. De teksten zijn concepten; laat ze nalezen voor je ze gebruikt.</p>`;
+    html += paneel("niet", `<div class="blad"><article class="papier" style="grid-column:1/-1"><h3>Overwogen en niet nodig</h3>
+      <p class="suitleg">Elk onderdeel is bekeken; dit zijn de onderdelen die bij jouw inkoop niet nodig zijn, met de reden. Zet dit in je aanbestedingsdossier als verantwoording.</p>
+      <ul class="lijst">${niet.map((bid) => `<li><b>${esc(D.bouwstenen[bid].titel)}</b><br><span class="muted">${esc(res[bid].waarom)}</span>${beslistabel(D.bouwstenen[bid], res[bid])}</li>`).join("")}</ul></article></div>`);
+    html += paneel("verantwoording", `<div class="blad"><article class="papier" style="grid-column:1/-1">${antwoordenHTML(s)}${bronnenHTML(res)}
+      <p class="small muted" style="margin-top:28px">Dit advies komt uit vaste beslisregels (bouwstenen.yaml), niet uit een taalmodel: dezelfde antwoorden geven altijd hetzelfde advies. De teksten zijn concepten; laat ze nalezen voor je ze gebruikt.</p></article></div>`);
     $("#v-advies").innerHTML = html;
+  }
+
+  function kiesTab(id) {
+    state.tab = id;
+    document.querySelectorAll("#v-advies [data-paneel]").forEach((p) => { p.style.display = p.dataset.paneel === id ? "" : "none"; });
+    document.querySelectorAll("#v-advies .tabs button").forEach((b) => { b.classList.toggle("on", b.dataset.tab === id); b.setAttribute("aria-selected", b.dataset.tab === id); });
+  }
+
+  function kiesArtikel(bid) {
+    const s = stroom();
+    const res = E.advies(s.antw);
+    const vorm = vormVan(bid, res);
+    state.sel[vorm] = bid;
+    const p = $(`#v-advies [data-paneel="${vorm}"]`);
+    p.querySelectorAll(".artikel").forEach((a) => { a.classList.toggle("sel", a.dataset.sel === bid); a.setAttribute("aria-pressed", a.dataset.sel === bid); });
+    const k = p.querySelector(".kantlijn");
+    k.innerHTML = kantlijnHTML(bid, res[bid], s.antw);
+    k.scrollTop = 0;
+    if (window.innerWidth <= 960) k.scrollIntoView({ block: "start", behavior: "smooth" });
   }
 
   // ---------------------------------------------------------------- uitleg (dialoog): elk label verklaard
@@ -438,7 +505,7 @@
 
   // ---------------------------------------------------------------- gebeurtenissen
   document.addEventListener("click", (ev) => {
-    const el = ev.target.closest("[data-view],[data-seal],[data-casus],[data-antw],[data-actie],[data-ga],[data-uitleg],[data-kopieer]");
+    const el = ev.target.closest("[data-view],[data-seal],[data-casus],[data-antw],[data-actie],[data-ga],[data-uitleg],[data-kopieer],[data-tab],[data-sel]");
     if (!el) return;
     const ds = el.dataset;
     if ("uitleg" in ds) { ev.preventDefault(); openUitleg(ds.uitleg); return; }
@@ -450,6 +517,8 @@
       return renderStart();
     }
     if ("antw" in ds) return state.huidig && beantwoord(state.huidig, ds.antw === "onb" ? ONBEKEND : opties(state.huidig)[+ds.antw][0]);
+    if ("tab" in ds) return kiesTab(ds.tab);
+    if ("sel" in ds) return kiesArtikel(ds.sel);
     if ("ga" in ds) { $("#uitleg").close(); state.huidig = ds.ga; state.effect = null; return ga("vragen"); }
     if ("kopieer" in ds) {
       const res = E.advies(stroom().antw);
@@ -463,7 +532,7 @@
     if (actie === "kopieer-alles") return kopieer(alleTeksten(), "Alle teksten gekopieerd");
     if (actie === "print") return window.print();
     if (actie === "opnieuw" && confirm("Alle antwoorden wissen en opnieuw beginnen?")) {
-      Object.assign(state, { seal: null, casus: null, antwoorden: {}, huidig: null, effect: null });
+      Object.assign(state, { seal: null, casus: null, antwoorden: {}, huidig: null, effect: null, tab: null, sel: {} });
       return ga("start");
     }
   });
@@ -476,6 +545,9 @@
     else if (ev.key === "?") beantwoord(state.huidig, ONBEKEND);
     else if (ev.key === "Enter" && state.huidig in state.antwoorden && ev.target.tagName !== "BUTTON") volgende();
   });
+
+  // Je antwoorden onder de vraag blijven open of dicht zoals je ze liet.
+  document.addEventListener("toggle", (ev) => { if (ev.target.id === "antw-lijst") state.lijstOpen = ev.target.open; }, true);
 
   // ---------------------------------------------------------------- alle bronnen (bronnen.yaml)
   const ROL = {
