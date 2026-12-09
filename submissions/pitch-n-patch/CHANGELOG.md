@@ -5,6 +5,7 @@ Notable changes to the team submission. Format: [Keep a Changelog](https://keepa
 ## [Unreleased]
 
 ### Added
+- Guided UI: start (case and SEAL level) → one question at a time, grouped by sovereignty theme, with the effect of each answer, skipping questions that no longer matter, and confirmation of answers taken from a case → advice with "your answers" and edit links. Themes are defined in `feiten.yaml`.
 - Every scope question is traceable to sources: `pilot.herkomst()` derives which requirements and rules depend on it; questions without a source fail the quality check; `--vragen` prints the question list with provenance (`voorbeelden/vragenlijst.md`); the UI shows it under each question.
 - `pilot/ui/`: offline demo page (`index.html`) with the same selection logic in JavaScript (`engine.js`), data generated from the YAML (`build.py` → `data.js`), live delta per answer, print/PDF; a parity test checks that UI and `pilot.py` give identical results.
 

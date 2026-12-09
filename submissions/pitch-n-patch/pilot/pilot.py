@@ -224,7 +224,9 @@ def vragenlijst(bibliotheek: dict, feitdefs: dict, sources: dict) -> str:
 # ---------------------------------------------------------------- kwaliteitscheck
 
 
-def kwaliteitscheck(bibliotheek: dict, feitdefs: dict, sources: dict) -> list[tuple[str, str, str]]:
+def kwaliteitscheck(
+    bibliotheek: dict, feitdefs: dict, sources: dict, themas: dict | None = None
+) -> list[tuple[str, str, str]]:
     """Controleer de bibliotheek zelf. Geeft (niveau, id, melding); niveau is FOUT of LET OP."""
     out: list[tuple[str, str, str]] = []
     seen: set[str] = set()
@@ -260,6 +262,8 @@ def kwaliteitscheck(bibliotheek: dict, feitdefs: dict, sources: dict) -> list[tu
         if any(k in bewijs for k in ("iso", "certificaat", "soc 2")) and not eis.get("alternatief_bewijs"):
             out.append(("LET OP", i, "vraagt een certificaat zonder alternatief bewijs ('of gelijkwaardig')"))
     for feit, d in feitdefs.items():
+        if themas is not None and d.get("thema") not in themas:
+            out.append(("FOUT", feit, f"thema '{d.get('thema')}' hoort bij geen van de themas in feiten.yaml"))
         if not herkomst(feit, bibliotheek, feitdefs):
             out.append(("FOUT", feit, "vraag zonder bron: geen eis of regel hangt van het antwoord af"))
         for r in d.get("regels") or []:
@@ -400,7 +404,7 @@ def main(argv: list[str] | None = None) -> int:
     feitdefs = load_yaml(HERE / "feiten.yaml")["feiten"]
     sources = load_sources()
 
-    problemen = kwaliteitscheck(bibliotheek, feitdefs, sources)
+    problemen = kwaliteitscheck(bibliotheek, feitdefs, sources, load_yaml(HERE / "feiten.yaml").get("themas"))
     if args.vragen:
         print(vragenlijst(bibliotheek, feitdefs, sources))
         return 0

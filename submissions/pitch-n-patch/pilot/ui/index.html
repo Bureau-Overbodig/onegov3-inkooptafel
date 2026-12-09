@@ -4,106 +4,158 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inkooptafel · pilot</title>
-<meta name="claude:search" content="Een beslisboom voor inkopers: kies een aanbestedingscasus en een SEAL-niveau, beantwoord scope-vragen, en zie live welke soevereiniteitseisen passen, welke weggelaten worden en waarom. Elke eis en elke vraag verwijst naar een wet, handreiking of inkoopvoorwaarden. Twee kolommen: vragen links, eisenkaarten rechts.">
+<meta name="claude:search" content="Een begeleide vragenlijst voor inkopers: kies het SEAL-niveau, beantwoord stap voor stap vragen over wat je koopt, welke gegevens erin gaan en wie erbij kan, en krijg een advies met passende soevereiniteitseisen, wat weggelaten is en waarom. Elke vraag en elke eis verwijst naar een wet, handreiking of inkoopvoorwaarden. Een wizard met voortgang en een live tussenstand.">
 <style>
+  /* VOICE: rustig, zakelijk, begeleidend: een goede ambtelijke vragenlijst, geen dashboard.
+     IDEA: een intakegesprek met een inkoopadviseur: één vraag tegelijk, met uitleg waarom.
+     PICTURE: de vraagkaart zelf, groot in beeld; rechts een tussenstand die meegroeit.
+     COLOUR/TYPE: wit en diep blauw, één warme kleur voor "nog open"; systeemletter.
+     LAYOUT: drie stappen bovenaan; vraag links, tussenstand rechts; onder 900px gestapeld. */
   :root {
-    --ink: #1b2430; --muted: #5b6573; --line: #e3e6ea; --bg: #f6f7f9; --card: #fff;
+    --ink: #1b2430; --muted: #5b6573; --line: #e3e6ea; --bg: #f5f6f8; --card: #fff;
     --accent: #154273; --accent-soft: #e8eef6; --ok: #1e7b4f; --ok-soft: #e6f4ec;
     --warn: #9a5b00; --warn-soft: #fdf3e2; --law: #7a1f2b; --law-soft: #f8e9eb;
-    --contract: #5b3a8c; --contract-soft: #efe9f7; --radius: 10px;
+    --contract: #5b3a8c; --contract-soft: #efe9f7; --radius: 12px;
   }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
-  header { background: var(--accent); color: #fff; padding: 14px 28px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
-  header h1 { font-size: 18px; margin: 0; font-weight: 650; letter-spacing: .2px; }
-  header p { margin: 0; opacity: .8; font-size: 13px; }
-  header .spacer { flex: 1; }
-  header label { font-size: 13px; opacity: .85; margin-right: 6px; }
-  header select, header button { font: inherit; font-size: 13px; border-radius: 6px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff; padding: 6px 10px; cursor: pointer; }
-  header select option { color: var(--ink); }
-  .seg { display: inline-flex; border: 1px solid rgba(255,255,255,.35); border-radius: 6px; overflow: hidden; }
-  .seg button { border: 0; border-radius: 0; background: transparent; padding: 6px 10px; }
-  .seg button.on { background: #fff; color: var(--accent); font-weight: 600; }
-  main { display: grid; grid-template-columns: 380px 1fr; gap: 24px; padding: 24px 28px; max-width: 1400px; margin: 0 auto; }
-  aside, section.results { min-width: 0; }
-  aside { position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); overflow: auto; }
-  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
-  .panel h2 { font-size: 15px; margin: 0 0 4px; }
-  .panel .sub { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
-  .q { padding: 12px 0; border-top: 1px solid var(--line); }
-  .q:first-of-type { border-top: 0; }
-  .q .vraag { font-weight: 560; font-size: 14px; }
-  .q .waarom { color: var(--muted); font-size: 12.5px; margin: 4px 0 8px; }
-  .q.unknown .vraag::before { content: "?"; display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 6px; border-radius: 50%; background: var(--warn-soft); color: var(--warn); font-size: 12px; font-weight: 700; }
-  .opts { display: flex; flex-wrap: wrap; gap: 6px; }
-  .opts button { font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); }
-  .opts button:hover { border-color: var(--accent); }
-  .opts button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .opts button.on.onb { background: var(--warn-soft); border-color: #e8c98f; color: var(--warn); }
-  .opts input { font: inherit; font-size: 13px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; width: 140px; }
-  .flash { animation: flash 1.4s ease-out; }
-  @keyframes flash { from { box-shadow: 0 0 0 3px #f4c84a; } to { box-shadow: 0 0 0 0 transparent; } }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  button { font: inherit; cursor: pointer; }
+  button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #f4c84a; outline-offset: 2px; }
 
-  .summary { display: flex; align-items: stretch; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  header { background: var(--accent); color: #fff; padding: 14px max(4vw, 16px); display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0; font-weight: 650; }
+  header p { margin: 0; opacity: .8; font-size: 13px; }
+  .steps { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+  .steps button { border: 1px solid rgba(255,255,255,.3); background: transparent; color: #fff; border-radius: 999px; padding: 6px 14px; font-size: 14px; opacity: .75; }
+  .steps button.on { background: #fff; color: var(--accent); font-weight: 650; opacity: 1; }
+  .steps button:disabled { cursor: default; opacity: .4; }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 28px max(4vw, 16px) 40px; }
+  .view { display: none; } .view.on { display: block; }
+  h2 { font-size: 28px; line-height: 1.15; margin: 0 0 6px; text-wrap: balance; }
+  h3 { font-size: 18px; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 24px; max-width: 70ch; }
+  .muted { color: var(--muted); }
+  .small { font-size: 13.5px; }
+
+  /* ---------- start ---------- */
+  .block { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-bottom: 18px; }
+  .block .num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; margin-right: 10px; }
+  .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
+  .choice { text-align: left; border: 2px solid var(--line); background: #fff; border-radius: 10px; padding: 14px 16px; color: var(--ink); min-height: 44px; }
+  .choice:hover { border-color: #9fb3cc; }
+  .choice.on { border-color: var(--accent); background: var(--accent-soft); }
+  .choice b { display: block; font-size: 16px; }
+  .choice span { display: block; font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+  .primary { background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 12px 22px; font-weight: 650; font-size: 16px; min-height: 44px; }
+  .primary:disabled { opacity: .4; cursor: default; }
+  .ghost { background: transparent; border: 1px solid var(--line); color: var(--ink); border-radius: 10px; padding: 10px 16px; min-height: 44px; }
+  .ghost:hover { border-color: var(--accent); }
+
+  /* ---------- vragen ---------- */
+  .qgrid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+  .themes { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .themes button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; font-size: 13.5px; color: var(--muted); }
+  .themes button.on { border-color: var(--accent); color: var(--accent); font-weight: 650; }
+  .themes button.klaar::after { content: " ✓"; color: var(--ok); }
+  .bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 18px; }
+  .bar i { display: block; height: 100%; background: var(--accent); transition: width .25s; }
+  .qcard { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(18px, 3vw, 32px); }
+  .kicker { font-size: 14px; color: var(--accent); font-weight: 650; }
+  .tuitleg { font-size: 14px; color: var(--muted); margin: 2px 0 18px; }
+  .qtext { font-size: clamp(20px, 2.4vw, 25px); line-height: 1.25; font-weight: 620; margin: 0 0 18px; text-wrap: balance; }
+  .prefill { background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; font-size: 14.5px; margin-bottom: 14px; }
+  .answers { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .answers button { border: 2px solid var(--line); background: #fff; border-radius: 10px; padding: 12px 14px; min-height: 52px; text-align: left; font-size: 16px; color: var(--ink); }
+  .answers button:hover { border-color: #9fb3cc; }
+  .answers button.on { border-color: var(--accent); background: var(--accent-soft); font-weight: 650; }
+  .answers input { font: inherit; font-size: 18px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 10px; width: 100%; }
+  .onb-row { margin-top: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .onb { border: 1px dashed #d8b46f; background: #fff; color: var(--warn); border-radius: 10px; padding: 8px 14px; min-height: 44px; }
+  .onb.on { background: var(--warn-soft); border-style: solid; font-weight: 650; }
+  .why { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; }
+  .why b { display: block; font-size: 13.5px; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+  details.herkomst { margin-top: 12px; font-size: 14px; }
+  details.herkomst summary { cursor: pointer; color: var(--accent); list-style: none; }
+  details.herkomst summary::before { content: "▸ "; }
+  details.herkomst[open] summary::before { content: "▾ "; }
+  details.herkomst ul { margin: 8px 0 0; padding-left: 18px; }
+  details.herkomst li { margin-bottom: 6px; }
+  .effect { margin-top: 18px; border-radius: 10px; padding: 12px 16px; font-size: 15px; background: var(--ok-soft); color: #134d33; }
+  .effect.neutraal { background: #f1f2f4; color: var(--muted); }
+  .effect.open { background: var(--warn-soft); color: var(--warn); }
+  .nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+  .skipnote { font-size: 13.5px; color: var(--muted); margin-top: 12px; }
+
+  .rail { position: sticky; top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .rail .big { font-size: 44px; font-weight: 700; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .rail .was { color: var(--muted); font-size: 13.5px; margin: 4px 0 12px; }
+  .rail .was s { text-decoration-thickness: 2px; }
+  .mini { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-size: 14px; margin-bottom: 12px; }
+  .mini b { text-align: right; font-variant-numeric: tabular-nums; }
+  .mini .o { color: var(--warn); }
+  .rail ul { list-style: none; margin: 0 0 14px; padding: 0; max-height: 40vh; overflow: auto; border-top: 1px solid var(--line); }
+  .rail li { font-size: 13.5px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .rail li code { font: 600 11.5px ui-monospace, Menlo, monospace; color: var(--muted); margin-right: 4px; }
+  .rail li.nieuw { animation: flash 1.6s ease-out; }
+  @keyframes flash { from { background: #fff1c2; } to { background: transparent; } }
+  .rail .primary { width: 100%; }
+
+  /* ---------- advies ---------- */
+  .summary { display: flex; align-items: stretch; gap: 12px; margin: 18px 0; flex-wrap: wrap; }
   .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; min-width: 110px; }
-  .stat b { display: block; font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .stat span { font-size: 12.5px; color: var(--muted); }
+  .stat b { display: block; font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 13px; color: var(--muted); }
   .stat.naief { background: transparent; border-style: dashed; }
   .stat.naief b { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 2px; }
   .arrow { align-self: center; color: var(--muted); font-size: 22px; }
   .stat.eisen b { color: var(--accent); }
   .stat.open b { color: var(--warn); }
-  .delta { font-size: 13px; color: var(--muted); min-height: 20px; margin: -6px 0 12px; }
-  .delta em { font-style: normal; font-weight: 600; color: var(--ink); }
-
+  .acts { display: flex; gap: 10px; flex-wrap: wrap; }
   details.sec { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 14px; }
-  details.sec > summary { list-style: none; cursor: pointer; padding: 14px 18px; font-weight: 620; display: flex; gap: 10px; align-items: center; }
+  details.sec > summary { list-style: none; cursor: pointer; padding: 14px 18px; font-weight: 620; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
   details.sec > summary::-webkit-details-marker { display: none; }
   details.sec > summary::before { content: "▸"; color: var(--muted); transition: transform .15s; }
   details.sec[open] > summary::before { transform: rotate(90deg); }
   details.sec > summary .n { color: var(--muted); font-weight: 500; }
-  details.sec > summary .hint { color: var(--muted); font-weight: 400; font-size: 13px; margin-left: auto; }
+  details.sec > summary .hint { color: var(--muted); font-weight: 400; font-size: 13.5px; margin-left: auto; }
   .sec-body { padding: 0 18px 14px; }
   details.sec.vragen { border-color: #e8c98f; background: var(--warn-soft); }
-
   .card { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; background: #fff; }
   .card .top { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; cursor: pointer; }
-  .card .id { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
+  .card .id { font: 600 12px ui-monospace, Menlo, monospace; color: var(--muted); }
   .card .titel { font-weight: 600; }
   .badges { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
-  .b { font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+  .b { font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
   .b.wet { background: var(--law-soft); color: var(--law); font-weight: 600; }
   .b.contract { background: var(--contract-soft); color: var(--contract); }
   .b.referentie { background: #eef0f2; color: var(--muted); }
   .b.ok { background: var(--ok-soft); color: var(--ok); }
   .b.adr { background: #fff; border: 1px solid var(--line); color: var(--muted); }
-  .card .body { display: none; margin-top: 10px; font-size: 14px; }
+  .b.casus { background: var(--warn-soft); color: var(--warn); }
+  .card .body { display: none; margin-top: 10px; font-size: 15px; }
   .card.open .body { display: block; }
   .card blockquote { margin: 0 0 10px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 6px 6px 0; }
-  .card dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 12px; margin: 0; }
-  .card dt { color: var(--muted); font-size: 13px; }
+  .card dl { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 4px 12px; margin: 0; }
+  .card dt { color: var(--muted); font-size: 13.5px; }
   .card dd { margin: 0; }
-  .card a { color: var(--accent); }
-  .gibit-note { color: var(--contract); }
+  a { color: var(--accent); }
   .vq { background: #fff; border: 1px solid #ecd6a8; border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; }
-  .vq .dep { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
-  .vq code, .weg code { font: 12px ui-monospace, Menlo, monospace; background: #f1f2f4; padding: 0 4px; border-radius: 4px; }
-  ul.weg { margin: 0; padding-left: 18px; }
-  ul.weg li { margin: 4px 0; }
-  ul.weg .r { color: var(--muted); }
+  .vq .dep { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+  code { font: 12.5px ui-monospace, Menlo, monospace; background: #f1f2f4; padding: 0 4px; border-radius: 4px; overflow-wrap: anywhere; }
+  ul.weg { margin: 0; padding-left: 18px; } ul.weg li { margin: 5px 0; } ul.weg .r { color: var(--muted); }
   ul.prop li { margin: 6px 0; }
-  .src { color: var(--muted); font-size: 12.5px; }
-  details.herkomst { margin-top: 8px; font-size: 12px; color: var(--muted); }
-  details.herkomst summary { cursor: pointer; list-style: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  details.herkomst summary::before { content: "▸ "; }
-  details.herkomst[open] summary::before { content: "▾ "; }
-  details.herkomst ul { margin: 6px 0 0; padding-left: 16px; }
-  details.herkomst li { margin-bottom: 4px; color: var(--ink, inherit); }
-  footer { color: var(--muted); font-size: 12px; padding: 0 28px 28px; max-width: 1400px; margin: 0 auto; }
-  @media (max-width: 900px) { main { grid-template-columns: 1fr; } aside { position: static; max-height: none; } }
+  .src { color: var(--muted); font-size: 13.5px; }
+  table.antw { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  table.antw td { padding: 7px 6px; border-top: 1px solid var(--line); vertical-align: top; }
+  table.antw td:last-child { text-align: right; white-space: nowrap; }
+  .link { background: none; border: 0; color: var(--accent); text-decoration: underline; padding: 0; }
+  footer { color: var(--muted); font-size: 13px; max-width: 1240px; margin: 0 auto; padding: 0 max(4vw, 16px) 28px; }
+  @media (max-width: 900px) { .qgrid { grid-template-columns: 1fr; } .rail { position: static; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
   @media print {
-    header .spacer ~ *, aside, .delta, footer { display: none !important; }
-    main { display: block; padding: 0; } details.sec { break-inside: avoid; } .card .body { display: block !important; }
+    header .steps, .acts, footer, details.sec.vragen { display: none !important; }
+    .wrap { padding: 0; } details.sec { break-inside: avoid; } .card .body { display: block !important; }
   }
 </style>
 </head>
@@ -113,160 +165,291 @@
     <h1>Inkooptafel · pilot</h1>
     <p>Van SEAL-niveau en scope naar passende, herleidbare eisen</p>
   </div>
-  <div class="spacer"></div>
-  <div><label for="casus">Casus</label><select id="casus"></select></div>
-  <div><label>Niveau</label><span class="seg" id="seal"></span></div>
-  <button id="alles">Alles uitklappen</button>
-  <button id="print">Afdrukken / PDF</button>
+  <nav class="steps" id="steps">
+    <button data-view="start">1 · Start</button>
+    <button data-view="vragen">2 · Vragen</button>
+    <button data-view="advies">3 · Advies</button>
+  </nav>
 </header>
 
-<main>
-  <aside>
-    <div class="panel">
-      <h2>Wat koop je?</h2>
-      <p class="sub">Beantwoord wat je weet. "Weet ik niet" is een goed antwoord: de tool maakt er een open vraag van.</p>
-      <div id="vragen"></div>
+<div class="wrap">
+  <section class="view" id="v-start">
+    <h2>Welke eisen passen bij deze inkoop?</h2>
+    <p class="lead">Je beantwoordt een korte reeks vragen over wat je koopt, welke gegevens erin gaan en wie erbij kan. Daarna krijg je de eisen die bij het SEAL-niveau én bij deze inkoop passen, met de bron van elke eis, en wat je kunt weglaten. Weet je iets niet, dan is dat een goed antwoord: het wordt een open vraag.</p>
+    <div class="block">
+      <h3><span class="num">1</span>Waar begin je?</h3>
+      <p class="muted small">Een voorbeeld vult de antwoorden in uit de casusbeschrijving. Je loopt ze daarna een voor een na.</p>
+      <div class="choices" id="casussen"></div>
     </div>
-  </aside>
+    <div class="block">
+      <h3><span class="num">2</span>Welk SEAL-niveau geldt?</h3>
+      <p class="muted small">Het niveau volgt uit de classificatie van het proces en de gegevens (stap 01). Weet je het niet, vraag het dan aan de proceseigenaar of de informatiebeveiliger.</p>
+      <div class="choices" id="seals"></div>
+    </div>
+    <button class="primary" id="start" disabled>Start de vragen →</button>
+  </section>
 
-  <section class="results">
+  <section class="view" id="v-vragen">
+    <div class="qgrid">
+      <div>
+        <div class="themes" id="themes"></div>
+        <div class="bar"><i id="bar"></i></div>
+        <div class="qcard" id="qcard"></div>
+        <div class="skipnote" id="skipnote"></div>
+      </div>
+      <aside class="rail" id="rail"></aside>
+    </div>
+  </section>
+
+  <section class="view" id="v-advies">
+    <h2 id="adv-titel"></h2>
+    <p class="lead" id="adv-lead"></p>
+    <div class="acts">
+      <button class="ghost" id="terug">← Terug naar de vragen</button>
+      <button class="ghost" id="alles">Alle eisen uitklappen</button>
+      <button class="ghost" id="print">Afdrukken / PDF</button>
+    </div>
     <div class="summary" id="summary"></div>
-    <div class="delta" id="delta"></div>
     <div id="secties"></div>
   </section>
-</main>
+</div>
 
 <footer>
-  Pilot van pitch-n-patch, OneGov #3. Kleine bibliotheek, handgekozen voor de BAG-casus. De SEAL-niveaus per eis zijn een inschatting van het team. Geen juridisch advies.
-  Bronnen: <code>data/sources.yaml</code>. Logica: <code>pilot.py</code> en <code>ui/engine.js</code> (een test bewaakt dat beide hetzelfde uitkomen).
+  Pilot van pitch-n-patch, OneGov #3. Kleine bibliotheek van 30 eisen; de SEAL-niveaus per eis zijn een inschatting van het team. Geen juridisch advies.
+  Dezelfde antwoorden geven altijd dezelfde eisen: de selectie is regels in <code>bibliotheek.yaml</code>, zonder taalmodel. Bronnen: <code>data/sources.yaml</code>.
 </footer>
 
 <script src="data.js"></script>
 <script src="engine.js"></script>
 <script>
-(function () {
+{
   "use strict";
   const D = window.PILOT_DATA, E = window.PilotEngine;
   const $ = (s) => document.querySelector(s);
-  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-  const LABELS = { dienstverlener: "Dienstverlener", softwaremaker: "Softwaremaker", reseller: "Reseller", saas: "SaaS", paas: "PaaS", iaas: "IaaS", licentie: "Licenties", geen: "Geen", bag: "BAG", brp: "BRP", woz: "WOZ", bgt: "BGT", laag: "Laag", midden: "Midden", hoog: "Hoog" };
+  const LABELS = { dienstverlener: "Dienstverlener: levert en draait de dienst", softwaremaker: "Softwaremaker", reseller: "Reseller: verkoopt alleen door",
+    saas: "SaaS: software die de leverancier draait", paas: "PaaS: een platform", iaas: "IaaS / hosting", licentie: "Alleen licenties",
+    geen: "Geen", bag: "BAG", brp: "BRP", woz: "WOZ", bgt: "BGT", laag: "Laag", midden: "Midden", hoog: "Hoog" };
+  const KORT = { dienstverlener: "dienstverlener", reseller: "reseller", saas: "SaaS", paas: "PaaS", iaas: "IaaS", licentie: "licenties" };
+  const SEALINFO = {
+    "SEAL-1": ["Juridische soevereiniteit", "EU-recht is formeel van toepassing, maar beperkt afdwingbaar."],
+    "SEAL-2": ["Datasoevereiniteit", "EU-recht geldt en is afdwingbaar; er blijven wezenlijke afhankelijkheden buiten de EU."],
+    "SEAL-3": ["Digitale weerbaarheid", "Wezenlijke invloed vanuit de EU; zeggenschap van buiten de EU is marginaal."],
+    "SEAL-4": ["Volledige digitale soevereiniteit", "Technologie en beheer volledig onder EU-zeggenschap, alleen onder EU-recht."],
+  };
   const BASIS = { wet: "wet", baseline: "baseline", contract: "contract", referentie: "referentie", verzwarend: "verzwarend" };
+  const EIS = Object.fromEntries(D.eisen.map((e) => [e.id, e]));
+  const THEMAS = Object.keys(D.themas);
+  const VOLGORDE = THEMAS.flatMap((t) => Object.keys(D.feiten).filter((f) => D.feiten[f].thema === t));
 
-  let state = { casus: null, seal: "SEAL-2", feiten: {} };
-  let vorige = null;
+  const state = { view: "start", casus: null, seal: null, feiten: {}, uitCasus: new Set(), huidig: null, effect: null };
   const openCards = new Set();
+  let vorigeIds = new Set();
 
-  // ---------- casus & niveau ----------
-  const casusSel = $("#casus");
-  for (const [k, c] of Object.entries(D.casussen)) casusSel.add(new Option(c.naam, k));
-  casusSel.add(new Option("Lege scope (alles onbekend)", "__leeg"));
-  function laadCasus(k) {
-    state.casus = k;
-    if (k === "__leeg") { state.feiten = {}; }
-    else { state.seal = D.casussen[k].seal; state.feiten = { ...D.casussen[k].feiten }; }
-    vorige = null;
+  // ---------- relevantie: een vraag die bij de huidige antwoorden niets meer uitmaakt, slaan we over ----------
+  function relevant(f) {
+    const d = D.feiten[f];
+    for (const [k, w] of Object.entries(d.vervalt_als || {})) if (!E.isOnbekend(state.feiten[k]) && E.matches(state.feiten[k], w)) return false;
+    const h = d.herkomst || [];
+    if (h.some((x) => x.id === "regel")) return true;
+    return h.some((x) => {
+      const e = EIS[x.id];
+      if (!e || !(e.basis === "wet" || e.levels.includes(state.seal))) return false;
+      return Object.entries(e.als || {}).every(([k, w]) => k === f || E.isOnbekend(state.feiten[k]) || E.matches(state.feiten[k], w));
+    });
+  }
+  const flow = () => VOLGORDE.filter(relevant);
+  const beantwoord = (f) => !E.isOnbekend(state.feiten[f]) && !state.uitCasus.has(f);
+
+  // ---------- navigatie ----------
+  function toon(view) {
+    if (view !== "start" && !state.seal) return;
+    state.view = view;
+    document.querySelectorAll(".view").forEach((v) => v.classList.toggle("on", v.id === "v-" + view));
+    document.querySelectorAll("#steps button").forEach((b) => { b.classList.toggle("on", b.dataset.view === view); b.disabled = b.dataset.view !== "start" && !state.seal; });
+    render();
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll("#steps button").forEach((b) => (b.onclick = () => toon(b.dataset.view)));
+  function gaNaar(f) { state.huidig = f; state.effect = null; toon("vragen"); }
+  function volgende() {
+    const i = VOLGORDE.indexOf(state.huidig);
+    const nxt = VOLGORDE.slice(i + 1).find(relevant);
+    if (nxt) { state.huidig = nxt; state.effect = null; render(); window.scrollTo(0, 0); } else toon("advies");
+  }
+  function vorige() {
+    const i = VOLGORDE.indexOf(state.huidig);
+    const prv = VOLGORDE.slice(0, i).reverse().find(relevant);
+    if (prv) { state.huidig = prv; state.effect = null; render(); } else toon("start");
+  }
+
+  // ---------- start ----------
+  function renderStart() {
+    const opties = [["__leeg", "Nieuwe inkoop", "Alle vragen staan open."]]
+      .concat(Object.entries(D.casussen).map(([k, c]) => [k, c.naam, `Voorbeeldcasus · ${c.seal}`]));
+    $("#casussen").innerHTML = opties.map(([k, t, s]) =>
+      `<button class="choice ${state.casus === k ? "on" : ""}" data-casus="${k}"><b>${esc(t)}</b><span>${esc(s)}</span></button>`).join("");
+    $("#seals").innerHTML = E.SEALS.map((s) =>
+      `<button class="choice ${state.seal === s ? "on" : ""}" data-seal="${s}"><b>${s} · ${SEALINFO[s][0]}</b><span>${SEALINFO[s][1]}</span></button>`).join("");
+    document.querySelectorAll("[data-casus]").forEach((b) => (b.onclick = () => {
+      const k = b.dataset.casus; state.casus = k;
+      if (k === "__leeg") { state.feiten = {}; state.uitCasus = new Set(); }
+      else {
+        state.feiten = { ...D.casussen[k].feiten }; state.seal = D.casussen[k].seal;
+        state.uitCasus = new Set(Object.keys(state.feiten).filter((f) => !E.isOnbekend(state.feiten[f])));
+      }
+      renderStart();
+    }));
+    document.querySelectorAll("[data-seal]").forEach((b) => (b.onclick = () => { state.seal = b.dataset.seal; renderStart(); }));
+    $("#start").disabled = !(state.seal && state.casus);
+    document.querySelectorAll("#steps button").forEach((b) => (b.disabled = b.dataset.view !== "start" && !state.seal));
+  }
+  $("#start").onclick = () => { state.huidig = flow()[0]; state.effect = null; vorigeIds = new Set(); toon("vragen"); };
+
+  // ---------- antwoorden ----------
+  function waardeTekst(f, v) {
+    if (E.isOnbekend(v)) return "weet ik niet";
+    if (v === true) return "ja"; if (v === false) return "nee";
+    if (Array.isArray(v)) return v.map((x) => LABELS[x] || x).join(", ");
+    if (D.feiten[f].type === "getal") return E.euro(v);
+    return KORT[v] || LABELS[v] || String(v);
+  }
+  function ids(a) { return new Set(a.map((e) => e.id)); }
+  function zet(f, w) {
+    const voor = E.selecteer(D.eisen, state.seal, state.feiten);
+    state.feiten[f] = w; state.uitCasus.delete(f);
+    const na = E.selecteer(D.eisen, state.seal, state.feiten);
+    const a = ids(voor.eisen.concat(voor.via_gibit, voor.gunning, voor.aandacht)), b = ids(na.eisen.concat(na.via_gibit, na.gunning, na.aandacht));
+    state.effect = {
+      plus: [...b].filter((i) => !a.has(i)), min: [...a].filter((i) => !b.has(i)),
+      gibit: [...ids(na.via_gibit)].filter((i) => !ids(voor.via_gibit).has(i)),
+      onb: E.isOnbekend(w),
+    };
     render();
   }
-  casusSel.onchange = () => laadCasus(casusSel.value);
-
-  const segEl = $("#seal");
-  for (const s of E.SEALS) {
-    const b = document.createElement("button");
-    b.textContent = s; b.dataset.seal = s;
-    b.onclick = () => { state.seal = s; render(); };
-    segEl.appendChild(b);
+  function effectHTML() {
+    const x = state.effect; if (!x) return "";
+    if (x.onb) return `<div class="effect open">Genoteerd als open vraag. In het advies staat welke eisen ervan afhangen, zodat je het later kunt uitzoeken.</div>`;
+    const naam = (i) => `${esc(EIS[i].titel)}`;
+    const d = [];
+    if (x.gibit.length) d.push(`<b>${x.gibit.length}</b> ${x.gibit.length > 1 ? "eisen zijn" : "eis is"} al geregeld in de GIBIT: ${x.gibit.map(naam).join("; ")}`);
+    const plus = x.plus.filter((i) => !x.gibit.includes(i)), min = x.min.filter((i) => !x.gibit.includes(i));
+    if (plus.length) d.push(`<b>+${plus.length}</b> ${plus.length > 1 ? "eisen" : "eis"}: ${plus.map(naam).join("; ")}`);
+    if (min.length) d.push(`<b>−${min.length}</b> ${min.length > 1 ? "eisen vallen" : "eis valt"} weg: ${min.map(naam).join("; ")}`);
+    if (!d.length) return `<div class="effect neutraal">Dit antwoord verandert niets aan de eisen op ${state.seal}. Het kan wel later meetellen, of de proportionaliteit bepalen.</div>`;
+    return `<div class="effect">${d.join("<br>")}</div>`;
   }
 
-  $("#print").onclick = () => { try { window.print(); } catch (e) { /* niet toegestaan in een ingesloten weergave */ } };
-  $("#alles").onclick = () => {
-    const alles = document.querySelectorAll(".card").length === openCards.size;
-    openCards.clear();
-    if (!alles) document.querySelectorAll(".card").forEach((c) => openCards.add(c.dataset.id));
-    render(true);
-  };
+  function antwoordKnoppen(f, d) {
+    const v = state.feiten[f];
+    const on = (w) => (Array.isArray(v) ? v.includes(w) : v === w) ? "on" : "";
+    if (d.type === "ja_nee") return [[true, "Ja"], [false, "Nee"]].map(([w, l]) => `<button data-a="${w}" class="${on(w)}">${l}</button>`).join("");
+    if (d.type === "getal") return `<input type="number" min="0" step="1000" id="getal" inputmode="numeric" placeholder="bedrag in euro's, zonder btw" value="${E.isOnbekend(v) ? "" : esc(v)}">`;
+    return d.opties.map((o) => `<button data-a="${esc(o)}" class="${on(o)}">${esc(LABELS[o] || o)}</button>`).join("");
+  }
+
+  function herkomstHTML(d) {
+    const h = d.herkomst || [];
+    const ne = h.filter((x) => x.id !== "regel").length, nr = h.length - ne;
+    const tel = [ne ? `${ne} ${ne === 1 ? "eis" : "eisen"}` : "", nr ? `${nr} ${nr === 1 ? "regel" : "regels"}` : ""].filter(Boolean).join(" en ");
+    const items = h.map((x) => `<li>${x.id === "regel" ? "" : `<code>${esc(x.id)}</code> `}${esc(x.titel)}<br><span class="src">${bron(x)}</span></li>`).join("");
+    return `<details class="herkomst"><summary>Dit antwoord bepaalt ${tel}: bekijk welke, en de bron</summary><ul>${items}</ul></details>`;
+  }
 
   // ---------- vragen ----------
-  function zet(feit, waarde) { state.feiten[feit] = waarde; render(); }
+  function renderVragen() {
+    const fl = flow();
+    if (!fl.includes(state.huidig)) state.huidig = fl.find((f) => VOLGORDE.indexOf(f) > VOLGORDE.indexOf(state.huidig)) || fl[0];
+    const f = state.huidig, d = D.feiten[f], t = D.themas[d.thema];
+    const pos = fl.indexOf(f) + 1;
 
-  function vraagHTML(feit, def, compact) {
-    const v = state.feiten[feit];
-    const onb = E.isOnbekend(v);
-    let opts = "";
-    if (def.type === "ja_nee") {
-      opts = [[true, "Ja"], [false, "Nee"]].map(([w, l]) =>
-        `<button data-f="${feit}" data-v="${w}" class="${v === w ? "on" : ""}">${l}</button>`).join("");
-    } else if (def.type === "meerkeuze") {
-      const gekozen = Array.isArray(v) ? v : [];
-      opts = def.opties.map((o) =>
-        `<button data-f="${feit}" data-m="${esc(o)}" class="${gekozen.includes(o) ? "on" : ""}">${esc(LABELS[o] || o)}</button>`).join("");
-    } else if (def.type === "keuze") {
-      opts = def.opties.map((o) =>
-        `<button data-f="${feit}" data-v="${esc(o)}" class="${v === o ? "on" : ""}">${esc(LABELS[o] || o)}</button>`).join("");
-    } else if (def.type === "getal") {
-      opts = `<input type="number" min="0" step="1000" data-f="${feit}" value="${onb ? "" : esc(v)}" placeholder="bedrag in €">`;
-    }
-    opts += `<button data-f="${feit}" data-v="__onb" class="${onb ? "on onb" : ""}">Weet ik niet</button>`;
-    return `<div class="q ${onb ? "unknown" : ""}" id="q-${compact ? "c-" : ""}${feit}">
-      <div class="vraag">${esc(def.vraag)}</div>
-      ${compact ? "" : `<div class="waarom">${esc(def.waarom)}${def.toelichting ? ` <br><i>${esc(def.toelichting)}</i>` : ""}</div>`}
-      <div class="opts">${opts}</div>
-      ${compact ? "" : herkomstHTML(def)}</div>`;
+    $("#themes").innerHTML = THEMAS.map((k) => {
+      const vr = fl.filter((x) => D.feiten[x].thema === k);
+      if (!vr.length) return "";
+      const klaar = vr.every((x) => beantwoord(x) || (E.isOnbekend(state.feiten[x]) && x in state.feiten));
+      return `<button data-thema="${k}" class="${k === d.thema ? "on" : ""} ${klaar ? "klaar" : ""}">${esc(D.themas[k].titel)}</button>`;
+    }).join("");
+    document.querySelectorAll("[data-thema]").forEach((b) => (b.onclick = () => gaNaar(fl.find((x) => D.feiten[x].thema === b.dataset.thema))));
+    $("#bar").style.width = `${Math.round((100 * (pos - 1)) / fl.length)}%`;
+
+    const v = state.feiten[f];
+    const prefill = state.uitCasus.has(f)
+      ? `<div class="prefill">Uit de casusbeschrijving: <b>${esc(waardeTekst(f, v))}</b>. Klopt dat? Kies het antwoord om het te bevestigen, of kies een ander.</div>` : "";
+    const gekozen = !state.uitCasus.has(f) && f in state.feiten;
+    $("#qcard").innerHTML = `
+      <div class="kicker">${esc(t.titel)} · vraag ${pos} van ${fl.length}</div>
+      <div class="tuitleg">${esc(t.uitleg)}</div>
+      <p class="qtext">${esc(d.vraag)}</p>
+      ${prefill}
+      <div class="answers">${antwoordKnoppen(f, d)}</div>
+      ${d.type === "meerkeuze" ? `<p class="small muted">Meerdere antwoorden mogelijk.</p>` : ""}
+      <div class="onb-row"><button class="onb ${gekozen && E.isOnbekend(v) ? "on" : ""}" data-a="__onb">Weet ik niet</button>
+        <span class="small muted">Wordt een open vraag in het advies.</span></div>
+      ${effectHTML()}
+      <div class="why"><b>Waarom vragen we dit?</b>${esc(d.waarom)}${herkomstHTML(d)}</div>
+      <div class="nav"><button class="ghost" id="vorige">← Vorige</button>
+        <button class="primary" id="volgende">${state.uitCasus.has(f) ? "Klopt, volgende →" : pos === fl.length ? "Bekijk het advies →" : gekozen ? "Volgende vraag →" : "Overslaan →"}</button></div>`;
+
+    $("#qcard").querySelectorAll("[data-a]").forEach((b) => (b.onclick = () => {
+      const raw = b.dataset.a;
+      if (raw === "__onb") return zet(f, E.ONBEKEND);
+      if (d.type === "ja_nee") return zet(f, raw === "true");
+      if (d.type === "meerkeuze") {
+        let cur = Array.isArray(v) ? [...v] : [];
+        if (raw === "geen") cur = ["geen"];
+        else { cur = cur.filter((x) => x !== "geen"); cur = cur.includes(raw) ? cur.filter((x) => x !== raw) : cur.concat(raw); }
+        return zet(f, cur.length ? cur : E.ONBEKEND);
+      }
+      zet(f, raw);
+    }));
+    const g = $("#getal");
+    if (g) g.onchange = () => zet(f, g.value === "" ? E.ONBEKEND : Number(g.value));
+    $("#vorige").onclick = vorige;
+    $("#volgende").onclick = () => {
+      if (state.uitCasus.has(f)) state.uitCasus.delete(f); // "Klopt": bevestigd door de gebruiker
+      else if (!(f in state.feiten)) state.feiten[f] = E.ONBEKEND;
+      volgende();
+    };
+
+    const overgeslagen = VOLGORDE.filter((x) => !relevant(x));
+    $("#skipnote").innerHTML = overgeslagen.length
+      ? `${overgeslagen.length} ${overgeslagen.length === 1 ? "vraag wordt" : "vragen worden"} overgeslagen, omdat ${overgeslagen.length === 1 ? "die" : "ze"} bij je antwoorden en ${state.seal} niets uitmaken: ${overgeslagen.map((x) => `<i>${esc(D.feiten[x].vraag.split(/[?:]/)[0])}</i>`).join("; ")}.` : "";
+    renderRail();
   }
 
-  // Waarom bestaat deze vraag: de eisen en regels die van het antwoord afhangen (berekend door build.py).
-  function telling(h) {
-    const e = h.filter((x) => x.id !== "regel").length, r = h.length - e;
-    return [e ? `${e} ${e === 1 ? "eis" : "eisen"}` : "", r ? `${r} ${r === 1 ? "regel" : "regels"}` : ""].filter(Boolean).join(" + ");
-  }
-  function herkomstHTML(def) {
-    const h = def.herkomst || [];
-    const namen = [...new Set(h.map((x) => (D.bronnen[x.source] || { name: x.source }).name))];
-    const items = h.map((x) => `<li>${x.id === "regel" ? "" : `<code>${esc(x.id)}</code> `}${esc(x.titel)}<br><span class="src">${bron(x)}</span></li>`).join("");
-    return `<details class="herkomst"><summary>Bepaalt ${telling(h)} · ${esc(namen.join(", "))}</summary><ul>${items}</ul></details>`;
-  }
-
-  function koppel(root) {
-    root.querySelectorAll("button[data-f]").forEach((b) => {
-      b.onclick = () => {
-        const f = b.dataset.f, raw = b.dataset.v, def = D.feiten[f];
-        let w = raw === "__onb" ? E.ONBEKEND : raw;
-        if (def.type === "ja_nee" && raw !== "__onb") w = raw === "true";
-        zet(f, w);
-      };
-    });
-    root.querySelectorAll("button[data-m]").forEach((b) => {
-      b.onclick = () => {
-        const f = b.dataset.f, o = b.dataset.m;
-        let cur = Array.isArray(state.feiten[f]) ? [...state.feiten[f]] : [];
-        if (o === "geen") cur = cur.includes("geen") ? [] : ["geen"];
-        else {
-          cur = cur.filter((x) => x !== "geen");
-          cur = cur.includes(o) ? cur.filter((x) => x !== o) : cur.concat(o);
-        }
-        zet(f, cur.length ? cur : E.ONBEKEND);
-      };
-    });
-    root.querySelectorAll("input[data-f]").forEach((i) => {
-      i.onchange = () => zet(i.dataset.f, i.value === "" ? E.ONBEKEND : Number(i.value));
-    });
+  function renderRail() {
+    const r = E.selecteer(D.eisen, state.seal, state.feiten);
+    const nu = r.eisen.concat(r.gunning);
+    const nieuw = new Set(nu.map((e) => e.id).filter((i) => !vorigeIds.has(i)));
+    if (!vorigeIds.size) nieuw.clear();
+    vorigeIds = new Set(nu.map((e) => e.id));
+    $("#rail").innerHTML = `
+      <div class="small muted">Tussenstand op ${state.seal}</div>
+      <div class="big">${r.eisen.length}</div>
+      <div class="was">eisen, in plaats van <s>${r.naief}</s> als je alleen naar het niveau kijkt</div>
+      <div class="mini"><span>Al geregeld in de GIBIT</span><b>${r.via_gibit.length}</b>
+        <span>Gunningscriteria</span><b>${r.gunning.length}</b>
+        <span>Weggelaten, met reden</span><b>${r.weggelaten.length}</b>
+        <span class="o">Nog open</span><b class="o">${Object.keys(r.open).length}</b></div>
+      <ul>${nu.map((e) => `<li class="${nieuw.has(e.id) ? "nieuw" : ""}"><code>${e.id}</code>${esc(e.titel)}</li>`).join("")}</ul>
+      <button class="primary" id="naar-advies">Naar het advies</button>`;
+    $("#naar-advies").onclick = () => toon("advies");
   }
 
-  // ---------- resultaat ----------
+  // ---------- advies ----------
   function bron(item) {
     const s = D.bronnen[item.source] || { name: item.source };
     const naam = s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name);
     return `${naam}, ${esc(item.locator)}${item.verified ? ' <span class="b ok">✓ nagelezen</span>' : ""}`;
   }
-
   function kaart(e, gibitOnbekend) {
     const open = openCards.has(e.id) ? "open" : "";
     const rows = [
-      ["Waarom", esc(e.uitleg)],
-      ["Bewijs", esc(e.bewijs)],
+      ["Waarom", esc(e.uitleg)], ["Bewijs", esc(e.bewijs)],
       e.alternatief_bewijs && ["Ook goed", esc(e.alternatief_bewijs)],
       e.kan_gunningscriterium && ["Gunning", `Kan ook als gunningscriterium: ${esc(e.kan_gunningscriterium)}`],
-      e.gibit && gibitOnbekend && ["GIBIT", `<span class="gibit-note">Geregeld in GIBIT ${esc(e.gibit)}, als je de GIBIT gebruikt</span>`],
+      e.gibit && gibitOnbekend && ["GIBIT", `Geregeld in GIBIT ${esc(e.gibit)}, als je de GIBIT gebruikt`],
       ["Bron", bron(e)],
     ].filter(Boolean);
     return `<div class="card ${open}" data-id="${e.id}">
@@ -275,97 +458,73 @@
       <div class="body"><blockquote>${esc(e.tekst)}</blockquote>
         <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div></div>`;
   }
+  const sectie = (cls, titel, n, inner, hint, open = true) =>
+    `<details class="sec ${cls}" ${open ? "open" : ""}><summary>${titel} <span class="n">${n}</span>${hint ? `<span class="hint">${hint}</span>` : ""}</summary><div class="sec-body">${inner}</div></details>`;
 
-  function sectie(cls, titel, n, inner, hint, open = true) {
-    return `<details class="sec ${cls}" ${open ? "open" : ""}><summary>${titel} <span class="n">${n}</span>${hint ? `<span class="hint">${hint}</span>` : ""}</summary><div class="sec-body">${inner}</div></details>`;
-  }
-
-  function render(keepScroll) {
-    casusSel.value = state.casus;
-    segEl.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.seal === state.seal));
-
-    const vragenEl = $("#vragen");
-    vragenEl.innerHTML = Object.entries(D.feiten).map(([f, d]) => vraagHTML(f, d, false)).join("");
-    koppel(vragenEl);
-
+  function renderAdvies() {
     const r = E.selecteer(D.eisen, state.seal, state.feiten);
     const gibitOnb = E.isOnbekend(state.feiten.gibit);
     const nOpen = Object.keys(r.open).length;
-
+    const naam = state.casus && state.casus !== "__leeg" ? D.casussen[state.casus].naam : "Nieuwe inkoop";
+    $("#adv-titel").textContent = `${r.eisen.length} eisen passen bij deze inkoop, in plaats van ${r.naief}`;
+    $("#adv-lead").textContent = `${naam} · ${state.seal} (${SEALINFO[state.seal][0].toLowerCase()}). ` +
+      (nOpen ? `${nOpen} ${nOpen === 1 ? "vraag staat" : "vragen staan"} nog open; die staan bovenaan, met de eisen die ervan afhangen.` : "Alle vragen die ertoe doen zijn beantwoord.");
     $("#summary").innerHTML = `
       <div class="stat naief"><b>${r.naief}</b><span>items op ${state.seal}<br>als je alleen naar het niveau kijkt</span></div>
       <div class="arrow">→</div>
       <div class="stat eisen"><b>${r.eisen.length}</b><span>eisen</span></div>
-      <div class="stat"><b>${r.via_gibit.length}</b><span>via GIBIT</span></div>
+      <div class="stat"><b>${r.via_gibit.length}</b><span>al in de GIBIT</span></div>
       <div class="stat"><b>${r.gunning.length}</b><span>gunnings&shy;criteria</span></div>
       <div class="stat"><b>${r.weggelaten.length}</b><span>weggelaten,<br>met reden</span></div>
       <div class="stat open"><b>${nOpen}</b><span>open vragen</span></div>`;
 
-    // delta t.o.v. vorige stand
-    const ids = (a) => new Set(a.map((e) => e.id));
-    const nu = { eisen: ids(r.eisen), gibit: ids(r.via_gibit), open: nOpen };
-    let nieuw = new Set();
-    if (vorige) {
-      const d = [];
-      const plus = [...nu.eisen].filter((i) => !vorige.eisen.has(i)), min = [...vorige.eisen].filter((i) => !nu.eisen.has(i));
-      if (plus.length) d.push(`<em>+${plus.length}</em> eis${plus.length > 1 ? "en" : ""} (${plus.join(", ")})`);
-      if (min.length) d.push(`<em>−${min.length}</em> eis${min.length > 1 ? "en" : ""} (${min.join(", ")})`);
-      const gp = [...nu.gibit].filter((i) => !vorige.gibit.has(i));
-      if (gp.length) d.push(`<em>${gp.length}</em> naar GIBIT`);
-      if (nu.open !== vorige.open) d.push(`open vragen <em>${vorige.open} → ${nu.open}</em>`);
-      $("#delta").innerHTML = d.length ? "Laatste wijziging: " + d.join(" · ") : "";
-      nieuw = new Set(plus.concat(gp));
-    } else $("#delta").innerHTML = "";
-    vorige = nu;
-
     let html = "";
     if (nOpen) {
-      const inner = Object.entries(r.open).map(([f, eisen]) => {
-        const def = D.feiten[f] || { vraag: f, type: "ja_nee" };
-        return `<div class="vq">${vraagHTML(f, def, true)}<div class="waarom src">${esc(def.waarom || "")}</div>
-          <div class="dep">Hangt ervan af: ${eisen.map((e) => `<code>${e.id}</code> ${esc(e.titel)}`).join(" · ")}</div></div>`;
-      }).join("");
-      html += sectie("vragen", "Eerst beantwoorden", nOpen, inner, "beantwoord hier of links");
+      html += sectie("vragen", "Nog uitzoeken", nOpen, Object.entries(r.open).map(([f, eisen]) =>
+        `<div class="vq"><b>${esc(D.feiten[f].vraag)}</b> <button class="link" data-ga="${f}">beantwoorden</button>
+          <div class="dep">Hangt ervan af: ${eisen.map((e) => `<code>${e.id}</code> ${esc(e.titel)}`).join(" · ")}</div></div>`).join(""));
     }
     html += sectie("", "Eisen", r.eisen.length, r.eisen.map((e) => kaart(e, gibitOnb)).join("") || "<p class='src'>Geen.</p>", "klik voor tekst, bewijs en bron");
-    if (r.via_gibit.length) {
-      html += sectie("", "Al geregeld in GIBIT 2025: activeren, niet opnieuw eisen", r.via_gibit.length,
-        `<ul class="weg">${r.via_gibit.map((e) => `<li><code>${e.id}</code> <b>${esc(e.titel)}</b>: GIBIT ${esc(e.gibit)}<br><span class="src">Bron van de eis: ${bron(e)}</span></li>`).join("")}</ul>`);
-    }
+    if (r.via_gibit.length) html += sectie("", "Al geregeld in GIBIT 2025: activeren, niet opnieuw eisen", r.via_gibit.length,
+      `<ul class="weg">${r.via_gibit.map((e) => `<li><code>${e.id}</code> <b>${esc(e.titel)}</b>: GIBIT ${esc(e.gibit)}<br><span class="src">Bron van de eis: ${bron(e)}</span></li>`).join("")}</ul>`);
     if (r.gunning.length) html += sectie("", "Gunningscriteria", r.gunning.length, r.gunning.map((e) => kaart(e, gibitOnb)).join(""));
     if (r.aandacht.length) html += sectie("", "Let op", r.aandacht.length, r.aandacht.map((e) => kaart(e, gibitOnb)).join(""));
-    if (r.proportionaliteit.length) {
-      html += sectie("", "Proportionaliteit", r.proportionaliteit.length,
-        `<ul class="prop">${r.proportionaliteit.map((p) => `<li>${md(p.regel)}<br><span class="src">${bron(p)}</span></li>`).join("")}</ul>`);
-    }
+    if (r.proportionaliteit.length) html += sectie("", "Proportionaliteit", r.proportionaliteit.length,
+      `<ul class="prop">${r.proportionaliteit.map((p) => `<li>${md(p.regel)}<br><span class="src">${bron(p)}</span></li>`).join("")}</ul>`);
     html += sectie("", "Weggelaten", r.weggelaten.length,
-      `<ul class="weg">${r.weggelaten.map(({ eis, reden }) => `<li><code>${eis.id}</code> ${esc(eis.titel)} <span class="r">— ${esc(reden)}</span></li>`).join("")}</ul>`,
-      "waarom deze niet nodig zijn", false);
+      `<ul class="weg">${r.weggelaten.map(({ eis, reden }) => `<li><code>${eis.id}</code> ${esc(eis.titel)} <span class="r">— ${esc(reden)}</span></li>`).join("")}</ul>`, "en waarom", false);
+    html += sectie("", "Jouw antwoorden", VOLGORDE.length,
+      `<table class="antw">${VOLGORDE.map((f) => `<tr><td>${esc(D.feiten[f].vraag)}</td><td><b>${esc(relevant(f) ? waardeTekst(f, state.feiten[f]) : "niet nodig")}</b>
+        ${state.uitCasus.has(f) ? ' <span class="b casus">uit casus, niet bevestigd</span>' : ""}</td>
+        <td>${relevant(f) ? `<button class="link" data-ga="${f}">wijzig</button>` : ""}</td></tr>`).join("")}</table>`, "zo is dit advies tot stand gekomen", false);
 
-    const y = window.scrollY;
     const sec = $("#secties");
-    const dichte = new Set([...sec.querySelectorAll("details.sec:not([open]) > summary")].map((s) => s.firstChild.textContent.trim()));
-    const opene = new Set([...sec.querySelectorAll("details.sec[open] > summary")].map((s) => s.firstChild.textContent.trim()));
     sec.innerHTML = html;
-    sec.querySelectorAll("details.sec > summary").forEach((s) => {
-      const t = s.firstChild.textContent.trim();
-      if (dichte.has(t)) s.parentElement.open = false;
-      if (opene.has(t)) s.parentElement.open = true;
-    });
-    koppel(sec);
-    sec.querySelectorAll(".card .top").forEach((t) => {
-      t.onclick = () => {
-        const c = t.parentElement, id = c.dataset.id;
-        c.classList.toggle("open");
-        c.classList.contains("open") ? openCards.add(id) : openCards.delete(id);
-      };
-    });
-    sec.querySelectorAll(".card").forEach((c) => { if (nieuw.has(c.dataset.id)) c.classList.add("flash"); });
-    if (keepScroll !== false) window.scrollTo(0, y);
+    sec.querySelectorAll("[data-ga]").forEach((b) => (b.onclick = () => gaNaar(b.dataset.ga)));
+    sec.querySelectorAll(".card .top").forEach((t) => (t.onclick = () => {
+      const c = t.parentElement; c.classList.toggle("open");
+      c.classList.contains("open") ? openCards.add(c.dataset.id) : openCards.delete(c.dataset.id);
+    }));
   }
+  $("#terug").onclick = () => toon("vragen");
+  $("#print").onclick = () => { try { window.print(); } catch (e) { /* niet toegestaan in een ingesloten weergave */ } };
+  $("#alles").onclick = () => {
+    const alle = [...document.querySelectorAll(".card")];
+    const dicht = alle.some((c) => !c.classList.contains("open"));
+    alle.forEach((c) => { c.classList.toggle("open", dicht); dicht ? openCards.add(c.dataset.id) : openCards.delete(c.dataset.id); });
+  };
 
-  laadCasus(Object.keys(D.casussen)[0]);
-})();
+  document.addEventListener("keydown", (ev) => {
+    if (state.view === "vragen" && ev.key === "Enter" && ev.target.tagName !== "INPUT" && ev.target.tagName !== "BUTTON") $("#volgende").click();
+  });
+
+  function render() {
+    if (state.view === "start") renderStart();
+    else if (state.view === "vragen") renderVragen();
+    else renderAdvies();
+  }
+  toon("start");
+}
 </script>
 </body>
 </html>

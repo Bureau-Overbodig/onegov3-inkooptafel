@@ -6,12 +6,13 @@ Een eerste, bewust eenvoudige pilot om onze ideeën te valideren (zie [`../docs/
 
 Open **[`ui/index.html`](ui/index.html)** in een browser. Dubbelklikken volstaat: geen server, geen installatie, en het werkt offline.
 
-- Links: de scope-vragen in gewone taal, met "Weet ik niet" als volwaardig antwoord.
-- Rechts, live: hoeveel items het niveau alleen zou geven, tegenover wat bij deze scope past. Daaronder de eisen (klik voor bestektekst, bewijs en bron), wat via de GIBIT loopt, de gunningscriteria, proportionaliteit in euro's en wat weggelaten is, met reden.
-- Elk antwoord laat zien wat er verandert ("+2 eisen (WET-AVG-01, WET-AVG-02) · open vragen 3 → 2"). Dat is het demomoment.
-- Wissel van SEAL-niveau bovenaan; met "Afdrukken / PDF" maak je een uitdraai.
+De UI begeleidt je in drie stappen:
 
-Demoscript van 3 minuten: laad de BAG-casus → wijs op "21 → 13" en de 3 open vragen → beantwoord persoonsgegevens (de AVG-eisen komen erbij) → beantwoord de GIBIT (4 eisen worden "activeren") → open WET-BAG-01 (bron: Wet BAG art. 31, met link) → schakel naar SEAL-3 → laat "Weggelaten" zien.
+1. **Start:** kies een voorbeeldcasus of "Nieuwe inkoop", en het SEAL-niveau. Dat niveau komt uit de classificatie en staat vooraf vast.
+2. **Vragen:** één vraag tegelijk, per thema ("Wat koop je?", "Welke gegevens?", "Wie kan erbij?", "Wat als het stopt?", "Hoe contracteer je?"). Elk thema zegt waarom het voor soevereiniteit telt, en elke vraag waarom hij gesteld wordt en welke eisen en bronnen ervan afhangen. Na elk antwoord zie je meteen het effect ("+2 eisen: Verwerkersovereenkomst; …"). Vragen die bij je antwoorden niets meer uitmaken, slaat de UI over. Een antwoord uit de casus vraagt om bevestiging ("Klopt, volgende"). Rechts groeit de tussenstand mee.
+3. **Advies:** de eisen met tekst, bewijs en bron; wat al in de GIBIT staat; gunningscriteria; proportionaliteit; wat weggelaten is en waarom; en "Jouw antwoorden", met per antwoord een knop om het te wijzigen.
+
+Demoscript van 3 minuten: kies de BAG-casus → loop de vragen door met "Klopt, volgende" → zet persoonsgegevens op "Weet ik niet" en daarna op "Ja" (de AVG-eisen komen erbij) → kies "Ja" bij de GIBIT (4 eisen gaan naar de GIBIT) → open in het advies WET-BAG-01 (Wet BAG art. 31, met link). Doe daarna "Nieuwe inkoop" met "Alleen licenties" en "Reseller": de helft van de vragen vervalt en er blijft 1 eis over.
 
 De UI gebruikt dezelfde YAML. `ui/build.py` zet die om naar `ui/data.js`, en een test controleert dat `ui/engine.js` exact dezelfde selectie maakt als `pilot.py`. Er is één bron van waarheid, en er draait geen LLM.
 

@@ -1,7 +1,30 @@
 // Gegenereerd door ui/build.py uit feiten.yaml, bibliotheek.yaml en data/sources.yaml. Niet wijzigen.
 window.PILOT_DATA = {
+ "themas": {
+  "koop": {
+   "titel": "Wat koop je?",
+   "uitleg": "Soevereiniteit begint bij de vraag wie wat draait. Een eis die niet past bij wat je koopt, kan niemand waarmaken of controleren."
+  },
+  "gegevens": {
+   "titel": "Welke gegevens gaan erin?",
+   "uitleg": "Hoe gevoeliger de gegevens, hoe meer het uitmaakt waar ze staan en wie erbij kan. Een deel van de eisen volgt hier rechtstreeks uit de wet."
+  },
+  "toegang": {
+   "titel": "Wie kan erbij?",
+   "uitleg": "Zeggenschap raak je kwijt bij wie de dienst host of beheertoegang heeft, ook als het contract iets anders zegt."
+  },
+  "continuiteit": {
+   "titel": "Wat als het stopt?",
+   "uitleg": "Kun je doorwerken bij een storing, een faillissement of een overstap? Daar zit de afhankelijkheid van één leverancier."
+  },
+  "contract": {
+   "titel": "Hoe contracteer je?",
+   "uitleg": "Veel is al geregeld in standaardvoorwaarden en in de aanbestedingsregels. Wat daar staat, hoef je niet opnieuw te eisen, en wat je eist moet in verhouding staan."
+  }
+ },
  "feiten": {
   "dienstmodel": {
+   "thema": "koop",
    "vraag": "Wat koop je: software die de leverancier voor je draait (SaaS), een platform of infrastructuur, of alleen licenties?",
    "type": "keuze",
    "opties": [
@@ -123,6 +146,7 @@ window.PILOT_DATA = {
    ]
   },
   "persoonsgegevens": {
+   "thema": "gegevens",
    "vraag": "Verwerkt de dienst persoonsgegevens? Denk ook aan gebruikersaccounts, dossiers, notities en logbestanden.",
    "type": "ja_nee",
    "waarom": "Bij persoonsgegevens is de leverancier verwerker. De AVG verplicht dan een verwerkersovereenkomst.",
@@ -142,6 +166,7 @@ window.PILOT_DATA = {
    ]
   },
   "wettelijke_registratie": {
+   "thema": "gegevens",
    "vraag": "Worden met deze dienst basisregistraties bijgehouden? Kies alles wat van toepassing is.",
    "type": "meerkeuze",
    "opties": [
@@ -168,6 +193,7 @@ window.PILOT_DATA = {
    ]
   },
   "rol_leverancier": {
+   "thema": "koop",
    "vraag": "Wat doet de partij die je contracteert: levert en draait zij de dienst, maakt zij de software, of verkoopt zij alleen door (reseller)?",
    "type": "keuze",
    "opties": [
@@ -186,6 +212,10 @@ window.PILOT_DATA = {
    ]
   },
   "bijzondere_persoonsgegevens": {
+   "thema": "gegevens",
+   "vervalt_als": {
+    "persoonsgegevens": false
+   },
    "vraag": "Gaat het om gevoelige persoonsgegevens: medische gegevens, strafrechtelijke gegevens, of andere bijzondere categorieën?",
    "type": "ja_nee",
    "waarom": "Bij grootschalige verwerking daarvan is een DPIA verplicht, en vraag je de leverancier daaraan mee te werken.",
@@ -199,6 +229,7 @@ window.PILOT_DATA = {
    ]
   },
   "beheertoegang_leverancier": {
+   "thema": "toegang",
    "vraag": "Krijgt de leverancier beheertoegang tot systemen of gegevens (bijvoorbeeld voor hosting, technisch beheer of support)?",
    "type": "ja_nee",
    "waarom": "Wie beheertoegang heeft, kan bij de gegevens. Die toegang moet beperkt, gecontroleerd en gelogd zijn.",
@@ -218,6 +249,7 @@ window.PILOT_DATA = {
    ]
   },
   "raamovereenkomst": {
+   "thema": "contract",
    "vraag": "Sluit je een raamovereenkomst waaronder later losse opdrachten (nadere overeenkomsten) worden geplaatst?",
    "type": "ja_nee",
    "waarom": "Bij een raamovereenkomst reken je de grens voor een omzeteis anders uit.",
@@ -238,6 +270,7 @@ window.PILOT_DATA = {
    ]
   },
   "gezamenlijke_inkoop": {
+   "thema": "contract",
    "vraag": "Koop je samen met andere organisaties in (bijvoorbeeld andere gemeenten of GGD's)?",
    "type": "ja_nee",
    "waarom": "De gegevens van elke deelnemer moeten dan gescheiden blijven, en elke deelnemer moet zelfstandig kunnen uitstappen.",
@@ -264,6 +297,7 @@ window.PILOT_DATA = {
    ]
   },
   "gibit": {
+   "thema": "contract",
    "vraag": "Neem je de GIBIT 2025 op als inkoopvoorwaarden?",
    "type": "ja_nee",
    "waarom": "Veel contractafspraken (exit, verwerkersovereenkomst, SBOM, overname) staan al in de GIBIT. Die hoef je niet opnieuw als eis te schrijven, alleen te activeren.",
@@ -307,6 +341,7 @@ window.PILOT_DATA = {
    ]
   },
   "continuiteit": {
+   "thema": "continuiteit",
    "vraag": "Hoe erg is het als de dienst een werkdag niet werkt?",
    "type": "keuze",
    "opties": [
@@ -338,6 +373,7 @@ window.PILOT_DATA = {
    ]
   },
   "ai": {
+   "thema": "gegevens",
    "vraag": "Zit er AI in de dienst (bijvoorbeeld een taalmodel of automatische classificatie)?",
    "type": "ja_nee",
    "waarom": "Bij AI vraag je naar training op jouw gegevens, de plek waar de AI draait, en de AI-verordening.",
@@ -351,6 +387,7 @@ window.PILOT_DATA = {
    ]
   },
   "hosting_door_derde": {
+   "thema": "toegang",
    "vraag": "Draait de leverancier de dienst in een eigen datacenter, of bij een ander bedrijf (bijvoorbeeld een grote cloudaanbieder)?",
    "type": "ja_nee",
    "toelichting": "ja = bij een ander bedrijf",
@@ -365,6 +402,7 @@ window.PILOT_DATA = {
    ]
   },
   "opdrachtwaarde": {
+   "thema": "contract",
    "vraag": "Wat is de geraamde opdrachtwaarde in euro's, exclusief btw, over de hele looptijd?",
    "type": "getal",
    "waarom": "Bepaalt wat je van een inschrijver mag vragen. Een omzeteis mag bijvoorbeeld niet hoger zijn dan driemaal de opdrachtwaarde.",
