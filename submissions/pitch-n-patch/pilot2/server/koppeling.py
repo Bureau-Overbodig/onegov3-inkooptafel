@@ -1,30 +1,26 @@
-"""Van de toets op procesniveau naar voorgestelde antwoorden (regels: ../toets-koppeling.yaml).
+"""De toets op procesniveau, en hoe de uitslag bij de vragen komt.
 
-De toets zelf wordt niet nagebouwd: de berekening is toets.profile() uit tooling/inkooptafel/toets.py.
-Hier staat alleen (1) het zwaarste profiel over de gekozen processen en (2) het toepassen van de koppelregels.
+Hier staat geen regel van onszelf:
+- de toets wordt berekend door toets.profile() uit tooling/inkooptafel/toets.py (niet nagebouwd);
+- welke uitslag welk antwoord voorstelt, staat in ../toets-naar-vragen.yaml en wordt toegepast door
+  advies.toets_voorstel() (en in de pagina door engine.js).
+Deze module zet alleen het profiel van een proces om naar de velden die toets-naar-vragen.yaml verwacht.
 Het resultaat is altijd een voorstel met herkomst; een mens bevestigt het.
 """
 
 from __future__ import annotations
 
-import re
 import sys
 from pathlib import Path
-
-import yaml
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 sys.path.insert(0, str(REPO / "tooling"))
+sys.path.insert(0, str(HERE.parent))
 
+import advies as A  # noqa: E402
 from inkooptafel import catalog  # noqa: E402
 from inkooptafel import toets as T  # noqa: E402
-
-ZWAARTE = ["ondersteunend", "kern", "kritiek"]
-
-
-def regels() -> dict:
-    return yaml.safe_load((HERE.parent / "toets-koppeling.yaml").read_text(encoding="utf-8"))
 
 
 def toets_definitie() -> dict:
@@ -51,88 +47,51 @@ def profiel(naam: str, antwoorden: dict) -> dict:
             if antwoorden.get(k)
         },
     }
+    if antwoorden.get("basisregistratie") not in (None, "ja", "nee", "weet-ik-niet"):
+        raise ValueError("basisregistratie: kies ja, nee of weet-ik-niet")
     fouten = catalog.validate("assessment", {"assessment": assessment})
     if fouten:
         raise ValueError("; ".join(fouten))
     return T.profile({"assessment": assessment})
 
 
-def zwaarste(processen: list[dict], woorden: list[str]) -> dict:
-    """Het zwaarste profiel over alle gekozen processen, met per onderdeel welk proces het bepaalt."""
-    patroon = re.compile(r"(?<!\w)(" + "|".join(re.escape(w) for w in woorden) + r")(?!\w)", re.IGNORECASE)
-    met_naam = next((p for p in processen if patroon.search(f"{p['naam']} {p['extra'].get('component', '')}")), None)
-    uit = {"kritikaliteit": None, "b": None, "v": {}, "basisregistratie": bool(met_naam), "herkomst": {}}
-    if met_naam:
-        uit["herkomst"]["basisregistratie"] = f'"{met_naam["naam"]}" noemt een basisregistratie'
-    getoetst = [p for p in processen if p["profiel"]]
-    if not getoetst:
-        return uit
-
-    kritisch = [p for p in getoetst if p["profiel"]["proceskritikaliteit"] == "kritiek"]
-    beoordeeld = all(p["profiel"] and p["profiel"]["proceskritikaliteit"] in ZWAARTE for p in processen)
-    if kritisch or beoordeeld:
-        p = kritisch[0] if kritisch else max(getoetst, key=lambda p: ZWAARTE.index(p["profiel"]["proceskritikaliteit"]))
-        uit["kritikaliteit"] = p["profiel"]["proceskritikaliteit"]
-        uit["herkomst"]["kritikaliteit"] = (
-            f'toets op "{p["naam"]}": {uit["kritikaliteit"]} ({p["profiel"]["proceskritikaliteit_reden"]})'
-        )
-
-    if all(p["profiel"] and p["profiel"]["B"] for p in processen):
-        p = max(getoetst, key=lambda p: p["profiel"]["B"])
-        uit["b"] = p["profiel"]["B"]
-        uit["herkomst"]["b"] = (
-            f'toets op "{p["naam"]}": B{uit["b"]}, bepaald door {", ".join(p["profiel"]["B_bepaald_door"])}'
-        )
-
-    vragen = {v for p in getoetst for v in (p["toets"].get("vertrouwelijkheid") or {})}
-    for v in sorted(vragen):
-        ja = next((p for p in getoetst if (p["toets"].get("vertrouwelijkheid") or {}).get(v) == "ja"), None)
-        if ja:
-            uit["v"][v] = "ja"
-            uit["herkomst"][v] = f'toets op "{ja["naam"]}": {v} is ja'
-        elif all(p["toets"] and (p["toets"].get("vertrouwelijkheid") or {}).get(v) == "nee" for p in processen):
-            uit["v"][v] = "nee"
-            uit["herkomst"][v] = f"toets op alle processen: {v} is nee"
-    return uit
+def uitslag(proces: dict) -> dict:
+    """De uitslag van één getoetst proces, in de velden van toets-naar-vragen.yaml."""
+    pr, antwoorden = proces["profiel"], proces["toets"]
+    keuzes = {q["id"]: q["choices"] for q in catalog.load("toets")["biv"]["beschikbaarheid"]["questions"]}
+    b3 = (antwoorden.get("beschikbaarheid") or {}).get("B3")
+    v = antwoorden.get("vertrouwelijkheid") or {}
+    kritikaliteit = pr["proceskritikaliteit"]
+    return {
+        "naam": proces["naam"],
+        # "beoordeling-nodig": kern of ondersteunend is een oordeel dat nog ontbreekt; dan geen voorstel.
+        "proceskritikaliteit": kritikaliteit if kritikaliteit in ("kritiek", "kern", "ondersteunend") else "onbekend",
+        "b": pr["B"],
+        "b3": keuzes["B3"][b3] if b3 else None,
+        "v": pr["V"],
+        "V3": v.get("V3"),
+        "V5": v.get("V5"),
+        "basisregistratie": antwoorden.get("basisregistratie"),
+    }
 
 
-def _klopt(als: dict, z: dict) -> str | None:
-    """Klopt de regel bij het zwaarste profiel? Zo ja: de herkomst als tekst."""
-    redenen = []
-    for sleutel, gewenst in als.items():
-        if sleutel == "v":
-            for vraag, antwoord in gewenst.items():
-                if z["v"].get(vraag) != antwoord:
-                    return None
-                redenen.append(z["herkomst"][vraag])
-        elif sleutel == "basisregistratie":
-            if z["basisregistratie"] != gewenst:
-                return None
-            redenen.append(z["herkomst"].get("basisregistratie", ""))
-        else:
-            if z[sleutel] not in gewenst:
-                return None
-            redenen.append(z["herkomst"][sleutel])
-    return "; ".join(r for r in redenen if r)
+def uitslagen(processen: list[dict]) -> list[dict]:
+    return [uitslag(p) for p in processen if p["profiel"]]
 
 
-def voorstellen(processen: list[dict], organisatie: dict) -> dict:
-    """Per vraag hoogstens één voorstel: {waarde, herkomst, bron}. De eerste regel die klopt, beslist."""
-    r = regels()
+def voorstellen(model: A.Model, processen: list[dict], organisatie: dict) -> dict:
+    """Per vraag hoogstens één voorstel: {waarde, herkomst, bron}. De regels zijn die van toets-naar-vragen.yaml."""
     uit = {}
     if organisatie.get("instellingen", {}).get("organisatie"):
         uit["organisatie"] = {
             "waarde": organisatie["instellingen"]["organisatie"],
-            "bron": "uit je omgeving",
+            "bron": "je omgeving",
+            "omgeving": True,
             "herkomst": f"je werkt in de omgeving van {organisatie['org_naam']}",
         }
-    if not processen:
-        return uit
-    z = zwaarste(processen, r["basisregistraties"])
-    for regel in r["regels"]:
-        if regel["vraag"] in uit:
-            continue
-        herkomst = _klopt(regel["als"], z)
-        if herkomst is not None:
-            uit[regel["vraag"]] = {"waarde": regel["dan"], "herkomst": herkomst, "bron": "uit de toets op het proces"}
+    getoetst = uitslagen(processen)
+    if getoetst:
+        t = A.toets_voorstel(model, getoetst)
+        for vraag, waarde in t["antwoorden"].items():
+            uit[vraag] = {"waarde": waarde, "bron": "de classificatietoets", "herkomst": t["herkomst"][vraag]}
     return uit

@@ -85,7 +85,8 @@ def sessie_voor_pagina(con, ik: dict, sid) -> dict:
     s = _sessie(con, ik, sid)
     s["mag_alles"] = rechten.is_verantwoordelijke(ik, s)
     s["voor_mij"] = db.open_voor_rol(con, s["id"], ik["rol"])
-    s["voorstellen"] = koppeling.voorstellen(s["processen"], ik)
+    s["toets"] = koppeling.uitslagen(s["processen"])
+    s["voorstellen"] = koppeling.voorstellen(MODEL, s["processen"], ik)
     return s
 
 

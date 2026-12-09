@@ -3,7 +3,7 @@
 //
 // Wat hier staat: inloggen (demo: kies organisatie en persoon), sessies, vragen toewijzen aan een rol, vragen voor
 // jouw rol, processen kiezen en toetsen, en het logboek. Hier staat geen beslisregel: het advies komt uit engine.js,
-// de toets wordt op de server berekend (tooling/inkooptafel/toets.py) en de koppeling staat in toets-koppeling.yaml.
+// de toets wordt op de server berekend (tooling/inkooptafel/toets.py) en de koppeling staat in toets-naar-vragen.yaml.
 //
 // Indeling: hulpjes · wat app.js aan ons vraagt · bewaren · de balk · schermen · gebeurtenissen · start.
 (function () {
@@ -30,18 +30,20 @@
   const probeer = (f) => Promise.resolve().then(f).catch((e) => P.toast(e.message));
   const rolNaam = (id) => (O.rollen.find((r) => r.id === id) || { naam: id }).naam;
   const opties = (q) => (D.vragen[q].type === "keuze" ? Object.entries(D.vragen[q].opties) : [[true, "Ja"], [false, "Nee"]]);
-  const standVan = (s) => ({ seal: s.seal || null, sealBron: s.sealBron || null, sealReden: s.sealReden || "", sealVoorstel: s.sealVoorstel || null, casus: s.casus || null, acties: s.acties || {} });
+  const standVan = (s) => ({ seal: s.seal || null, sealPerProces: s.sealPerProces || null, sealBron: s.sealBron || null, sealReden: s.sealReden || "", sealVoorstel: s.sealVoorstel || null, casus: s.casus || null, acties: s.acties || {} });
   const waarden = (s) => Object.fromEntries(Object.entries(s.antwoorden).map(([q, a]) => [q, a.waarde]));
 
   // Neem een sessie van de server over als de laatst bekende stand.
   function neem(s) {
     O.sessie = s;
     O.bekend = { antwoorden: waarden(s), stand: JSON.stringify(standVan(s.stand)) };
+    // De uitslag per getoetst proces: daarmee stelt app.js antwoorden voor (toets-naar-vragen.yaml, via engine.js).
+    P.state.toets = s.toets;
     balk();
   }
   function inPagina(s) {
     const st = standVan(s.stand);
-    P.laad({ ...st, sealBron: st.sealBron || (st.seal ? "vooraf" : null), antwoorden: waarden(s) });
+    P.laad({ ...st, sealBron: st.sealBron || (st.seal ? "vooraf" : null), antwoorden: waarden(s), toets: s.toets });
   }
 
   // ---------------------------------------------------------------- wat app.js aan ons vraagt (window.Omgeving)
@@ -50,8 +52,8 @@
     magNaar: (view) => view === "omgeving" || view === "hoe" || Boolean(O.sessie),
     render,
     bewaar,
-    // Een voorstel uit de toets op het proces, of uit de omgeving (soort organisatie).
-    voorstel: (q) => (O.sessie && O.sessie.voorstellen[q]) || null,
+    // Het soort organisatie volgt uit de omgeving. Voorstellen uit de toets doet app.js zelf, met state.toets.
+    voorstel: (q) => { const v = O.sessie && O.sessie.voorstellen[q]; return v && v.omgeving ? v : null; },
     // Onder de antwoordknoppen: bij wie ligt deze vraag, en toewijzen.
     bijVraag(q) {
       const s = O.sessie;
@@ -184,7 +186,7 @@
         const gekozen = a && a.waarde !== "onbekend" ? a.waarde : undefined;
         return `<article class="qcard omg-vraag"><h3 class="qtext">${esc(d.vraag)}</h3>
           ${d.toelichting ? `<p class="muted small"><b>Waar vind je het antwoord?</b> ${esc(d.toelichting)}</p>` : ""}
-          ${v ? `<p class="prefill">Voorstel ${esc(v.bron)}: <b>${esc(P.antwoordTekst(q, v.waarde, true))}</b>, want ${esc(v.herkomst)}. Kies het om te bevestigen.</p>` : ""}
+          ${v ? `<p class="prefill">Voorstel uit ${esc(v.bron)}: <b>${esc(P.antwoordTekst(q, v.waarde, true))}</b> (${esc(v.herkomst)}). Kies het om te bevestigen.</p>` : ""}
           <div class="answers" role="group">${opties(q).map(([w, t], i) => `<button class="${gekozen === w ? "on" : ""}" data-omg="antwoord" data-a="${q}" data-b="${i}" aria-pressed="${gekozen === w}">${esc(t)}</button>`).join("")}</div>
           <p class="small muted">${gekozen !== undefined ? `Beantwoord door ${esc(a.door)} (${esc(a.rol)}), ${esc(moment(a.op))}.` : "Nog niet beantwoord."} ${esc(d.waarom)}</p></article>`;
       }).join("")}`;
@@ -220,7 +222,8 @@
         <label class="vink"><input type="checkbox" name="k.formeel_kritiek" ${k.formeel_kritiek ? "checked" : ""}> Formeel als kritiek aangewezen</label>
         <label><span>Gevolg als het proces 72 uur uitvalt</span>${keuzeveld("k.gevolg_72u", zelf(T.kritikaliteit.invoer.gevolg_72u), k.gevolg_72u)}</label>
         <label><span>Is er een betrouwbare noodoplossing?</span>${keuzeveld("k.noodoplossing", zelf(T.kritikaliteit.invoer.noodoplossing), k.noodoplossing)}</label>
-        <label><span>Oordeel van de proceseigenaar <span class="muted">(kern of ondersteunend volgt niet uit een regel)</span></span>${keuzeveld("k.oordeel", T.kritikaliteit.waarden.map((w) => [w.id, `${w.label}: ${w.when}`]), k.oordeel, "nog geen oordeel")}</label></fieldset>
+        <label><span>Oordeel van de proceseigenaar <span class="muted">(kern of ondersteunend volgt niet uit een regel)</span></span>${keuzeveld("k.oordeel", T.kritikaliteit.waarden.map((w) => [w.id, `${w.label}: ${w.when}`]), k.oordeel, "nog geen oordeel")}</label>
+        <label><span>Gebruikt het proces data uit basis- of kernregistraties? <span class="muted">(stap 2 van de toets)</span></span>${keuzeveld("x.basisregistratie", [["ja", "ja"], ["nee", "nee"], ["weet-ik-niet", "weet ik niet"]], a.basisregistratie)}</label></fieldset>
       <fieldset><legend>Beschikbaarheid</legend><p class="small muted">${esc(T.beschikbaarheid.question)} ${esc(T.beschikbaarheid.note)} De hoogste score telt.</p>
         ${T.beschikbaarheid.questions.map((q) => vraag(q, keuzeveld(`b.${q.id}`, Object.entries(q.choices).map(([w, s]) => [w, `${w.replace(/-/g, " ")} (score ${s})`]), b[q.id]))).join("")}</fieldset>
       <fieldset><legend>Integriteit</legend><p class="small muted">${esc(T.integriteit.question)} De hoogste score telt.</p>
@@ -261,9 +264,9 @@
       <p class="lead">Een toepassing ondersteunt een of meer processen. Kies ze, doe per proces de toets op kritikaliteit en BIV, en de uitkomst wordt een voorstel bij de vragen. Jij bevestigt elk voorstel.</p>
       ${s.processen.length ? s.processen.map(kaart).join("") : `<p class="muted">Nog geen processen gekozen.</p>`}
       ${voorstellen.length ? `<section class="omg-voorstellen"><h3 class="stap">Voorstellen voor de vragen</h3>
-        <ul>${voorstellen.map(([q, v]) => `<li><b>${esc(D.vragen[q].kort)}: ${esc(P.antwoordTekst(q, v.waarde))}</b> <span class="muted">${esc(v.bron)}, want ${esc(v.herkomst)}</span>
+        <ul>${voorstellen.filter(([q]) => D.vragen[q]).map(([q, v]) => `<li><b>${esc(D.vragen[q].kort)}: ${esc(P.antwoordTekst(q, v.waarde))}</b> <span class="muted">${esc(v.herkomst)}</span>
           ${q in s.antwoorden && s.antwoorden[q].waarde !== "onbekend" ? `<span class="b nagelezen">beantwoord: ${esc(P.antwoordTekst(q, s.antwoorden[q].waarde))}</span>` : ""}</li>`).join("")}</ul>
-        <p class="small muted">De regels hiervoor staan in toets-koppeling.yaml. Een voorstel verschijnt bij de vraag; daar bevestig of wijzig je het.</p>
+        <p class="small muted">De regels hiervoor staan in toets-naar-vragen.yaml. Een voorstel verschijnt bij de vraag; daar bevestig of wijzig je het.</p>
         ${s.mag_alles ? `<p><button class="primary" data-omg="scherm" data-a="vragen">Naar de vragen</button></p>` : ""}</section>` : ""}
       ${s.mag_alles ? `<section class="omg-toevoegen"><h3 class="stap">Proces toevoegen</h3>
         <form data-omg-form="gemma"><label>Wat voor toepassing koop je in? <span class="muted">Zoek in de referentiecomponenten van GEMMA.</span>
@@ -365,6 +368,7 @@
     for (const el of form.elements) {
       if (!el.name) continue;
       const [d, veld] = el.name.split(".");
+      if (d === "x") { if (el.value) uit[veld] = el.value; continue; }
       if (el.type === "checkbox") { if (el.checked) uit[deel[d]][veld] = true; } else if (el.value) uit[deel[d]][veld] = d === "i" ? +el.value : el.value;
     }
     return uit;

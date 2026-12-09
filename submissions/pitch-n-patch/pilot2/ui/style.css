@@ -253,6 +253,8 @@ dialog dd { margin: 0; }
 /* ---------------------------------------------------------------- omgeving per organisatie (alleen onder de server) */
 #omg-balk { background: var(--accent-soft); border-bottom: 1px solid var(--line); padding: 8px max(4vw, 16px); display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; font-size: 14.5px; }
 #omg-balk[hidden] { display: none; }
+/* Onder de server komt de uitslag van de toets uit "Processen"; het losse invulblok op de startpagina vervalt. */
+body.met-omgeving #toets { display: none; }
 #omg-balk .omg-knoppen { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px; }
 #omg-balk button { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 4px 12px; font-size: 14.5px; }
 #omg-balk button:hover { border-color: var(--accent); }
@@ -287,3 +289,14 @@ button.klein { padding: 5px 12px; font-size: 14.5px; }
 .omg-voorstellen li { margin: 6px 0; }
 @media (max-width: 700px) { .omg-toets label { grid-template-columns: 1fr; } }
 @media print { #omg-balk { display: none !important; } }
+.proceshint { display: inline-block; margin: 0 0 14px; padding: 6px 12px; border-radius: 6px; background: #eef3fa; color: var(--accent); font-size: 15px; font-weight: 600; }
+fieldset.tproces { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px 12px; margin: 0 0 10px; }
+fieldset.tproces legend { font-weight: 700; padding: 0 6px; }
+.tvelden { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px 14px; margin-bottom: 6px; }
+.tvelden label { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+.tvelden input, .tvelden select { font: inherit; font-size: 15px; color: var(--ink); padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+table.perproces { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 15px; }
+table.perproces th, table.perproces td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.schaal.klein button { padding: 6px 4px; font-size: 14px; }
+details.perproces-advies { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 0 0 18px; background: var(--paper); }
+details.perproces-advies summary { cursor: pointer; }

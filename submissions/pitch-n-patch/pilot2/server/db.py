@@ -39,7 +39,7 @@ CREATE TABLE IF NOT EXISTS logboek (id INTEGER PRIMARY KEY AUTOINCREMENT, org TE
 """
 
 # Wat van de stand van een sessie wordt bewaard naast de antwoorden (zelfde namen als in ui/app.js).
-STAND = ("seal", "sealBron", "sealReden", "sealVoorstel", "casus", "acties")
+STAND = ("seal", "sealPerProces", "sealBron", "sealReden", "sealVoorstel", "casus", "acties")
 
 
 def nu() -> str:

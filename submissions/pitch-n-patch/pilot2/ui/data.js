@@ -61,9 +61,18 @@ window.DATA = {
    "toelichting": "Vóór de aanbesteding weet je dit vaak uit de marktverkenning: draaien de aanbieders op een eigen datacenter of op een publieke cloud?",
    "waarom": "Dan moeten de eisen door de hele keten gelden, niet alleen bij je contractpartij."
   },
+  "processen_verschillend": {
+   "kort": "Processen van verschillende zwaarte",
+   "wie": "inkoop",
+   "vraag": "Gebruiken processen van duidelijk verschillende zwaarte deze dienst? Bijvoorbeeld vergunningen en jeugdzorgdossiers in hetzelfde zaaksysteem.",
+   "type": "ja_nee",
+   "toelichting": "Zo ja: beantwoord de vragen over gegevens en proces hierna voor het zwaarste proces. In het advies staat dan de keuze hoe je de zware eisen toepast.",
+   "waarom": "De SVB beoordeelt niet de inkoop als geheel, maar de workloads en onderdelen afzonderlijk: één dienst kan onderdelen hebben die een ander profiel vragen. Zo worden zware onderdelen niet weggemiddeld, en wordt niet alles zwaar door één onderdeel (Handreiking Soevereiniteitsprofielen §2.3)."
+  },
   "persoonsgegevens": {
    "kort": "Persoonsgegevens",
    "wie": "privacy",
+   "niveau": "proces",
    "vraag": "Worden er persoonsgegevens verwerkt, ook in accounts, logbestanden of dossiers?",
    "type": "ja_nee",
    "waarom": "Dan is de leverancier verwerker (AVG art. 28), en is doorgifte buiten de EER aan regels gebonden."
@@ -71,6 +80,7 @@ window.DATA = {
   "bijzondere_persoonsgegevens": {
    "kort": "Bijzondere persoonsgegevens",
    "wie": "privacy",
+   "niveau": "proces",
    "vraag": "Gaat het ook om bijzondere persoonsgegevens (gezondheid, strafrechtelijke gegevens) of BSN op grote schaal?",
    "type": "ja_nee",
    "waarom": "Dan weegt wie erbij kan zwaarder: beheer vanuit de EER en sleutelbeheer worden eis of gunningscriterium."
@@ -78,6 +88,7 @@ window.DATA = {
   "gerubriceerd": {
    "kort": "Gerubriceerde informatie",
    "wie": "ciso",
+   "niveau": "proces",
    "vraag": "Gaat het om gerubriceerde informatie (Departementaal Vertrouwelijk of hoger) of om gegevens die de nationale veiligheid raken?",
    "type": "ja_nee",
    "toelichting": "Voor de meeste gegevens van gemeenten, provincies en waterschappen is het antwoord nee.",
@@ -86,6 +97,7 @@ window.DATA = {
   "kritiek_proces": {
    "kort": "Kritiek proces",
    "wie": "ciso",
+   "niveau": "proces",
    "vraag": "Is dit proces kritiek: een vitaal proces, het primaire proces van een essentiële entiteit, of (voor gemeenten) een proces op de IBD-lijst kritieke processen?",
    "type": "ja_nee",
    "toelichting": "Het gaat om dit proces, niet om de organisatie als geheel (elke gemeente valt onder de Cyberbeveiligingswet).",
@@ -102,6 +114,7 @@ window.DATA = {
   "continuiteit": {
    "kort": "Gevolgen van een dag uitval",
    "wie": "ciso",
+   "niveau": "proces",
    "vraag": "Hoe erg is het als de dienst een werkdag niet beschikbaar is?",
    "type": "keuze",
    "opties": {
@@ -119,6 +132,7 @@ window.DATA = {
   "burgerimpact": {
    "kort": "Gevolgen voor inwoners",
    "wie": "proceseigenaar",
+   "niveau": "proces",
    "vraag": "Hoe direct raakt deze dienst inwoners?",
    "type": "keuze",
    "opties": {
@@ -181,6 +195,7 @@ window.DATA = {
   "basisregistratie": {
    "kort": "Basisregistratie",
    "wie": "proceseigenaar",
+   "niveau": "proces",
    "vraag": "Gaat het om een basisregistratie (zoals BAG, BRP of BGT)?",
    "type": "ja_nee",
    "waarom": "Het rijksbrede cloudbeleid zegt dat brongegevens van basisregistraties niet (alleen) in een publieke cloud horen. Dat moet je vooraf afwegen."
@@ -402,6 +417,205 @@ window.DATA = {
      }
     ]
    }
+  }
+ },
+ "toets": {
+  "bron": {
+   "bestand": "data/toets.yaml",
+   "naam": "Classificatietoets proces- en dataclassificatie (beta)"
+  },
+  "velden": {
+   "naam": {
+    "soort": "tekst",
+    "label": "Proces"
+   },
+   "proceskritikaliteit": {
+    "soort": "keuze",
+    "label": "Proceskritikaliteit",
+    "toets": "proceskritikaliteit.values",
+    "opties": [
+     "kritiek",
+     "kern",
+     "ondersteunend",
+     "onbekend"
+    ]
+   },
+   "b": {
+    "soort": "score",
+    "label": "B (beschikbaarheid, hoogste score)",
+    "toets": "biv.beschikbaarheid"
+   },
+   "b3": {
+    "soort": "score",
+    "label": "B3 dienstverlening aan inwoners",
+    "toets": "biv.beschikbaarheid.questions B3"
+   },
+   "v": {
+    "soort": "keuze",
+    "label": "V (vertrouwelijkheid)",
+    "toets": "biv.vertrouwelijkheid.levels",
+    "opties": [
+     "openbaar",
+     "vertrouwelijk",
+     "geheim",
+     "onbekend"
+    ]
+   },
+   "V3": {
+    "soort": "jnw",
+    "label": "V3 levensgevaar of onomkeerbare schade",
+    "toets": "biv.vertrouwelijkheid.questions V3"
+   },
+   "V5": {
+    "soort": "jnw",
+    "label": "V5 niet-openbare persoonsgegevens",
+    "toets": "biv.vertrouwelijkheid.questions V5"
+   },
+   "basisregistratie": {
+    "soort": "jnw",
+    "label": "Gebruikt data uit basisregistraties",
+    "toets": "steps 2"
+   }
+  },
+  "regels": {
+   "kritiek_proces": [
+    {
+     "als": {
+      "proceskritikaliteit": "kritiek"
+     },
+     "dan": true,
+     "waarom": "proceskritikaliteit Kritiek"
+    },
+    {
+     "als": {
+      "proceskritikaliteit": [
+       "kern",
+       "ondersteunend"
+      ]
+     },
+     "dan": false,
+     "waarom": "proceskritikaliteit Kern of Ondersteunend"
+    }
+   ],
+   "continuiteit": [
+    {
+     "als": {
+      "b": [
+       4,
+       5
+      ]
+     },
+     "dan": "hoog",
+     "waarom": "B-score 4 of 5: uitval is kritiek"
+    },
+    {
+     "als": {
+      "b": [
+       3
+      ]
+     },
+     "dan": "midden",
+     "waarom": "B-score 3: uitval is merkbaar"
+    },
+    {
+     "als": {
+      "b": [
+       1,
+       2
+      ]
+     },
+     "dan": "laag",
+     "waarom": "B-score 1 of 2: uitval is beperkt"
+    }
+   ],
+   "burgerimpact": [
+    {
+     "als": {
+      "b3": [
+       4,
+       5
+      ]
+     },
+     "dan": "hoog",
+     "waarom": "B3 4 of 5: dienstverlening aan inwoners hapert binnen een werkdag"
+    },
+    {
+     "als": {
+      "b3": [
+       3
+      ]
+     },
+     "dan": "midden",
+     "waarom": "B3 3: dienstverlening hapert binnen twee werkdagen"
+    },
+    {
+     "als": {
+      "b3": [
+       1,
+       2
+      ]
+     },
+     "dan": "laag",
+     "waarom": "B3 1 of 2: dienstverlening hapert pas na een week"
+    }
+   ],
+   "persoonsgegevens": [
+    {
+     "als": {
+      "V5": "ja"
+     },
+     "dan": true,
+     "waarom": "V5: niet-openbare persoonsgegevens"
+    },
+    {
+     "als": {
+      "v": "openbaar"
+     },
+     "dan": false,
+     "waarom": "V Openbaar: geen niet-openbare persoonsgegevens"
+    }
+   ],
+   "bijzondere_persoonsgegevens": [
+    {
+     "als": {
+      "V3": "ja"
+     },
+     "dan": true,
+     "waarom": "V3: openbaarmaking kan levensgevaar of onomkeerbare schade geven"
+    },
+    {
+     "als": {
+      "v": "openbaar"
+     },
+     "dan": false,
+     "waarom": "V Openbaar"
+    }
+   ],
+   "gerubriceerd": [
+    {
+     "als": {
+      "v": "openbaar"
+     },
+     "dan": false,
+     "waarom": "V Openbaar"
+    }
+   ],
+   "basisregistratie": [
+    {
+     "als": {
+      "basisregistratie": "ja"
+     },
+     "dan": true,
+     "waarom": "stap 2: het proces gebruikt data uit basisregistraties"
+    },
+    {
+     "als": {
+      "basisregistratie": "nee"
+     },
+     "dan": false,
+     "waarom": "stap 2: geen data uit basisregistraties"
+    }
+   ]
   }
  },
  "bouwstenen": {
@@ -2758,6 +2972,199 @@ window.DATA = {
      "source": "dpia-framework",
      "locator": "3.8 Verwerkingslocaties",
      "nagelezen": false
+    }
+   ],
+   "praktijk": []
+  },
+  "B-DIFFERENTIATIE": {
+   "titel": "Vóór publicatie: kiezen hoe je zware eisen toepast bij processen van verschillende zwaarte",
+   "v": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5"
+   ],
+   "varianten": {
+    "zwaar": {
+     "label": "zware eisen: voor alles, per onderdeel of per perceel",
+     "vorm": "voorbereiding",
+     "tekst": "Je hebt de vragen beantwoord voor het zwaarste proces, en dat leidt tot zware eisen. Beslis vóór publicatie hoe je die toepast: (1) voor de hele dienst: het eenvoudigst, maar mogelijk disproportioneel voor de lichtere processen; (2) alleen voor de gegevens en functies van het zware proces, in één contract: dan moet de leverancier dat aantoonbaar kunnen scheiden; of (3) in een apart perceel. Gedeelde functies, zoals identiteit en toegang, sleutelbeheer, logging, back-up en e-mail, krijgen de zwaarte van het zwaarste proces dat ze gebruikt (SVB, Handreiking Soevereiniteitsprofielen §2.3 en §2.4).",
+     "wie": "Eigenaren van de betrokken processen, met inkoop en CISO",
+     "wanneer": "Vóór publicatie, bij het vaststellen van de inkoopstrategie en de percelen"
+    },
+    "vastleggen": {
+     "label": "vastleggen voor welk proces het advies geldt",
+     "vorm": "voorbereiding",
+     "tekst": "Leg vast voor welk proces je de vragen hebt beantwoord, en waarom de andere processen niet zwaarder wegen. Komt er later een zwaarder proces bij op deze dienst, bekijk het advies dan opnieuw (SVB, Handreiking Soevereiniteitsprofielen §2.3).",
+     "wie": "Eigenaren van de betrokken processen",
+     "wanneer": "Vóór publicatie, in de inkoopstrategie"
+    }
+   },
+   "regels": [
+    {
+     "als": {
+      "processen_verschillend": true,
+      "hoog_risico": true
+     },
+     "dan": "zwaar",
+     "waarom": "Processen van verschillende zwaarte en zware eisen: de SVB beoordeelt onderdelen afzonderlijk, zodat niet alles zwaar wordt door één proces, en zware onderdelen niet worden weggemiddeld."
+    },
+    {
+     "als": {
+      "processen_verschillend": true
+     },
+     "dan": "vastleggen",
+     "waarom": "Processen van verschillende zwaarte, maar geen zware eisen: leg vast voor welk proces het advies geldt."
+    }
+   ],
+   "anders": "Eén soort proces, of processen van gelijke zwaarte: het advies geldt voor de hele dienst.",
+   "gibit": null,
+   "passages": [
+    {
+     "id": "",
+     "titel": "",
+     "nagelezen": true,
+     "source": "svb-handreiking-profielen",
+     "locator": "§2.3 (workloads en componenten afzonderlijk duiden) en §2.4"
+    }
+   ],
+   "praktijk": []
+  },
+  "B-AFBAKENING": {
+   "titel": "Afbakening: voor welke processen de dienst is, en welke eisen per proces gelden",
+   "v": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5"
+   ],
+   "varianten": {
+    "afbakening": {
+     "label": "processen en hun classificatie",
+     "vorm": "eis",
+     "tekst": "Opdrachtgever gebruikt de dienst voor deze processen: [processen]. In bijlage [nummer] staat per proces de classificatie (proceskritikaliteit, BIV en SEAL-niveau). Een eis in dit programma die een proces noemt, geldt alleen voor de gegevens en functies van dat proces; de andere eisen gelden voor de hele dienst."
+    }
+   },
+   "regels": [
+    {
+     "als": {
+      "processen_verschillend": true
+     },
+     "dan": "afbakening",
+     "waarom": "Processen van verschillende zwaarte: de inschrijver moet weten welke eisen voor welk deel gelden, anders kan hij er niet op inschrijven en kun je ze niet afdwingen."
+    }
+   ],
+   "anders": "Eén soort proces: alle eisen gelden voor de hele dienst.",
+   "gibit": null,
+   "passages": [
+    {
+     "id": "",
+     "titel": "",
+     "nagelezen": true,
+     "source": "svb-handreiking-profielen",
+     "locator": "§2.3 (workloads en componenten afzonderlijk duiden) en §2.4"
+    }
+   ],
+   "praktijk": []
+  },
+  "B-SCHEIDING": {
+   "titel": "Zwaardere maatregelen alleen waar nodig: het zware proces gescheiden houden",
+   "v": [
+    "V1",
+    "V3",
+    "V5"
+   ],
+   "varianten": {
+    "eis": {
+     "label": "scheiding als eis",
+     "vorm": "eis",
+     "tekst": "Opdrachtnemer houdt de gegevens en functies van [het zwaarste proces] aantoonbaar gescheiden van de rest van de dienst: een eigen omgeving of tenant, eigen sleutels, en eigen logging en back-up. De eisen voor dat proces gelden voor dat gescheiden deel. Opdrachtnemer beschrijft in de inschrijving hoe de scheiding werkt en hoe hij die aantoont."
+    },
+    "gunning": {
+     "label": "scheiding als gunningscriterium",
+     "vorm": "gunningscriterium",
+     "tekst": "Gunningscriterium: hoe goed kan de inschrijver de zwaardere maatregelen alleen toepassen op de gegevens en functies van [het zwaarste proces]? Beoordeeld op: scheiding van omgeving, sleutels, logging en back-up, en hoe gedeelde functies (identiteit en toegang, sleutelbeheer, logging, back-up) het zwaarste niveau volgen."
+    }
+   },
+   "regels": [
+    {
+     "als": {
+      "processen_verschillend": true,
+      "seal": "SEAL-4"
+     },
+     "dan": "eis",
+     "waarom": "SEAL-4 (SVB-profiel C) is selectief: het geldt voor de onderdelen die het nodig hebben, en dan moet de scheiding aantoonbaar zijn (SVB C-OS-01)."
+    },
+    {
+     "als": {
+      "processen_verschillend": true,
+      "hoog_risico": true
+     },
+     "dan": "gunning",
+     "waarom": "Zware eisen voor een deel van de processen: beloon de inschrijver die ze gericht kan toepassen, zodat de lichtere processen niet onnodig zwaar worden."
+    }
+   ],
+   "anders": "Eén soort proces, of geen zware eisen: geen scheiding nodig.",
+   "gibit": null,
+   "passages": [
+    {
+     "id": "",
+     "titel": "",
+     "nagelezen": true,
+     "source": "svb-handreiking-profielen",
+     "locator": "§2.3 (workloads en componenten afzonderlijk duiden) en §2.4"
+    },
+    {
+     "id": "",
+     "titel": "",
+     "nagelezen": true,
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "C-OS-01 (vereiste mate van scheiding bij profiel C) en B-DS-06 (scheiding van datasets waar gevoeligheid dat vereist)"
+    }
+   ],
+   "praktijk": []
+  },
+  "B-HERCLASSIFICATIE": {
+   "titel": "Als het gebruik zwaarder wordt: de eisen van het zwaardere niveau gaan gelden",
+   "v": [
+    "V1",
+    "V3",
+    "V5"
+   ],
+   "varianten": {
+    "contract": {
+     "label": "herclassificatie in de overeenkomst",
+     "vorm": "contract",
+     "tekst": "Gaat opdrachtgever de dienst gebruiken voor een proces met een zwaardere classificatie, of wordt een proces zwaarder geclassificeerd, dan gelden voor de gegevens en functies van dat proces de eisen van dat niveau. Opdrachtnemer werkt mee aan de herbeoordeling en past de maatregelen toe tegen de voorwaarden en tarieven in bijlage [nummer]. Gedeelde functies (identiteit en toegang, sleutelbeheer, logging, back-up) volgen steeds het zwaarste proces dat ze gebruikt."
+    }
+   },
+   "regels": [
+    {
+     "als": {
+      "processen_verschillend": true
+     },
+     "dan": "contract",
+     "waarom": "Processen van verschillende zwaarte: het advies is afgestemd op het huidige gebruik. Komt er een zwaarder proces bij, dan moeten de eisen meegroeien zonder nieuwe aanbesteding."
+    }
+   ],
+   "anders": "Eén soort proces: valt onder de gewone wijzigingsafspraken.",
+   "gibit": null,
+   "passages": [
+    {
+     "id": "",
+     "titel": "",
+     "nagelezen": true,
+     "source": "svb-handreiking-profielen",
+     "locator": "§2.3 (workloads en componenten afzonderlijk duiden) en §2.4"
+    },
+    {
+     "id": "",
+     "titel": "",
+     "nagelezen": true,
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "B-DS-10 (classificatie gekoppeld aan de workload-risicoanalyse; wijzigingen beheerst en herleidbaar). Het mechanisme in de overeenkomst is een keuze van het team."
     }
    ],
    "praktijk": []
@@ -5511,6 +5918,42 @@ window.DATA = {
    "bestand": "casussen/bag-purmerend.yaml"
   },
   {
+   "id": "bsgw-hosting",
+   "naam": "Hosting, storage en kantoorinfrastructuur, BsGW (belastingsamenwerking gemeenten en waterschappen)",
+   "seal": "SEAL-2",
+   "antwoorden": {
+    "organisatie": "decentraal",
+    "dienstmodel": "beheer",
+    "persoonsgegevens": true,
+    "gezamenlijk": true
+   },
+   "herkomst": {
+    "organisatie": "opdrachtgever is de Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW)",
+    "dienstmodel": "aanbesteding \"Hosting, storage en kantoorinfrastructuur\" (VW-TN-343710-04: \"datacenters, waarbij de data van Opdrachtgever binnen de EER is opgeslagen\")",
+    "persoonsgegevens": "\"risico's voor de rechten en vrijheden van betrokkenen waarvan gegevens worden verwerkt in de voorziening\" (VW-TN-343710-03); verwerkersovereenkomst (VW-TN-343710-4-5)",
+    "gezamenlijk": "meerdere gemeenten en waterschappen: de opdrachtgever is een samenwerking van gemeenten en waterschappen"
+   },
+   "bestand": "casussen/bsgw-hosting.yaml"
+  },
+  {
+   "id": "den-helder-datafundament",
+   "naam": "Datafundament, gemeente Den Helder",
+   "seal": "SEAL-2",
+   "antwoorden": {
+    "organisatie": "decentraal",
+    "dienstmodel": "saas",
+    "keten_derde": true,
+    "inrichting": true
+   },
+   "herkomst": {
+    "organisatie": "opdrachtgever is Gemeente Den Helder (Datafundament gemeente Den Helder)",
+    "dienstmodel": "\"voorziening voor SaaS-escrow ten behoeve van de componenten die gehost worden aangeboden\" (VW-TN-440652-E77)",
+    "keten_derde": "\"driepartijenovereenkomst met de hostingpartij en een onafhankelijke escrow-agent\" (VW-TN-440652-E77)",
+    "inrichting": "\"SaaS-escrow ... voor minimaal de IaC, de opgeslagen data en de ETL-pipelines\" (VW-TN-440652-6-3)"
+   },
+   "bestand": "casussen/den-helder-datafundament.yaml"
+  },
+  {
    "id": "ggd-forensisch",
    "naam": "Forensische applicatie, GGD (vervanging eigenbouw)",
    "seal": "SEAL-3",
@@ -5561,6 +6004,20 @@ window.DATA = {
     "apparaten": "hosting en beheer, geen apparaten"
    },
    "bestand": "casussen/hent-amsterdam.yaml"
+  },
+  {
+   "id": "montfoort-financieel",
+   "naam": "Financieel systeem als SaaS, gemeente Montfoort",
+   "seal": "SEAL-2",
+   "antwoorden": {
+    "organisatie": "decentraal",
+    "dienstmodel": "saas"
+   },
+   "herkomst": {
+    "organisatie": "opdrachtgever is Gemeente Montfoort (Gemeente Montfoort - Financieel Systeem)",
+    "dienstmodel": "\"De SaaS-applicatie moet ... ondersteunen\" (eis VW-TN-451800-03)"
+   },
+   "bestand": "casussen/montfoort-financieel.yaml"
   },
   {
    "id": "reseller-standaardprogrammatuur",
@@ -7242,9 +7699,9 @@ window.DATA = {
   },
   "tn-343710": {
    "rol": [
-    "niet"
+    "casus"
    ],
-   "hoe": "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan.",
+   "hoe": "Echte aanbesteding in de voorwaardendatabank (tooling), met voorbeelden bij de bouwstenen. Testcasus: alleen de antwoorden die de voorwaarden dragen, als voorgestelde antwoorden.",
    "afwijking": null,
    "via": [],
    "passages": 0,
@@ -7326,9 +7783,9 @@ window.DATA = {
   },
   "tn-440652": {
    "rol": [
-    "niet"
+    "casus"
    ],
-   "hoe": "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan.",
+   "hoe": "Echte aanbesteding in de voorwaardendatabank (tooling), met voorbeelden bij de bouwstenen. Testcasus: alleen de antwoorden die de voorwaarden dragen, als voorgestelde antwoorden.",
    "afwijking": null,
    "via": [],
    "passages": 0,
@@ -7338,9 +7795,9 @@ window.DATA = {
   },
   "tn-451800": {
    "rol": [
-    "niet"
+    "casus"
    ],
-   "hoe": "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan.",
+   "hoe": "Echte aanbesteding in de voorwaardendatabank (tooling), met voorbeelden bij de bouwstenen. Testcasus: alleen de antwoorden die de voorwaarden dragen, als voorgestelde antwoorden.",
    "afwijking": null,
    "via": [],
    "passages": 0,

@@ -90,6 +90,55 @@
       return { seal: sa.profielen[profiel].seal, profiel, knoppen, onzeker };
     }
 
+    // Uitslag van de classificatietoets per proces -> voorgestelde antwoorden (spiegel van toets_voorstel).
+    const LEEG = [undefined, null, "", ONBEKEND, "weet-ik-niet"];
+    const past = (w, gewenst) => !LEEG.includes(w) && (Array.isArray(gewenst) ? gewenst.includes(w) : w === gewenst);
+    const gewicht = (q, w) => (model.vragen[q].type === "ja_nee" ? Number(w) : Object.keys(model.vragen[q].opties).indexOf(w));
+    function toetsVoorstel(uitslag) {
+      const regels = model.toets.regels;
+      const processen = uitslag.map((p, i) => {
+        const antwoorden = {}, herkomst = {};
+        for (const [q, rs] of Object.entries(regels)) {
+          const r = rs.find((r) => Object.entries(r.als).every(([k, w]) => past(p[k], w)));
+          if (r) { antwoorden[q] = r.dan; herkomst[q] = r.waarom; }
+        }
+        return { naam: p.naam || `proces ${i + 1}`, antwoorden, herkomst };
+      });
+      const antwoorden = {}, herkomst = {};
+      for (const q of Object.keys(regels)) {
+        const kand = processen.filter((p) => q in p.antwoorden);
+        if (!kand.length) continue;
+        let zwaarst = kand[0];
+        for (const p of kand.slice(1)) if (gewicht(q, p.antwoorden[q]) > gewicht(q, zwaarst.antwoorden[q])) zwaarst = p;
+        antwoorden[q] = zwaarst.antwoorden[q];
+        herkomst[q] = `classificatietoets, ${zwaarst.naam}: ${zwaarst.herkomst[q]}`;
+      }
+      if (processen.length > 1) {
+        const verschil = Object.keys(regels).filter((q) =>
+          new Set(processen.filter((p) => q in p.antwoorden).map((p) => JSON.stringify(p.antwoorden[q]))).size > 1);
+        antwoorden.processen_verschillend = verschil.length > 0;
+        herkomst.processen_verschillend = verschil.length
+          ? `classificatietoets: de processen verschillen bij ${verschil.map((q) => model.vragen[q].kort.toLowerCase()).join(", ")}`
+          : "classificatietoets: de processen scoren gelijk";
+      }
+      return { antwoorden, herkomst, processen };
+    }
+
+    // Per bouwsteen de uitkomst per proces, alleen waar die verschilt (spiegel van advies_per_proces).
+    function adviesPerProces(antw, processen, seals) {
+      const per = processen.map((p) => {
+        const a = { ...antw, ...p.antwoorden };
+        if (seals && p.naam in seals) a.seal = seals[p.naam];
+        return [p.naam, advies(a)];
+      });
+      const verschil = {};
+      for (const bid of Object.keys(model.bouwstenen)) {
+        const uit = Object.fromEntries(per.map(([n, r]) => [n, { status: r[bid].status, variant: r[bid].variant }]));
+        if (new Set(Object.values(uit).map((u) => `${u.status}|${u.variant}`)).size > 1) verschil[bid] = uit;
+      }
+      return verschil;
+    }
+
     // Alle vragen waar een bouwsteen (via afgeleide feiten) naar kijkt.
     function afhankelijk(b) {
       const uit = (naam) => model.afgeleid[naam]
@@ -98,7 +147,7 @@
       return new Set(b.regels.flatMap((r) => Object.keys(r.als).flatMap(uit)));
     }
 
-    return { feit, voldoet, beslis, advies, nogNodig, afhankelijk, stelknop, sealVoorstel };
+    return { feit, voldoet, beslis, advies, nogNodig, afhankelijk, stelknop, sealVoorstel, toetsVoorstel, adviesPerProces };
   }
 
   const api = { ONBEKEND, isOnbekend, maak };

@@ -47,3 +47,15 @@ organisaties:
     naam: Voorbeeld-GGD
     organisatie: decentraal
     casussen: [ggd-forensisch]
+  bsgw:
+    naam: BsGW (belastingsamenwerking gemeenten en waterschappen)
+    organisatie: decentraal
+    casussen: [bsgw-hosting]
+  den-helder:
+    naam: Gemeente Den Helder
+    organisatie: decentraal
+    casussen: [den-helder-datafundament]
+  montfoort:
+    naam: Gemeente Montfoort
+    organisatie: decentraal
+    casussen: [montfoort-financieel]

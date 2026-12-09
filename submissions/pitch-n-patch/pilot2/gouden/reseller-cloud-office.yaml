@@ -2,6 +2,7 @@
 # example a cloud-based office suite?" Zelfde casus, ander product: een kantoorsuite als SaaS, via de reseller.
 casus: reseller-standaardprogrammatuur.yaml
 aannames:
+  processen_verschillend: false   # de casus noemt één proces
   dienstmodel: saas               # vervangt het casusantwoord: de suite draait bij de aanbieder
   keten_derde: false              # de aanbieder van de suite draait die zelf
   persoonsgegevens: true
@@ -33,6 +34,10 @@ verwacht:
   B-JURISDICTIE-GUNNING: gunning
   B-RECHT: contract
   B-RESTRISICO: afweging
+  B-DIFFERENTIATIE: niet
+  B-AFBAKENING: niet
+  B-SCHEIDING: niet
+  B-HERCLASSIFICATIE: niet
   B-HEROVERWEGING: contract
   B-EXPORT: eis
   B-STANDAARDEN: eis

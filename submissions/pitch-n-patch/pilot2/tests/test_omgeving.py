@@ -4,8 +4,8 @@ Wat hier bewaakt wordt:
 - een organisatie ziet nooit een sessie van een andere organisatie;
 - alleen de verantwoordelijke, of de rol waaraan een vraag is toegewezen, kan die vraag beantwoorden;
 - elke wijziging staat in het logboek met wie, wanneer, de oude en de nieuwe waarde;
-- de koppeling van toets naar vragen (toets-koppeling.yaml) geeft voorstellen, geen antwoorden, en verwijst naar
-  bestaande vragen en geldige waarden;
+- de uitslag van een getoetst proces past op toets-naar-vragen.yaml, en de voorstellen zijn precies die van
+  advies.toets_voorstel (geen eigen regels in de server);
 - het GEMMA-uittreksel leest de keten component -> service -> bedrijfsfunctie.
 """
 
@@ -155,9 +155,10 @@ def test_elke_wijziging_staat_in_het_logboek(con):
 
 TOETS = {
     "proceskritikaliteit": {"gevolg_72u": "merkbaar", "noodoplossing": "deels", "oordeel": "kern"},
-    "beschikbaarheid": {"B1": "week", "B2": "dag-deel"},
+    "beschikbaarheid": {"B1": "week", "B2": "dag-deel", "B3": "16-werkuren"},
     "integriteit": {"I1": 3},
     "vertrouwelijkheid": {"V1": "nee", "V5": "ja"},
+    "basisregistratie": "ja",
 }
 
 
@@ -171,59 +172,35 @@ IK = {"org_naam": "Gemeente Purmerend", "instellingen": {"organisatie": "decentr
 def test_het_profiel_komt_uit_de_bestaande_toets():
     p = koppeling.profiel("BAG Beheer", TOETS)
     assert (p["proceskritikaliteit"], p["B"], p["B_bepaald_door"], p["I"], p["V"]) == (
-        "kern",
-        4,
-        ["B2"],
-        3,
-        "vertrouwelijk",
-    )
+        "kern", 4, ["B2"], 3, "vertrouwelijk")  # fmt: skip
     with pytest.raises(ValueError):
         koppeling.profiel("X", {"beschikbaarheid": {"B1": "bestaat-niet"}})
+    with pytest.raises(ValueError):
+        koppeling.profiel("X", {"basisregistratie": "misschien"})
+
+
+def test_de_uitslag_heeft_de_velden_van_toets_naar_vragen():
+    """Het profiel wordt alleen omgezet naar de velden die toets-naar-vragen.yaml verwacht; de regels staan daar."""
+    u = koppeling.uitslag(proces("BAG Beheer", TOETS))
+    assert set(u) - {"naam"} <= set(M.toets["velden"])
+    assert u == {"naam": "BAG Beheer", "proceskritikaliteit": "kern", "b": 4, "b3": 3, "v": "vertrouwelijk",
+                 "V3": None, "V5": "ja", "basisregistratie": "ja"}  # fmt: skip
+    # Zonder oordeel van de proceseigenaar is kern of ondersteunend nog niet bekend: dan geen voorstel.
+    zonder = {**TOETS, "proceskritikaliteit": {"gevolg_72u": "merkbaar", "noodoplossing": "deels"}}
+    assert koppeling.uitslag(proces("X", zonder))["proceskritikaliteit"] == "onbekend"
+    assert koppeling.uitslagen([proces("Nog te doen", None)]) == []
 
 
 def test_de_toets_stelt_antwoorden_voor_met_herkomst():
-    v = koppeling.voorstellen([proces("BAG Beheer", TOETS, component="BAG-beheercomponent")], IK)
-    assert {q: x["waarde"] for q, x in v.items()} == {
-        "organisatie": "decentraal",
-        "kritiek_proces": False,
-        "continuiteit": "hoog",
-        "persoonsgegevens": True,
-        "basisregistratie": True,
-    }
-    assert "B4, bepaald door B2" in v["continuiteit"]["herkomst"] and "BAG Beheer" in v["continuiteit"]["herkomst"]
-    assert all(x["herkomst"] and x["bron"] for x in v.values())
-
-
-def test_over_meerdere_processen_telt_het_zwaarste_en_onbekend_geeft_geen_voorstel():
-    licht = proces(
-        "Roosteren", {**TOETS, "beschikbaarheid": {"B1": "meer-dan-een-week"}, "vertrouwelijkheid": {"V5": "nee"}}
-    )
-    kritiek = proces("Uitkeren", {**TOETS, "proceskritikaliteit": {"formeel_kritiek": True}})
-    samen = koppeling.voorstellen([licht, kritiek], IK)
-    assert (
-        samen["kritiek_proces"]["waarde"],
-        samen["continuiteit"]["waarde"],
-        samen["persoonsgegevens"]["waarde"],
-    ) == (True, "hoog", True)
-    assert "Uitkeren" in samen["kritiek_proces"]["herkomst"]
-
-    # Eén proces is nog niet getoetst: de uitkomst kan nog zwaarder worden, dus geen voorstel voor "niet kritiek" of
-    # voor de continuïteit. Wat al zeker is (een proces met persoonsgegevens), blijft een voorstel.
-    half = koppeling.voorstellen([licht, proces("Nog te doen", None)], IK)
-    assert "kritiek_proces" not in half and "continuiteit" not in half and "persoonsgegevens" not in half
-    half = koppeling.voorstellen([proces("BAG Beheer", TOETS), proces("Nog te doen", None)], IK)
-    assert set(half) == {"organisatie", "persoonsgegevens", "basisregistratie"}
-    assert set(koppeling.voorstellen([], IK)) == {"organisatie"}
-
-
-def test_de_koppelregels_verwijzen_naar_bestaande_vragen_en_geldige_antwoorden():
-    r = koppeling.regels()
-    assert not A.controleer_antwoorden(M, {x["vraag"]: x["dan"] for x in r["regels"]}, "SEAL-2")
-    for x in r["regels"]:
-        assert not A.controleer_antwoorden(M, {x["vraag"]: x["dan"]}, "SEAL-2")
-        assert set(x["als"]) <= {"kritikaliteit", "b", "v", "basisregistratie"}
-    v_vragen = {q["id"] for q in koppeling.toets_definitie()["vertrouwelijkheid"]["questions"]}
-    assert all(set(x["als"].get("v", {})) <= v_vragen for x in r["regels"])
+    v = koppeling.voorstellen(M, [proces("BAG Beheer", TOETS), proces("Nog te doen", None)], IK)
+    assert v == {q: v[q] for q in v} and v["organisatie"]["omgeving"] is True
+    # Precies wat advies.toets_voorstel met dezelfde uitslag voorstelt: hier staat geen eigen regel.
+    verwacht = A.toets_voorstel(M, [koppeling.uitslag(proces("BAG Beheer", TOETS))])
+    assert {q: x["waarde"] for q, x in v.items() if q != "organisatie"} == verwacht["antwoorden"]
+    assert (v["kritiek_proces"]["waarde"], v["continuiteit"]["waarde"], v["persoonsgegevens"]["waarde"]) == (
+        False, "hoog", True)  # fmt: skip
+    assert "BAG Beheer" in v["continuiteit"]["herkomst"] and all(x["herkomst"] and x["bron"] for x in v.values())
+    assert set(koppeling.voorstellen(M, [], IK)) == {"organisatie"}
 
 
 def test_een_toegewezen_toets_vult_alleen_die_rol_in(con):
@@ -242,10 +219,7 @@ def test_een_toegewezen_toets_vult_alleen_die_rol_in(con):
         },
     )
     pid = s["processen"][0]["id"]
-    assert (
-        s["processen"][0]["extra"]["biv"] == {"B": 2, "I": 3, "V": 1}
-        and s["voorstellen"]["basisregistratie"]["waarde"] is True
-    )
+    assert s["processen"][0]["extra"]["biv"] == {"B": 2, "I": 3, "V": 1} and s["toets"] == []
     invullen = {"id": sid, "proces": pid, "toets": TOETS}
 
     geweigerd(403, lambda: app.toets_invullen(con, petra, invullen))

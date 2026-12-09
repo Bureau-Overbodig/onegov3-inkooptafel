@@ -100,3 +100,71 @@ def test_elke_bouwsteen_heeft_bronpassages_in_de_ui():
 def test_diagrammen_zijn_actueel():
     for naam, inhoud in diagrammen.render().items():
         assert (HERE / "ui" / "diagrammen" / naam).read_text(encoding="utf-8") == inhoud, "draai: python ui/build.py"
+
+
+NODE_TOETS = r"""
+globalThis.window = globalThis;
+require(process.argv[1] + "/data.js");
+const E = require(process.argv[1] + "/engine.js").maak(window.DATA);
+const sets = JSON.parse(require("fs").readFileSync(0, "utf8"));
+process.stdout.write(JSON.stringify(sets.map((u) => E.toetsVoorstel(u))));
+"""
+
+
+def toetsuitslagen() -> list[list[dict]]:
+    rnd = random.Random(20261210)
+    velden = M.toets["velden"]
+    keuzes = {
+        "keuze": lambda v: v["opties"],
+        "score": lambda v: [1, 2, 3, 4, 5],
+        "jnw": lambda v: ["ja", "nee", "weet-ik-niet"],
+    }
+    uit = []
+    for _ in range(300):
+        processen = []
+        for i in range(rnd.randint(1, 3)):
+            p = {"naam": f"P{i}"} if rnd.random() < 0.8 else {}
+            for k, v in velden.items():
+                if v["soort"] != "tekst" and rnd.random() < 0.85:
+                    p[k] = rnd.choice(keuzes[v["soort"]](v))
+            processen.append(p)
+        uit.append(processen)
+    return uit
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node niet beschikbaar")
+def test_engine_js_vertaalt_de_toets_als_advies_py():
+    sets = toetsuitslagen()
+    uit = subprocess.run(
+        ["node", "-e", NODE_TOETS, str(HERE / "ui")], input=json.dumps(sets), capture_output=True, text=True, check=True
+    )
+    for u, j in zip(sets, json.loads(uit.stdout), strict=True):
+        assert j == A.toets_voorstel(M, u), f"verschil bij {u}"
+
+
+NODE_PER_PROCES = r"""
+globalThis.window = globalThis;
+require(process.argv[1] + "/data.js");
+const E = require(process.argv[1] + "/engine.js").maak(window.DATA);
+const sets = JSON.parse(require("fs").readFileSync(0, "utf8"));
+process.stdout.write(JSON.stringify(sets.map(([a, p, s]) => E.adviesPerProces(a, p, s))));
+"""
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node niet beschikbaar")
+def test_engine_js_advies_per_proces_als_advies_py():
+    rnd = random.Random(20261211)
+    sets = []
+    for antw, uitslag in zip(antwoordsets()[:120], toetsuitslagen()[:120], strict=True):
+        processen = A.toets_voorstel(M, uitslag)["processen"]
+        seals = {p["naam"]: rnd.choice(A.SEALS) for p in processen if rnd.random() < 0.6}
+        sets.append([antw, processen, seals])
+    uit = subprocess.run(
+        ["node", "-e", NODE_PER_PROCES, str(HERE / "ui")],
+        input=json.dumps(sets),
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    for (a, p, s), j in zip(sets, json.loads(uit.stdout), strict=True):
+        assert j == A.advies_per_proces(M, a, p, s), f"verschil bij {a}, {p}, {s}"
