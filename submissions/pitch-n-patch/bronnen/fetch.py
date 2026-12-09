@@ -1,7 +1,8 @@
 """Download the source documents listed in manifest.yaml into cache/ and extract plain text.
 
-Third-party documents are not committed to this repository (see CONTRIBUTING.md:
-"link to them; do not copy protected texts"). This script makes the local copy reproducible.
+Documents we may redistribute for certain (manifest: in_repo: true, legal basis in 'licentie') are committed in
+documenten/. Everything else is not committed (CONTRIBUTING.md: "link to them; do not copy protected texts"):
+this script downloads it to cache/, so every developer can build the same local copy.
 
     python fetch.py              # download everything that is missing, then extract text
     python fetch.py --check      # only verify hashes of what is in cache/
@@ -34,6 +35,7 @@ from pathlib import Path
 import yaml
 
 HERE = Path(__file__).resolve().parent
+DOCS = HERE / "documenten"
 CACHE = HERE / "cache"
 TEXT = CACHE / "txt"
 UA = "onegov3-inkooptafel-fetch/0.1 (+https://github.com/govtechnl/onegov3-inkooptafel)"
@@ -191,21 +193,25 @@ def main() -> int:
 
     manifest = yaml.safe_load((HERE / "manifest.yaml").read_text(encoding="utf-8"))
     CACHE.mkdir(exist_ok=True)
+    DOCS.mkdir(exist_ok=True)
     TEXT.mkdir(exist_ok=True)
     problems = 0
+
+    def plek(d: dict) -> Path:
+        return (DOCS if d.get("in_repo") else CACHE) / d["file"]
 
     jobs = []
     manual = []
     for d in manifest.get("documents", []):
         if d.get("manual"):
             manual.append(d)
-            if not (CACHE / d["file"]).exists():
+            if not plek(d).exists():
                 continue
-        jobs.append((d["file"], d.get("sha256"), lambda d=d: (d["url"], get(d["url"]))))
+        jobs.append((plek(d), d.get("sha256"), lambda d=d: (d["url"], get(d["url"]))))
     for d in manifest.get("laws_nl", []):
-        jobs.append((d["file"], None, lambda d=d: bwb_latest(d["bwb_id"])))
+        jobs.append((plek(d), None, lambda d=d: bwb_latest(d["bwb_id"])))
     for d in manifest.get("laws_eu", []):
-        jobs.append((d["file"], None, lambda d=d: (d["celex"], cellar_nl(d["celex"]))))
+        jobs.append((plek(d), None, lambda d=d: (d["celex"], cellar_nl(d["celex"]))))
 
     repo_root = HERE.parents[2]
     for rel in manifest.get("repo_files", []):
@@ -218,8 +224,8 @@ def main() -> int:
             text_pdf(src, dst)
             print(f"text     {rel}")
 
-    for name, expected, fetch in jobs:
-        path = CACHE / name
+    for path, expected, fetch in jobs:
+        name = path.name
         if args.check:
             if not path.exists():
                 print(f"MISSING  {name}")
