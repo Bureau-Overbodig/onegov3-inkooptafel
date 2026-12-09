@@ -14,6 +14,7 @@
 
 vragen:
   dienstmodel:
+    kort: "Wat je inkoopt"
     vraag: "Wat koop je in?"
     type: keuze
     opties:
@@ -21,89 +22,106 @@ vragen:
       platform: "Platform of infrastructuur (PaaS/IaaS): jij of een ander draait er iets op"
       beheer: "Hosting en/of beheer van je eigen applicaties door de leverancier"
       licentie: "Alleen licenties: de software draait bij jou"
+    kort_opties: {saas: "SaaS", platform: "PaaS/IaaS", beheer: "hosting en beheer", licentie: "licenties"}
     waarom: "Het dienstmodel bepaalt of de leverancier je gegevens en systemen in handen heeft. Daar hangen de meeste soevereiniteitseisen aan."
 
   toegang_gegevens:
+    kort: "Leverancier kan bij gegevens"
     vraag: "Kan de leverancier toch bij je gegevens, bijvoorbeeld via support op afstand, telemetrie of een cloudfunctie in de software?"
     type: ja_nee
     toelichting: "Ook bij software die bij jou draait, kan de leverancier toegang hebben. Kijk naar supportafspraken en of de software gegevens naar de leverancier stuurt."
     waarom: "Dan gelden de eisen over toegang, locatie en vorderingen ook bij een licentie."
 
   via_reseller:
+    kort: "Via een reseller"
     vraag: "Koop je via een tussenpartij (reseller) in plaats van rechtstreeks bij de maker of aanbieder?"
     type: ja_nee
     waarom: "Een reseller draait niets. De eisen moeten dan bij de maker of aanbieder terechtkomen, en de reseller moet dat aantonen."
 
   keten_derde:
+    kort: "Draait (deels) bij een derde"
     vraag: "Draait de dienst (deels) bij een andere partij dan de leverancier, bijvoorbeeld een groot cloudplatform?"
     type: ja_nee
     toelichting: "Vóór de aanbesteding weet je dit vaak uit de marktverkenning: draaien de aanbieders op een eigen datacenter of op een publieke cloud?"
     waarom: "Dan moeten de eisen door de hele keten gelden, niet alleen bij je contractpartij."
 
   persoonsgegevens:
+    kort: "Persoonsgegevens"
     vraag: "Worden er persoonsgegevens verwerkt, ook in accounts, logbestanden of dossiers?"
     type: ja_nee
     waarom: "Dan is de leverancier verwerker (AVG art. 28), en is doorgifte buiten de EER aan regels gebonden."
 
   bijzondere_persoonsgegevens:
+    kort: "Bijzondere persoonsgegevens"
     vraag: "Gaat het ook om bijzondere persoonsgegevens (gezondheid, strafrechtelijke gegevens) of BSN op grote schaal?"
     type: ja_nee
     waarom: "Dan weegt wie erbij kan zwaarder: beheer vanuit de EER en sleutelbeheer worden eis of gunningscriterium."
 
   gerubriceerd:
+    kort: "Gerubriceerde informatie"
     vraag: "Gaat het om gerubriceerde informatie (Departementaal Vertrouwelijk of hoger) of om gegevens die de nationale veiligheid raken?"
     type: ja_nee
     toelichting: "Voor gewone gemeentelijke gegevens is het antwoord nee."
     waarom: "Dan gelden de ABRO-eisen als referentie: gegevens in Nederland of de EER en sleutels bij de gemeente."
 
   kritiek_proces:
+    kort: "Kritiek proces"
     vraag: "Is dit proces kritiek: staat het op de IBD-lijst kritieke processen gemeenten, of is het een vitaal proces?"
     type: ja_nee
     toelichting: "Het gaat om dit proces, niet om de gemeente als geheel (elke gemeente valt onder de Cyberbeveiligingswet)."
     waarom: "Bij kritieke processen raadt het rijksbrede cloudbeleid af om af te nemen onder niet-EU-recht. Dat vraagt een vooraf onderbouwde afweging en zwaardere exit- en continuïteitseisen."
 
   niet_eu_markt:
+    kort: "Aanbieders onder niet-EU-recht in de markt"
     vraag: "Komen er volgens de marktverkenning aanbieders in aanmerking die (via moeder, platform of support) onder recht van buiten de EU vallen?"
     type: ja_nee
     toelichting: "Je kent de winnaar nog niet. Het gaat erom of de markt zulke aanbieders bevat: dan moet je vooraf bepalen hoe je dat risico weegt."
     waarom: "Herkomst mag geen knock-out zijn. Je legt dan vóór publicatie vast welk restrisico je accepteert, en vraagt functionele maatregelen."
 
   continuiteit:
+    kort: "Gevolgen van een dag uitval"
     vraag: "Hoe erg is het als de dienst een werkdag niet beschikbaar is?"
     type: keuze
     opties:
       laag: "Vervelend, maar het werk kan wachten"
       midden: "Hinderlijk: burgers of wettelijke termijnen merken het"
       hoog: "Ernstig: veiligheid, gezondheid of een wettelijke plicht komt in gevaar"
+    kort_opties: {laag: "laag", midden: "midden", hoog: "hoog"}
     waarom: "Bepaalt hoe zwaar back-up buiten de leverancier, uitwijk en een noodscenario moeten zijn."
 
   inrichting:
+    kort: "Veel inrichting of maatwerk"
     vraag: "Wordt er veel ingericht, geconfigureerd of maatwerk gebouwd dat je bij een overstap zou kwijtraken?"
     type: ja_nee
     waarom: "Dan moet ook de inrichting (configuratie, maatwerk, scripts) mee kunnen, niet alleen de gegevens."
 
   vervangbaarheid:
+    kort: "Genoeg alternatieven"
     vraag: "Zijn er volgens de marktverkenning genoeg alternatieven om later over te stappen?"
     type: ja_nee
     toelichting: "Nee als er maar één of twee aanbieders zijn, of als een overstap jaren kost."
     waarom: "Bij weinig alternatieven moet je de overstap vooraf zwaarder borgen: getest exitplan, escrow."
 
   gezamenlijk:
+    kort: "Samen inkopen"
     vraag: "Koop je samen met andere organisaties in?"
     type: ja_nee
     waarom: "Dan moet elke deelnemer zijn eigen gegevens apart kunnen meenemen."
 
   ai:
+    kort: "AI die met je gegevens werkt"
     vraag: "Zit er AI in de dienst die met je gegevens werkt (bijvoorbeeld een taalmodel of automatische beoordeling)?"
     type: ja_nee
     waarom: "Dan wil je vastleggen dat je gegevens niet worden gebruikt om modellen te trainen, en waar de AI draait."
 
   apparaten:
+    kort: "Apparaten of sensoren"
     vraag: "Koop je apparaten of sensoren die gegevens maken (camera's, sensoren, meters)?"
     type: ja_nee
     waarom: "Dan geeft de Data Act de gemeente recht op die gegevens; dat neem je op."
 
   basisregistratie:
+    kort: "Basisregistratie"
     vraag: "Gaat het om een basisregistratie (zoals BAG, BRP of BGT)?"
     type: ja_nee
     waarom: "Het rijksbrede cloudbeleid zegt dat brongegevens van basisregistraties niet (alleen) in een publieke cloud horen. Dat moet je vooraf afwegen."

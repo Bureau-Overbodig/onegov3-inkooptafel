@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soevereiniteit in je aanbesteding · pilot 2</title>
+<meta name="description" content="Beantwoord een handvol vragen en zie welke teksten over soevereiniteit in je aanbesteding horen, met bron en redenering.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Opbouw van de pagina. Inhoud komt uit data.js (gegenereerd uit de YAML), de beslissingen uit engine.js,
+     de interactie uit app.js. Hier staan alleen de vaste delen. -->
+<header>
+  <div>
+    <h1>Soevereiniteit in je aanbesteding</h1>
+    <p>Een handvol vragen. Daarna weet je welke teksten erin horen, en waarom.</p>
+  </div>
+  <nav class="steps" aria-label="Stappen">
+    <button data-view="start" class="on">1 · Uitgangspunt</button>
+    <button data-view="vragen" disabled>2 · Vragen</button>
+    <button data-view="advies" disabled>3 · Advies</button>
+  </nav>
+  <button class="uitlegknop" data-uitleg="top" aria-haspopup="dialog">Wat betekent wat?</button>
+</header>
+
+<main class="wrap">
+  <section class="view on" id="v-start" aria-labelledby="start-kop">
+    <h2 id="start-kop">Waar begin je?</h2>
+    <p class="lead">Deze tool vertelt welke teksten over <b>soevereiniteit</b> in je aanbesteding horen: eisen, gunningscriteria en contractbepalingen, plus wat je vóór publicatie zelf vastlegt. Gewone beveiliging en privacy horen er ook in, maar vallen buiten dit advies.</p>
+    <div class="block">
+      <h3><span class="num">1</span>Welk SEAL-niveau geldt voor deze inkoop?</h3>
+      <p class="muted small">Het niveau ligt vooraf vast: het volgt uit de classificatie van je proces en gegevens. Het bepaalt hoe zwaar de eisen zijn. <button class="link" data-uitleg="seal">Wat is SEAL?</button></p>
+      <div class="choices" id="seals"></div>
+    </div>
+    <div class="block">
+      <h3><span class="num">2</span>Wil je antwoorden laten voorstellen?</h3>
+      <p class="muted small">Heb je al een stuk, zoals een aankondiging of casusbeschrijving? Dan stellen we per vraag een antwoord voor, met de zin waar het vandaan komt. Een voorstel is nooit een besluit: jij bevestigt of wijzigt elk antwoord. <button class="link" data-uitleg="voorstel">Hoe werkt een voorstel?</button></p>
+      <div class="choices" id="casussen"></div>
+    </div>
+    <p><button class="primary" id="start" disabled>Start de vragen →</button>
+      <span class="muted small" id="start-hint">Kies eerst een SEAL-niveau.</span></p>
+  </section>
+
+  <section class="view" id="v-vragen" aria-label="Vragen">
+    <div class="qgrid">
+      <div>
+        <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+        <article class="qcard" id="qcard" aria-live="polite"></article>
+      </div>
+      <aside class="rail" id="rail" aria-label="Tussenstand"></aside>
+    </div>
+  </section>
+
+  <section class="view" id="v-advies" aria-label="Advies"></section>
+</main>
+
+<dialog id="uitleg" aria-labelledby="uitleg-kop">
+  <form method="dialog"><button class="sluit" aria-label="Sluiten">×</button></form>
+  <div id="uitleg-inhoud"></div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

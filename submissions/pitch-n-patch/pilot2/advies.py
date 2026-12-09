@@ -116,19 +116,20 @@ class Beslissing:
     waarom: str = ""
     ontbreekt: set[str] = field(default_factory=set)
     mogelijk: list[str] = field(default_factory=list)  # bij open: de varianten die nog kunnen
+    regel: int | None = None  # welke regel besliste (of open liet); None = geen regel paste
 
 
 def beslis(model: Model, b: dict, antw: dict) -> Beslissing:
     for i, regel in enumerate(b["regels"]):
         w, o = voldoet(model, regel["als"], antw)
         if w is True:
-            return Beslissing("op", regel["dan"], regel["waarom"])
+            return Beslissing("op", regel["dan"], regel["waarom"], regel=i)
         if w is None:
             mogelijk = []
             for r in b["regels"][i:]:
                 if voldoet(model, r["als"], antw)[0] is not False and r["dan"] not in mogelijk:
                     mogelijk.append(r["dan"])
-            return Beslissing("open", None, regel["waarom"], o, mogelijk)
+            return Beslissing("open", None, regel["waarom"], o, mogelijk, regel=i)
     return Beslissing("niet", None, b["anders"])
 
 
@@ -239,10 +240,17 @@ def check(model: Model, items: list[dict], srcs: dict) -> list[tuple[str, str, s
             for k in r["als"]:
                 if k not in model.vragen and k not in model.afgeleid and k != "seal":
                     out.append(("FOUT", bid, f"regel gebruikt onbekend feit {k}"))
+        vormen = [v["vorm"] for v in b["varianten"].values()]
         for vid, var in b["varianten"].items():
+            if vormen.count(var["vorm"]) > 1 and not var.get("label"):
+                out.append(
+                    ("FOUT", bid, f"variant {vid}: twee varianten van dezelfde soort hebben elk een label nodig")
+                )
             if var["vorm"] not in VORMEN:
                 out.append(("FOUT", bid, f"variant {vid}: onbekende vorm {var['vorm']}"))
-    for q in model.vragen:
+    for q, d in model.vragen.items():
+        if not d.get("kort"):
+            out.append(("FOUT", q, "vraag zonder kort label (voor tabellen en uitleg)"))
         if not any(q in afhankelijk(model, b) for b in model.bouwstenen.values()):
             out.append(("FOUT", q, "vraag waar geen bouwsteen van afhangt"))
     return out

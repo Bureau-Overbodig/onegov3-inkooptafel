@@ -29,9 +29,11 @@ bouwstenen:
     v: [V3]
     varianten:
       eer:
+        label: "in de EER"
         vorm: eis
         tekst: "Opdrachtnemer slaat de gegevens van opdrachtgever op en verwerkt ze uitsluitend binnen de EER. Dit geldt ook voor back-ups, metadata, logbestanden en telemetrie. Opdrachtnemer geeft per locatie aan welke gegevens daar staan."
       nl_eer_abro:
+        label: "in Nederland of de EER (ABRO)"
         vorm: eis
         tekst: "Opdrachtnemer slaat de gegevens op en verwerkt ze uitsluitend in Nederland of, waar de ABRO dat toestaat, binnen de EER, inclusief back-ups, metadata, logbestanden en telemetrie. Toegang van buiten deze locaties is uitgesloten."
     regels:
@@ -248,9 +250,11 @@ bouwstenen:
     v: [V2]
     varianten:
       motivering:
+        label: "met motivering (kritiek proces)"
         vorm: voorbereiding
         tekst: "Leg vóór publicatie vast welk restrisico van toegang onder niet-EU-recht je accepteert, waarom, en welke maatregelen je vraagt. Bij een kritiek proces of BBN3: motiveer waarom een aanbieder onder niet-EU-recht aanvaardbaar is, en of er een Europees alternatief is (rijksbeleid §4.3; VNG G16)."
       afweging:
+        label: "afweging restrisico"
         vorm: voorbereiding
         tekst: "Leg vóór publicatie vast welk restrisico van toegang onder niet-EU-recht je accepteert en welke functionele maatregelen je daarom vraagt (rijksbeleid §3.1)."
     regels:
@@ -303,9 +307,11 @@ bouwstenen:
     v: [V4]
     varianten:
       getest:
+        label: "getest exitplan"
         vorm: contract
         tekst: "Opdrachtnemer levert binnen drie maanden na ingang een exitplan (gegevens, inrichting, migratie, verwijdering met bewijs) en test het met opdrachtgever vóór de eerste verlenging. Bij beëindiging ondersteunt hij de overstap tegen vooraf afgesproken tarieven."
       basis:
+        label: "exitplan"
         vorm: contract
         tekst: "Opdrachtnemer levert een exitplan (gegevens, migratie, verwijdering met bewijs) en ondersteunt bij beëindiging de overstap naar opdrachtgever of een opvolger tegen vooraf afgesproken tarieven."
     regels:
@@ -425,9 +431,11 @@ bouwstenen:
     v: [V5]
     varianten:
       onafhankelijk:
+        label: "onafhankelijk van de leverancier"
         vorm: eis
         tekst: "Opdrachtgever ontvangt periodiek een volledige back-up in een bruikbaar formaat, of de back-up staat bij een partij die onafhankelijk is van opdrachtnemer. Herstel wordt jaarlijks aantoonbaar getest."
       inzicht:
+        label: "inzicht in back-up en herstel"
         vorm: eis
         tekst: "Opdrachtnemer geeft inzicht in back-up en herstel (frequentie, locatie, hersteltijd) en toont herstel periodiek aan."
     regels:

@@ -4,6 +4,8 @@
 
 Alles hieronder is aan dat doel getoetst. Een casus of een bestaand aanbestedingsstuk is niets meer dan een bron van voorgestelde antwoorden, precies zoals een AI-voorstel later zou werken. Een mens bevestigt elk antwoord.
 
+**De UI:** open [`ui/index.html`](ui/index.html) met een dubbelklik (werkt offline). Je kiest het SEAL-niveau en eventueel een casus voor voorgestelde antwoorden. Daarna krijg je alleen de vragen die bij jouw inkoop iets uitmaken, en dan het advies.
+
 ```bash
 python advies.py -i --seal SEAL-2                      # nieuwe inkoop: vraag voor vraag
 python advies.py casussen/bag-purmerend.yaml -i        # met de casus als voorstel per vraag
@@ -80,4 +82,37 @@ Het aantal vragen hangt af van de antwoorden: bij licenties zonder toegang tot g
 - **De bouwsteenteksten zijn concepten**, gebaseerd op de nagelezen kern van pilot 1. De passages die als "nog niet nagelezen" in het advies staan, komen uit de kandidaten.
 - **De BIV-classificatie en het SEAL-niveau zitten er niet in.** Die zijn invoer.
 - **Niet uitgewerkt:** AI Act, CRA en Woo, en de lijst open standaarden van het Forum Standaardisatie (alleen genoemd).
-- **Nog niet gebouwd:** een UI. De wizard is nu een CLI (`-i`). De UI van pilot 1 kan op dit model worden omgezet.
+
+## De UI: alles navolgbaar
+
+| Bestand | Rol |
+|---|---|
+| `ui/index.html` | De vaste opbouw van de pagina |
+| `ui/style.css` | De opmaak |
+| `ui/app.js` | Weergave en navigatie; geen inhoud en geen beslisregels |
+| `ui/engine.js` | De beslismotor, regel voor regel gelijk aan `advies.py`. `tests/test_ui_pilot2.py` vergelijkt beide op de gouden casussen en 400 willekeurige antwoordsets |
+| `ui/data.js` | Gegenereerd door `python ui/build.py` uit de YAML. Een test faalt als hij niet actueel is |
+
+Wat de gebruiker ziet:
+- **Per vraag:**
+  - waar je het antwoord vindt;
+  - waarom we het vragen;
+  - over welke onderdelen het mee beslist;
+  - bij een voorstel uit een casus: de zin waarop het voorstel rust.
+
+  Na elk antwoord zie je wat er in het advies verandert.
+- **Per tekst in het advies:**
+  - de soort (eis, gunningscriterium, overeenkomst, vóór publicatie);
+  - de soevereiniteitsvraag (V1–V5);
+  - **waarom**;
+  - **bepaald door**: welke antwoorden de doorslag gaven, met een link om ze te wijzigen;
+  - de hele **beslistabel**, met de regel die bij jou gold gemarkeerd;
+  - de **bronpassages**, met vindplaats en of ze nagelezen zijn.
+- **Overwogen en niet nodig:** elk onderdeel met de reden, voor je dossier.
+- **Je antwoorden:** per antwoord of het van jou komt of een bevestigd voorstel is. Ook staat erbij welke vragen niet gesteld zijn, en waarom.
+- **"Wat betekent wat?":** elk label (SEAL, V1–V5, soort tekst, nagelezen, open punt, afgeleid feit, GIBIT) opent de uitleg op de juiste plek.
+- **Overig:**
+  - sneltoetsen (1–4, ? en Enter);
+  - kopiëren per tekst of alles;
+  - afdrukken;
+  - je antwoorden blijven bewaard in je browser.
