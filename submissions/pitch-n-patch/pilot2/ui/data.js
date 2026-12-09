@@ -445,6 +445,11 @@ window.DATA = {
     "label": "B (beschikbaarheid, hoogste score)",
     "toets": "biv.beschikbaarheid"
    },
+   "i": {
+    "soort": "score",
+    "label": "I (integriteit, hoogste score)",
+    "toets": "biv.integriteit"
+   },
    "b3": {
     "soort": "score",
     "label": "B3 dienstverlening aan inwoners",

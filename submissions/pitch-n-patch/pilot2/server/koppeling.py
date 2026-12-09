@@ -98,6 +98,7 @@ def uitslag(proces: dict) -> dict:
         # "beoordeling-nodig": kern of ondersteunend is een oordeel dat nog ontbreekt; dan geen voorstel.
         "proceskritikaliteit": kritikaliteit if kritikaliteit in ("kritiek", "kern", "ondersteunend") else "onbekend",
         "b": pr["B"],
+        "i": pr.get("I"),
         # Met de BIV uit GEMMA zijn de losse vragen (B3, V3, V5) niet beantwoord: daar komt dan geen voorstel uit.
         "b3": keuzes["B3"][b3] if b3 and not gemma else None,
         "v": pr["V"] if pr["V"] in ("openbaar", "vertrouwelijk", "geheim") else "onbekend",

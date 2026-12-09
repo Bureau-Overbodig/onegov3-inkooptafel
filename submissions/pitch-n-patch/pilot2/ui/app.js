@@ -91,10 +91,12 @@
   const begrippenIn = (tekst) => [...new Set([...String(tekst).matchAll(BEGRIP_RE)].map((m) => BEGRIP_VAN[m[0].toLowerCase()]))];
   const bronVanBegrip = (b) => (b.bron ? `<span class="muted small">Bron: ${esc(b.bron.naam)}, ${esc(b.bron.locator)}.</span>` : "");
 
+  // Hetzelfde venstertje toont ook korte uitleg achter een icoon (data-tip): platte tekst, een regel per alinea.
+  const tipHTML = (t) => t.split("\n").map((r, i) => (i ? `<span class="tipregel">${esc(r)}</span>` : esc(r))).join("");
   function toonBegrip(el) {
-    const b = D.begrippen[el.dataset.begrip];
     const pop = $("#begrip-pop");
-    pop.innerHTML = `<b>${esc(b.term)}</b> ${esc(b.uitleg)} ${bronVanBegrip(b)}`;
+    if (el.dataset.tip) pop.innerHTML = tipHTML(el.dataset.tip);
+    else { const b = D.begrippen[el.dataset.begrip]; pop.innerHTML = `<b>${esc(b.term)}</b> ${esc(b.uitleg)} ${bronVanBegrip(b)}`; }
     pop.hidden = false;
     const r = el.getBoundingClientRect();
     const breed = Math.min(360, window.innerWidth - 24);
@@ -167,7 +169,6 @@
     }
     return uit;
   }
-  const herkomstHTML = (v) => (!v.herkomst ? "" : v.toets ? ` (${esc(v.herkomst)})` : `, want <q>${esc(v.herkomst.replace(/^"|"$/g, ""))}</q>`);
 
   function telling(res) {
     const t = { open: 0, niet: 0, op: 0, perVorm: Object.fromEntries(D.vormen.map((v) => [v.id, 0])) };
@@ -182,6 +183,7 @@
     // Met een omgeving per organisatie (omgeving.js) kies je eerst een sessie; tot dan blijf je in het overzicht.
     if (window.Omgeving && !window.Omgeving.magNaar(view)) view = "omgeving";
     state.view = view;
+    verbergBegrip();
     // Het niveau herzien doe je bij de vragen. Ga je weg zonder iets vast te leggen, dan blijft het oude niveau staan.
     if (view !== "vragen") state.sealHerzien = false;
     for (const v of ["start", "vragen", "advies", "hoe", "hulp", "omgeving"]) $(`#v-${v}`).classList.toggle("on", v === view);
@@ -210,18 +212,23 @@
     const n = state.seal && D.seal.niveaus[state.seal];
     $("#seal-uitleg").innerHTML = n
       ? `<b>${esc(n.titel)}.</b> ${esc(n.uitleg)} <button class="link" data-seal="">Toch niet: stel een niveau voor</button>`
-      : `<button class="link" data-uitleg="seal">Wat is SEAL?</button>`;
+      : "";
+    $("#seal-status").innerHTML = state.seal ? `<span class="chip">${esc(state.seal)}</span>` : "";
     if (state.seal && state.sealBron === "vooraf") $("#seal-vooraf").open = true;
     // Onder de server zie je alleen de voorbeelden van je eigen organisatie (omgeving.js).
     const voorbeelden = window.Omgeving ? D.casussen.filter((c) => window.Omgeving.eigenCasus(c.id) || c.id === state.casus) : D.casussen;
     $("#voorbeeld").hidden = !voorbeelden.length;
     $("#casussen").innerHTML =
-      `<button class="${!state.casus ? "on" : ""}" data-casus="" aria-pressed="${!state.casus}">Geen voorbeeld: ik beantwoord alles zelf</button>` +
+      `<button class="${!state.casus ? "on" : ""}" data-casus="" aria-pressed="${!state.casus}">Geen voorbeeld, ik begin leeg</button>` +
       voorbeelden.map((c) =>
-        `<button class="${state.casus === c.id ? "on" : ""}" data-casus="${c.id}" aria-pressed="${state.casus === c.id}">${esc(c.naam)}<span>${meervoud(Object.keys(c.antwoorden).length, "antwoord", "antwoorden")} voorgesteld</span></button>`).join("");
+        `<button class="${state.casus === c.id ? "on" : ""}" data-casus="${c.id}" aria-pressed="${state.casus === c.id}">${esc(c.naam)}<span>${meervoud(Object.keys(c.antwoorden).length, "antwoord", "antwoorden")}</span></button>`).join("");
+    $("#voorbeeld-status").innerHTML = state.casus ? `<span class="chip">${esc(CASUS[state.casus].naam.split(/[,(]/)[0])}</span>` : "";
     if (state.casus) $("#voorbeeld").open = true;
     renderToets();
     if (state.toets.length) $("#toets").open = true;
+    // Onder de server wijs je de processen aan in je omgeving (#start-processen); dan vervalt de losse invoer hier.
+    $("#toets").hidden = Boolean(window.Omgeving);
+    $("#toets-status").innerHTML = state.toets.length ? `<span class="chip">${meervoud(state.toets.length, "proces", "processen")}</span>` : "";
     const aantal = Object.keys(state.antwoorden).length;
     if (window.Omgeving) window.Omgeving.bijStart();
     $("#start-opnieuw").hidden = !aantal && !state.seal;
@@ -254,6 +261,7 @@
   // ---------------------------------------------------------------- stap 2: vragen
   // Eén vraag tegelijk. Een antwoord brengt je meteen naar de volgende vraag; wat het antwoord deed, staat daar bovenaan.
   function renderVraag() {
+    verbergBegrip();
     const s = stroom();
     if (!state.huidig || (!s.gesteld.includes(state.huidig) && state.huidig !== s.volgende)) state.huidig = s.volgende;
     const q = state.huidig;
@@ -288,7 +296,7 @@
       <p class="qnum">${isNieuw ? "Nieuwe vraag" : `Vraag ${pos + 1}`}</p>
       <h2 class="qtext" id="vraagtekst">${metBegrippen(d.vraag, gezien)}</h2>
       ${d.niveau === "proces" && s.antw.processen_verschillend === true ? `<p class="proceshint">Beantwoord voor het zwaarste proces dat deze dienst gebruikt.</p>` : ""}
-      ${v ? `<p class="prefill">Voorstel uit ${v.bron}: <b>${esc(antwoordTekst(q, v.waarde, true))}</b>${herkomstHTML(v)}. Kies het om te bevestigen.</p>` : ""}
+      ${v ? `<p class="prefill">Voorstel uit ${v.bron}: <b>${esc(antwoordTekst(q, v.waarde, true))}</b>${v.herkomst ? ` <span class="tip" tabindex="0" data-tip="${esc(v.toets ? `Uit de toets: ${v.herkomst}` : `Uit het voorbeeld: "${v.herkomst.replace(/^"|"$/g, "")}"`)}" aria-label="Waar komt dit voorstel vandaan?">i</span>` : ""}. Kies het om te bevestigen.</p>` : ""}
       <div class="answers" role="group" aria-labelledby="vraagtekst" aria-describedby="sneltoets">${knoppen}</div>
       <button class="onb ${gekozen === ONBEKEND ? "on" : ""}" data-antw="onb" aria-pressed="${gekozen === ONBEKEND}">Weet ik niet</button>
       ${window.Omgeving ? window.Omgeving.bijVraag(q) : ""}
@@ -313,6 +321,18 @@
   }
   // Toegewezen vragen die nog bij een rol liggen en een stelknop hoger kunnen zetten: zolang die er zijn, is er geen
   // voorstel om vast te leggen.
+  // Waarom dit profiel: de zwaarste stelknop, of de samenloop van stelknoppen op stand 2. Platte tekst.
+  const profielReden = (v) => profielRedenKlein(v).replace(/^./, (c) => c.toUpperCase());
+  function profielRedenKlein(v) {
+    const sa = D.seal_afleiding;
+    const op = (n) => Object.entries(v.knoppen).filter(([, k]) => k.stand === n).map(([id]) => sa.stelknoppen[id].titel.toLowerCase());
+    const lijst = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} en ${xs.at(-1)}` : xs[0]);
+    if (op(4).length) return `${lijst(op(4))} staat op stand 4. Eén stelknop op 4 is genoeg voor profiel C.`;
+    if (op(3).length) return `${lijst(op(3))} staat op stand 3. Eén stelknop op 3 is genoeg voor profiel B.`;
+    const twee = op(2);
+    if (twee.length >= sa.samenloop) return `Samenloop: ${twee.length} stelknoppen staan op stand 2 (${lijst(twee)}). Elk apart is licht, maar vanaf ${sa.samenloop} tegelijk telt de SVB het samen als profiel B.`;
+    return twee.length ? `Geen stelknop hoger dan stand 2, en ${twee.length === 1 ? "maar één staat" : `maar ${twee.length} staan`} op 2. Samenloop begint pas bij ${sa.samenloop}, dus profiel A.` : "Alle stelknoppen staan op stand 1, dus profiel A.";
+  }
   const wachtOp = (v) => v.onzeker.filter((q) => window.Omgeving && window.Omgeving.ligtBijNaam(q));
   function sealStapHTML(s = stroom()) {
     const sa = D.seal_afleiding;
@@ -341,7 +361,8 @@
       <div class="nav"><button class="ghost" data-actie="vorige">Vorige</button><button class="primary" disabled>Niveau vastleggen kan nog niet</button></div>`;
     return `<p class="qnum">Laatste stap</p>
       <h2 class="qtext" id="vraagtekst">Voorgesteld: ${esc(v.seal)}</h2>
-      <p>Uit je antwoorden volgt profiel ${v.profiel} (${esc(p.titel.toLowerCase())}) van de SVB: ${esc(kleineLetter(p.uitleg))} Dat past bij ${esc(v.seal)}, ${esc(kleineLetter(D.seal.niveaus[v.seal].titel))}.</p>
+      <p>Uit je antwoorden volgt profiel ${v.profiel} (${esc(p.titel.toLowerCase())}) van de SVB. Dat past bij ${esc(v.seal)}, ${esc(kleineLetter(D.seal.niveaus[v.seal].titel))}. <span class="tip" tabindex="0" data-tip="${esc(`Profiel ${v.profiel}: ${p.uitleg}`)}" aria-label="Wat betekent dit profiel?">i</span></p>
+      <p class="reden-profiel"><b>Waarom ${v.profiel}?</b> ${esc(profielReden(v))}</p>
       ${tabel}
       ${zelf.length ? `<p class="vervolg"><b>Het kan hoger uitkomen.</b> Je antwoordde "weet ik niet" bij ${vragen(zelf)}. Zoek dat uit voordat je het niveau vastlegt.</p>` : ""}
       ${perProcesHTML(s)}
@@ -561,8 +582,8 @@
   }
   function rechtspraakHTML(bid) {
     const us = uitsprakenBij(bid);
-    return `<section><b>Rechtspraak</b>${us.length ? `<details><summary>${meervoud(us.length, "uitspraak", "uitspraken")} over soortgelijke eisen</summary><ul class="uitspraken">${us.map(([, u]) => uitspraakHTML(u)).join("")}</ul></details>` : ""}
-      <a href="${zoekRechtspraak(bid)}" target="_blank" rel="noopener">Zoek actuele uitspraken op rechtspraak.nl</a> <span class="small muted">(niet door ons beoordeeld)</span></section>`;
+    return `<section><b>Rechtspraak</b><details><summary>${us.length ? `${meervoud(us.length, "uitspraak", "uitspraken")} over soortgelijke eisen` : "Zoek actuele uitspraken"}</summary>${us.length ? `<ul class="uitspraken">${us.map(([, u]) => uitspraakHTML(u)).join("")}</ul>` : ""}
+      <p class="small"><a href="${zoekRechtspraak(bid)}" target="_blank" rel="noopener">Zoek actuele uitspraken op rechtspraak.nl</a> <span class="muted">(niet door ons beoordeeld)</span></p></details></section>`;
   }
 
   function gibitHTML(b, v, antw) {
@@ -574,15 +595,16 @@
   }
 
   // De verantwoording van één artikel, voor de kantlijn.
-  function kantlijnHTML(bid, bes, antw) {
+  function kantlijnHTML(bid, bes, antw, voor = "") {
     const b = D.bouwstenen[bid];
     const v = b.varianten[bes.variant];
     const lab = eigenLabel(b, v);
     return `<h4>${esc(kortTitel(b.titel))}</h4>
       <p class="kmeta">${esc(VORM[v.vorm].titel)}${lab ? `, ${esc(lab)}` : ""}. Beantwoordt ${b.v.map(vBadge).join(" ")} <span class="b id" title="Vaste naam in bouwstenen.yaml">${bid}</span></p>
       <button class="ghost kopieer" data-kopieer="${bid}">Kopieer deze tekst</button>
+      ${voor}
       <section><b>Waarom</b>${metBegrippen(bes.waarom)}</section>
-      ${(() => { const ids = begrippenIn(`${b.titel} ${v.tekst}`); return ids.length ? `<section><b>Begrippen in deze tekst</b><dl class="begrippen">${ids.map((id) => `<dt>${esc(D.begrippen[id].term)}</dt><dd>${esc(D.begrippen[id].uitleg)}</dd>`).join("")}</dl></section>` : ""; })()}
+      ${(() => { const ids = begrippenIn(`${b.titel} ${v.tekst}`); return ids.length ? `<section><b>Begrippen</b><details><summary>${meervoud(ids.length, "begrip", "begrippen")} in deze tekst</summary><dl class="begrippen">${ids.map((id) => `<dt>${esc(D.begrippen[id].term)}</dt><dd>${esc(D.begrippen[id].uitleg)}</dd>`).join("")}</dl></details></section>` : ""; })()}
       <section><b>Bepaald door</b><ul>${bepaaldDoor(b.regels[bes.regel].als, antw)}</ul></section>
       ${gibitHTML(b, v, antw)}
       <section><b>Bronnen</b>${passagesHTML(b)}</section>
@@ -616,7 +638,7 @@
       const regel = st.regel != null ? kn.standen[st.regel] : null;
       return { id: k, titel: kn.titel, stand: st.stand, waarom: regel ? regel.waarom : "", door: regel ? Object.keys(regel.als).map((x) => feitTekst(x, zonder.antw)).join("; ") : "" };
     }) : [];
-    return { advies: s.gesteld, seal, overig, nietGevraagd, stelknoppen, voorstel: sv ? sv.seal : null };
+    return { advies: s.gesteld, seal, overig, nietGevraagd, stelknoppen, voorstel: sv ? sv.seal : null, sv };
   }
   // Een antwoord of afgeleid feit als platte tekst: "Persoonsgegevens: ja".
   const feitTekst = (k, antw) => (D.afgeleid[k] ? `${D.afgeleid[k].uitleg}: ${E.feit(k, antw)[0] ? "ja" : "nee"}` : `${D.vragen[k].kort}: ${antwoordTekst(k, antw[k])}`);
@@ -683,7 +705,7 @@
     const open = ids.filter((bid) => res[bid].status === "open");
     const niet = ids.filter((bid) => res[bid].status === "niet");
     const tabs = [
-      ...D.vormen.filter((v) => perVorm[v.id].length).map((v) => ({ id: v.id, titel: v.titel, n: perVorm[v.id].length })),
+      ...D.vormen.filter((v) => perVorm[v.id].length || (v.id === "voorbereiding" && extraActies().length)).map((v) => ({ id: v.id, titel: v.titel, n: perVorm[v.id].length + (v.id === "voorbereiding" ? extraActies().length : 0) })),
       ...(open.length ? [{ id: "open", titel: "Nog uitzoeken", n: open.length, cls: "open" }] : []),
       { id: "niet", titel: "Niet nodig", n: niet.length },
       { id: "verantwoording", titel: "Je antwoorden en bronnen", cls: "rechts" },
@@ -691,12 +713,10 @@
     // Standaard het Programma van Eisen: daar staat de kern. Anders het eerste stuk met teksten.
     if (!tabs.some((x) => x.id === state.tab)) state.tab = (tabs.find((x) => x.id === "eis") || tabs[0]).id;
     const nTeksten = t.op - t.perVorm.voorbereiding;
-    let html = `<div class="adkop"><div><h2>Je advies</h2>
-        <p class="lead">${meervoud(nTeksten, "tekst", "teksten")} voor je aanbestedingsstukken${t.perVorm.voorbereiding ? `, en ${meervoud(t.perVorm.voorbereiding, "punt", "punten")} om vóór publicatie zelf vast te leggen` : ""}. Op basis van ${state.seal ? `${esc(state.seal)} (${sealHerkomst()}, <button class="link" data-actie="seal-wijzig">wijzig</button>)` : "een nog niet vastgelegd SEAL-niveau"} en ${meervoud(aantalAntwoorden(), "antwoord", "antwoorden")}. Klik op een tekst voor de verantwoording.</p></div>
-      <div class="acties" role="group" aria-label="Acties voor dit advies">${[["kopieer-pve", "kopieer", "Kopieer voor PvE en overeenkomst", "Stukken"], ["kopieer-dossier", "kopieer", "Kopieer voor het dossier", "Dossier"], ["print", "print", "Afdrukken"], ["vragen", "pen", "Antwoorden aanpassen"]]
-        .map(([actie, icoon, tekst, kort]) => `<button class="icoon ${kort ? "met-tekst" : ""}" data-actie="${actie}" title="${tekst}${actie === "kopieer-pve" ? ": alleen de teksten, per stuk genummerd" : actie === "kopieer-dossier" ? ": met de reden, wat niet nodig is, je antwoorden en de stelknoppen" : ""}" aria-label="${tekst}">${ic(icoon)}${kort ? `<span>${kort}</span>` : ""}</button>`).join("")}</div></div>
-      <p class="afbakening">${esc(D.afbakening)}</p>
-      ${praktijkGetal(perVorm)}`;
+    const nActies = t.perVorm.voorbereiding + extraActies().length;
+    let html = `${kaderHTML()}<div class="adkop"><div><h2>Je advies <span class="tip" tabindex="0" data-tip="${esc(D.afbakening)}" aria-label="Waar gaat dit advies over?">i</span></h2>
+        <p class="lead">${meervoud(nTeksten, "tekst", "teksten")} voor je aanbestedingsstukken${nActies ? ` en ${meervoud(nActies, "actiepunt", "actiepunten")} vóór publicatie` : ""}, uit ${meervoud(aantalAntwoorden(), "antwoord", "antwoorden")}. Klik op een tekst voor het waarom. ${praktijkGetal(perVorm)}</p></div></div>
+      <p class="afbakening">${esc(D.afbakening)}</p>`;
     if (!state.seal && !s.volgende) {
       html += `<div class="waarschuwing"><b>Leg eerst het SEAL-niveau vast.</b> Een deel van het advies hangt ervan af. <button class="link" data-actie="seal-wijzig">Bekijk het voorstel</button>.</div>`;
     } else if (s.volgende || t.open) {
@@ -708,14 +728,18 @@
     const paneel = (id, inhoud) => `<div class="paneel" data-paneel="${id}" ${state.tab === id ? "" : 'style="display:none"'}>${inhoud}</div>`;
     for (const v of D.vormen) {
       const rij = perVorm[v.id];
+      if (v.id === "voorbereiding") {
+        const alle = [...rij, ...extraActies().map((x) => x.id)];
+        if (!alle.length) continue;
+        const sel = alle.includes(state.sel[v.id]) ? state.sel[v.id] : alle[0];
+        state.sel[v.id] = sel;
+        html += paneel(v.id, `<div class="blad">${actiesHTML(rij, res, sel)}
+          <aside class="kantlijn" aria-live="polite" aria-label="Verantwoording">${actieKantlijn(sel, res, s.antw)}</aside></div>`);
+        continue;
+      }
       if (!rij.length) continue;
       const sel = rij.includes(state.sel[v.id]) ? state.sel[v.id] : rij[0];
       state.sel[v.id] = sel;
-      if (v.id === "voorbereiding") {
-        html += paneel(v.id, `<div class="blad">${actiesHTML(rij, res, sel)}
-          <aside class="kantlijn" aria-live="polite" aria-label="Verantwoording">${kantlijnHTML(sel, res[sel], s.antw)}</aside></div>`);
-        continue;
-      }
       html += paneel(v.id, `<div class="blad"><article class="papier"><h3>${esc(v.titel)}</h3><p class="suitleg">${esc(v.uitleg)}</p>
         <ol class="artikelen">${rij.map((bid) => {
           const b = D.bouwstenen[bid];
@@ -777,29 +801,117 @@
     const met = teksten.filter((bid) => echtePraktijk(D.bouwstenen[bid]).length);
     const og = opdrachtgevers(met.flatMap((bid) => echtePraktijk(D.bouwstenen[bid])));
     if (!met.length) return "";
-    return `<p class="praktijknoot">Ter vergelijking: ${met.length === teksten.length ? "al deze teksten vragen" : `${met.length} van deze ${teksten.length} teksten ${met.length === 1 ? "vraagt" : "vragen"}`} andere organisaties ook in hun aanbestedingen${og.length ? `, onder wie ${esc(og.slice(0, 2).join(" en "))}${og.length > 2 ? ` (${og.length} organisaties in totaal)` : ""}` : ""}. Klik op een tekst en kies "Bekijk voorbeelden".</p>`;
+    return `<span class="praktijknoot">${met.length === teksten.length ? "Al deze teksten vragen" : `${met.length} van de ${teksten.length} teksten ${met.length === 1 ? "vraagt" : "vragen"}`} andere overheden ook${og.length ? ` <span class="tip" tabindex="0" data-tip="${esc(`Onder wie ${og.slice(0, 3).join(", ")}${og.length > 3 ? ` en ${og.length - 3} andere` : ""} (${og.length} organisaties). Klik op een tekst en kies 'Bekijk voorbeelden'.`)}" aria-label="Welke organisaties?">i</span>` : ""}.</span>`;
   }
 
-  // Vóór publicatie is geen tekst voor je stukken, maar werk dat je zelf doet: actiepunten met wie en wanneer.
+  // ---------------------------------------------------------------- K-BIV uit de classificatietoets
+  // Per letter het zwaarste proces. Ontbreekt een waarde, dan is die null (de kop toont dan een vraagteken).
+  const ZWAAR = { k: ["ondersteunend", "kern", "kritiek"], v: ["openbaar", "vertrouwelijk", "geheim"] };
+  function kbiv() {
+    const ps = state.toets.map((p, i) => ({ ...p, naam: p.naam || `proces ${i + 1}` }));
+    const zwaarst = (veld, orde) => {
+      const met = ps.filter((p) => (orde ? orde.includes(p[veld]) : Number(p[veld]) > 0));
+      if (!met.length) return null;
+      const w = (p) => (orde ? orde.indexOf(p[veld]) : Number(p[veld]));
+      const top = met.reduce((a, b) => (w(b) > w(a) ? b : a));
+      return { waarde: top[veld], proces: top.naam, alle: met.length === ps.length };
+    };
+    return {
+      processen: ps,
+      k: zwaarst("proceskritikaliteit", ZWAAR.k), b: zwaarst("b"), i: zwaarst("i"), v: zwaarst("v", ZWAAR.v),
+      zonderV: ps.filter((p) => !ZWAAR.v.includes(p.v)).map((p) => p.naam),
+    };
+  }
+
+  // Actiepunten die niet uit een bouwsteen komen, maar uit wat er nog ontbreekt. Nu één: de vertrouwelijkheid (V) uit
+  // de classificatietoets. Zonder V is niet getoetst hoe gevoelig de gegevens zijn; het advies rust dan alleen op je
+  // antwoorden. Dat moet vóór publicatie alsnog gebeuren.
+  function extraActies() {
+    const kb = kbiv();
+    if (kb.processen.length && !kb.zonderV.length) return [];
+    const namen = kb.zonderV;
+    const lijst = namen.length > 1 ? `${namen.slice(0, -1).join(", ")} en ${namen.at(-1)}` : namen[0];
+    return [{
+      id: "X-VERTROUWELIJKHEID",
+      titel: "Vertrouwelijkheid (V) bepalen in de classificatietoets",
+      tekst: kb.processen.length
+        ? `Bij de classificatietoets ontbreekt de vertrouwelijkheid (V) voor ${lijst}. Leg die alsnog vast: openbaar, vertrouwelijk of geheim.`
+        : "Er is geen classificatietoets ingevuld, dus de vertrouwelijkheid (V) van de gegevens is niet getoetst. Laat de toets doen en leg V vast: openbaar, vertrouwelijk of geheim.",
+      waarom: "V zegt hoe gevoelig de gegevens zijn. Het bepaalt mee welke antwoorden we voorstellen over persoonsgegevens en rubricering, en daarmee de stelknoppen achter het SEAL-niveau. Nu rust het advies alleen op je eigen antwoorden. Komt V zwaarder uit dan verwacht, kijk dan je antwoorden en het SEAL-niveau opnieuw na.",
+      wie: "Proceseigenaar, met de privacy officer of CISO",
+      wanneer: "Vóór publicatie, voordat het Programma van Eisen vastligt",
+    }];
+  }
+  const extraActie = (id) => extraActies().find((x) => x.id === id);
+
+  // Vast rechtsboven in het advies: het SEAL-niveau en de K-BIV, zodat je die context ziet bij elke tekst. Wijs een
+  // cijfer aan voor de uitleg; klik op SEAL om het niveau te herzien.
+  function kaderHTML() {
+    const kb = kbiv();
+    const v = verantwoording();
+    const sealTip = state.seal
+      ? [`${state.seal}: ${D.seal.niveaus[state.seal].titel}.`, `Herkomst: ${sealHerkomst().replace(/<[^>]+>/g, "")}${state.sealReden ? `; reden: ${state.sealReden}` : ""}.`,
+        ...(v.sv ? [`Waarom profiel ${v.sv.profiel}: ${profielReden(v.sv)}`] : []), "Klik om het niveau te herzien."].join("\n")
+      : "Het SEAL-niveau ligt nog niet vast. Klik om het voorstel te bekijken.";
+    const toetsTip = (titel, x, uitleg) => x
+      ? `${titel}: ${x.waarde}${kb.processen.length > 1 ? ` (zwaarste proces: ${x.proces})` : ""}.\n${uitleg}`
+      : `${titel}: niet ingevuld in de classificatietoets.\n${uitleg}`;
+    const cijfer = (letter, x, tekst, tip, cls = "") =>
+      `<span class="kc ${x ? "" : "leeg"} ${cls}" tabindex="0" data-tip="${esc(tip)}"><small>${letter}</small><b>${x ? esc(tekst) : "?"}</b></span>`;
+    const kort = (w) => (w ? `${w}`.charAt(0).toUpperCase() + `${w}`.slice(1) : "");
+    return `<div class="kader" role="group" aria-label="Uitgangspunten van dit advies">
+      <div class="kcijfers">
+        <button class="kc seal ${state.seal ? "" : "leeg"}" data-actie="seal-wijzig" data-tip="${esc(sealTip)}" aria-label="SEAL-niveau ${esc(state.seal || "nog niet vastgelegd")}, klik om te herzien"><small>SEAL</small><b>${state.seal ? esc(state.seal.slice(-1)) : "?"}</b></button>
+        <span class="ksep" aria-hidden="true"></span>
+        ${cijfer("K", kb.k, kort(kb.k && kb.k.waarde), toetsTip("Kritikaliteit", kb.k && { ...kb.k, waarde: kb.k.waarde }, "Hoe erg het is als het proces uitvalt: ondersteunend, kern of kritiek."))}
+        ${cijfer("B", kb.b, kb.b && kb.b.waarde, toetsTip("Beschikbaarheid", kb.b, "Score 1 tot 5: hoe snel uitval schade geeft."))}
+        ${cijfer("I", kb.i, kb.i && kb.i.waarde, toetsTip("Integriteit", kb.i, "Score 1 tot 5: hoe erg foute of gewijzigde gegevens zijn. Ter informatie: geen beslisregel gebruikt de I-score."))}
+        ${cijfer("V", kb.v, kort(kb.v && kb.v.waarde), toetsTip("Vertrouwelijkheid", kb.v, kb.v ? "Hoe gevoelig de gegevens zijn: openbaar, vertrouwelijk of geheim." : "Ontbreekt: er staat een actiepunt vóór publicatie voor."), kb.v ? "" : "let")}
+      </div>
+      <div class="acties" role="group" aria-label="Acties voor dit advies">${[["kopieer-pve", "kopieer", "Kopieer voor PvE en overeenkomst: alleen de teksten, per stuk genummerd"], ["kopieer-dossier", "map", "Kopieer voor het dossier: met de reden, wat niet nodig is, je antwoorden en de stelknoppen"], ["print", "print", "Afdrukken"], ["vragen", "pen", "Antwoorden aanpassen"]]
+        .map(([actie, icoon, tekst]) => `<button class="icoon klein" data-actie="${actie}" data-tip="${esc(tekst)}" aria-label="${esc(tekst)}">${ic(icoon)}</button>`).join("")}</div>
+    </div>`;
+  }
+
+  // Vóór publicatie is geen tekst voor je stukken, maar werk dat je zelf doet. Per actiepunt één regel: afvinken, de
+  // titel (wijs aan voor wat er moet gebeuren), wie het oppakt, de deadline, en waarom en bronnen in de kantlijn.
+  const datumKort = (d) => (d ? new Date(`${d}T12:00`).toLocaleDateString("nl-NL", { day: "numeric", month: "short" }) : "");
   function actiesHTML(rij, res, sel) {
-    const klaar = rij.filter((bid) => state.acties[bid]?.klaar).length;
-    return `<section class="actiepunten"><h3>Actiepunten vóór publicatie</h3>
-      <p class="suitleg">Besluiten die je zelf vastlegt voordat je publiceert; ze komen niet letterlijk in je stukken. Vul in wie het oppakt en wanneer. Dat blijft bewaard in deze browser en gaat mee bij kopiëren en afdrukken.</p>
-      <p class="voortgang" aria-live="polite">${klaar} van ${rij.length} afgerond</p>
-      <ol class="acties">${rij.map((bid) => {
-        const b = D.bouwstenen[bid];
-        const va = b.varianten[res[bid].variant];
-        const a = state.acties[bid] || {};
-        return `<li class="actie ${a.klaar ? "klaar" : ""} ${bid === sel ? "sel" : ""}" id="k-${bid}" data-item="${bid}">
-          <label class="vink"><input type="checkbox" data-klaar="${bid}" ${a.klaar ? "checked" : ""}><span class="atitel">${esc(kortTitel(b.titel))}</span></label>
-          <p class="atekst">${esc(vulIn(va.tekst))}</p>
-          <div class="velden">
-            <label>Wie<input type="text" data-veld="wie" data-bid="${bid}" value="${esc(a.wie || "")}" placeholder="Naam of rol"></label>
-            <label>Uiterlijk<input type="date" data-veld="datum" data-bid="${bid}" value="${esc(a.datum || "")}"></label>
-          </div>
-          ${va.wie || va.wanneer ? `<p class="small muted">${va.wie ? `Voorstel: ${esc(va.wie)}. ` : ""}${va.wanneer ? `Moment: ${esc(va.wanneer)}.` : ""}</p>` : ""}
-          <button class="link" data-sel="${bid}">Waarom en bronnen</button></li>`;
+    const items = [
+      ...rij.map((bid) => { const b = D.bouwstenen[bid], va = b.varianten[res[bid].variant]; return { id: bid, titel: kortTitel(b.titel), tekst: vulIn(va.tekst), wie: va.wie, wanneer: va.wanneer }; }),
+      ...extraActies(),
+    ];
+    const klaar = items.filter((x) => state.acties[x.id]?.klaar).length;
+    return `<section class="actiepunten"><h3>Actiepunten vóór publicatie <span class="tip" tabindex="0" data-tip="Besluiten die je zelf vastlegt voordat je publiceert; ze komen niet letterlijk in je stukken. Wie en wanneer blijven bewaard en gaan mee bij kopiëren en afdrukken." aria-label="Wat zijn actiepunten?">i</span></h3>
+      <p class="voortgang" aria-live="polite">${klaar} van ${items.length} afgerond</p>
+      <ol class="acties">${items.map((x) => {
+        const a = state.acties[x.id] || {};
+        return `<li class="actie ${a.klaar ? "klaar" : ""} ${x.id === sel ? "sel" : ""} ${x.id.startsWith("X-") ? "extra" : ""}" id="k-${x.id}" data-item="${x.id}">
+          <input type="checkbox" data-klaar="${x.id}" ${a.klaar ? "checked" : ""} aria-label="Afgerond: ${esc(x.titel)}">
+          <button class="atitel" data-sel="${x.id}" data-tip="${esc(x.tekst)}">${esc(x.titel)}</button>
+          <p class="atekst">${esc(x.tekst)}</p>
+          <span class="velden">
+            <details class="pop"><summary class="icoon klein ${a.wie ? "gezet" : ""}" data-tip="${esc(a.wie ? `Opgepakt door ${a.wie}` : `Wijs toe${x.wie ? `. Voorstel: ${x.wie}` : ""}`)}" aria-label="Wie pakt het op">${ic("persoon")}<span data-toon="wie">${esc(a.wie || "")}</span></summary>
+              <div class="popvak"><label>Wie pakt het op?<input type="text" data-veld="wie" data-bid="${x.id}" value="${esc(a.wie || "")}" placeholder="${esc(x.wie || "Naam of rol")}"></label></div></details>
+            <details class="pop"><summary class="icoon klein ${a.datum ? "gezet" : ""}" data-tip="${esc(a.datum ? `Uiterlijk ${datumKort(a.datum)}` : `Zet een deadline${x.wanneer ? `. Moment: ${x.wanneer}` : ""}`)}" aria-label="Deadline">${ic("kalender")}<span data-toon="datum">${esc(datumKort(a.datum))}</span></summary>
+              <div class="popvak"><label>Uiterlijk<input type="date" data-veld="datum" data-bid="${x.id}" value="${esc(a.datum || "")}"></label></div></details>
+            <button class="icoon klein" data-sel="${x.id}" data-tip="Waarom en bronnen" aria-label="Waarom en bronnen">${ic("hoe")}</button>
+          </span></li>`;
       }).join("")}</ol></section>`;
+  }
+
+  // De kantlijn bij een actiepunt: eerst wat er moet gebeuren, dan de gewone verantwoording.
+  function actieKantlijn(id, res, antw) {
+    const x = extraActie(id);
+    if (!x) {
+      const va = D.bouwstenen[id].varianten[res[id].variant];
+      return kantlijnHTML(id, res[id], antw, `<section><b>Wat te doen</b>${esc(vulIn(va.tekst))}${va.wie || va.wanneer ? `<p class="small muted">${va.wie ? `Voorstel: ${esc(va.wie)}. ` : ""}${va.wanneer ? `Moment: ${esc(va.wanneer)}.` : ""}</p>` : ""}</section>`);
+    }
+    return `<h4>${esc(x.titel)}</h4>
+      <p class="kmeta">Vóór publicatie. Komt uit de classificatietoets, niet uit een bouwsteen.</p>
+      <section><b>Wat te doen</b>${esc(x.tekst)}<p class="small muted">Voorstel: ${esc(x.wie)}. Moment: ${esc(x.wanneer)}.</p></section>
+      <section><b>Waarom</b>${metBegrippen(x.waarom)}</section>
+      <section><b>Bronnen</b>${esc(D.toets.bron.naam)}, vertrouwelijkheid (<code>${esc(D.toets.bron.bestand)}</code>). Hoe de toets doorwerkt: <button class="link" data-view="hoe" data-naar="keten-kop">van toets naar advies</button>.</section>`;
   }
 
   function kiesTab(id) {
@@ -811,7 +923,7 @@
   function kiesArtikel(bid) {
     const s = stroom();
     const res = E.advies(s.antw);
-    const vorm = vormVan(bid, res);
+    const vorm = extraActie(bid) ? "voorbereiding" : vormVan(bid, res);
     state.sel[vorm] = bid;
     const p = $(`#v-advies [data-paneel="${vorm}"]`);
     p.querySelectorAll("[data-item]").forEach((a) => {
@@ -819,7 +931,7 @@
       if (a.classList.contains("artikel")) a.setAttribute("aria-pressed", a.dataset.item === bid);
     });
     const k = p.querySelector(".kantlijn");
-    k.innerHTML = kantlijnHTML(bid, res[bid], s.antw);
+    k.innerHTML = vorm === "voorbereiding" ? actieKantlijn(bid, res, s.antw) : kantlijnHTML(bid, res[bid], s.antw);
     k.scrollTop = 0;
     if (window.innerWidth <= 960) k.scrollIntoView({ block: "start", behavior: "smooth" });
   }
@@ -930,7 +1042,8 @@
     const L = [kopRegel(), D.afbakening, ""];
     for (const v of D.vormen) {
       const rij = Object.keys(res).filter((bid) => res[bid].status === "op" && D.bouwstenen[bid].varianten[res[bid].variant].vorm === v.id);
-      if (!rij.length) continue;
+      const extra = v.id === "voorbereiding" ? extraActies() : [];
+      if (!rij.length && !extra.length) continue;
       L.push(v.titel.toUpperCase(), "");
       rij.forEach((bid, i) => {
         const b = D.bouwstenen[bid];
@@ -941,6 +1054,10 @@
           L.push(`   Wie: ${a.wie || `(nog invullen; bijvoorbeeld ${va.wie || "naam of rol"})`}`, `   Uiterlijk: ${a.datum || "(nog invullen)"}${va.wanneer ? `, ${va.wanneer}` : ""}`, `   Status: ${a.klaar ? "afgerond" : "open"}`);
         }
         L.push("");
+      });
+      extra.forEach((x, i) => {
+        const a = state.acties[x.id] || {};
+        L.push(`${rij.length + i + 1}. ${x.titel}`, `   ${x.tekst}`, `   Waarom: ${x.waarom}`, `   Wie: ${a.wie || `(nog invullen; bijvoorbeeld ${x.wie})`}`, `   Uiterlijk: ${a.datum || "(nog invullen)"}, ${x.wanneer}`, `   Status: ${a.klaar ? "afgerond" : "open"}`, "");
       });
     }
     const open = Object.keys(res).filter((bid) => res[bid].status === "open");
@@ -1000,13 +1117,14 @@
   // ---------------------------------------------------------------- gebeurtenissen
   // Begrippen: wijzen, focussen of klikken toont de uitleg; weg met Escape, buiten klikken of weggaan.
   document.addEventListener("click", (ev) => {
-    const bg = ev.target.closest("[data-begrip]");
+    const bg = ev.target.closest("[data-begrip],[data-tip]:not([data-uitleg]):not([data-sel]):not([data-actie]):not(summary)");
     if (bg) { ev.preventDefault(); ev.stopPropagation(); return state.begripEl === bg && !$("#begrip-pop").hidden ? verbergBegrip() : toonBegrip(bg); }
     if (!ev.target.closest("#begrip-pop")) verbergBegrip();
   }, true);
-  document.addEventListener("mouseover", (ev) => { const bg = ev.target.closest("[data-begrip]"); if (bg && bg !== state.begripEl) toonBegrip(bg); });
-  document.addEventListener("mouseout", (ev) => { const bg = ev.target.closest("[data-begrip]"); if (bg && !ev.relatedTarget?.closest?.("#begrip-pop,[data-begrip]")) verbergBegrip(); });
-  document.addEventListener("focusin", (ev) => { const bg = ev.target.closest("[data-begrip]"); if (bg) toonBegrip(bg); else if (!ev.target.closest("#begrip-pop")) verbergBegrip(); });
+  const TIP = "[data-begrip],[data-tip]";
+  document.addEventListener("mouseover", (ev) => { const bg = ev.target.closest(TIP); if (bg && bg !== state.begripEl) toonBegrip(bg); });
+  document.addEventListener("mouseout", (ev) => { const bg = ev.target.closest(TIP); if (bg && !ev.relatedTarget?.closest?.(`#begrip-pop,${TIP}`)) verbergBegrip(); });
+  document.addEventListener("focusin", (ev) => { const bg = ev.target.closest(TIP); if (bg) toonBegrip(bg); else if (!ev.target.closest("#begrip-pop")) verbergBegrip(); });
   document.addEventListener("keydown", (ev) => {
     if (ev.key === "Escape" && !$("#begrip-pop").hidden) { verbergBegrip(); ev.stopPropagation(); }
     else if ((ev.key === "Enter" || ev.key === " ") && ev.target.dataset && "begrip" in ev.target.dataset) { ev.preventDefault(); ev.stopPropagation(); toonBegrip(ev.target); }
@@ -1080,7 +1198,13 @@
       bewaar();
       $("#toets-uitkomst").textContent = toetsSamenvatting();
     }
-    if (el.dataset.veld) { (state.acties[el.dataset.bid] ||= {})[el.dataset.veld] = el.value; bewaar(); }
+    if (el.dataset.veld) {
+      (state.acties[el.dataset.bid] ||= {})[el.dataset.veld] = el.value;
+      bewaar();
+      // Het icoon van het actiepunt toont meteen de naam of de datum, zonder de regel opnieuw te tekenen.
+      const toon = el.closest(".pop")?.querySelector(`[data-toon="${el.dataset.veld}"]`);
+      if (toon) { toon.textContent = el.dataset.veld === "datum" ? datumKort(el.value) : el.value; toon.parentElement.classList.toggle("gezet", Boolean(el.value)); }
+    }
   });
   document.addEventListener("change", (ev) => {
     const el = ev.target;
@@ -1203,7 +1327,7 @@
 
   // Wat omgeving.js nodig heeft om een sessie van de server in deze pagina te zetten. Geen inhoud, geen beslisregels.
   window.Pilot = {
-    D, state, ga, toast, renderVraag, beantwoord, antwoordTekst, metBegrippen, verantwoording, antwoordenHTML, aantalAntwoorden, dossierTekst, pveTekst, legSealVast, herzieSeal, sealStapHTML, bepaaldDoor,
+    D, state, ga, toast, renderVraag, beantwoord, extraActies, kbiv, kaderHTML, profielReden, antwoordTekst, metBegrippen, verantwoording, antwoordenHTML, aantalAntwoorden, dossierTekst, pveTekst, legSealVast, herzieSeal, sealStapHTML, bepaaldDoor,
     laad(d) {
       Object.assign(state, { seal: null, sealPerProces: null, sealBron: null, sealReden: "", sealVoorstel: null, casus: null, toets: [], antwoorden: {}, bevestigd: {}, acties: {}, huidig: null, effect: null, wijziging: null, sealKeuze: null, sealHerzien: false, tab: null, sel: {} }, d);
       if (state.casus && !CASUS[state.casus]) state.casus = null;
