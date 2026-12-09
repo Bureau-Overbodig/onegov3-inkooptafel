@@ -2373,17 +2373,23 @@ window.DATA = {
     "melding": {
      "label": "motivering en melding aan CIO Rijk",
      "vorm": "voorbereiding",
-     "tekst": "Het rijksbrede cloudbeleid raadt af om voor het primaire proces van een vitale aanbieder of essentiële entiteit een aanbieder te kiezen die (deels) onder recht van buiten de EU of de EER valt (§4.3). Leg vóór publicatie vast of je zo'n aanbieder toelaat. Doe je dat, dan wijk je af van het beleid: meld dat vooraf, in overleg met het kerndepartement, aan CIO Rijk (§2.1), met een risicoanalyse waarin het restrisico formeel is geaccepteerd (§3.1)."
+     "tekst": "Het rijksbrede cloudbeleid raadt af om voor het primaire proces van een vitale aanbieder of essentiële entiteit een aanbieder te kiezen die (deels) onder recht van buiten de EU of de EER valt (§4.3). Leg vóór publicatie vast of je zo'n aanbieder toelaat. Doe je dat, dan wijk je af van het beleid: meld dat vooraf, in overleg met het kerndepartement, aan CIO Rijk (§2.1), met een risicoanalyse waarin het restrisico formeel is geaccepteerd (§3.1).",
+     "wie": "Proceseigenaar en CISO; de melding gaat naar de CIO Rijk",
+     "wanneer": "Vóór publicatie, bij het vaststellen van de inkoopstrategie"
     },
     "motivering": {
      "label": "met motivering (kritiek proces)",
      "vorm": "voorbereiding",
-     "tekst": "Leg vóór publicatie vast welk restrisico van toegang onder niet-EU-recht je accepteert, waarom, en welke maatregelen je vraagt. Bij een kritiek proces of BBN3: motiveer waarom een aanbieder onder niet-EU-recht aanvaardbaar is, en of er een Europees alternatief is (rijksbeleid §4.3; VNG G16)."
+     "tekst": "Leg vóór publicatie vast welk restrisico van toegang onder niet-EU-recht je accepteert, waarom, en welke maatregelen je vraagt. Bij een kritiek proces of BBN3: motiveer waarom een aanbieder onder niet-EU-recht aanvaardbaar is, en of er een Europees alternatief is (rijksbeleid §4.3; VNG G16).",
+     "wie": "Proceseigenaar, met CISO en privacy officer",
+     "wanneer": "Vóór publicatie, bij het vaststellen van de inkoopstrategie"
     },
     "afweging": {
      "label": "afweging restrisico",
      "vorm": "voorbereiding",
-     "tekst": "Leg vóór publicatie vast welk restrisico van toegang onder niet-EU-recht je accepteert en welke functionele maatregelen je daarom vraagt (rijksbeleid §3.1)."
+     "tekst": "Leg vóór publicatie vast welk restrisico van toegang onder niet-EU-recht je accepteert en welke functionele maatregelen je daarom vraagt (rijksbeleid §3.1).",
+     "wie": "Proceseigenaar, met CISO en privacy officer",
+     "wanneer": "Vóór publicatie, bij het vaststellen van de inkoopstrategie"
     }
    },
    "regels": [
@@ -4284,7 +4290,9 @@ window.DATA = {
    "varianten": {
     "afweging": {
      "vorm": "voorbereiding",
-     "tekst": "Overweeg vóór publicatie of je de opdracht in percelen verdeelt, een tweede leverancier achter de hand houdt of samen met andere overheden inkoopt, en leg de keuze vast (Aanbestedingswet art. 1.5: motiveer als je niet in percelen verdeelt)."
+     "tekst": "Overweeg vóór publicatie of je de opdracht in percelen verdeelt, een tweede leverancier achter de hand houdt of samen met andere overheden inkoopt, en leg de keuze vast (Aanbestedingswet art. 1.5: motiveer als je niet in percelen verdeelt).",
+     "wie": "Inkoper, met de budgethouder",
+     "wanneer": "Vóór publicatie: de keuze voor percelen en de motivering staan in de aanbestedingsstukken"
     }
    },
    "regels": [
@@ -5086,7 +5094,9 @@ window.DATA = {
     },
     "afweging": {
      "vorm": "voorbereiding",
-     "tekst": "Het rijksbrede cloudbeleid stelt dat brongegevens van basisregistraties niet (alleen) in een publieke cloud horen. Voor decentrale overheden is dat referentie: leg vast hoe je dit weegt, en of de brongegevens ook buiten de dienst beschikbaar blijven."
+     "tekst": "Het rijksbrede cloudbeleid stelt dat brongegevens van basisregistraties niet (alleen) in een publieke cloud horen. Voor decentrale overheden is dat referentie: leg vast hoe je dit weegt, en of de brongegevens ook buiten de dienst beschikbaar blijven.",
+     "wie": "Proceseigenaar van de registratie, met CISO",
+     "wanneer": "Vóór publicatie, voordat het Programma van Eisen vastligt"
     }
    },
    "regels": [
@@ -5130,7 +5140,9 @@ window.DATA = {
    "varianten": {
     "voorwaarden": {
      "vorm": "voorbereiding",
-     "tekst": "E-mail en documenten van de rijksdienst mogen alleen in de publieke cloud als aan alle drie voorwaarden is voldaan: (a) onafhankelijk is vastgesteld dat de continuïteit van de dienstverlening anders in gevaar komt; (b) de risicoanalyse en het exitplan volgens het rijksbrede cloudbeleid zijn gemaakt en getoetst; (c) het besluit is geaccordeerd door de betrokken minister in overeenstemming met de bewindspersoon voor digitalisering. Leg dat vast vóór publicatie, of vraag een dienst die niet in een publieke cloud draait."
+     "tekst": "E-mail en documenten van de rijksdienst mogen alleen in de publieke cloud als aan alle drie voorwaarden is voldaan: (a) onafhankelijk is vastgesteld dat de continuïteit van de dienstverlening anders in gevaar komt; (b) de risicoanalyse en het exitplan volgens het rijksbrede cloudbeleid zijn gemaakt en getoetst; (c) het besluit is geaccordeerd door de betrokken minister in overeenstemming met de bewindspersoon voor digitalisering. Leg dat vast vóór publicatie, of vraag een dienst die niet in een publieke cloud draait.",
+     "wie": "CIO van de organisatie, met CISO",
+     "wanneer": "Vóór publicatie: alle drie voorwaarden moeten dan vastgesteld zijn"
     }
    },
    "regels": [
@@ -5724,6 +5736,96 @@ window.DATA = {
    "ook": [],
    "uitleg": "Een tweede locatie of omgeving waar de dienst verder kan draaien als de eerste uitvalt.",
    "bron": null
+  }
+ },
+ "rechtspraak": {
+  "uitspraken": {
+   "kolin": {
+    "instantie": "Hof van Justitie van de EU",
+    "datum": "2024-10-22",
+    "kenmerk": "C-652/22 (Kolin), ECLI:EU:C:2024:910",
+    "url": "https://curia.europa.eu/juris/document/document.jsf?docid=291384",
+    "kern": "Een onderneming uit een land dat met de EU geen verdrag heeft over gelijke toegang tot overheidsopdrachten, kan zich niet op de Europese aanbestedingsrichtlijnen beroepen. De aanbestedende dienst beslist per aanbesteding of hij zo'n onderneming toelaat, en mag haar dan ook anders behandelen, mits dat transparant in de stukken staat.",
+    "betekenis": "Dit geldt niet voor landen met zo'n verdrag, zoals de partijen bij de WTO-overeenkomst inzake overheidsopdrachten (GPA): die behandel je gelijk aan Europese ondernemingen. Een harde eis 'Europese leverancier' blijft daarom riskant. Het advies vraagt functionele maatregelen (wie kan bij je gegevens, onder welk recht), die voor iedere inschrijver gelijk gelden.",
+    "bouwstenen": [
+     "herkomst",
+     "B-JURISDICTIE-INFO",
+     "B-JURISDICTIE-GUNNING",
+     "B-RESTRISICO"
+    ],
+    "gelezen_via": [
+     "https://pelsrijcken.nl/kennis/aanbestedende-dienst-beslist-zelf-over-toelating-en-behandeling-derdelanders",
+     "https://www.vandoorne.com/artikelen/jurisprudentie-alarm-mag-een-partij-uit-een-niet-lidstaat-worden-uitgesloten-van-een-aanbesteding-op-grond-van-nationaal-recht/"
+    ],
+    "nagelezen": false
+   },
+   "crrc": {
+    "instantie": "Hof van Justitie van de EU",
+    "datum": "",
+    "kenmerk": "C-266/22 (CRRC Qingdao Sifang)",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:62022CJ0266",
+    "kern": "Een lidstaat mag ondernemingen uit derde landen niet met een eigen, algemene nationale regeling van aanbestedingen uitsluiten; daarvoor is toestemming van de EU nodig. De keuze per aanbesteding (zie Kolin) blijft bij de aanbestedende dienst.",
+    "betekenis": "Uitsluiten op herkomst kan niet via een algemene regel. Wat wel kan: per opdracht, transparant en gemotiveerd, en alleen voor landen zonder verdrag. Ook dit wijst naar functionele eisen in plaats van herkomsteisen.",
+    "bouwstenen": [
+     "herkomst",
+     "B-RESTRISICO"
+    ],
+    "gelezen_via": [
+     "https://www.vandoorne.com/artikelen/jurisprudentie-alarm-mag-een-partij-uit-een-niet-lidstaat-worden-uitgesloten-van-een-aanbesteding-op-grond-van-nationaal-recht/"
+    ],
+    "nagelezen": false
+   },
+   "softwareone": {
+    "instantie": "Voorzieningenrechter Rechtbank Den Haag",
+    "datum": "2025-01-10",
+    "kenmerk": "ECLI:NL:RBDHA:2025:241",
+    "url": "https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:RBDHA:2025:241",
+    "kern": "De Staat vroeg bij een aanbesteding van softwarelicenties via resellers dat de reseller een verwerkersovereenkomst sloot en onbeperkt aansprakelijk was voor schendingen van de AVG. De rechter vond beide eisen disproportioneel, omdat de reseller geen toegang heeft tot de persoonsgegevens en ze niet verwerkt; de Staat had niet aangetoond waarom het nodig was, en er waren minder bezwarende alternatieven. Hij volgde daarmee de Commissie van Aanbestedingsexperts.",
+    "betekenis": "Leg eisen over gegevens bij de partij die er echt bij kan. Daarom zet het advies bij een reseller de eisen bij de maker of aanbieder, en vraagt het een verwerkersovereenkomst alleen als de leverancier persoonsgegevens verwerkt.",
+    "bouwstenen": [
+     "B-RESELLER",
+     "B-VERWERKER"
+    ],
+    "gelezen_via": [
+     "https://www.dutchitchannel.nl/news/594296/rechtbank-den-haag-oordeelt-over-proportionaliteit-voorwaarden-aanbesteding-softwarelicenties"
+    ],
+    "nagelezen": false
+   },
+   "cvae-492": {
+    "instantie": "Commissie van Aanbestedingsexperts (advies, geen rechtspraak)",
+    "datum": "2019-01-25",
+    "kenmerk": "Advies 492",
+    "url": "https://www.commissievanaanbestedingsexperts.nl/documenten/2019/01/25/advies-492",
+    "kern": "Een eis dat de opdrachtnemer een locatie heeft met directe toegang tot de airside van Schiphol, was niet disproportioneel: de aanbesteder legde uit waarom het nodig was (beveiligd vervoer, te weinig eigen capaciteit) en er was geen minder ingrijpend alternatief.",
+    "betekenis": "Een locatie-eis kan, als je motiveert waarom hij nodig is en waarom iets lichters niet volstaat. Leg die motivering vast, zoals het advies bij datalocatie en beheer vanuit de EER doet met het waarom en de bronnen.",
+    "bouwstenen": [
+     "B-LOCATIE",
+     "B-BEHEER-EER",
+     "B-CONTROLPLANE"
+    ],
+    "gelezen_via": [
+     "https://www.commissievanaanbestedingsexperts.nl/documenten/2019/01/25/advies-492"
+    ],
+    "nagelezen": false
+   }
+  },
+  "zoeken": {
+   "B-LOCATIE": "aanbesteding datalocatie EER",
+   "B-CONTROLPLANE": "aanbesteding beheer EER cloud",
+   "B-BEHEER-EER": "aanbesteding beheer EER cloud",
+   "B-VERWERKER": "aanbesteding verwerkersovereenkomst proportionaliteit",
+   "B-SUBVERWERKERS": "aanbesteding subverwerkers",
+   "B-RESELLER": "aanbesteding reseller verwerkersovereenkomst",
+   "B-JURISDICTIE-INFO": "aanbesteding jurisdictie cloud",
+   "B-JURISDICTIE-GUNNING": "aanbesteding gunningscriterium soevereiniteit",
+   "B-RESTRISICO": "aanbesteding derde landen inschrijver",
+   "B-EXIT": "aanbesteding exitstrategie cloud",
+   "B-LOCKIN-GUNNING": "aanbesteding vendor lock-in",
+   "B-SPREIDING": "aanbesteding percelen motivering",
+   "B-ESCROW": "aanbesteding escrow",
+   "B-FAILLISSEMENT": "aanbesteding faillissement leverancier continuïteit",
+   "B-AUDIT": "aanbesteding auditrecht ISO 27001",
+   "B-STANDAARDEN": "aanbesteding open standaarden"
   }
  },
  "bronnen": {

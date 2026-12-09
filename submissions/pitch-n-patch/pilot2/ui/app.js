@@ -23,7 +23,7 @@
   // Het label van een variant, tenzij het al in de titel staat.
   const eigenLabel = (b, va) => (va.label && !b.titel.toLowerCase().includes(va.label.toLowerCase()) ? va.label : "");
 
-  const state = { view: "start", seal: null, casus: null, antwoorden: {}, huidig: null, effect: null, wijziging: null, begripEl: null, tab: null, sel: {}, lijstOpen: false };
+  const state = { view: "start", seal: null, casus: null, antwoorden: {}, huidig: null, effect: null, wijziging: null, begripEl: null, acties: {}, tab: null, sel: {}, lijstOpen: false };
 
   // ---------------------------------------------------------------- teksten en labels
 
@@ -352,18 +352,48 @@
         ${bronNaam(p.source)}, ${esc(p.locator)}${p.titel ? `: <i>${esc(p.titel)}</i>` : ""} ${p.id ? `<span class="b id">${esc(p.id)}</span>` : ""}</li>`).join("")}</ul></details>`;
   }
 
-  function praktijkHTML(b) {
+  // Voorbeelden uit echte aanbestedingen (niet de modelvoorwaarden) en bij hoeveel opdrachtgevers.
+  const echtePraktijk = (b) => (b.praktijk || []).filter((x) => !x.model);
+  const opdrachtgevers = (xs) => [...new Set(xs.map((x) => x.opdrachtgever))];
+
+  // Zo vragen anderen het: in een eigen venster, zodat het document rustig blijft. Bovenaan jouw tekst, daaronder per
+  // opdrachtgever één regel; open er één om de tekst te lezen.
+  function openAnderen(bid) {
+    const b = D.bouwstenen[bid];
+    const res = E.advies(stroom().antw);
+    const va = b.varianten[res[bid].variant];
     const ps = b.praktijk || [];
-    if (!ps.length) return "";
-    const rij = (x) => {
-      const plek = x.model ? `${esc(x.document)} art. ${esc(x.artikel)}` : `${esc(x.opdrachtgever)}${x.aanbesteding ? `, ${esc(x.aanbesteding)}` : ""}`;
-      return `<li><div class="small muted">${plek}, ${esc(x.soort)} (<a href="${esc(x.url)}" target="_blank" rel="noopener">bron</a>) <span class="b id">${esc(x.id)}</span></div>
-        <blockquote class="voorbeeldtekst">${esc(x.tekst)}</blockquote>
-        ${x.let_op ? `<p class="small letop"><b>Let op:</b> ${esc(x.let_op)}</p>` : ""}</li>`;
-    };
-    return `<section><b>Zo vragen anderen het</b><details><summary>${meervoud(ps.length, "voorbeeld", "voorbeelden")} uit echte aanbestedingen en modelvoorwaarden</summary>
-      <p class="small muted">Ter inspiratie, geen norm: het advies rust niet op deze teksten.</p>
-      <ul class="passages">${ps.map(rij).join("")}</ul></details></section>`;
+    const regel = (x) => `<details class="voorbeeld"><summary><b>${x.model ? esc(x.document) : esc(x.opdrachtgever)}</b>
+        <span class="muted">${x.titel ? esc(x.titel) : x.model ? "modelvoorwaarde" : esc(x.soort)}</span></summary>
+      <blockquote>${esc(x.tekst)}</blockquote>
+      ${x.let_op ? `<p class="letop">${esc(x.let_op)}</p>` : ""}
+      <p class="small muted">${x.model ? `Modelvoorwaarde${x.artikel ? `, art. ${esc(x.artikel)}` : ""}` : `${x.aanbesteding ? `${esc(x.aanbesteding)}, ` : ""}${esc(x.soort)}${x.datum ? `, ${esc(x.datum.slice(0, 4))}` : ""}`}. <a href="${esc(x.url)}" target="_blank" rel="noopener">Bekijk de bron</a></p></details>`;
+    const echt = ps.filter((x) => !x.model), model = ps.filter((x) => x.model);
+    $("#anderen-inhoud").innerHTML = `<h2 id="anderen-kop">Zo vragen anderen het</h2>
+      <p class="muted">${esc(kortTitel(b.titel))}. Ter inspiratie: het advies rust niet op deze teksten.</p>
+      <div class="jouwtekst"><b>Jouw tekst</b><p>${esc(va.tekst)}</p></div>
+      ${echt.length ? `<h3>In echte aanbestedingen (${echt.length})</h3>${echt.map(regel).join("")}` : ""}
+      ${model.length ? `<h3>In modelvoorwaarden (${model.length})</h3>${model.map(regel).join("")}` : ""}`;
+    const dlg = $("#anderen");
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+  }
+
+  // ---------------------------------------------------------------- rechtspraak (rechtspraak.yaml)
+  // Vast: de uitspraken die het team heeft verzameld, met wat ze voor jou betekenen. Tijdens gebruik: een zoekopdracht op
+  // rechtspraak.nl voor wat er sindsdien bij kwam.
+  const uitsprakenBij = (sleutel) => Object.entries(D.rechtspraak.uitspraken).filter(([, u]) => u.bouwstenen.includes(sleutel));
+  const zoekRechtspraak = (bid) => `https://uitspraken.rechtspraak.nl/resultaat?zoekterm=${encodeURIComponent(D.rechtspraak.zoeken[bid] || `aanbesteding ${kortTitel(D.bouwstenen[bid].titel)}`)}`;
+  const datumNL = (d) => (d ? new Date(`${d}T12:00`).toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" }) : "");
+  function uitspraakHTML(u) {
+    return `<li><p class="wie"><b>${esc(u.instantie)}</b> <span class="muted">${u.datum ? `${datumNL(u.datum)}, ` : ""}${esc(u.kenmerk)}</span></p>
+      <p>${esc(u.kern)}</p><p><b>Voor jou:</b> ${esc(u.betekenis)}</p>
+      <p class="small muted"><a href="${esc(u.url)}" target="_blank" rel="noopener">De uitspraak</a>. ${u.nagelezen ? "Nagelezen door het team." : `Samengevat via ${u.gelezen_via.map((x, i) => `<a href="${esc(x)}" target="_blank" rel="noopener">${i ? "commentaar" : "dit commentaar"}</a>`).join(" en ")}; de uitspraak zelf is nog niet nagelezen.`}</p></li>`;
+  }
+  function rechtspraakHTML(bid) {
+    const us = uitsprakenBij(bid);
+    return `<section><b>Rechtspraak</b>${us.length ? `<details><summary>${meervoud(us.length, "uitspraak", "uitspraken")} over soortgelijke eisen</summary><ul class="uitspraken">${us.map(([, u]) => uitspraakHTML(u)).join("")}</ul></details>` : ""}
+      <a href="${zoekRechtspraak(bid)}" target="_blank" rel="noopener">Zoek actuele uitspraken op rechtspraak.nl</a> <span class="small muted">(niet door ons beoordeeld)</span></section>`;
   }
 
   function gibitHTML(b, v, antw) {
@@ -387,7 +417,8 @@
       <section><b>Bepaald door</b><ul>${bepaaldDoor(b.regels[bes.regel].als, antw)}</ul></section>
       ${gibitHTML(b, v, antw)}
       <section><b>Bronnen</b>${passagesHTML(b)}</section>
-      ${praktijkHTML(b)}
+      ${(b.praktijk || []).length ? `<section><b>Zo vragen anderen het</b>${(() => { const og = opdrachtgevers(echtePraktijk(b)); return og.length ? `Ook gevraagd door ${esc(og.slice(0, 2).join(" en "))}${og.length > 2 ? ` en ${og.length - 2} ${og.length - 2 === 1 ? "andere" : "anderen"}` : ""}.` : "Staat in modelvoorwaarden."; })()} <button class="link" data-anderen="${bid}">Bekijk ${meervoud(b.praktijk.length, "voorbeeld", "voorbeelden")}</button></section>` : ""}
+      ${rechtspraakHTML(bid)}
       <section><b>Wanneer komt dit erin?</b>${beslistabel(b, bes)}</section>`;
   }
 
@@ -446,6 +477,7 @@
     const nTeksten = t.op - t.perVorm.voorbereiding;
     let html = `<div class="adkop"><div><h2>Je advies</h2>
         <p class="lead">${meervoud(nTeksten, "tekst", "teksten")} voor je aanbestedingsstukken${t.perVorm.voorbereiding ? `, en ${meervoud(t.perVorm.voorbereiding, "punt", "punten")} om vóór publicatie zelf vast te leggen` : ""}. Op basis van ${esc(state.seal)} en ${meervoud(s.gesteld.length, "antwoord", "antwoorden")}. Klik op een tekst voor de verantwoording.</p></div>
+      ${praktijkGetal(perVorm)}
       <div class="acties"><button class="primary" data-actie="kopieer-alles">Kopieer alle teksten</button><button class="ghost" data-actie="print">Afdrukken</button><button class="ghost" data-actie="vragen">Antwoorden aanpassen</button></div></div>`;
     if (s.volgende || t.open) {
       html += `<div class="waarschuwing"><b>Nog niet compleet.</b> ${meervoud(t.open, "onderdeel is", "onderdelen zijn")} nog niet besloten. <button class="link" data-tab="open">Bekijk wat je moet uitzoeken</button>${s.volgende ? ` of <button class="link" data-actie="verder">beantwoord ${(() => { const n = openVragen().length, nw = nogNieuw().length; return nw ? `de ${meervoud(nw, "nieuwe vraag", "nieuwe vragen")} door je wijziging` : `de ${meervoud(n, "vraag", "vragen")} die nog open ${n === 1 ? "staat" : "staan"}`; })()}</button>` : ""}.</div>`;
@@ -458,12 +490,18 @@
       if (!rij.length) continue;
       const sel = rij.includes(state.sel[v.id]) ? state.sel[v.id] : rij[0];
       state.sel[v.id] = sel;
+      if (v.id === "voorbereiding") {
+        html += paneel(v.id, `<div class="blad">${actiesHTML(rij, res, sel)}
+          <aside class="kantlijn" aria-live="polite" aria-label="Verantwoording">${kantlijnHTML(sel, res[sel], s.antw)}</aside></div>`);
+        continue;
+      }
       html += paneel(v.id, `<div class="blad"><article class="papier"><h3>${esc(v.titel)}</h3><p class="suitleg">${esc(v.uitleg)}</p>
         <ol class="artikelen">${rij.map((bid) => {
           const b = D.bouwstenen[bid];
           const va = b.varianten[res[bid].variant];
           const lab = eigenLabel(b, va);
-          return `<li><button class="artikel ${bid === sel ? "sel" : ""}" id="k-${bid}" data-sel="${bid}" aria-pressed="${bid === sel}"><span><span class="atitel">${esc(kortTitel(b.titel))}${lab ? ` <span class="var">(${esc(lab)})</span>` : ""}</span><span class="atekst">${esc(va.tekst)}</span></span></button></li>`;
+          const og = opdrachtgevers(echtePraktijk(b)).length;
+          return `<li><button class="artikel ${bid === sel ? "sel" : ""}" id="k-${bid}" data-sel="${bid}" data-item="${bid}" aria-pressed="${bid === sel}"><span><span class="atitel">${esc(kortTitel(b.titel))}${lab ? ` <span class="var">(${esc(lab)})</span>` : ""}${og ? ` <span class="ook">ook bij ${meervoud(og, "opdrachtgever", "opdrachtgevers")}</span>` : ""}</span><span class="atekst">${esc(va.tekst)}</span></span></button></li>`;
         }).join("")}</ol></article>
         <aside class="kantlijn" aria-live="polite" aria-label="Verantwoording">${kantlijnHTML(sel, res[sel], s.antw)}</aside></div>`);
     }
@@ -485,6 +523,38 @@
     $("#v-advies").innerHTML = html;
   }
 
+  // Hoeveel van je teksten vragen andere overheden ook? Telt alleen echte aanbestedingen, geen modelvoorwaarden.
+  function praktijkGetal(perVorm) {
+    const teksten = D.vormen.filter((v) => v.id !== "voorbereiding").flatMap((v) => perVorm[v.id]);
+    if (!teksten.length) return "";
+    const met = teksten.filter((bid) => echtePraktijk(D.bouwstenen[bid]).length);
+    const og = opdrachtgevers(met.flatMap((bid) => echtePraktijk(D.bouwstenen[bid])));
+    return `<p class="praktijkgetal"><span class="getal">${met.length} <span>van ${teksten.length}</span></span>
+      <span>teksten in je advies vragen andere overheden ook in hun aanbestedingen${og.length ? `, onder wie ${esc(og.slice(0, 2).join(" en "))}${og.length > 2 ? ` (${og.length} opdrachtgevers in totaal)` : ""}` : ""}. Klik op een tekst en kies "Bekijk voorbeelden".</span></p>`;
+  }
+
+  // Vóór publicatie is geen tekst voor je stukken, maar werk dat je zelf doet: actiepunten met wie en wanneer.
+  function actiesHTML(rij, res, sel) {
+    const klaar = rij.filter((bid) => state.acties[bid]?.klaar).length;
+    return `<section class="actiepunten"><h3>Actiepunten vóór publicatie</h3>
+      <p class="suitleg">Besluiten die je zelf vastlegt voordat je publiceert; ze komen niet letterlijk in je stukken. Vul in wie het oppakt en wanneer. Dat blijft bewaard in deze browser en gaat mee bij kopiëren en afdrukken.</p>
+      <p class="voortgang" aria-live="polite">${klaar} van ${rij.length} afgerond</p>
+      <ol class="acties">${rij.map((bid) => {
+        const b = D.bouwstenen[bid];
+        const va = b.varianten[res[bid].variant];
+        const a = state.acties[bid] || {};
+        return `<li class="actie ${a.klaar ? "klaar" : ""} ${bid === sel ? "sel" : ""}" id="k-${bid}" data-item="${bid}">
+          <label class="vink"><input type="checkbox" data-klaar="${bid}" ${a.klaar ? "checked" : ""}><span class="atitel">${esc(kortTitel(b.titel))}</span></label>
+          <p class="atekst">${esc(va.tekst)}</p>
+          <div class="velden">
+            <label>Wie<input type="text" data-veld="wie" data-bid="${bid}" value="${esc(a.wie || "")}" placeholder="Naam of rol"></label>
+            <label>Uiterlijk<input type="date" data-veld="datum" data-bid="${bid}" value="${esc(a.datum || "")}"></label>
+          </div>
+          ${va.wie || va.wanneer ? `<p class="small muted">${va.wie ? `Voorstel: ${esc(va.wie)}. ` : ""}${va.wanneer ? `Moment: ${esc(va.wanneer)}.` : ""}</p>` : ""}
+          <button class="link" data-sel="${bid}">Waarom en bronnen</button></li>`;
+      }).join("")}</ol></section>`;
+  }
+
   function kiesTab(id) {
     state.tab = id;
     document.querySelectorAll("#v-advies [data-paneel]").forEach((p) => { p.style.display = p.dataset.paneel === id ? "" : "none"; });
@@ -497,7 +567,10 @@
     const vorm = vormVan(bid, res);
     state.sel[vorm] = bid;
     const p = $(`#v-advies [data-paneel="${vorm}"]`);
-    p.querySelectorAll(".artikel").forEach((a) => { a.classList.toggle("sel", a.dataset.sel === bid); a.setAttribute("aria-pressed", a.dataset.sel === bid); });
+    p.querySelectorAll("[data-item]").forEach((a) => {
+      a.classList.toggle("sel", a.dataset.item === bid);
+      if (a.classList.contains("artikel")) a.setAttribute("aria-pressed", a.dataset.item === bid);
+    });
     const k = p.querySelector(".kantlijn");
     k.innerHTML = kantlijnHTML(bid, res[bid], s.antw);
     k.scrollTop = 0;
@@ -511,7 +584,7 @@
     return `<h2 id="uitleg-kop">Wat betekent wat?</h2>
       <h3 id="u-top">Hoe werkt deze tool?</h3>
       <p>Je beantwoordt alleen de vragen die bij jouw inkoop iets uitmaken. Elk antwoord zet <b>bouwstenen</b> aan of uit: onderdelen die een aanbesteding over soevereiniteit kan bevatten, zoals datalocatie of een exitplan. Per bouwsteen beslist een <b>beslistabel</b> of hij erin komt, en in welke <b>variant</b>. Het resultaat is een lijst met teksten per aanbestedingsstuk, elk met waarom, op basis van welke antwoorden, en uit welke bronnen. Er zit geen taalmodel in: dezelfde antwoorden geven altijd hetzelfde advies. <button class="link" data-view="hoe">Bekijk de diagrammen</button></p>
-      <p class="small">Snel naar de <a href="#u-begrippen">begrippenlijst</a>, <a href="#u-seal">SEAL</a>, <a href="#u-v">V1 tot V5</a> of <a href="#u-open">open punten</a>.</p>
+      <p class="small">Snel naar de <a href="#u-begrippen">begrippenlijst</a>, <a href="#u-rechtspraak">rechtspraak</a>, <a href="#u-seal">SEAL</a>, <a href="#u-v">V1 tot V5</a> of <a href="#u-open">open punten</a>.</p>
       <h3 id="u-seal">SEAL-niveau</h3>
       <p>Sovereignty Effective Assurance Level, uit het ${bronNaam(D.seal.bron.source)}. Het ligt vooraf vast en bepaalt hoe zwaar de eisen zijn.</p>
       <dl>${Object.entries(D.seal.niveaus).map(([s, n]) => `<dt>${s}</dt><dd><b>${esc(n.titel)}</b>: ${esc(n.uitleg)}${n.ook ? `<br><span class="muted small">Vergelijkbaar: ${esc(n.ook)}</span>` : ""}</dd>`).join("")}</dl>
@@ -539,7 +612,11 @@
       <dl class="begrippen">${Object.entries(D.begrippen).sort((a, b) => a[1].term.localeCompare(b[1].term, "nl")).map(([id, b]) =>
         `<dt id="u-b-${id}">${esc(b.term)}${b.ook.length ? ` <span class="muted small">(ook: ${b.ook.map(esc).join(", ")})</span>` : ""}</dt><dd>${esc(b.uitleg)} ${bronVanBegrip(b)}</dd>`).join("")}</dl>
       <h3 id="u-herkomst">Waarom staat er nergens "Europese leverancier"?</h3>
-      <p>Eisen aan de herkomst van een leverancier (vestiging, nationaliteit, eigendom) zijn bij aanbesteden niet toegestaan als knock-out. Het advies vraagt daarom functionele maatregelen: meld en vecht buitenlandse verzoeken aan, beheer vanuit de EER onder EU-recht, en een gunningscriterium op afscherming.</p>`;
+      <p>Ondernemingen uit landen die met de EU een verdrag hebben over gelijke toegang tot overheidsopdrachten (zoals de WTO-overeenkomst inzake overheidsopdrachten), moet je gelijk behandelen; een harde eis aan vestiging, nationaliteit of eigendom past daar niet bij. Alleen voor landen zonder zo'n verdrag mag je per aanbesteding anders kiezen, transparant in de stukken (Kolin). Het advies vraagt daarom functionele maatregelen die voor iedereen gelden: meld en vecht buitenlandse verzoeken aan, beheer vanuit de EER onder EU-recht, en een gunningscriterium op afscherming.</p>
+      <h3 id="u-rechtspraak">Rechtspraak</h3>
+      <p>Wat rechters en de Commissie van Aanbestedingsexperts zeggen over soortgelijke eisen. Bij elke tekst in het advies staat de bijbehorende uitspraak, en een zoekopdracht op rechtspraak.nl voor wat er sindsdien bij kwam. Ter toelichting: het advies rust er niet op.</p>
+      <ul class="uitspraken">${Object.values(D.rechtspraak.uitspraken).map(uitspraakHTML).join("")}</ul>
+      <p><a href="https://uitspraken.rechtspraak.nl/resultaat?zoekterm=${encodeURIComponent("aanbesteding soevereiniteit cloud")}" target="_blank" rel="noopener">Zoek actuele uitspraken over soevereiniteit en cloud op rechtspraak.nl</a></p>`;
   }
 
   function openUitleg(sleutel) {
@@ -582,7 +659,13 @@
       L.push(v.titel.toUpperCase(), "");
       rij.forEach((bid, i) => {
         const b = D.bouwstenen[bid];
-        L.push(`${i + 1}. ${b.titel}`, `   ${b.varianten[res[bid].variant].tekst}`, `   Waarom: ${res[bid].waarom}`, "");
+        const va = b.varianten[res[bid].variant];
+        L.push(`${i + 1}. ${b.titel}`, `   ${va.tekst}`, `   Waarom: ${res[bid].waarom}`);
+        if (v.id === "voorbereiding") {
+          const a = state.acties[bid] || {};
+          L.push(`   Wie: ${a.wie || `(nog invullen; bijvoorbeeld ${va.wie || "naam of rol"})`}`, `   Uiterlijk: ${a.datum || "(nog invullen)"}${va.wanneer ? `, ${va.wanneer}` : ""}`, `   Status: ${a.klaar ? "afgerond" : "open"}`);
+        }
+        L.push("");
       });
     }
     const open = Object.keys(res).filter((bid) => res[bid].status === "open");
@@ -593,12 +676,12 @@
   // ---------------------------------------------------------------- bewaren (alleen in deze browser)
   const SLEUTEL = "soevereiniteit-pilot2";
   function bewaar() {
-    try { localStorage.setItem(SLEUTEL, JSON.stringify({ seal: state.seal, casus: state.casus, antwoorden: state.antwoorden })); } catch { /* geen opslag: geen probleem */ }
+    try { localStorage.setItem(SLEUTEL, JSON.stringify({ seal: state.seal, casus: state.casus, antwoorden: state.antwoorden, acties: state.acties })); } catch { /* geen opslag: geen probleem */ }
   }
   function herstel() {
     try {
       const d = JSON.parse(localStorage.getItem(SLEUTEL) || "null");
-      if (d && d.seal) Object.assign(state, { seal: d.seal, casus: d.casus && CASUS[d.casus] ? d.casus : null, antwoorden: d.antwoorden || {} });
+      if (d && d.seal) Object.assign(state, { seal: d.seal, casus: d.casus && CASUS[d.casus] ? d.casus : null, antwoorden: d.antwoorden || {}, acties: d.acties || {} });
     } catch { /* negeren */ }
   }
 
@@ -618,10 +701,11 @@
   }, true);
 
   document.addEventListener("click", (ev) => {
-    const el = ev.target.closest("[data-view],[data-seal],[data-casus],[data-antw],[data-actie],[data-ga],[data-uitleg],[data-kopieer],[data-tab],[data-sel]");
+    const el = ev.target.closest("[data-view],[data-seal],[data-casus],[data-antw],[data-actie],[data-ga],[data-uitleg],[data-kopieer],[data-tab],[data-sel],[data-anderen]");
     if (!el) return;
     const ds = el.dataset;
     if ("uitleg" in ds) { ev.preventDefault(); openUitleg(ds.uitleg); return; }
+    if ("anderen" in ds) return openAnderen(ds.anderen);
     if ("view" in ds) { if ($("#uitleg").open) $("#uitleg").close(); return ga(ds.view); }
     if ("seal" in ds) { state.seal = ds.seal; return renderStart(); }
     if ("casus" in ds) {
@@ -645,7 +729,7 @@
     if (actie === "kopieer-alles") return kopieer(alleTeksten(), "Alle teksten gekopieerd");
     if (actie === "print") return window.print();
     if (actie === "opnieuw" && confirm("Alle antwoorden wissen en opnieuw beginnen?")) {
-      Object.assign(state, { seal: null, casus: null, antwoorden: {}, huidig: null, effect: null, wijziging: null, tab: null, sel: {} });
+      Object.assign(state, { seal: null, casus: null, antwoorden: {}, huidig: null, effect: null, wijziging: null, acties: {}, tab: null, sel: {} });
       return ga("start");
     }
   });
@@ -653,10 +737,26 @@
   $("#start").addEventListener("click", () => { state.huidig = null; state.effect = null; ga("vragen"); });
 
   document.addEventListener("keydown", (ev) => {
-    if (state.view !== "vragen" || !state.huidig || ev.metaKey || ev.ctrlKey || ev.altKey || $("#uitleg").open) return;
+    if (state.view !== "vragen" || !state.huidig || ev.metaKey || ev.ctrlKey || ev.altKey || $("#uitleg").open || $("#anderen").open) return;
     if (/^[1-9]$/.test(ev.key) && +ev.key <= opties(state.huidig).length) beantwoord(state.huidig, opties(state.huidig)[+ev.key - 1][0]);
     else if (ev.key === "?") beantwoord(state.huidig, ONBEKEND);
     else if (ev.key === "Enter" && state.huidig in state.antwoorden && ev.target.tagName !== "BUTTON") volgende();
+  });
+
+  // Actiepunten: afvinken, wie en wanneer. Bewaren zonder opnieuw te tekenen, zodat je gewoon door kunt typen.
+  document.addEventListener("input", (ev) => {
+    const el = ev.target;
+    if (el.dataset.veld) { (state.acties[el.dataset.bid] ||= {})[el.dataset.veld] = el.value; bewaar(); }
+  });
+  document.addEventListener("change", (ev) => {
+    const el = ev.target;
+    if (!el.dataset.klaar) return;
+    (state.acties[el.dataset.klaar] ||= {}).klaar = el.checked;
+    el.closest(".actie").classList.toggle("klaar", el.checked);
+    const lijst = el.closest(".actiepunten");
+    const n = lijst.querySelectorAll("[data-klaar]").length, k = lijst.querySelectorAll("[data-klaar]:checked").length;
+    lijst.querySelector(".voortgang").textContent = `${k} van ${n} afgerond`;
+    bewaar();
   });
 
   // Je antwoorden onder de vraag blijven open of dicht zoals je ze liet.
