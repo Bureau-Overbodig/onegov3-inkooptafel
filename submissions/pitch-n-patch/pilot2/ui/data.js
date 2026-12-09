@@ -2373,17 +2373,23 @@ window.DATA = {
     "melding": {
      "label": "motivering en melding aan CIO Rijk",
      "vorm": "voorbereiding",
-     "tekst": "Het rijksbrede cloudbeleid raadt af om voor het primaire proces van een vitale aanbieder of essentiële entiteit een aanbieder te kiezen die (deels) onder recht van buiten de EU of de EER valt (§4.3). Leg vóór publicatie vast of je zo'n aanbieder toelaat. Doe je dat, dan wijk je af van het beleid: meld dat vooraf, in overleg met het kerndepartement, aan CIO Rijk (§2.1), met een risicoanalyse waarin het restrisico formeel is geaccepteerd (§3.1)."
+     "tekst": "Het rijksbrede cloudbeleid raadt af om voor het primaire proces van een vitale aanbieder of essentiële entiteit een aanbieder te kiezen die (deels) onder recht van buiten de EU of de EER valt (§4.3). Leg vóór publicatie vast of je zo'n aanbieder toelaat. Doe je dat, dan wijk je af van het beleid: meld dat vooraf, in overleg met het kerndepartement, aan CIO Rijk (§2.1), met een risicoanalyse waarin het restrisico formeel is geaccepteerd (§3.1).",
+     "wie": "Proceseigenaar en CISO; de melding gaat naar de CIO Rijk",
+     "wanneer": "Vóór publicatie, bij het vaststellen van de inkoopstrategie"
     },
     "motivering": {
      "label": "met motivering (kritiek proces)",
      "vorm": "voorbereiding",
-     "tekst": "Leg vóór publicatie vast welk restrisico van toegang onder niet-EU-recht je accepteert, waarom, en welke maatregelen je vraagt. Bij een kritiek proces of BBN3: motiveer waarom een aanbieder onder niet-EU-recht aanvaardbaar is, en of er een Europees alternatief is (rijksbeleid §4.3; VNG G16)."
+     "tekst": "Leg vóór publicatie vast welk restrisico van toegang onder niet-EU-recht je accepteert, waarom, en welke maatregelen je vraagt. Bij een kritiek proces of BBN3: motiveer waarom een aanbieder onder niet-EU-recht aanvaardbaar is, en of er een Europees alternatief is (rijksbeleid §4.3; VNG G16).",
+     "wie": "Proceseigenaar, met CISO en privacy officer",
+     "wanneer": "Vóór publicatie, bij het vaststellen van de inkoopstrategie"
     },
     "afweging": {
      "label": "afweging restrisico",
      "vorm": "voorbereiding",
-     "tekst": "Leg vóór publicatie vast welk restrisico van toegang onder niet-EU-recht je accepteert en welke functionele maatregelen je daarom vraagt (rijksbeleid §3.1)."
+     "tekst": "Leg vóór publicatie vast welk restrisico van toegang onder niet-EU-recht je accepteert en welke functionele maatregelen je daarom vraagt (rijksbeleid §3.1).",
+     "wie": "Proceseigenaar, met CISO en privacy officer",
+     "wanneer": "Vóór publicatie, bij het vaststellen van de inkoopstrategie"
     }
    },
    "regels": [
@@ -4284,7 +4290,9 @@ window.DATA = {
    "varianten": {
     "afweging": {
      "vorm": "voorbereiding",
-     "tekst": "Overweeg vóór publicatie of je de opdracht in percelen verdeelt, een tweede leverancier achter de hand houdt of samen met andere overheden inkoopt, en leg de keuze vast (Aanbestedingswet art. 1.5: motiveer als je niet in percelen verdeelt)."
+     "tekst": "Overweeg vóór publicatie of je de opdracht in percelen verdeelt, een tweede leverancier achter de hand houdt of samen met andere overheden inkoopt, en leg de keuze vast (Aanbestedingswet art. 1.5: motiveer als je niet in percelen verdeelt).",
+     "wie": "Inkoper, met de budgethouder",
+     "wanneer": "Vóór publicatie: de keuze voor percelen en de motivering staan in de aanbestedingsstukken"
     }
    },
    "regels": [
@@ -5086,7 +5094,9 @@ window.DATA = {
     },
     "afweging": {
      "vorm": "voorbereiding",
-     "tekst": "Het rijksbrede cloudbeleid stelt dat brongegevens van basisregistraties niet (alleen) in een publieke cloud horen. Voor decentrale overheden is dat referentie: leg vast hoe je dit weegt, en of de brongegevens ook buiten de dienst beschikbaar blijven."
+     "tekst": "Het rijksbrede cloudbeleid stelt dat brongegevens van basisregistraties niet (alleen) in een publieke cloud horen. Voor decentrale overheden is dat referentie: leg vast hoe je dit weegt, en of de brongegevens ook buiten de dienst beschikbaar blijven.",
+     "wie": "Proceseigenaar van de registratie, met CISO",
+     "wanneer": "Vóór publicatie, voordat het Programma van Eisen vastligt"
     }
    },
    "regels": [
@@ -5130,7 +5140,9 @@ window.DATA = {
    "varianten": {
     "voorwaarden": {
      "vorm": "voorbereiding",
-     "tekst": "E-mail en documenten van de rijksdienst mogen alleen in de publieke cloud als aan alle drie voorwaarden is voldaan: (a) onafhankelijk is vastgesteld dat de continuïteit van de dienstverlening anders in gevaar komt; (b) de risicoanalyse en het exitplan volgens het rijksbrede cloudbeleid zijn gemaakt en getoetst; (c) het besluit is geaccordeerd door de betrokken minister in overeenstemming met de bewindspersoon voor digitalisering. Leg dat vast vóór publicatie, of vraag een dienst die niet in een publieke cloud draait."
+     "tekst": "E-mail en documenten van de rijksdienst mogen alleen in de publieke cloud als aan alle drie voorwaarden is voldaan: (a) onafhankelijk is vastgesteld dat de continuïteit van de dienstverlening anders in gevaar komt; (b) de risicoanalyse en het exitplan volgens het rijksbrede cloudbeleid zijn gemaakt en getoetst; (c) het besluit is geaccordeerd door de betrokken minister in overeenstemming met de bewindspersoon voor digitalisering. Leg dat vast vóór publicatie, of vraag een dienst die niet in een publieke cloud draait.",
+     "wie": "CIO van de organisatie, met CISO",
+     "wanneer": "Vóór publicatie: alle drie voorwaarden moeten dan vastgesteld zijn"
     }
    },
    "regels": [

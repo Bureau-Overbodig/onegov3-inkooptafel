@@ -69,3 +69,11 @@ def test_alleen_opgenomen_bouwstenen_krijgen_voorbeelden(seal):
     for bid, bes in A.advies(M, antw).items():
         if bes.status != "op":
             assert f"`{bid}`" not in tekst
+
+
+def test_elk_actiepunt_heeft_wie_en_wanneer():
+    """Vóór publicatie is werk voor de inkoper zelf: een actiepunt met een voorstel voor wie en wanneer."""
+    for bid, b in M.bouwstenen.items():
+        for vid, v in b["varianten"].items():
+            if v["vorm"] == "voorbereiding":
+                assert v.get("wie") and v.get("wanneer"), f"{bid}/{vid}: actiepunt zonder wie of wanneer"

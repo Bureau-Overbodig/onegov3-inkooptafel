@@ -157,6 +157,8 @@ Wat de gebruiker ziet:
   - de **bronpassages**, met vindplaats en of ze nagelezen zijn;
   - voorbeelden uit echte aanbestedingen;
   - de hele **beslistabel**, met de regel die bij jou gold gemarkeerd.
+- **Wat anderen vragen:** bovenaan het advies hoeveel van je teksten andere overheden ook vragen ("11 van 21"), alleen geteld over echte aanbestedingen. Onder de gekozen tekst staan de voorbeelden leesbaar op volle breedte.
+- **Vóór publicatie als actiepunten:** afvinken, wie en uiterlijk wanneer invullen; met een voorstel voor wie en het moment uit `bouwstenen.yaml` (`wie`, `wanneer`).
 - **Niet nodig:** elk onderdeel met de reden, voor je dossier.
 - **Je antwoorden en bronnen:** per antwoord of het van jou komt of een bevestigd voorstel is, welke vragen niet gesteld zijn, en op welke bronnen het advies rust.
 - **Begrippen:** elk woord uit `begrippen.yaml` (de enige plek met uitleg) krijgt in vragen en toelichting een stippellijn; wijzen, tabben of klikken geeft de uitleg met bron. In de kantlijn staan de begrippen uit de gekozen tekst, in Hulp de hele lijst. `tests/test_begrippen.py` eist een uitleg, bestaande bronnen, één begrip per schrijfwijze, en dat elk begrip echt ergens voorkomt.

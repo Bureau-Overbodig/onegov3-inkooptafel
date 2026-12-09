@@ -102,7 +102,7 @@ dl.begrippen dt { font-weight: 700; margin-top: 10px; }
 dl.begrippen dd { margin: 2px 0 0; }
 .kantlijn dl.begrippen dt { font-size: 14px; }
 .kantlijn dl.begrippen dd { font-size: 14px; color: var(--muted); }
-@media print { #begrip-pop { display: none !important; } .begrip { text-decoration: none; } }
+@media print { #begrip-pop, .anderen, .actie .link { display: none !important; } .actie { break-inside: avoid; } .begrip { text-decoration: none; } }
 .effect { margin: 0 0 22px; font-size: 15px; color: var(--muted); padding-left: 10px; border-left: 3px solid var(--line); }
 .onder { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; font-size: 15.5px; }
 .onder details > summary { cursor: pointer; color: var(--accent); }
@@ -160,6 +160,36 @@ table.tabel th { color: var(--muted); font-weight: 700; }
 table.tabel tr.hier td { background: var(--accent-soft); font-weight: 700; }
 .passages { padding-left: 18px; }
 .passages li { margin-bottom: 6px; }
+.praktijkgetal { display: flex; align-items: center; gap: 16px; flex-basis: 100%; margin: 4px 0 6px; max-width: 760px; font-size: 15.5px; color: var(--muted); }
+.praktijkgetal .getal { flex: none; font-family: var(--tekst); font-size: 40px; font-weight: 600; line-height: 1; color: var(--ok); }
+.praktijkgetal .getal span { font-size: 20px; color: var(--muted); font-weight: 400; }
+.artikel .atitel .ook { font-weight: 400; font-size: 13px; color: var(--ok); white-space: nowrap; }
+.anderen { margin: 4px 0 18px 2.4em; padding: 4px 0 4px 18px; border-left: 3px solid var(--ok); }
+.anderen h4 { margin: 8px 0 2px; font-size: 16px; }
+.anderen ul { list-style: none; margin: 0; padding: 0; }
+.anderen li { margin: 16px 0 0; }
+.anderen .wie { margin: 0 0 4px; font-size: 15px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.anderen blockquote { margin: 0; font-family: var(--tekst); font-size: 16.5px; line-height: 1.6; color: var(--ink); }
+.anderen .letop { margin: 6px 0 0; font-size: 14.5px; color: var(--muted); }
+.anderen .letop::before { content: "Let op: "; font-weight: 700; color: var(--ink); }
+.anderen details { margin-top: 14px; }
+.actiepunten > h3 { font-family: var(--tekst); font-size: 25px; font-weight: 600; margin: 0 0 4px; }
+.actiepunten > .suitleg { color: var(--muted); font-size: 15px; margin: 0 0 10px; max-width: 70ch; }
+.voortgang { font-weight: 700; margin: 0 0 14px; }
+ol.acties { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.actie { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--open); border-radius: 6px; padding: 16px 20px; }
+.actie.sel { box-shadow: 0 0 0 2px var(--accent); }
+.actie.klaar { border-left-color: var(--ok); }
+.actie.klaar .atitel { text-decoration: line-through; color: var(--muted); }
+.actie .vink { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+.actie .vink input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--ok); }
+.actie .atitel { font-weight: 700; font-size: 16px; }
+.actie .atekst { margin: 8px 0 12px 32px; font-size: 15.5px; line-height: 1.55; }
+.actie .velden { display: flex; flex-wrap: wrap; gap: 12px; margin-left: 32px; }
+.actie .velden label { display: grid; gap: 4px; font-size: 13.5px; color: var(--muted); flex: 1 1 200px; }
+.actie .velden input { font: inherit; font-size: 15px; color: var(--ink); padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+.actie > .small, .actie > .link { margin-left: 32px; }
+.actie > .small { margin-top: 10px; margin-bottom: 4px; }
 .voorbeeldtekst { font-family: var(--tekst); margin: 4px 0 6px; padding: 8px 12px; background: var(--desk); border-radius: 4px; font-size: 15.5px; }
 .letop { margin: 0 0 8px; padding-left: 10px; border-left: 3px solid #d9a400; }
 
