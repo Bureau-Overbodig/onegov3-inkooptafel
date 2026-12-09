@@ -1,0 +1,87 @@
+"""Zet de YAML van pilot 2 om naar ui/data.js, zodat index.html zonder server werkt (ook offline, dubbelklik).
+
+    python ui/build.py
+
+De YAML blijft de enige bron. data.js is gegenereerd en wordt meegecommit; tests/test_ui.py controleert dat hij
+actueel is. Hier staat geen inhoud of logica: alleen ophalen, de bronpassages per bouwsteen opzoeken, en wegschrijven.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+UI = Path(__file__).resolve().parent
+sys.path.insert(0, str(UI.parent))
+
+import advies as A  # noqa: E402
+import diagrammen  # noqa: E402
+
+
+def build_data() -> dict:
+    model = A.Model.laad()
+    srcs = A.sources()
+    per = A.dekking(model, A.bibliotheek())
+    gebruikt: set[str] = set()
+
+    bouwstenen = {}
+    for bid, b in model.bouwstenen.items():
+        passages = [
+            {
+                "id": it["id"],
+                "titel": it["titel"],
+                "source": it["source"],
+                "locator": it["locator"],
+                "nagelezen": not it.get("kandidaat"),
+            }
+            for it in per[bid]
+        ]
+        passages += [{"id": "", "titel": "", "nagelezen": True, **x} for x in b.get("bronnen") or []]
+        gebruikt |= {p["source"] for p in passages}
+        bouwstenen[bid] = {
+            **{k: b[k] for k in ("titel", "v", "varianten", "regels", "anders")},
+            "gibit": b.get("gibit"),
+        }
+        bouwstenen[bid]["passages"] = passages
+
+    seal = A.load_yaml(A.HERE / "seal.yaml")
+    gebruikt.add(seal["bron"]["source"])
+    casussen = []
+    for p in sorted((A.HERE / "casussen").glob("*.yaml")):
+        d = A.load_yaml(p)
+        casussen.append(
+            {
+                "id": p.stem,
+                "naam": d["naam"],
+                "seal": d["seal"],
+                "antwoorden": d.get("antwoorden") or {},
+                "herkomst": d.get("herkomst") or {},
+                "bestand": f"casussen/{p.name}",
+            }
+        )
+
+    return {
+        "vragen": model.vragen,
+        "afgeleid": model.afgeleid,
+        "bouwstenen": bouwstenen,
+        "soevereiniteit": model.soevereiniteit["vragen"],
+        "vormen": [{"id": k, "titel": t, "uitleg": u} for k, (t, u) in A.VORMEN.items()],
+        "seal": seal,
+        "casussen": casussen,
+        "bronnen": {i: {"name": srcs[i]["name"], "url": srcs[i].get("url")} for i in sorted(gebruikt) if i in srcs},
+    }
+
+
+def render() -> str:
+    return (
+        "// Gegenereerd door ui/build.py uit vragen.yaml, bouwstenen.yaml, soevereiniteit.yaml, seal.yaml, casussen/\n"
+        "// en de bibliotheek van pilot 1. Niet met de hand wijzigen.\n"
+        "window.DATA = " + json.dumps(build_data(), ensure_ascii=False, indent=1) + ";\n"
+    )
+
+
+if __name__ == "__main__":
+    (UI / "data.js").write_text(render(), encoding="utf-8")
+    diagrammen.schrijf()
+    print("ui/data.js en ui/diagrammen/*.svg bijgewerkt")

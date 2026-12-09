@@ -3,3 +3,7 @@ target-version = "py310"
 
 [lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[lint.per-file-ignores]
+# SVG-elementen staan als één tekenreeks per regel: leesbaarder dan opgeknipt.
+"pilot2/ui/diagrammen.py" = ["E501"]

@@ -1,0 +1,8 @@
+# Het SEAL-niveau ligt vooraf vast (stap 02 van de challenge). De UI toont deze uitleg bij de keuze.
+# Bron: European Cloud Sovereignty Framework (data/sources.yaml: ecsf), definitie van de SEAL-niveaus.
+bron: {source: ecsf, locator: "SEAL-niveaus (Sovereignty Effective Assurance Levels)"}
+niveaus:
+  SEAL-1: {titel: "Juridische soevereiniteit", uitleg: "EU-recht is formeel van toepassing, maar beperkt afdwingbaar."}
+  SEAL-2: {titel: "Datasoevereiniteit", uitleg: "EU-recht geldt en is afdwingbaar; er blijven wezenlijke afhankelijkheden buiten de EU."}
+  SEAL-3: {titel: "Digitale weerbaarheid", uitleg: "Wezenlijke invloed vanuit de EU; zeggenschap van buiten de EU is marginaal."}
+  SEAL-4: {titel: "Volledige digitale soevereiniteit", uitleg: "Technologie en beheer volledig onder EU-zeggenschap, alleen onder EU-recht."}

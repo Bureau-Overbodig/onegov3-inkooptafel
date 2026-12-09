@@ -1,0 +1,11 @@
+# Voorgestelde antwoorden uit cases/ggd-forensische-geneeskunde.md. Kort beschreven: veel wordt gevraagd.
+naam: "Forensische applicatie, GGD (vervanging eigenbouw)"
+seal: SEAL-3   # aanname van het team: bijzondere persoonsgegevens, arrestantenzorg
+antwoorden:
+  persoonsgegevens: true
+  bijzondere_persoonsgegevens: true
+  apparaten: false
+herkomst:
+  persoonsgegevens: "\"medical data ... data on people in custody\""
+  bijzondere_persoonsgegevens: "\"Special categories of personal data are involved\""
+  apparaten: "een applicatie, geen apparaten"

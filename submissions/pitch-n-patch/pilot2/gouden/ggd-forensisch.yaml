@@ -1,0 +1,58 @@
+casus: ggd-forensisch.yaml
+aannames:
+  dienstmodel: saas               # "buy the application from a market party, so that management is properly secured"
+  via_reseller: false
+  keten_derde: true               # een SaaS-aanbieder draait meestal bij een cloud- of hostingpartij
+  gerubriceerd: false             # medisch, niet gerubriceerd
+  kritiek_proces: false           # niet op de IBD-lijst; wel ernstige gevolgen bij uitval (zie continuïteit)
+  niet_eu_markt: false            # nichemarkt van Nederlandse aanbieders (uit de marktverkenning te bevestigen)
+  continuiteit: hoog              # uitval tijdens arrestantenzorg raakt de gezondheid van mensen in bewaring
+  vervangbaarheid: false          # zeer kleine markt
+  inrichting: false               # het front-end wordt juist eenvoudiger: standaardproduct
+  gezamenlijk: true               # meerdere GGD's gebruiken de applicatie
+  ai: false
+  basisregistratie: false
+verwacht:
+  B-LOCATIE: eer
+  B-CONTROLPLANE: eis
+  B-VERWERKER: contract
+  B-SUBVERWERKERS: eis
+  B-KETEN: contract
+  B-RESELLER: niet
+  B-VORDERINGEN: contract
+  B-BEHEERTOEGANG: eis
+  B-BEHEER-EER: eis
+  B-SLEUTELS: gunning
+  B-AUDIT: contract
+  B-AI: niet
+  B-OVERNAME: contract
+  B-JURISDICTIE-INFO: eis
+  B-JURISDICTIE-GUNNING: gunning
+  B-RECHT: contract
+  B-RESTRISICO: niet
+  B-HEROVERWEGING: niet
+  B-EXPORT: eis
+  B-STANDAARDEN: eis
+  B-EXIT: getest
+  B-OVERSTAP-DATAACT: contract
+  B-EXIT-CONTINUITEIT: contract
+  B-INRICHTING: niet
+  B-ESCROW: contract
+  B-GEZAMENLIJK: eis
+  B-APPARATEN: niet
+  B-LOCKIN-GUNNING: gunning
+  B-SPREIDING: niet
+  B-BACKUP: onafhankelijk
+  B-UITWIJK: eis
+  B-NOODSCENARIO: niet
+  B-FAILLISSEMENT: contract
+  B-CONTINUITEIT-GUNNING: gunning
+  B-BASISREGISTRATIE: niet
+redenering: |
+  Bijzondere persoonsgegevens van overledenen en arrestanten, een nichemarkt en ernstige gevolgen bij uitval. Wie
+  erbij kan weegt zwaar: beheer vanuit de EER als eis, sleutels als gunningscriterium. De markt is klein en een overstap
+  lastig: een getest exitplan, lock-in als gunningscriterium. Meerdere GGD's: elke GGD apart weg kunnen.
+  Escrow: de regels gaven eerst 'niet' (geen maatwerk). Als inkoper wil ik het wel: bij een kleine nichemarkt en hoge
+  gevolgen van uitval is het faillissement van de leverancier het grootste continuïteitsrisico, ook bij een
+  standaardproduct (GIBIT art. 39 en verder). Daarom is de regel aangepast. Geen afweging over niet-Europese aanbieders:
+  volgens de aanname zitten die niet in de markt; bevestig dat in de marktverkenning, want anders verandert het advies.

@@ -8,6 +8,7 @@ Werk in uitvoering tijdens OneGov #3 (9-10 december 2026).
 |---|---|
 | [`docs/uitwerking.md`](docs/uitwerking.md) | Onze lezing van de opdracht: wat gevraagd is, de inkoper centraal, herleidbaarheid, proportionaliteit, het datamodel per eis, de scope voor 2 dagen |
 | [`pilot/`](pilot/) | Eerste pilot op de BAG-casus: scope-feiten → passende, herleidbare eisen, open vragen, proportionaliteit, kwaliteitscheck. Met [lessen](pilot/README.md#wat-we-ervan-leren-dit-is-het-eigenlijke-resultaat) |
+| [`pilot2/`](pilot2/) | Tweede pilot, opnieuw opgezet vanuit het doel: alleen met de antwoorden op een handvol vragen een volledig en juist advies over soevereiniteit in de aanbesteding. Bouwstenen met beslistabellen, het doel als tests |
 | [`bronnen/`](bronnen/) | Samenvattingen van de bronnen, een [kruistabel](bronnen/kruistabel.md) van 25 thema's over alle bronnen heen, de [dimensies](bronnen/dimensies.md) (wat koop je, hoe zwaar weegt het), een [manifest](bronnen/manifest.yaml) en een [`fetch.py`](bronnen/fetch.py) die de documenten zelf ophaalt |
 
 ## Afspraken
