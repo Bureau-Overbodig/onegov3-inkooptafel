@@ -5492,6 +5492,42 @@ window.DATA = {
    "bestand": "casussen/bag-purmerend.yaml"
   },
   {
+   "id": "bsgw-hosting",
+   "naam": "Hosting, storage en kantoorinfrastructuur, BsGW (belastingsamenwerking gemeenten en waterschappen)",
+   "seal": "SEAL-2",
+   "antwoorden": {
+    "organisatie": "decentraal",
+    "dienstmodel": "beheer",
+    "persoonsgegevens": true,
+    "gezamenlijk": true
+   },
+   "herkomst": {
+    "organisatie": "opdrachtgever is de Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW)",
+    "dienstmodel": "aanbesteding \"Hosting, storage en kantoorinfrastructuur\" (VW-TN-343710-04: \"datacenters, waarbij de data van Opdrachtgever binnen de EER is opgeslagen\")",
+    "persoonsgegevens": "\"risico's voor de rechten en vrijheden van betrokkenen waarvan gegevens worden verwerkt in de voorziening\" (VW-TN-343710-03); verwerkersovereenkomst (VW-TN-343710-4-5)",
+    "gezamenlijk": "meerdere gemeenten en waterschappen: de opdrachtgever is een samenwerking van gemeenten en waterschappen"
+   },
+   "bestand": "casussen/bsgw-hosting.yaml"
+  },
+  {
+   "id": "den-helder-datafundament",
+   "naam": "Datafundament, gemeente Den Helder",
+   "seal": "SEAL-2",
+   "antwoorden": {
+    "organisatie": "decentraal",
+    "dienstmodel": "saas",
+    "keten_derde": true,
+    "inrichting": true
+   },
+   "herkomst": {
+    "organisatie": "opdrachtgever is Gemeente Den Helder (Datafundament gemeente Den Helder)",
+    "dienstmodel": "\"voorziening voor SaaS-escrow ten behoeve van de componenten die gehost worden aangeboden\" (VW-TN-440652-E77)",
+    "keten_derde": "\"driepartijenovereenkomst met de hostingpartij en een onafhankelijke escrow-agent\" (VW-TN-440652-E77)",
+    "inrichting": "\"SaaS-escrow ... voor minimaal de IaC, de opgeslagen data en de ETL-pipelines\" (VW-TN-440652-6-3)"
+   },
+   "bestand": "casussen/den-helder-datafundament.yaml"
+  },
+  {
    "id": "ggd-forensisch",
    "naam": "Forensische applicatie, GGD (vervanging eigenbouw)",
    "seal": "SEAL-3",
@@ -5542,6 +5578,20 @@ window.DATA = {
     "apparaten": "hosting en beheer, geen apparaten"
    },
    "bestand": "casussen/hent-amsterdam.yaml"
+  },
+  {
+   "id": "montfoort-financieel",
+   "naam": "Financieel systeem als SaaS, gemeente Montfoort",
+   "seal": "SEAL-2",
+   "antwoorden": {
+    "organisatie": "decentraal",
+    "dienstmodel": "saas"
+   },
+   "herkomst": {
+    "organisatie": "opdrachtgever is Gemeente Montfoort (Gemeente Montfoort - Financieel Systeem)",
+    "dienstmodel": "\"De SaaS-applicatie moet ... ondersteunen\" (eis VW-TN-451800-03)"
+   },
+   "bestand": "casussen/montfoort-financieel.yaml"
   },
   {
    "id": "reseller-standaardprogrammatuur",
@@ -7223,9 +7273,9 @@ window.DATA = {
   },
   "tn-343710": {
    "rol": [
-    "niet"
+    "casus"
    ],
-   "hoe": "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan.",
+   "hoe": "Echte aanbesteding in de voorwaardendatabank (tooling), met voorbeelden bij de bouwstenen. Testcasus: alleen de antwoorden die de voorwaarden dragen, als voorgestelde antwoorden.",
    "afwijking": null,
    "via": [],
    "passages": 0,
@@ -7307,9 +7357,9 @@ window.DATA = {
   },
   "tn-440652": {
    "rol": [
-    "niet"
+    "casus"
    ],
-   "hoe": "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan.",
+   "hoe": "Echte aanbesteding in de voorwaardendatabank (tooling), met voorbeelden bij de bouwstenen. Testcasus: alleen de antwoorden die de voorwaarden dragen, als voorgestelde antwoorden.",
    "afwijking": null,
    "via": [],
    "passages": 0,
@@ -7319,9 +7369,9 @@ window.DATA = {
   },
   "tn-451800": {
    "rol": [
-    "niet"
+    "casus"
    ],
-   "hoe": "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan.",
+   "hoe": "Echte aanbesteding in de voorwaardendatabank (tooling), met voorbeelden bij de bouwstenen. Testcasus: alleen de antwoorden die de voorwaarden dragen, als voorgestelde antwoorden.",
    "afwijking": null,
    "via": [],
    "passages": 0,
