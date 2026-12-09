@@ -343,7 +343,7 @@ eisen:
     locator: "GIBIT 2025, art. 39 (Waarborgen continuïteit); vgl. VNG bijlage 10, S10 (escrow)"
     verified: true
     gibit: "art. 39 (Waarborgen continuïteit)"
-    tekst: "De leverancier maakt op verzoek aanvullende afspraken om het continuïteitsrisico bij faillissement te beperken (bijvoorbeeld escrow van broncode en gegevens)."
+    tekst: "De leverancier maakt op verzoek aanvullende afspraken om het continuïteitsrisico bij faillissement te beperken, zoals data-escrow, een borgstelling door een derde, of een regeling waarmee een derde de dienst kan overnemen."
     uitleg: "Bij een kleine markt en een wettelijke registratie wil je niet afhankelijk zijn van het voortbestaan van één bedrijf."
     bewijs: "Escrowregeling of een vergelijkbare afspraak."
 
@@ -664,7 +664,7 @@ eisen:
     locator: "Contracteisen PLC, §6.3 borgingsniveau 3; Introductie PLC, §9.4.2 en tabel 7"
     verified: true
     tekst: "Naast de broncode zijn ook de configuraties en de encryptiesleutels die de gemeente nodig heeft om de dienst voort te zetten, onder een escrow-regeling gebracht."
-    uitleg: "Als er geen reëel alternatief is, moet je bij een faillissement of overname kunnen doorwerken. GIBIT art. 39 dekt de broncode; dit gaat verder."
+    uitleg: "Als er geen reëel alternatief is, moet je bij een faillissement of overname kunnen doorwerken. GIBIT art. 39 noemt data-escrow, maar geen escrow van broncode, configuraties of sleutels, en art. 29.5 sluit afgifte van broncode bij de overstap uit. Neem dit daarom altijd als eigen eis op."
     bewijs: "Escrow-overeenkomst met de inhoud."
 
   - id: APP-01

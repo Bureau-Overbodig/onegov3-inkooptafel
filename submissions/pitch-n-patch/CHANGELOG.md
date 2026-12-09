@@ -4,6 +4,9 @@ Notable changes to the team submission. Format: [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
+### Fixed
+- `pilot/bibliotheek.yaml`: GIBIT-39 and AUT-02 claimed that GIBIT 2025 art. 39 covers source-code escrow. Art. 39.2 names data escrow, a guarantee by a third party and a tripartite step-in arrangement; art. 29.5 excludes handing over source code on exit. Text and explanation corrected; `ui/data.js` and the BAG example regenerated.
+
 ### Added
 - `bronnen/documenten/`: the 32 source documents we may certainly redistribute are now in the repository (Dutch and EU law, CADA proposal, ECSF, IBD documents under CC BY-NC-SA 4.0, Rijksoverheid documents without a copyright reservation under Auteurswet art. 15b, the HenT notice). `manifest.yaml` records `in_repo` and the legal basis per file; `fetch.py` downloads only the rest (VNG, BIO2, Gids Proportionaliteit, EuroStack, NORA, PIANOo, toezichthouders) to `cache/`.
 - `bronnen/fetch.py` also fetches web pages and TenderNed notices (`kind: page`); the manifest now lists the Model DPIA Rijksdienst, the PIANOo pages (derde landen, ICT), the VNG pages on the quickscan and the DACC maturity model, the NORA architecture principles and the HenT notice. The quickscan and the DACC model themselves need a sign-up or login and are not fetched.
