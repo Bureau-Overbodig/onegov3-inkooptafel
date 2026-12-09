@@ -157,7 +157,7 @@ Wat de gebruiker ziet:
   - de **bronpassages**, met vindplaats en of ze nagelezen zijn;
   - voorbeelden uit echte aanbestedingen;
   - de hele **beslistabel**, met de regel die bij jou gold gemarkeerd.
-- **Wat anderen vragen:** bovenaan het advies hoeveel van je teksten andere overheden ook vragen ("11 van 21"), alleen geteld over echte aanbestedingen. Onder de gekozen tekst staan de voorbeelden leesbaar op volle breedte.
+- **Wat anderen vragen:** bovenaan het advies hoeveel van je teksten andere overheden ook vragen ("11 van 21"), alleen geteld over echte aanbestedingen. De voorbeelden openen vanuit de kantlijn in een eigen venster: jouw tekst bovenaan, daaronder per opdrachtgever één regel om open te klikken.
 - **Vóór publicatie als actiepunten:** afvinken, wie en uiterlijk wanneer invullen; met een voorstel voor wie en het moment uit `bouwstenen.yaml` (`wie`, `wanneer`).
 - **Rechtspraak:** per tekst de uitspraken over soortgelijke eisen uit `rechtspraak.yaml` (kern en wat het voor jou betekent, met de link), en een zoekopdracht op uitspraken.rechtspraak.nl voor wat er sindsdien bij kwam. Niet zelf nagelezen uitspraken zijn als zodanig gemarkeerd, met het commentaar waarlangs ze zijn samengevat.
 - **Niet nodig:** elk onderdeel met de reden, voor je dossier.
