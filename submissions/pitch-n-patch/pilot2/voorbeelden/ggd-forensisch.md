@@ -174,7 +174,7 @@ _Bepalingen in de (concept)overeenkomst._
 
 **Waarom:** Zonder controle zijn de eisen over wie erbij kan niet te verifiëren (VNG G22, G24; IBD-basisset).
 
-**Bronnen:** Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Digital Operational Resilience Act (DORA): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 2 passage(s), nog niet nagelezen; Handreiking Cloud: 3 passage(s), nog niet nagelezen; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD: 3 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 1 passage(s), nog niet nagelezen
+**Bronnen:** Baseline Informatiebeveiliging Overheid 2 (BIO2), BIO2 v1.3, overheidsmaatregel 5.20.04; vgl. GIBIT 2025 art. 28.3 en IBD GIBIT-activeringstemplates PLC v1.0, brief D; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Register leveranciersclassificatie PLC v1.0, legenda (ketenpositie, borgingsniveau 3); GIBIT-activeringstemplates PLC v1.0, brief D; Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Digital Operational Resilience Act (DORA): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 2 passage(s), nog niet nagelezen; Handreiking Cloud: 3 passage(s), nog niet nagelezen; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD: 3 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 1 passage(s), nog niet nagelezen
 
 ### Overname of wijziging van zeggenschap melden, met recht op beëindiging  `B-OVERNAME` · V2 Onder welk recht, en bij wie ligt de zeggenschap?
 
@@ -202,7 +202,7 @@ _Bepalingen in de (concept)overeenkomst._
 
 **GIBIT:** art. 29 (Exit-plan, overstap, beperkte voortzetting) regelt dit deels: verklaar het van toepassing en vul aan.
 
-**Bronnen:** Handreiking Cloud, bijlage 10, G09; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Contracteisen PLC, §6.3 borgingsniveau 3; Introductie PLC, §9.4.1 en tabel 6; Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; Digital Operational Resilience Act (DORA): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 2 passage(s), nog niet nagelezen; GEMMA (Gemeentelijke Model Architectuur): 3 passage(s), nog niet nagelezen; Handreiking Cloud: 3 passage(s), nog niet nagelezen; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD: 2 passage(s), nog niet nagelezen; Rijksbreed cloudbeleid (revision of 3 July 2026): 1 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 10 passage(s), nog niet nagelezen; De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI): 2 passage(s), nog niet nagelezen; VNG position paper Digitale autonomie: 1 passage(s), nog niet nagelezen
+**Bronnen:** Handreiking Cloud, bijlage 10, G09; Baseline Informatiebeveiliging Overheid 2 (BIO2), BIO2 v1.3, overheidsmaatregel 5.20.06; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Contracteisen PLC, §6.3 borgingsniveau 3; Introductie PLC, §9.4.1 en tabel 6; Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; Digital Operational Resilience Act (DORA): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 2 passage(s), nog niet nagelezen; GEMMA (Gemeentelijke Model Architectuur): 3 passage(s), nog niet nagelezen; Handreiking Cloud: 3 passage(s), nog niet nagelezen; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD: 2 passage(s), nog niet nagelezen; Rijksbreed cloudbeleid (revision of 3 July 2026): 1 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 10 passage(s), nog niet nagelezen; De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI): 2 passage(s), nog niet nagelezen; VNG position paper Digitale autonomie: 1 passage(s), nog niet nagelezen
 
 ### Overstapvoorwaarden volgens de Data Act  `B-OVERSTAP-DATAACT` · V4 Kun je weg?
 
@@ -280,13 +280,13 @@ _Bepalingen in de (concept)overeenkomst._
 - Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 66
 - Handreiking Cloud: 51
 - European Cloud Sovereignty Framework (SEAL levels): 31
-- Proportioneel Leveranciers- en Contractmanagement (PLC), IBD: 21
+- Proportioneel Leveranciers- en Contractmanagement (PLC), IBD: 22
 - Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 19
 - GEMMA (Gemeentelijke Model Architectuur): 15
 - Cloud and AI Development Act (CADA, EU proposal): 13
 - Digital Operational Resilience Act (DORA): 9
+- Baseline Informatiebeveiliging Overheid 2 (BIO2): 9
 - EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement: 7
-- Baseline Informatiebeveiliging Overheid 2 (BIO2): 7
 - De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI): 5
 - Algemene verordening gegevensbescherming (AVG / GDPR): 3
 - Rijksbreed cloudbeleid (revision of 3 July 2026): 3

@@ -262,7 +262,7 @@
         <dt>Waarom</dt><dd>${esc(bes.waarom)}</dd>
         <dt>Bepaald door</dt><dd><ul>${bepaaldDoor(b.regels[bes.regel].als, antw)}</ul></dd>
         ${b.gibit && v.vorm === "contract" ? `<dt><button class="link" data-uitleg="gibit">GIBIT</button></dt><dd>${antw.organisatie === "rijk"
-          ? `De GIBIT is opgesteld voor gemeenten. Neem deze tekst op in de inkoopvoorwaarden die je organisatie gebruikt; de GIBIT noemt hier ${esc(b.gibit)}.`
+          ? `De GIBIT is opgesteld voor gemeenten; de rijksdienst werkt met de ${bronNaam("arbit")} of de ${bronNaam("arvodi")}. Neem deze tekst op en kijk of je rijksvoorwaarden het al (deels) regelen. Ter vergelijking: de GIBIT noemt ${esc(b.gibit)}.`
           : `${esc(b.gibit)} regelt dit deels. Verklaar het van toepassing en vul aan met deze tekst.`}</dd>` : ""}
         <dt>Bronnen</dt><dd>${passagesHTML(b)}</dd>
       </dl>${beslistabel(b, bes)}</article>`;

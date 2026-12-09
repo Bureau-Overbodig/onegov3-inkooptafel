@@ -48,7 +48,7 @@ De uitvoer van deze drie runs staat in [`voorbeelden/`](voorbeelden/).
 | [`ui/`](ui/) | De demo: `index.html` + `engine.js` (dezelfde logica in JavaScript) + `data.js` (gegenereerd door `build.py`) |
 | [`bibliotheek/`](bibliotheek/) | Kandidaat-eisen uit alle bronnen (VNG, SVB, IBD, DICTU, wetten), nog na te lezen; `importeer.py` maakt de VNG-, SVB- en DICTU-bestanden opnieuw |
 | [`bronnen.yaml`](bronnen.yaml) | Per bron wat de tool ermee doet (ook als hij geen eisen oplevert) |
-| [`tests/`](tests/) | 87 tests: de ideeën, de kwaliteitscheck, en of de UI en Python precies hetzelfde uitkomen |
+| [`tests/`](tests/) | 93 tests: de ideeën, de kwaliteitscheck, en of de UI en Python precies hetzelfde uitkomen |
 
 ## Wat de pilot laat zien (BAG, SEAL-2)
 

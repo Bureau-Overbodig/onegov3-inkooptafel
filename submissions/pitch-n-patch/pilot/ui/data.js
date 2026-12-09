@@ -194,6 +194,12 @@ window.PILOT_DATA = {
      "locator": "H5, 5.4.1"
     },
     {
+     "id": "FUNC-01",
+     "titel": "Nieuwe functies met gegevensdeling staan standaard uit",
+     "source": "vng-position-paper-digitale-autonomie",
+     "locator": "Position paper digitale autonomie (okt 2025), §5 'Strategische keuzes'"
+    },
+    {
      "id": "DICTU-5.1.1",
      "titel": "Vestiging (juridisch)",
      "source": "dictu-toetsingsinstrument",
@@ -1472,6 +1478,18 @@ window.PILOT_DATA = {
      "locator": "Classificatieproces PLC, §2.2 Ketenpositie"
     },
     {
+     "id": "BIO-EXIT",
+     "titel": "Exitstrategie in elk contract",
+     "source": "bio2",
+     "locator": "BIO2 v1.3, overheidsmaatregel 5.20.06"
+    },
+    {
+     "id": "AUDIT-01",
+     "titel": "Periodiek auditrecht, ook zonder aanleiding",
+     "source": "bio2",
+     "locator": "BIO2 v1.3, overheidsmaatregel 5.20.04; vgl. GIBIT 2025 art. 28.3 en IBD GIBIT-activeringstemplates PLC v1.0, brief D"
+    },
+    {
      "id": "IBD-B01",
      "titel": "Schriftelijke beveiligingsafspraken en GIBIT van toepassing",
      "source": "ibd-plc",
@@ -1635,6 +1653,12 @@ window.PILOT_DATA = {
      "titel": "Overname van de leverancier (activeren via GIBIT)",
      "source": "gibit",
      "locator": "art. 26 (Overname van onderneming)"
+    },
+    {
+     "id": "GIBIT-NORM",
+     "titel": "Verklaar de beveiligingsnormen van toepassing",
+     "source": "gibit",
+     "locator": "GIBIT 2025 art. 8.1 en 32.1; Toelichting per artikel bij art. 8"
     },
     {
      "id": "AUT-01",
@@ -1986,6 +2010,12 @@ window.PILOT_DATA = {
    "waarom": "Bij lage vervangbaarheid heb je extra borging nodig: escrow ook van configuraties en sleutels.",
    "herkomst": [
     {
+     "id": "LOOP-01",
+     "titel": "Korte looptijd bij weinig alternatieven",
+     "source": "quickscan-soevereiniteit",
+     "locator": "VNG, 'Digitale autonomie: wat kunnen gemeenten nu al doen?' (8 juli 2026), onder 'Gebruik inkoop als strategisch instrument'"
+    },
+    {
      "id": "AUT-02",
      "titel": "Escrow ook van configuraties en sleutels",
      "source": "ibd-plc",
@@ -2010,6 +2040,21 @@ window.PILOT_DATA = {
      "titel": "Uitgewerkt exitplan met datamigratie en export van configuratie",
      "source": "ibd-plc",
      "locator": "Contracteisen PLC, §6.3 borgingsniveau 3; Introductie PLC, §9.4.1 en tabel 6"
+    }
+   ]
+  },
+  "bronsysteem_toegang": {
+   "thema": "toegang",
+   "vraag": "Krijgt de leverancier directe toegang tot een bronsysteem (zoals een basisregistratie) of tot het BSN, of wordt de dienst een single point of failure?",
+   "type": "ja_nee",
+   "toelichting": "Dit is de ketenpositie uit het leveranciersregister van de IBD (PLC): hoog = directe toegang tot bronsystemen of BSN-gegevens, of een single point of failure.",
+   "waarom": "Een leverancier met zo'n positie in de keten hoort zwaarder geborgd te worden, met vaker een onafhankelijke controle.",
+   "herkomst": [
+    {
+     "id": "AUDIT-02",
+     "titel": "Auditrecht per kwartaal bij toegang tot een bronsysteem of het BSN",
+     "source": "ibd-plc",
+     "locator": "Register leveranciersclassificatie PLC v1.0, legenda (ketenpositie, borgingsniveau 3); GIBIT-activeringstemplates PLC v1.0, brief D"
     }
    ]
   },
@@ -3282,6 +3327,143 @@ window.PILOT_DATA = {
    "tekst": "Beoordeeld wordt welk deel van het beheer met privileged access wordt uitgevoerd door personeel in dienst van een EU-entiteit, werkend vanuit Europa, en of dat is geaudit.",
    "uitleg": "De herkomst van personeel mag als gunningscriterium meetellen, als knock-out is het riskant.",
    "bewijs": "Beschrijving van de beheerorganisatie."
+  },
+  {
+   "id": "BIO-EXIT",
+   "titel": "Exitstrategie in elk contract",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "rol_leverancier": [
+     "dienstverlener",
+     "softwaremaker"
+    ]
+   },
+   "basis": "baseline",
+   "source": "bio2",
+   "locator": "BIO2 v1.3, overheidsmaatregel 5.20.06",
+   "verified": true,
+   "tekst": "Het contract bevat een uitgewerkte exitstrategie: welke gegevens, configuratie en documentatie bij het einde worden overgedragen, in welk formaat, binnen welke termijn, en welke medewerking de leverancier daarbij verleent.",
+   "uitleg": "De BIO2 maakt een uitgewerkte exitstrategie een vast onderdeel van elk contract, ongeacht het niveau of het dienstmodel. Bij een clouddienst vanaf SEAL-2 vult VNG-G09 dit verder in; met de GIBIT activeer je art. 29 met de IBD-brief B.",
+   "bewijs": "Exitstrategie als bijlage bij de overeenkomst."
+  },
+  {
+   "id": "AUDIT-01",
+   "titel": "Periodiek auditrecht, ook zonder aanleiding",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "rol_leverancier": [
+     "dienstverlener",
+     "softwaremaker"
+    ]
+   },
+   "basis": "baseline",
+   "source": "bio2",
+   "locator": "BIO2 v1.3, overheidsmaatregel 5.20.04; vgl. GIBIT 2025 art. 28.3 en IBD GIBIT-activeringstemplates PLC v1.0, brief D",
+   "verified": true,
+   "tekst": "Opdrachtgever mag ten minste jaarlijks de naleving van de beveiligingsverplichtingen laten controleren door een onafhankelijke deskundige, zonder dat daarvoor gerede twijfel over de nakoming nodig is. De leverancier verleent daaraan medewerking.",
+   "uitleg": "De BIO2 vraagt dat je zelf kunt controleren, ook ter validatie van wat de leverancier rapporteert. GIBIT art. 28.3 staat een controle pas toe bij gerede twijfel of een gerechtvaardigd belang. De GIBIT dekt dit dus maar deels: neem het ook met de GIBIT als eigen bepaling op. De IBD heeft hiervoor brief D.",
+   "bewijs": "Auditclausule in de overeenkomst."
+  },
+  {
+   "id": "AUDIT-02",
+   "titel": "Auditrecht per kwartaal bij toegang tot een bronsysteem of het BSN",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "bronsysteem_toegang": true
+   },
+   "basis": "referentie",
+   "source": "ibd-plc",
+   "locator": "Register leveranciersclassificatie PLC v1.0, legenda (ketenpositie, borgingsniveau 3); GIBIT-activeringstemplates PLC v1.0, brief D",
+   "verified": true,
+   "tekst": "Opdrachtgever mag ieder kwartaal de naleving van de beveiligingsverplichtingen laten controleren door een onafhankelijke deskundige, zonder dat daarvoor gerede twijfel nodig is.",
+   "uitleg": "Een leverancier met directe toegang tot een bronsysteem of het BSN, of die een single point of failure is, heeft volgens de IBD een kritieke ketenpositie. Dan hoort een zwaarder borgingsniveau, met een audit per kwartaal in plaats van jaarlijks.",
+   "bewijs": "Auditclausule in de overeenkomst."
+  },
+  {
+   "id": "GIBIT-NORM",
+   "titel": "Verklaar de beveiligingsnormen van toepassing",
+   "type": "aandachtspunt",
+   "adressaat": "gemeente",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "gibit": true
+   },
+   "basis": "contract",
+   "source": "gibit",
+   "locator": "GIBIT 2025 art. 8.1 en 32.1; Toelichting per artikel bij art. 8",
+   "verified": true,
+   "tekst": "Noem in de overeenkomst welke normen voor informatiebeveiliging gelden (bijvoorbeeld de Gemeentelijke ICT-kwaliteitsnormen of de BIO2).",
+   "uitleg": "Sinds de GIBIT 2025 gelden de Gemeentelijke ICT-kwaliteitsnormen alleen als partijen ze kiezen. Art. 32.1 laat de leverancier instaan voor 'de normen uit art. 8.1': noem je geen normen, dan is die bepaling leeg."
+  },
+  {
+   "id": "LOOP-01",
+   "titel": "Korte looptijd bij weinig alternatieven",
+   "type": "aandachtspunt",
+   "adressaat": "gemeente",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "vervangbaarheid": "laag"
+   },
+   "basis": "referentie",
+   "source": "quickscan-soevereiniteit",
+   "locator": "VNG, 'Digitale autonomie: wat kunnen gemeenten nu al doen?' (8 juli 2026), onder 'Gebruik inkoop als strategisch instrument'",
+   "verified": true,
+   "tekst": "Kies een korte basislooptijd met opties tot verlenging, en leg vast op welke momenten je de keuze voor deze leverancier heroverweegt.",
+   "uitleg": "De VNG raadt aan terughoudend te zijn met lange looptijden, zodat er ruimte blijft om over te stappen. Dat weegt het zwaarst als er weinig alternatieven zijn."
+  },
+  {
+   "id": "FUNC-01",
+   "titel": "Nieuwe functies met gegevensdeling staan standaard uit",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": "saas"
+   },
+   "basis": "referentie",
+   "source": "vng-position-paper-digitale-autonomie",
+   "locator": "Position paper digitale autonomie (okt 2025), §5 'Strategische keuzes'",
+   "verified": true,
+   "tekst": "Nieuwe functies die gegevens van opdrachtgever naar andere verwerkers of AI-diensten sturen, staan standaard uit. De leverancier kondigt ze vooraf aan en zet ze alleen aan na schriftelijke toestemming van opdrachtgever.",
+   "uitleg": "De VNG noemt als concreet risico dat ongewenste functies, zoals generatieve AI, worden uitgerold zonder dat de gemeente daarvoor kiest. Zo houd je die keuze zelf.",
+   "bewijs": "Bepaling in de overeenkomst; beschrijving van het releasebeleid."
   },
   {
    "id": "AUT-01",
@@ -9536,11 +9718,23 @@ window.PILOT_DATA = {
    "rol": "niet",
    "toelichting": "Lijst van tools; geen eisen."
   },
+  "arbit": {
+   "name": "ARBIT-2022 (Algemene Rijksvoorwaarden bij IT-overeenkomsten)",
+   "url": "https://wetten.overheid.nl/BWBR0047124/2022-09-10",
+   "rol": "achtergrond",
+   "toelichting": "Rijksvoorwaarden bij IT; pilot 1 werkt met de GIBIT (gemeenten)."
+  },
   "archiefwet": {
    "name": "Archiefwet",
    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-149.html",
    "rol": "wet",
    "toelichting": "Art. 3: archiefbescheiden goed, geordend en toegankelijk bewaren."
+  },
+  "arvodi": {
+   "name": "ARVODI-2025 (Algemene Rijksvoorwaarden voor het verstrekken van opdrachten tot het verrichten van diensten)",
+   "url": "https://wetten.overheid.nl/BWBR0050901/2025-03-29",
+   "rol": "achtergrond",
+   "toelichting": "Rijksvoorwaarden voor diensten; pilot 1 werkt met de GIBIT (gemeenten)."
   },
   "atlas-svb": {
    "name": "ATLAS (Assessment Tool voor Leveranciers, Autonomie en Soevereiniteit), SVB",
@@ -9558,7 +9752,13 @@ window.PILOT_DATA = {
    "name": "Baseline Informatiebeveiliging Overheid 2 (BIO2)",
    "url": "https://www.bio-overheid.nl",
    "rol": "onderliggend",
-   "toelichting": "Onderliggend bij SVB- en IBD-eisen (o.a. 5.14, 5.17, 8.08, 8.13, 8.15). Het document zelf moet handmatig worden gedownload."
+   "toelichting": "Onderliggend bij SVB- en IBD-eisen (o.a. 5.14, 5.17, 8.08, 8.13, 8.15), en direct bron van BIO-EXIT (5.20.06) en AUDIT-01 (5.20.04). Het document zelf moet handmatig worden gedownload."
+  },
+  "boamp": {
+   "name": "BOAMP (Bulletin officiel des annonces des marchés publics), France",
+   "url": "https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/records",
+   "rol": "niet",
+   "toelichting": "Zoekdienst voor aankondigingen; geen eisen."
   },
   "bzk-referentiekader": {
    "name": "Referentiekader digitale autonomie (BZK)",
@@ -9698,6 +9898,12 @@ window.PILOT_DATA = {
    "rol": "niet",
    "toelichting": "Architectuurkader; geen eisen voor deze tool."
   },
+  "oeffentlichevergabe": {
+   "name": "Bekanntmachungsservice (oeffentlichevergabe.de), Germany",
+   "url": "https://oeffentlichevergabe.de/api/notice-exports",
+   "rol": "niet",
+   "toelichting": "Zoekdienst voor aankondigingen; geen eisen."
+  },
   "pianoo": {
    "name": "PIANOo Expertisecentrum Aanbesteden",
    "url": "https://www.pianoo.nl/",
@@ -9713,14 +9919,20 @@ window.PILOT_DATA = {
   "quickscan-soevereiniteit": {
    "name": "Quick scan soevereiniteit (Gemeente Venlo / VNG)",
    "url": "https://vng.nl/artikelen/digitale-autonomie-wat-kunnen-gemeenten-nu-al-doen",
-   "rol": "niet",
-   "toelichting": "Niet uitgewerkt."
+   "rol": "eisen",
+   "toelichting": "De quick scan zelf is niet uitgewerkt; de VNG-pagina waarop hij staat levert het aandachtspunt over korte looptijden (LOOP-01)."
   },
   "rijks-cloudbeleid": {
    "name": "Rijksbreed cloudbeleid (revision of 3 July 2026)",
    "url": "https://www.tweedekamer.nl/downloads/document?id=2026D35295",
    "rol": "achtergrond",
    "toelichting": "Rijksbeleid; geen eisen voor gemeenten."
+  },
+  "service-bund": {
+   "name": "service.bund.de, tenders of German federal bodies",
+   "url": "https://service.bund.de/ausschreibungen",
+   "rol": "niet",
+   "toelichting": "Zoekdienst voor aankondigingen; geen eisen."
   },
   "svb-checklists": {
    "name": "Checklists soevereiniteit Profiel A, B en C (SVB, concept)",
@@ -9746,6 +9958,84 @@ window.PILOT_DATA = {
    "rol": "eisen",
    "toelichting": "113 maatregelen per profiel A/B/C, via data/svb-maatregelen.yaml; 4 organisatiespecifieke overgeslagen."
   },
+  "ted": {
+   "name": "TED (Tenders Electronic Daily), EU procurement notices",
+   "url": "https://api.ted.europa.eu/v3/notices/search",
+   "rol": "niet",
+   "toelichting": "Zoekdienst voor aankondigingen; geen eisen."
+  },
+  "tenderned": {
+   "name": "TenderNed (announcements and tender documents)",
+   "url": "https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties",
+   "rol": "niet",
+   "toelichting": "Zoekdienst voor aankondigingen; geen eisen."
+  },
+  "tn-339749": {
+   "name": "Datacenter, Koning Willem I College (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/339749",
+   "rol": "achtergrond",
+   "toelichting": "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  },
+  "tn-342423": {
+   "name": "Control- en Procesmodelleringsapplicatie, Gemeente Hoeksche Waard (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/342423",
+   "rol": "achtergrond",
+   "toelichting": "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  },
+  "tn-343710": {
+   "name": "Hosting, storage en kantoorinfrastructuur voor Belastingsamenwerking Gemeenten en Waterschappen (BsGW), Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW) (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/343710",
+   "rol": "achtergrond",
+   "toelichting": "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  },
+  "tn-372209": {
+   "name": "Zaak- en VTH applicatie op basis van open source software, Omgevingsdienst Noord-Holland Noord (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/372209",
+   "rol": "achtergrond",
+   "toelichting": "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  },
+  "tn-410389": {
+   "name": "SaaS BAG applicatie gemeente Purmerend, Gemeente Purmerend (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/410389",
+   "rol": "achtergrond",
+   "toelichting": "Casus (TenderNed); gebruikt als testcasus."
+  },
+  "tn-412980": {
+   "name": "Applicatie Schuldhulpverlening  , Gemeente Zevenaar (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/412980",
+   "rol": "achtergrond",
+   "toelichting": "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  },
+  "tn-415883": {
+   "name": "Raads en Bestuursinformatiesysteem (RIS/BIS), Gemeente Noordwijk (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/415883",
+   "rol": "achtergrond",
+   "toelichting": "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  },
+  "tn-426720": {
+   "name": "Levering Standaardprogrammatuur t.b.v. GGD HN, Gemeenschappelijke Gezondheidsdienst Hollands Noorden (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/426720",
+   "rol": "achtergrond",
+   "toelichting": "Casus (TenderNed); gebruikt als testcasus."
+  },
+  "tn-427069": {
+   "name": "Beeldmateriaal  Sabewa Zeeland en deelnemende gemeenten, Gemeenschappelijke Regeling Belastingsamenwerking SaBeWa Zeeland (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/427069",
+   "rol": "achtergrond",
+   "toelichting": "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  },
+  "tn-440652": {
+   "name": "Datafundament gemeente Den Helder, Gemeente Den Helder (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/440652",
+   "rol": "achtergrond",
+   "toelichting": "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  },
+  "tn-451800": {
+   "name": "Gemeente Montfoort - Financieel Systeem, Gemeente Montfoort (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/451800",
+   "rol": "achtergrond",
+   "toelichting": "Echte aanbesteding in de voorwaardendatabank; voorbeeld, geen eisen."
+  },
   "toezichthouders-digitale-autonomie": {
    "name": "De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI)",
    "url": "https://www.acm.nl/system/files/documents/de-route-naar-digitale-autonomie.pdf",
@@ -9758,6 +10048,12 @@ window.PILOT_DATA = {
    "rol": "achtergrond",
    "toelichting": "Geen aanvullende eis voor de inkoop gevonden boven op de AVG."
   },
+  "vergabeblog": {
+   "name": "Vergabeblog (German procurement law blog)",
+   "url": "https://www.vergabeblog.de/",
+   "rol": "niet",
+   "toelichting": "Duits aanbestedingsrecht; niet van toepassing."
+  },
   "vng-bestek-cloud": {
    "name": "VNG handreiking Eisen aan gemeentelijke cloudvoorzieningen (with PvE and award criteria, incl. PaaS / IaaS)",
    "url": "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf",
@@ -9767,8 +10063,8 @@ window.PILOT_DATA = {
   "vng-position-paper-digitale-autonomie": {
    "name": "VNG position paper Digitale autonomie",
    "url": "https://vng.nl/sites/default/files/2025-10/position-paper-digitale-autonomie.pdf",
-   "rol": "achtergrond",
-   "toelichting": "Positie van de VNG; geen eisen."
+   "rol": "eisen",
+   "toelichting": "Positie van de VNG. Levert één eis (FUNC-01: nieuwe functies met gegevensdeling staan standaard uit) en de onderbouwing van de vraag naar de hoster."
   },
   "wet-bag": {
    "name": "Wet basisregistratie adressen en gebouwen (Wet BAG)",
@@ -9823,6 +10119,7 @@ window.PILOT_DATA = {
     "kritieke_entiteit": "onbekend",
     "gerubriceerd": false,
     "jurisdictie_keten": "onbekend",
+    "bronsysteem_toegang": true,
     "vervangbaarheid": "onbekend",
     "portabiliteit": "onbekend",
     "verbonden_apparaten": false
@@ -9851,6 +10148,7 @@ window.PILOT_DATA = {
     "kritieke_entiteit": "onbekend",
     "gerubriceerd": "onbekend",
     "jurisdictie_keten": "onbekend",
+    "bronsysteem_toegang": "onbekend",
     "vervangbaarheid": "onbekend",
     "portabiliteit": "onbekend",
     "verbonden_apparaten": false
@@ -9877,6 +10175,7 @@ window.PILOT_DATA = {
     "kritieke_entiteit": "onbekend",
     "gerubriceerd": "onbekend",
     "jurisdictie_keten": "onbekend",
+    "bronsysteem_toegang": "onbekend",
     "vervangbaarheid": "onbekend",
     "portabiliteit": "onbekend",
     "verbonden_apparaten": false
@@ -9905,6 +10204,7 @@ window.PILOT_DATA = {
     "kritieke_entiteit": "onbekend",
     "gerubriceerd": "onbekend",
     "jurisdictie_keten": "onbekend",
+    "bronsysteem_toegang": false,
     "vervangbaarheid": "onbekend",
     "portabiliteit": "onbekend",
     "verbonden_apparaten": false

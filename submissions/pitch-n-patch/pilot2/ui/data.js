@@ -1305,6 +1305,20 @@ window.DATA = {
    "gibit": null,
    "passages": [
     {
+     "id": "AUDIT-01",
+     "titel": "Periodiek auditrecht, ook zonder aanleiding",
+     "source": "bio2",
+     "locator": "BIO2 v1.3, overheidsmaatregel 5.20.04; vgl. GIBIT 2025 art. 28.3 en IBD GIBIT-activeringstemplates PLC v1.0, brief D",
+     "nagelezen": true
+    },
+    {
+     "id": "AUDIT-02",
+     "titel": "Auditrecht per kwartaal bij toegang tot een bronsysteem of het BSN",
+     "source": "ibd-plc",
+     "locator": "Register leveranciersclassificatie PLC v1.0, legenda (ketenpositie, borgingsniveau 3); GIBIT-activeringstemplates PLC v1.0, brief D",
+     "nagelezen": true
+    },
+    {
      "id": "IBD-B12",
      "titel": "Recht op een externe audit",
      "source": "ibd-plc",
@@ -1411,6 +1425,13 @@ window.DATA = {
      "titel": "Geen training op gegevens van de gemeente",
      "source": "svb-maatregelenbibliotheek",
      "locator": "§4.6 profiel B; checklist profiel B, D1.5",
+     "nagelezen": true
+    },
+    {
+     "id": "FUNC-01",
+     "titel": "Nieuwe functies met gegevensdeling staan standaard uit",
+     "source": "vng-position-paper-digitale-autonomie",
+     "locator": "Position paper digitale autonomie (okt 2025), §5 'Strategische keuzes'",
      "nagelezen": true
     },
     {
@@ -2033,6 +2054,13 @@ window.DATA = {
    "gibit": null,
    "passages": [
     {
+     "id": "LOOP-01",
+     "titel": "Korte looptijd bij weinig alternatieven",
+     "source": "quickscan-soevereiniteit",
+     "locator": "VNG, 'Digitale autonomie: wat kunnen gemeenten nu al doen?' (8 juli 2026), onder 'Gebruik inkoop als strategisch instrument'",
+     "nagelezen": true
+    },
+    {
      "id": "VNG-G18",
      "titel": "Recht op periodieke heroverweging",
      "source": "handreiking-cloud",
@@ -2333,6 +2361,13 @@ window.DATA = {
      "titel": "Exitplan vooraf geregeld",
      "source": "handreiking-cloud",
      "locator": "bijlage 10, G09",
+     "nagelezen": true
+    },
+    {
+     "id": "BIO-EXIT",
+     "titel": "Exitstrategie in elk contract",
+     "source": "bio2",
+     "locator": "BIO2 v1.3, overheidsmaatregel 5.20.06",
      "nagelezen": true
     },
     {
@@ -3949,9 +3984,17 @@ window.DATA = {
    "name": "Requirement library of the DACC procurement-requirements tool",
    "url": null
   },
+  "arbit": {
+   "name": "ARBIT-2022 (Algemene Rijksvoorwaarden bij IT-overeenkomsten)",
+   "url": "https://wetten.overheid.nl/BWBR0047124/2022-09-10"
+  },
   "archiefwet": {
    "name": "Archiefwet",
    "url": "https://zoek.officielebekendmakingen.nl/stb-2026-149.html"
+  },
+  "arvodi": {
+   "name": "ARVODI-2025 (Algemene Rijksvoorwaarden voor het verstrekken van opdrachten tot het verrichten van diensten)",
+   "url": "https://wetten.overheid.nl/BWBR0050901/2025-03-29"
   },
   "atlas-svb": {
    "name": "ATLAS (Assessment Tool voor Leveranciers, Autonomie en Soevereiniteit), SVB",
@@ -3964,6 +4007,10 @@ window.DATA = {
   "bio2": {
    "name": "Baseline Informatiebeveiliging Overheid 2 (BIO2)",
    "url": "https://www.bio-overheid.nl"
+  },
+  "boamp": {
+   "name": "BOAMP (Bulletin officiel des annonces des marchés publics), France",
+   "url": "https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/records"
   },
   "bzk-referentiekader": {
    "name": "Referentiekader digitale autonomie (BZK)",
@@ -4057,6 +4104,10 @@ window.DATA = {
    "name": "NORA (Nederlandse Overheid Referentie Architectuur)",
    "url": "https://www.noraonline.nl"
   },
+  "oeffentlichevergabe": {
+   "name": "Bekanntmachungsservice (oeffentlichevergabe.de), Germany",
+   "url": "https://oeffentlichevergabe.de/api/notice-exports"
+  },
   "pianoo": {
    "name": "PIANOo Expertisecentrum Aanbesteden",
    "url": "https://www.pianoo.nl/"
@@ -4072,6 +4123,10 @@ window.DATA = {
   "rijks-cloudbeleid": {
    "name": "Rijksbreed cloudbeleid (revision of 3 July 2026)",
    "url": "https://www.tweedekamer.nl/downloads/document?id=2026D35295"
+  },
+  "service-bund": {
+   "name": "service.bund.de, tenders of German federal bodies",
+   "url": "https://service.bund.de/ausschreibungen"
   },
   "svb-checklists": {
    "name": "Checklists soevereiniteit Profiel A, B en C (SVB, concept)",
@@ -4089,6 +4144,58 @@ window.DATA = {
    "name": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
    "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf"
   },
+  "ted": {
+   "name": "TED (Tenders Electronic Daily), EU procurement notices",
+   "url": "https://api.ted.europa.eu/v3/notices/search"
+  },
+  "tenderned": {
+   "name": "TenderNed (announcements and tender documents)",
+   "url": "https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties"
+  },
+  "tn-339749": {
+   "name": "Datacenter, Koning Willem I College (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/339749"
+  },
+  "tn-342423": {
+   "name": "Control- en Procesmodelleringsapplicatie, Gemeente Hoeksche Waard (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/342423"
+  },
+  "tn-343710": {
+   "name": "Hosting, storage en kantoorinfrastructuur voor Belastingsamenwerking Gemeenten en Waterschappen (BsGW), Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW) (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/343710"
+  },
+  "tn-372209": {
+   "name": "Zaak- en VTH applicatie op basis van open source software, Omgevingsdienst Noord-Holland Noord (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/372209"
+  },
+  "tn-410389": {
+   "name": "SaaS BAG applicatie gemeente Purmerend, Gemeente Purmerend (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/410389"
+  },
+  "tn-412980": {
+   "name": "Applicatie Schuldhulpverlening  , Gemeente Zevenaar (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/412980"
+  },
+  "tn-415883": {
+   "name": "Raads en Bestuursinformatiesysteem (RIS/BIS), Gemeente Noordwijk (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/415883"
+  },
+  "tn-426720": {
+   "name": "Levering Standaardprogrammatuur t.b.v. GGD HN, Gemeenschappelijke Gezondheidsdienst Hollands Noorden (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/426720"
+  },
+  "tn-427069": {
+   "name": "Beeldmateriaal  Sabewa Zeeland en deelnemende gemeenten, Gemeenschappelijke Regeling Belastingsamenwerking SaBeWa Zeeland (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/427069"
+  },
+  "tn-440652": {
+   "name": "Datafundament gemeente Den Helder, Gemeente Den Helder (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/440652"
+  },
+  "tn-451800": {
+   "name": "Gemeente Montfoort - Financieel Systeem, Gemeente Montfoort (TenderNed)",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/451800"
+  },
   "toezichthouders-digitale-autonomie": {
    "name": "De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI)",
    "url": "https://www.acm.nl/system/files/documents/de-route-naar-digitale-autonomie.pdf"
@@ -4096,6 +4203,10 @@ window.DATA = {
   "uavg": {
    "name": "Uitvoeringswet Algemene verordening gegevensbescherming (UAVG)",
    "url": "https://wetten.overheid.nl/BWBR0040940"
+  },
+  "vergabeblog": {
+   "name": "Vergabeblog (German procurement law blog)",
+   "url": "https://www.vergabeblog.de/"
   },
   "vng-bestek-cloud": {
    "name": "VNG handreiking Eisen aan gemeentelijke cloudvoorzieningen (with PvE and award criteria, incl. PaaS / IaaS)",
@@ -4447,8 +4558,8 @@ window.DATA = {
    "hoe": "Overheidsmaatregelen bij leveranciersrelaties (5.19-5.23), continuïteit (5.30) en back-up (8.13) als passages; het meeste is beveiliging, de keten- en exitmaatregelen zijn gedekt.",
    "afwijking": null,
    "via": [],
-   "passages": 10,
-   "soevereiniteit": 7,
+   "passages": 12,
+   "soevereiniteit": 9,
    "bouwstenen": [
     "B-AUDIT",
     "B-EXIT",
@@ -4480,8 +4591,8 @@ window.DATA = {
    "hoe": "Contracteisen PLC: normatieve basisset en borgingsniveaus.",
    "afwijking": null,
    "via": [],
-   "passages": 34,
-   "soevereiniteit": 22,
+   "passages": 35,
+   "soevereiniteit": 23,
    "bouwstenen": [
     "B-AUDIT",
     "B-BACKUP",
@@ -4632,7 +4743,7 @@ window.DATA = {
    "hoe": "Bij elke bouwsteen staat welk GIBIT-artikel hem al (deels) regelt.",
    "afwijking": null,
    "via": [],
-   "passages": 4,
+   "passages": 5,
    "soevereiniteit": 3,
    "bouwstenen": [
     "B-FAILLISSEMENT",
@@ -4704,14 +4815,16 @@ window.DATA = {
   },
   "quickscan-soevereiniteit": {
    "rol": [
-    "niet"
+    "passages"
    ],
-   "hoe": "Alleen na aanmelding (soevereiniteit@venlo.nl); de VNG-pagina die hem beschrijft, is gelezen.",
+   "hoe": "De quickscan zelf alleen na aanmelding (soevereiniteit@venlo.nl). De VNG-pagina die hem beschrijft, is gelezen: de tip voor een korte looptijd als passage (LOOP-01).",
    "afwijking": null,
    "via": [],
-   "passages": 0,
-   "soevereiniteit": 0,
-   "bouwstenen": [],
+   "passages": 1,
+   "soevereiniteit": 1,
+   "bouwstenen": [
+    "B-HEROVERWEGING"
+   ],
    "categorie": "procurement"
   },
   "ams-inkooptool-lijst": {
@@ -4862,12 +4975,13 @@ window.DATA = {
    "rol": [
     "passages"
    ],
-   "hoe": "Open source en open standaarden gezamenlijk inkopen; exitprocedures.",
+   "hoe": "Open source en open standaarden gezamenlijk inkopen; exitprocedures; nieuwe functies voor gegevensdeling of AI standaard uit (FUNC-01).",
    "afwijking": null,
    "via": [],
-   "passages": 2,
-   "soevereiniteit": 2,
+   "passages": 3,
+   "soevereiniteit": 3,
    "bouwstenen": [
+    "B-AI",
     "B-EXIT",
     "B-SPREIDING",
     "B-STANDAARDEN"
@@ -4899,6 +5013,234 @@ window.DATA = {
     "casus"
    ],
    "hoe": "Aankondiging op TenderNed (391737): testcasus, alleen als voorgestelde antwoorden.",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "practice"
+  },
+  "arbit": {
+   "rol": [
+    "regels"
+   ],
+   "hoe": "Rijksvoorwaarden bij IT. Bij de rijksdienst noemt het advies de ARBIT of ARVODI in plaats van de GIBIT; de artikelen zijn nog niet per bouwsteen gekoppeld.",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "procurement"
+  },
+  "arvodi": {
+   "rol": [
+    "regels"
+   ],
+   "hoe": "Rijksvoorwaarden voor diensten; zie arbit.",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "procurement"
+  },
+  "tenderned": {
+   "rol": [
+    "niet"
+   ],
+   "hoe": "Zoekdienst voor aankondigingen, zonder eigen eisen of regels. Wat we eruit halen, staat onder de aankondiging zelf (tn-*).",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "dataset"
+  },
+  "ted": {
+   "rol": [
+    "niet"
+   ],
+   "hoe": "Zoekdienst voor aankondigingen, zonder eigen eisen of regels. Wat we eruit halen, staat onder de aankondiging zelf (tn-*).",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "dataset"
+  },
+  "boamp": {
+   "rol": [
+    "niet"
+   ],
+   "hoe": "Zoekdienst voor aankondigingen, zonder eigen eisen of regels. Wat we eruit halen, staat onder de aankondiging zelf (tn-*).",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "dataset"
+  },
+  "oeffentlichevergabe": {
+   "rol": [
+    "niet"
+   ],
+   "hoe": "Zoekdienst voor aankondigingen, zonder eigen eisen of regels. Wat we eruit halen, staat onder de aankondiging zelf (tn-*).",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "dataset"
+  },
+  "service-bund": {
+   "rol": [
+    "niet"
+   ],
+   "hoe": "Zoekdienst voor aankondigingen, zonder eigen eisen of regels. Wat we eruit halen, staat onder de aankondiging zelf (tn-*).",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "dataset"
+  },
+  "vergabeblog": {
+   "rol": [
+    "niet"
+   ],
+   "hoe": "Achtergrond over Duits aanbestedingsrecht; niet van toepassing op een Nederlandse aanbesteding.",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "practice"
+  },
+  "tn-339749": {
+   "rol": [
+    "niet"
+   ],
+   "hoe": "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan.",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "practice"
+  },
+  "tn-342423": {
+   "rol": [
+    "niet"
+   ],
+   "hoe": "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan.",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "practice"
+  },
+  "tn-343710": {
+   "rol": [
+    "niet"
+   ],
+   "hoe": "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan.",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "practice"
+  },
+  "tn-372209": {
+   "rol": [
+    "niet"
+   ],
+   "hoe": "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan.",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "practice"
+  },
+  "tn-410389": {
+   "rol": [
+    "casus"
+   ],
+   "hoe": "Aankondiging op TenderNed (410389): testcasus, alleen als voorgestelde antwoorden.",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "practice"
+  },
+  "tn-412980": {
+   "rol": [
+    "niet"
+   ],
+   "hoe": "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan.",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "practice"
+  },
+  "tn-415883": {
+   "rol": [
+    "niet"
+   ],
+   "hoe": "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan.",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "practice"
+  },
+  "tn-426720": {
+   "rol": [
+    "casus"
+   ],
+   "hoe": "Aankondiging op TenderNed (426720): testcasus, alleen als voorgestelde antwoorden.",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "practice"
+  },
+  "tn-427069": {
+   "rol": [
+    "niet"
+   ],
+   "hoe": "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan.",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "practice"
+  },
+  "tn-440652": {
+   "rol": [
+    "niet"
+   ],
+   "hoe": "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan.",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "practice"
+  },
+  "tn-451800": {
+   "rol": [
+    "niet"
+   ],
+   "hoe": "Echte aanbesteding in de voorwaardendatabank (tooling): een voorbeeld van wat inkopers nu vragen, geen norm. Bruikbaar om de gouden adviezen naast de praktijk te leggen; dat is nog niet gedaan.",
    "afwijking": null,
    "via": [],
    "passages": 0,

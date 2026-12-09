@@ -59,7 +59,8 @@
           "type": {
             "enum": [
               "eis",
-              "gunningscriterium"
+              "gunningscriterium",
+              "contractclausule"
             ]
           },
           "title": {

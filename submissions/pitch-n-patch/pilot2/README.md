@@ -57,12 +57,14 @@ Pilot 2 begint bij het advies:
 
 ## Alle bronnen verwerkt ([`bronnen.yaml`](bronnen.yaml))
 
-Elke bron uit `data/sources.yaml` (47) staat in het register, met hoe hij is verwerkt:
+Elke bron uit `data/sources.yaml` (66) staat in het register, met hoe hij is verwerkt:
 
 - **passages**: de bron levert passages aan de bibliotheek. Bronnen die pilot 1 nog niet had, staan in [`aanvullingen/`](aanvullingen/) (115 passages: ECSF, CADA, CRA, Woo, AI Act, GEMMA S1-S4, VNG EMVI1-5, BIO2, NORA, DORA, rijksbeleid, Model DPIA, EuroStack, toezichthouders, VNG position paper). Elke passage krijgt een label in [`soevereiniteit.yaml`](soevereiniteit.yaml) en valt onder een bouwsteen, of staat met reden buiten soevereiniteit (bijvoorbeeld economische criteria, duurzaamheid, certificering).
 - **regels**: de bron bepaalt hoe het model beslist, met een verwijzing naar de plek (SEAL, een vraag, een toets).
 - **via**: de inhoud komt via een andere bron binnen (NIS2 via de Cbw, het VNG-bestek is hetzelfde document als de handreiking).
 - **casus** en **niet** (met de reden: niet openbaar, achter een login, of niet van toepassing).
+
+De 19 bronnen die met de voorwaardendatabank (`tooling/`) zijn toegevoegd, zijn vooral zoekdiensten en echte aanbestedingen: voorbeelden van wat inkopers nu vragen, geen norm. Twee daarvan zijn onze casussen (BAG Purmerend, GGD Hollands Noorden). De ARBIT en ARVODI noemt het advies bij de rijksdienst in plaats van de GIBIT.
 
 De verwerking leverde drie nieuwe bouwstenen op: **softwarestuklijst (SBOM)** (ECSF SOV-5, CRA, CADA), **ondersteuningstermijn voor beveiligingsupdates** (CRA art. 13 lid 8, VNG EMVI4) en **geen uitschakeling op afstand** (ECSF SOV-1, CADA bijlage II). Bestaande teksten zijn aangevuld, bijvoorbeeld melding vooraf van een wijziging van locatie (DORA art. 30) en uitsluiting van de algemene voorwaarden van de leverancier (BIO2 5.20.02). De UI toont het register onder "Hoe werkt het?".
 
@@ -116,7 +118,7 @@ Het aantal vragen hangt af van de antwoorden: bij licenties zonder toegang tot g
 - **De bouwsteenteksten zijn concepten**, gebaseerd op de nagelezen kern van pilot 1. De passages die als "nog niet nagelezen" in het advies staan, komen uit de kandidaten.
 - **De BIV-classificatie en het SEAL-niveau zitten er niet in.** Die zijn invoer.
 - **Niet uitgewerkt:** de lijst open standaarden van het Forum Standaardisatie (alleen genoemd). Zeven bronnen zijn niet te verwerken (niet openbaar, achter een login, of geen eisen); zie het register.
-- **Rijksdienst: niet alles uit het cloudbeleid zit erin.** De melding van materieel cloudgebruik aan CISO Rijk (§3.3) en de uitsluiting via de C2000-criteria (§4.2) zijn geen bouwsteen: het eerste is een interne stap na de gunning, het tweede is een herkomsteis, en die neemt dit model niet op. De rijksvoorwaarden (ARBIT/ARVODI) staan niet in de bronnenlijst.
+- **Rijksdienst: niet alles uit het cloudbeleid zit erin.** De melding van materieel cloudgebruik aan CISO Rijk (§3.3) en de uitsluiting via de C2000-criteria (§4.2) zijn geen bouwsteen: het eerste is een interne stap na de gunning, het tweede is een herkomsteis, en die neemt dit model niet op. De rijksvoorwaarden (ARBIT-2022, ARVODI-2025) worden genoemd, maar hun artikelen zijn nog niet per bouwsteen gekoppeld zoals bij de GIBIT.
 - **De aanvullingen zijn samenvattingen door het team**, nog niet nagelezen door een inkoper. Waar we bewust van een bron afwijken (EuroStack en CADA willen herkomst als knock-out; GEMMA S3 wil spreiding verplicht), staat dat met reden in [`bronnen.yaml`](bronnen.yaml).
 
 ## De UI: alles navolgbaar

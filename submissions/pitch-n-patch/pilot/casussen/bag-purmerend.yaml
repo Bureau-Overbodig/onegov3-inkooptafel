@@ -20,6 +20,7 @@ feiten:
   kritieke_entiteit: onbekend    # controleer de IBD-lijst kritieke processen
   gerubriceerd: false            # adres- en gebouwgegevens, grotendeels openbaar via de landelijke BAG
   jurisdictie_keten: onbekend    # volgt uit de marktverkenning
+  bronsysteem_toegang: true  # de applicatie houdt de BAG bij: een basisregistratie
   vervangbaarheid: onbekend
   portabiliteit: onbekend
   verbonden_apparaten: false     # de scope is een softwaredienst

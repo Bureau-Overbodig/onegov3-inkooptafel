@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voorwaarden-databank digitale soevereiniteit</title>
+<style>
+  :root { --ink: #1c2430; --muted: #5d6877; --line: #d9dee5; --bg: #f6f7f9; --accent: #154273; --ok: #1d6b3a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: var(--accent); color: #fff; padding: 14px 24px; }
+  header h1 { margin: 0; font-size: 19px; font-weight: 600; }
+  nav { display: flex; gap: 4px; padding: 0 24px; background: #fff; border-bottom: 1px solid var(--line); }
+  nav button { border: 0; background: none; padding: 12px 14px; font: inherit; cursor: pointer;
+               color: var(--muted); border-bottom: 3px solid transparent; }
+  nav button.on { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+  main { max-width: 1040px; margin: 0 auto; padding: 20px 24px 60px; }
+  section { display: none; }
+  section.on { display: block; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  input, select, textarea, button { font: inherit; }
+  input, select, textarea { padding: 7px 9px; border: 1px solid var(--line); border-radius: 5px; background: #fff; }
+  textarea { width: 100%; min-height: 84px; resize: vertical; }
+  button.act, a.act { padding: 7px 13px; border: 1px solid var(--accent); border-radius: 5px; background: var(--accent);
+               color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
+  button.plain { padding: 7px 13px; border: 1px solid var(--line); border-radius: 5px; background: #fff; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 13px 16px; margin-bottom: 10px; }
+  .card.done { opacity: .6; }
+  .head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  .head strong { font-size: 15px; }
+  .tag { font-size: 12px; padding: 1px 8px; border-radius: 10px; background: #e8eef6; color: var(--accent); white-space: nowrap; }
+  .tag.ok { background: #e3f3e8; color: var(--ok); }
+  .muted { color: var(--muted); font-size: 13px; }
+  .text { margin: 8px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card.rec { cursor: pointer; }
+  #melding { position: sticky; top: 0; z-index: 2; margin: 0 0 14px; padding: 10px 14px; border-radius: 6px; display: none; }
+  #melding.info { display: block; background: #e8eef6; }
+  #melding.fout { display: block; background: #fde8e6; color: #8a1c12; }
+  label { font-size: 13px; color: var(--muted); }
+  a { color: var(--accent); }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+  @media (max-width: 760px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+  .tile { text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 11px 13px;
+          cursor: pointer; font: inherit; color: inherit; }
+  .tile.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .tile .code { font-size: 12px; color: var(--muted); }
+  .tile .name { font-weight: 600; min-height: 2.9em; line-height: 1.35; }
+  .tile .num { font-size: 26px; font-weight: 600; line-height: 1.2; }
+  .tile .num small { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .meter { display: flex; gap: 2px; margin: 7px 0 4px; }
+  .meter i { flex: 1; height: 5px; border-radius: 2px; background: var(--line); }
+  .meter i.on { background: var(--accent); }
+  .factor { border-top: 1px solid var(--line); padding: 11px 0; display: grid; grid-template-columns: 62px 1fr; gap: 4px 10px; }
+  .factor:first-of-type { border-top: 0; }
+  .factor .fid { font-size: 12px; color: var(--muted); padding-top: 2px; }
+  .factor.leeg .ftekst { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  .chip { font: inherit; font-size: 13px; padding: 2px 10px; border-radius: 12px; cursor: pointer; color: var(--ink);
+          border: 1px solid var(--accent); background: #e8eef6; }
+  .chip.los { background: #fff; border-style: dashed; border-color: #8a94a3; }
+  .chip.on { box-shadow: 0 0 0 2px var(--accent); }
+  .chip b { font-weight: 600; color: var(--accent); margin-left: 5px; font-size: 12px; }
+  .uitleg { grid-column: 2; background: var(--bg); border-radius: 6px; padding: 9px 12px; margin-top: 8px; font-size: 14px; }
+  .uitleg ul { margin: 4px 0 0; padding-left: 18px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 4px 0 10px; }
+</style>
+</head>
+<body>
+<header><h1>Voorwaarden-databank digitale soevereiniteit</h1></header>
+<nav>
+  <button data-tab="databank" class="on">Databank</button>
+  <button data-tab="bronnen">Bronnen doorzoeken</button>
+  <button data-tab="keuren">Keuren</button>
+  <button data-tab="herleiding">Herleiding zoektermen</button>
+</nav>
+<main>
+  <div id="melding"></div>
+
+  <section id="databank" class="on">
+    <div class="bar">
+      <input id="f-zoek" placeholder="Zoek in tekst of titel" size="26">
+      <select id="f-thema"><option value="">Alle thema's</option></select>
+      <select id="f-herkomst"><option value="">Elke herkomst</option><option value="aanbesteding">Aanbesteding</option><option value="modelvoorwaarde">Modelvoorwaarde</option></select>
+      <select id="f-soort"><option value="">Elke soort</option><option value="eis">Eis</option><option value="gunningscriterium">Gunningscriterium</option><option value="contractclausule">Contractclausule</option></select>
+      <select id="f-documentsoort"><option value="">Elk document</option><option value="programma-van-eisen">Programma van eisen</option><option value="conceptovereenkomst">Conceptovereenkomst</option><option value="verwerkersovereenkomst">Verwerkersovereenkomst</option><option value="leidraad">Leidraad</option><option value="modelvoorwaarden">Modelvoorwaarden</option><option value="overig">Overig</option></select>
+      <span id="aantal" class="muted"></span>
+      <a class="act" href="/api/export" style="margin-left:auto" title="Alleen voorwaarden met SEAL-niveaus">Exporteer voor Inkooptafel</a>
+    </div>
+    <div id="records"></div>
+  </section>
+
+  <section id="bronnen">
+    <div class="card">
+      <strong>Aanbestedingen zoeken</strong>
+      <div class="bar" style="margin-top:8px">
+        <select id="z-bron" title="Bron"></select>
+        <input id="z-term" placeholder="Zoekterm of TenderNed-kenmerk" size="30" value="vendor lock-in">
+        <input id="z-cpv" placeholder="CPV-code" size="13" value="72000000-5" title="Met controlecijfer, bv. 72000000-5 (IT-diensten)">
+        <button class="act" id="z-knop">Zoek</button>
+      </div>
+      <div class="muted">Kies een aanbesteding op TenderNed om de documenten te downloaden en op zoektermen te doorzoeken. Dat duurt ongeveer een seconde per document. Bij de andere bronnen staan de documenten op het platform van de aanbesteder; zoek daar in de taal van de bron. De Duitse Bekanntmachungsservice doorzoekt alleen de laatste zeven dagen.</div>
+    </div>
+    <div class="card">
+      <strong>Modelvoorwaarden van het Rijk</strong>
+      <div class="bar" style="margin:8px 0 0">
+        <button class="plain" data-model="arbit">ARBIT-2022 doorzoeken</button>
+        <button class="plain" data-model="arvodi">ARVODI-2025 doorzoeken</button>
+      </div>
+    </div>
+    <div id="resultaten"></div>
+  </section>
+
+  <section id="herleiding">
+    <p class="muted" style="margin-top:0">Elke zoekterm is afgeleid uit het EU Cloud Sovereignty Framework (acht doelen, SOV-1 t/m SOV-8, elk met factoren) en uit de 113 SVB-maatregelen. Kies een doel om per factor te zien welke termen erbij horen; klik op een term voor de maatregelen waarin hij letterlijk voorkomt.</p>
+    <div class="tiles" id="h-tegels"></div>
+    <div class="card" id="h-detail"></div>
+  </section>
+
+  <section id="keuren">
+    <div class="bar">
+      <select id="k-sleutel"></select>
+      <label><input type="checkbox" id="k-alles"> Toon ook afgehandelde</label>
+      <input id="k-door" placeholder="Jouw naam (beoordelaar)" size="24" style="margin-left:auto">
+    </div>
+    <div id="kandidaten"></div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const SOORTEN = ["eis", "gunningscriterium", "contractclausule"];
+const SEALS = ["SEAL-1", "SEAL-2", "SEAL-3", "SEAL-4"];
+const DOCUMENTSOORTEN = ["programma-van-eisen", "conceptovereenkomst", "verwerkersovereenkomst", "leidraad", "modelvoorwaarden", "overig"];
+let themas = [];
+
+// Build elements with text only (texts come from outside documents, never as HTML).
+function h(tag, props = {}, ...children) {
+  const el = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (key === "class") el.className = value;
+    else if (key.startsWith("on")) el.addEventListener(key.slice(2), value);
+    else if (value !== false && value != null) el.setAttribute(key, value === true ? "" : value);
+  }
+  for (const child of children.flat()) if (child != null) el.append(child);
+  return el;
+}
+
+function melding(tekst, soort = "info") {
+  $("melding").textContent = tekst;
+  $("melding").className = tekst ? soort : "";
+}
+
+async function api(pad, body) {
+  const antwoord = await fetch(pad, body === undefined ? {} : {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const data = await antwoord.json();
+  if (!antwoord.ok) throw new Error(data.fout || "Er ging iets mis.");
+  return data;
+}
+
+async function probeer(werk) {
+  try { await werk(); } catch (fout) { melding(fout.message, "fout"); }
+}
+
+function toonTab(naam) {
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === naam));
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === naam));
+  history.replaceState(null, "", "#" + naam);
+  if (naam === "databank") probeer(laadDatabank);
+  if (naam === "keuren") probeer(laadSleutels);
+  if (naam === "herleiding") probeer(laadHerleiding);
+}
+
+function plek(v) {
+  return v.artikel ? `artikel ${v.artikel}` : v.pagina ? `p. ${v.pagina}` : "";
+}
+
+// --- Databank ---
+async function laadDatabank() {
+  const vraag = new URLSearchParams({ zoek: $("f-zoek").value, thema: $("f-thema").value,
+                                      herkomst: $("f-herkomst").value, soort: $("f-soort").value,
+                                      documentsoort: $("f-documentsoort").value });
+  const rijen = await api("/api/voorwaarden?" + vraag);
+  $("aantal").textContent = `${rijen.length} voorwaarden`;
+  $("records").replaceChildren(...rijen.map(r => {
+    const v = r.vindplaats;
+    const tekst = h("div", { class: "text clamp" }, r.text);
+    const bron = [v.opdrachtgever, v.aanbesteding, v.document, plek(v)].filter(Boolean).join(" · ");
+    return h("div", { class: "card rec", onclick: () => tekst.classList.toggle("clamp") },
+      h("div", { class: "head" },
+        h("strong", {}, r.title || r.id), r.title ? h("span", { class: "muted" }, r.id) : null,
+        h("span", { class: "tag" }, r.soort), h("span", { class: "tag" }, r.documentsoort),
+        h("span", { class: "tag" }, r.thema),
+        (r.levels || []).map(l => h("span", { class: "tag ok" }, l))),
+      tekst,
+      h("div", { class: "muted" }, bron + " · ",
+        h("a", { href: v.url, target: "_blank", rel: "noopener", onclick: e => e.stopPropagation() }, "bron"),
+        r.gekeurd_door ? ` · gekeurd door ${r.gekeurd_door}` : ""));
+  }));
+  if (!rijen.length) $("records").append(h("p", { class: "muted" }, "Geen voorwaarden gevonden."));
+}
+
+// --- Bronnen ---
+async function naScan(uitkomst, wat) {
+  let tekst = `${uitkomst.kandidaten} kandidaat-passages gevonden in ${wat}.`;
+  if (uitkomst.overgeslagen && uitkomst.overgeslagen.length)
+    tekst += ` Niet gelezen: ${uitkomst.overgeslagen.join(", ")}.`;
+  toonTab("keuren");
+  await laadSleutels(uitkomst.sleutel);
+  melding(tekst);
+}
+
+async function zoek() {
+  const bron = $("z-bron").value;
+  melding(`Zoeken op ${$("z-bron").selectedOptions[0].textContent}…`);
+  const vraag = new URLSearchParams({ bron, term: $("z-term").value, cpv: $("z-cpv").value });
+  const data = await api("/api/zoek?" + vraag);
+  const aantal = data.totaal === null ? "" : `${data.totaal} resultaten gevonden; `;
+  melding(`${aantal}de eerste ${data.resultaten.length} van ${data.bron_label} staan hieronder.`);
+  $("resultaten").replaceChildren(...data.resultaten.map(r => {
+    const knop = h("button", { class: "act", onclick: () => probeer(async () => {
+      knop.disabled = true;
+      melding(`Documenten van ${r.id} downloaden en doorzoeken…`);
+      try { await naScan(await api("/api/haal", { id: r.id }), "de documenten van deze aanbesteding"); }
+      finally { knop.disabled = false; }
+    }) }, "Download en doorzoek");
+    const regel = [r.opdrachtgever, r.datum, data.ophalen ? `publicatie ${r.id}` : ""].filter(Boolean);
+    return h("div", { class: "card" },
+      h("div", { class: "head" }, h("strong", {}, r.naam), r.type ? h("span", { class: "tag" }, r.type) : ""),
+      h("div", { class: "muted" }, regel.join(" · ") + (regel.length ? " · " : ""),
+        h("a", { href: r.url, target: "_blank", rel: "noopener" }, data.bron_label)),
+      data.ophalen ? h("div", { style: "margin-top:8px" }, knop) : "");
+  }));
+}
+
+// --- Keuren ---
+async function laadSleutels(kies) {
+  const sleutels = await api("/api/sleutels");
+  const huidig = kies || $("k-sleutel").value;
+  $("k-sleutel").replaceChildren(...sleutels.map(s =>
+    h("option", { value: s.sleutel, selected: s.sleutel === huidig }, `${s.label} — ${s.open} van ${s.totaal} open`)));
+  if (!sleutels.length) {
+    $("kandidaten").replaceChildren(h("p", { class: "muted" },
+      "Nog niets doorzocht. Kies eerst een aanbesteding of modelvoorwaarden onder 'Bronnen doorzoeken'."));
+    return;
+  }
+  await laadKandidaten();
+}
+
+function keuze(waarden, gekozen) {
+  return h("select", {}, waarden.map(w => h("option", { value: w, selected: w === gekozen }, w)));
+}
+
+async function laadKandidaten() {
+  const sleutel = $("k-sleutel").value;
+  const data = await api("/api/kandidaten?" + new URLSearchParams({ sleutel }));
+  const model = data.meta.herkomst === "modelvoorwaarde";
+  const lijst = data.kandidaten.filter(c => $("k-alles").checked || c.status === "open");
+  $("kandidaten").replaceChildren(...lijst.map(c => {
+    const tekst = h("textarea", {}, c.text);
+    const titel = h("input", { placeholder: "Titel (optioneel)", size: "16", value: c.title || "" });
+    const soort = keuze(SOORTEN, model ? "contractclausule" : "eis");
+    const thema = keuze(themas.map(t => t.id), c.themas[0]);
+    const document = keuze(DOCUMENTSOORTEN, c.documentsoort);
+    const niveaus = SEALS.map(s => h("label", {}, h("input", { type: "checkbox", value: s }), " " + s.slice(5)));
+    const kaart = h("div", { class: "card" + (c.status === "open" ? "" : " done") });
+    const stuur = body => probeer(async () => {
+      const uit = await api("/api/keur", { sleutel, nr: c.nr, ...body });
+      melding(uit.id ? `Opgenomen als ${uit.id}.` : "Overgeslagen.");
+      await laadSleutels(sleutel);
+    });
+    kaart.append(
+      h("div", { class: "head" }, h("strong", {}, [c.document, plek(c)].filter(Boolean).join(", ")),
+        c.status === "open" ? null : h("span", { class: "tag ok" }, c.status)),
+      h("div", { class: "muted" }, `Gevonden op: ${c.termen.join(", ")}`),
+      tekst);
+    if (c.status === "open") kaart.append(
+      h("div", { class: "bar", style: "margin:8px 0 0" }, titel, soort, document, thema,
+        h("span", { class: "muted" }, "SEAL:"), niveaus,
+        h("button", { class: "act", style: "margin-left:auto", onclick: () => stuur({
+          actie: "opnemen", text: tekst.value, title: titel.value, soort: soort.value, thema: thema.value,
+          documentsoort: document.value,
+          door: $("k-door").value,
+          levels: niveaus.map(n => n.firstChild).filter(i => i.checked).map(i => i.value) }) }, "Opnemen"),
+        h("button", { class: "plain", onclick: () => stuur({ actie: "overslaan" }) }, "Overslaan")));
+    return kaart;
+  }));
+  if (!lijst.length) $("kandidaten").append(h("p", { class: "muted" }, "Geen open kandidaten voor deze bron."));
+}
+
+// --- Herleiding ---
+let herleiding = null, gekozenDoel = "SOV-1";
+
+async function laadHerleiding() {
+  herleiding = await api("/api/herleiding");
+  tekenHerleiding();
+}
+
+function termChip(t, uitlegIn) {
+  const chip = h("button", { class: "chip" + (t.svb.length ? "" : " los"),
+    title: t.svb.length ? `Komt voor in ${t.svb.length} SVB-maatregel(en)` : "Alleen afgeleid uit het EU-kader" },
+    t.term, t.svb.length ? h("b", {}, String(t.svb.length)) : null);
+  chip.addEventListener("click", () => {
+    const open = chip.classList.contains("on");
+    uitlegIn.parentNode.querySelectorAll(".chip.on").forEach(c => c.classList.remove("on"));
+    uitlegIn.replaceChildren();
+    uitlegIn.hidden = open;
+    if (open) return;
+    chip.classList.add("on");
+    uitlegIn.append(
+      h("div", {}, h("strong", {}, t.term), " · thema ",
+        h("a", { href: "#databank", onclick: e => { e.preventDefault(); $("f-thema").value = t.thema; toonTab("databank"); } },
+          t.thema_label)),
+      t.svb.length
+        ? h("div", {}, "Komt letterlijk voor in:", h("ul", {}, t.svb.map(m => h("li", {}, `${m.id} — ${m.titel}`))))
+        : h("div", { class: "muted" }, "Komt niet letterlijk voor in de SVB-maatregelen; alleen afgeleid uit het EU-kader."));
+  });
+  return chip;
+}
+
+function factorRij(id, tekst, termen) {
+  const uitleg = h("div", { class: "uitleg", hidden: true });
+  return h("div", { class: "factor" + (termen.length ? "" : " leeg") },
+    h("div", { class: "fid" }, id),
+    h("div", {}, h("div", { class: "ftekst" }, tekst),
+      termen.length ? h("div", { class: "chips" }, termen.map(t => termChip(t, uitleg)))
+                    : h("div", { class: "muted", style: "margin-top:4px" }, "Geen zoektermen bij deze factor.")),
+    uitleg);
+}
+
+function tekenHerleiding() {
+  const tegel = (id, code, naam, getal, eenheid, meter, onder) =>
+    h("button", { class: "tile" + (gekozenDoel === id ? " on" : ""), onclick: () => { gekozenDoel = id; tekenHerleiding(); } },
+      h("div", { class: "code" }, code), h("div", { class: "name" }, naam),
+      h("div", { class: "num" }, String(getal), h("small", {}, " " + eenheid)), meter, h("div", { class: "muted" }, onder));
+  $("h-tegels").replaceChildren(
+    ...herleiding.doelen.map(d => tegel(d.id, d.id, d.naam, d.termen, d.termen === 1 ? "term" : "termen",
+      h("div", { class: "meter", title: `${d.gedekt} van ${d.factoren.length} factoren hebben zoektermen` },
+        d.factoren.map(f => h("i", { class: f.termen.length ? "on" : "" }))),
+      `${d.gedekt} van ${d.factoren.length} factoren · ${d.voorwaarden} voorwaarden`)));
+  $("h-tegels").append(tegel("ECSF", "Kader als geheel", "Algemene termen", herleiding.algemeen.length, "termen",
+    h("div", { class: "meter" }), "Niet aan één doel gebonden"));
+
+  const legenda = h("div", { class: "legend muted" },
+    h("span", {}, h("span", { class: "chip", style: "cursor:default" }, "term", h("b", {}, "3")), " komt letterlijk voor in 3 SVB-maatregelen"),
+    h("span", {}, h("span", { class: "chip los", style: "cursor:default" }, "term"), " alleen afgeleid uit het EU-kader"));
+  if (gekozenDoel === "ECSF") {
+    $("h-detail").replaceChildren(h("div", { class: "head" }, h("strong", {}, "Kader als geheel")), legenda,
+      factorRij("ECSF", "Termen die naar soevereiniteit of autonomie in het algemeen verwijzen, niet naar één factor.", herleiding.algemeen));
+    return;
+  }
+  const d = herleiding.doelen.find(x => x.id === gekozenDoel);
+  $("h-detail").replaceChildren(
+    h("div", { class: "head" }, h("strong", {}, `${d.id} · ${d.naam}`),
+      d.themas.map(t => h("span", { class: "tag" }, `${t.label}: ${t.voorwaarden}`))),
+    h("div", { class: "muted" }, "Thema's bij dit doel, met het aantal voorwaarden in de databank."),
+    legenda, ...d.factoren.map(f => factorRij(f.id, f.tekst, f.termen)));
+}
+
+// --- Start ---
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => { melding(""); toonTab(b.dataset.tab); }));
+["f-thema", "f-herkomst", "f-soort", "f-documentsoort"].forEach(id => $(id).addEventListener("change", () => probeer(laadDatabank)));
+$("f-zoek").addEventListener("input", () => probeer(laadDatabank));
+$("z-knop").addEventListener("click", () => probeer(zoek));
+$("z-term").addEventListener("keydown", e => { if (e.key === "Enter") probeer(zoek); });
+$("k-sleutel").addEventListener("change", () => probeer(laadKandidaten));
+$("k-alles").addEventListener("change", () => probeer(laadKandidaten));
+$("k-door").value = localStorage.getItem("beoordelaar") || "";
+$("k-door").addEventListener("change", () => localStorage.setItem("beoordelaar", $("k-door").value));
+document.querySelectorAll("[data-model]").forEach(b => b.addEventListener("click", () => probeer(async () => {
+  melding(`${b.dataset.model.toUpperCase()} ophalen en doorzoeken…`);
+  await naScan(await api("/api/model", { naam: b.dataset.model }), b.dataset.model.toUpperCase());
+})));
+probeer(async () => {
+  themas = await api("/api/themas");
+  $("z-bron").replaceChildren(...Object.entries(await api("/api/zoekbronnen"))
+    .map(([id, naam]) => h("option", { value: id }, naam)));
+  $("f-thema").append(...themas.map(t => h("option", { value: t.id }, t.label)));
+  const start = location.hash.slice(1);
+  if (["bronnen", "keuren", "herleiding"].includes(start)) toonTab(start); else await laadDatabank();
+});
+</script>
+</body>
+</html>

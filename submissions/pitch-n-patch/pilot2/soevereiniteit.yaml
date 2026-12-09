@@ -91,6 +91,12 @@ items:
   AUT-01: [V4]
   AUT-02: [V4, V5]
   APP-01: [V4]            # Data Act: de gemeente krijgt de gegevens van haar apparaten
+  BIO-EXIT: [V4]          # exitstrategie in elk contract (BIO2 5.20.06)
+  AUDIT-01: [V1]          # jaarlijkse audit zonder 'gerede twijfel': controle op wie erbij kan
+  AUDIT-02: [V1]          # vaker controleren bij directe toegang tot een bronsysteem
+  GIBIT-NORM: []          # beveiligingsnormen van toepassing verklaren: informatiebeveiliging, geen soevereiniteit
+  LOOP-01: [V4]           # korte looptijd: eerder opnieuw kunnen kiezen
+  FUNC-01: [V1]           # nieuwe functies voor gegevensdeling of AI standaard uit
   # ---- wetten (kandidaat)
   WET-DA-02: [V1, V2]
   WET-AVG-04: [V3]

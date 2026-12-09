@@ -288,8 +288,8 @@ def antwoord_tekst(model: Model, k: str, v) -> str:
 
 
 GIBIT_RIJK = (
-    "De GIBIT is opgesteld voor gemeenten. Neem deze tekst op in de inkoopvoorwaarden die je organisatie gebruikt; "
-    "de GIBIT noemt hier {art}."
+    "De GIBIT is opgesteld voor gemeenten; de rijksdienst werkt met de ARBIT-2022 (IT) of de ARVODI-2025 (diensten). "
+    "Neem deze tekst op en kijk of je rijksvoorwaarden het al (deels) regelen. Ter vergelijking: de GIBIT noemt {art}."
 )
 
 

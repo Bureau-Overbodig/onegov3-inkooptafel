@@ -80,7 +80,7 @@ _Eisen waaraan de oplossing moet voldoen (knock-out)._
 
 **Waarom:** AI in de dienst gebruikt je gegevens; zonder afspraak kunnen ze in een model belanden (SVB §4.6 profiel B).
 
-**Bronnen:** Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie), §4.6 profiel B; checklist profiel B, D1.5; Cloud and AI Development Act (CADA, EU proposal): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 2 passage(s), nog niet nagelezen
+**Bronnen:** Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie), §4.6 profiel B; checklist profiel B, D1.5; VNG position paper Digitale autonomie, Position paper digitale autonomie (okt 2025), §5 'Strategische keuzes'; Cloud and AI Development Act (CADA, EU proposal): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 2 passage(s), nog niet nagelezen
 
 ### Inschrijver legt de jurisdictie per schakel in de keten vast  `B-JURISDICTIE-INFO` · V2 Onder welk recht, en bij wie ligt de zeggenschap?
 
@@ -160,7 +160,7 @@ _Bepalingen in de (concept)overeenkomst._
 
 **Waarom:** De leverancier verwerkt persoonsgegevens voor jou: dat is een wettelijke plicht.
 
-**GIBIT:** De GIBIT is opgesteld voor gemeenten. Neem deze tekst op in de inkoopvoorwaarden die je organisatie gebruikt; de GIBIT noemt hier art. 31 (Verwerkersrelatie).
+**GIBIT:** De GIBIT is opgesteld voor gemeenten; de rijksdienst werkt met de ARBIT-2022 (IT) of de ARVODI-2025 (diensten). Neem deze tekst op en kijk of je rijksvoorwaarden het al (deels) regelen. Ter vergelijking: de GIBIT noemt art. 31 (Verwerkersrelatie).
 
 **Bronnen:** Algemene verordening gegevensbescherming (AVG / GDPR), art. 28 lid 3; Algemene verordening gegevensbescherming (AVG / GDPR), art. 28 lid 2
 
@@ -186,7 +186,7 @@ _Bepalingen in de (concept)overeenkomst._
 
 **Waarom:** Zonder controle zijn de eisen over wie erbij kan niet te verifiëren (VNG G22, G24; IBD-basisset).
 
-**Bronnen:** Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Digital Operational Resilience Act (DORA): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 2 passage(s), nog niet nagelezen; Handreiking Cloud: 3 passage(s), nog niet nagelezen; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD: 3 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 1 passage(s), nog niet nagelezen
+**Bronnen:** Baseline Informatiebeveiliging Overheid 2 (BIO2), BIO2 v1.3, overheidsmaatregel 5.20.04; vgl. GIBIT 2025 art. 28.3 en IBD GIBIT-activeringstemplates PLC v1.0, brief D; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Register leveranciersclassificatie PLC v1.0, legenda (ketenpositie, borgingsniveau 3); GIBIT-activeringstemplates PLC v1.0, brief D; Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Digital Operational Resilience Act (DORA): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 2 passage(s), nog niet nagelezen; Handreiking Cloud: 3 passage(s), nog niet nagelezen; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD: 3 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 1 passage(s), nog niet nagelezen
 
 ### Overname of wijziging van zeggenschap melden, met recht op beëindiging  `B-OVERNAME` · V2 Onder welk recht, en bij wie ligt de zeggenschap?
 
@@ -194,7 +194,7 @@ _Bepalingen in de (concept)overeenkomst._
 
 **Waarom:** Een overname kan de jurisdictie van de leverancier van de ene op de andere dag veranderen (GIBIT art. 26; VNG G12). Geldt voor elk dienstmodel: ook support op licenties kan wegvallen.
 
-**GIBIT:** De GIBIT is opgesteld voor gemeenten. Neem deze tekst op in de inkoopvoorwaarden die je organisatie gebruikt; de GIBIT noemt hier art. 26 (Overname van onderneming).
+**GIBIT:** De GIBIT is opgesteld voor gemeenten; de rijksdienst werkt met de ARBIT-2022 (IT) of de ARVODI-2025 (diensten). Neem deze tekst op en kijk of je rijksvoorwaarden het al (deels) regelen. Ter vergelijking: de GIBIT noemt art. 26 (Overname van onderneming).
 
 **Bronnen:** GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), GIBIT 2025, art. 26.1; Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 2 passage(s), nog niet nagelezen; Digital Operational Resilience Act (DORA): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen; Handreiking Cloud: 1 passage(s), nog niet nagelezen; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD: 2 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 6 passage(s), nog niet nagelezen
 
@@ -212,7 +212,7 @@ _Bepalingen in de (concept)overeenkomst._
 
 **Waarom:** Bij een hoog risico en aanbieders onder niet-EU-recht hoort een keuze voor zo'n aanbieder tijdelijk te zijn en opnieuw bekeken te worden (VNG G18, G19, G21).
 
-**Bronnen:** Handreiking Cloud: 3 passage(s), nog niet nagelezen; De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI): 1 passage(s), nog niet nagelezen
+**Bronnen:** Quick scan soevereiniteit (Gemeente Venlo / VNG), VNG, 'Digitale autonomie: wat kunnen gemeenten nu al doen?' (8 juli 2026), onder 'Gebruik inkoop als strategisch instrument'; Handreiking Cloud: 3 passage(s), nog niet nagelezen; De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI): 1 passage(s), nog niet nagelezen
 
 ### Exitplan en exitondersteuning  `B-EXIT` · V4 Kun je weg?
 
@@ -220,9 +220,9 @@ _Bepalingen in de (concept)overeenkomst._
 
 **Waarom:** Bij een hoog risico moet je zeker weten dat de exit werkt (IBD PLC borgingsniveau 3).
 
-**GIBIT:** De GIBIT is opgesteld voor gemeenten. Neem deze tekst op in de inkoopvoorwaarden die je organisatie gebruikt; de GIBIT noemt hier art. 29 (Exit-plan, overstap, beperkte voortzetting).
+**GIBIT:** De GIBIT is opgesteld voor gemeenten; de rijksdienst werkt met de ARBIT-2022 (IT) of de ARVODI-2025 (diensten). Neem deze tekst op en kijk of je rijksvoorwaarden het al (deels) regelen. Ter vergelijking: de GIBIT noemt art. 29 (Exit-plan, overstap, beperkte voortzetting).
 
-**Bronnen:** Handreiking Cloud, bijlage 10, G09; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Contracteisen PLC, §6.3 borgingsniveau 3; Introductie PLC, §9.4.1 en tabel 6; Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; Digital Operational Resilience Act (DORA): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 2 passage(s), nog niet nagelezen; GEMMA (Gemeentelijke Model Architectuur): 3 passage(s), nog niet nagelezen; Handreiking Cloud: 3 passage(s), nog niet nagelezen; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD: 2 passage(s), nog niet nagelezen; Rijksbreed cloudbeleid (revision of 3 July 2026): 1 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 10 passage(s), nog niet nagelezen; De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI): 2 passage(s), nog niet nagelezen; VNG position paper Digitale autonomie: 1 passage(s), nog niet nagelezen
+**Bronnen:** Handreiking Cloud, bijlage 10, G09; Baseline Informatiebeveiliging Overheid 2 (BIO2), BIO2 v1.3, overheidsmaatregel 5.20.06; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Contracteisen PLC, §6.3 borgingsniveau 3; Introductie PLC, §9.4.1 en tabel 6; Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; Digital Operational Resilience Act (DORA): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 2 passage(s), nog niet nagelezen; GEMMA (Gemeentelijke Model Architectuur): 3 passage(s), nog niet nagelezen; Handreiking Cloud: 3 passage(s), nog niet nagelezen; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD: 2 passage(s), nog niet nagelezen; Rijksbreed cloudbeleid (revision of 3 July 2026): 1 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 10 passage(s), nog niet nagelezen; De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI): 2 passage(s), nog niet nagelezen; VNG position paper Digitale autonomie: 1 passage(s), nog niet nagelezen
 
 ### Overstapvoorwaarden volgens de Data Act  `B-OVERSTAP-DATAACT` · V4 Kun je weg?
 
@@ -254,7 +254,7 @@ _Bepalingen in de (concept)overeenkomst._
 
 **Waarom:** Als de leverancier wegvalt, moet je bij je gegevens kunnen.
 
-**GIBIT:** De GIBIT is opgesteld voor gemeenten. Neem deze tekst op in de inkoopvoorwaarden die je organisatie gebruikt; de GIBIT noemt hier art. 39 (Waarborgen continuïteit).
+**GIBIT:** De GIBIT is opgesteld voor gemeenten; de rijksdienst werkt met de ARBIT-2022 (IT) of de ARVODI-2025 (diensten). Neem deze tekst op en kijk of je rijksvoorwaarden het al (deels) regelen. Ter vergelijking: de GIBIT noemt art. 39 (Waarborgen continuïteit).
 
 **Bronnen:** GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), GIBIT 2025, art. 39 (Waarborgen continuïteit); vgl. VNG bijlage 10, S10 (escrow); Digital Operational Resilience Act (DORA): 1 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 1 passage(s), nog niet nagelezen
 
@@ -297,23 +297,24 @@ _Bepalingen in de (concept)overeenkomst._
 - Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 74
 - Handreiking Cloud: 53
 - European Cloud Sovereignty Framework (SEAL levels): 30
-- Proportioneel Leveranciers- en Contractmanagement (PLC), IBD: 19
+- Proportioneel Leveranciers- en Contractmanagement (PLC), IBD: 20
 - Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 17
 - GEMMA (Gemeentelijke Model Architectuur): 16
 - Cloud and AI Development Act (CADA, EU proposal): 15
 - Rijksbreed cloudbeleid (revision of 3 July 2026): 13
 - Digital Operational Resilience Act (DORA): 9
+- Baseline Informatiebeveiliging Overheid 2 (BIO2): 8
 - EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement: 7
 - De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI): 6
-- Baseline Informatiebeveiliging Overheid 2 (BIO2): 6
 - Algemene verordening gegevensbescherming (AVG / GDPR): 3
 - GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT): 3
+- VNG position paper Digitale autonomie: 3
 - Algemene Beveiligingseisen voor Rijksoverheidsopdrachten (ABRO 2026): 2
 - Data Act (EU): 2
 - Checklists soevereiniteit Profiel A, B en C (SVB, concept): 2
 - NORA (Nederlandse Overheid Referentie Architectuur): 2
-- VNG position paper Digitale autonomie: 2
 - Cyber Resilience Act (EU): 1
 - DPIA framework: 1
+- Quick scan soevereiniteit (Gemeente Venlo / VNG): 1
 - Archiefwet: 1
 - Wet open overheid (Woo): 1
