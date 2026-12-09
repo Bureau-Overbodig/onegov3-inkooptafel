@@ -19,7 +19,16 @@ Samenvattingen van de belangrijkste openbare bronnen voor de eisenbibliotheek, o
 
 ## De documenten zelf ophalen
 
-Documenten van derden staan **niet** in deze repo (CONTRIBUTING: *link to them; do not copy protected texts*). [`manifest.yaml`](manifest.yaml) legt per document de officiële URL vast, met de bijbehorende `source_id` uit [`data/sources.yaml`](../../../data/sources.yaml) en de sha256 van de versie die wij gelezen hebben. [`fetch.py`](fetch.py) downloadt alles naar `cache/` (staat in .gitignore) en maakt er tekst van in `cache/txt/`:
+Documenten die we zeker mogen verspreiden, staan in [`documenten/`](documenten/). [`manifest.yaml`](manifest.yaml) geeft per document `in_repo` en de grondslag in `licentie`:
+
+| In de repo | Grondslag |
+|---|---|
+| Nederlandse wetten en besluiten | Auteurswet art. 11 |
+| EU-wetgeving, CADA-voorstel, ECSF | Besluit 2011/833/EU (hergebruik van documenten van de Commissie) |
+| IBD: Contracteisen, Introductie en Classificatieproces PLC, lijst kritieke processen | CC BY-NC-SA 4.0, vermeld op het document |
+| Rijksoverheid zonder voorbehoud: DICTU-toetsingsinstrument, Rijksbrede handreiking IT-sourcing, herziening rijksbreed cloudbeleid, ABRO (+ FAQ), Model DPIA Rijksdienst, TenderNed-aankondiging HenT | Auteurswet art. 15b |
+
+De rest staat **niet** in de repo (CONTRIBUTING: *link to them; do not copy protected texts*): VNG (handreiking cloud, GIBIT, position paper, webpagina's), BIO2 (bevat ISO-tekst), Gids Proportionaliteit (bevat werk van derden), EuroStack, de NORA- en PIANOo-pagina's, de visie van de toezichthouders en twee IBD-bestanden zonder licentievermelding. Twijfel betekent: niet committen. Het manifest legt per document de officiële URL vast, met de bijbehorende `source_id` uit [`data/sources.yaml`](../../../data/sources.yaml) en, waar het een vaste versie is, de sha256 van de versie die wij gelezen hebben. [`fetch.py`](fetch.py) downloadt wat ontbreekt naar `cache/` (staat in .gitignore) en maakt van alles tekst in `cache/txt/`:
 
 ```bash
 pip install pyyaml          # of: cd tooling && pip install -e .

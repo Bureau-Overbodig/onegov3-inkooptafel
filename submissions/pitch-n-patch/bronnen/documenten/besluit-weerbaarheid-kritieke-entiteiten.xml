@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="UTF-8"?><toestand xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" bwb-ng-vast-deel="http://wetten.overheid.nl/id/BWBR0052874/2026-08-15/0" xsi:noNamespaceSchemaLocation="https://repository.officiele-overheidspublicaties.nl/Schema/BWB-toestand/2016-1/xsd/toestand_2016-1.xsd" bwb-id="BWBR0052874" inwerkingtreding="2026-08-15"><bwb-inputbestand/><bwb-wijzigingen/><redactionele-correcties/><wetgeving dtdversie="2.0" soort="AMvB" stam-id="17923183" versie-id="31707352" id="C45275021" label-id="17819174" inwerkingtredingsdatum="2026-08-15">
+  <intitule bwb-ng-variabel-deel="/Intitule" stam-id="17923213" versie-id="31707042" id="C45274711" label-id="17818864" inwerking="2026-08-15" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">Besluit van 8 juli 2026, houdende regels ter uitvoering van de Wet weerbaarheid kritieke entiteiten en tot vaststelling van het tijdstip van inwerkingtreding van de Wet weerbaarheid kritieke entiteiten (Besluit weerbaarheid kritieke entiteiten)<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></intitule>
+  <citeertitel bwb-ng-variabel-deel="/Citeertitel" status="officieel" stam-id="17923223" versie-id="31707052" id="C45274721" label-id="17818874" inwerking="2026-08-15" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10">Besluit weerbaarheid kritieke entiteiten<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></citeertitel>
+  <wet-besluit>
+    <aanhef bwb-ng-variabel-deel="/Aanhef" stam-id="17923233" versie-id="31707062" id="C45274731" label-id="17818884" inwerking="2026-08-15" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <wij>Wij Willem-Alexander, bij de gratie Gods, Koning der Nederlanden, Prins van Oranje-Nassau, enz. enz. enz.</wij>
+  <considerans>
+    <considerans.al bevat="voordracht">Op de voordracht van Onze Minister van Justitie en Veiligheid van 22 mei 2026, directie Wetgeving en Juridische Zaken, nr. 7530399;</considerans.al>
+    <considerans.al bevat="grondslag">Gelet op de <extref label-id="17816614" verwijzing-id="3457138" doc="onbekend">artikelen 10, derde lid</extref>, <extref label-id="17816684" verwijzing-id="3457139" doc="onbekend">14, zesde lid</extref>, <extref label-id="17816704" verwijzing-id="3457140" doc="onbekend">15, vijfde lid</extref>, <extref label-id="17816744" verwijzing-id="3457141" doc="onbekend">17, vijfde en zesde lid</extref>, <extref label-id="17816954" verwijzing-id="3457142" doc="onbekend">33</extref> en <extref label-id="17817154" verwijzing-id="3457143" doc="onbekend">48 van de Wet weerbaarheid kritieke entiteiten</extref>;</considerans.al>
+    <considerans.al bevat="gehoord">De Afdeling advisering van de Raad van State gehoord (advies van 27 mei 2026, nr. W16.26.00142/II);</considerans.al>
+    <considerans.al bevat="gezien">Gezien het nader rapport van Onze Minister van Justitie en Veiligheid van 29 juni 2026, directie Wetgeving en Juridische Zaken, nr. 7726316;</considerans.al>
+  </considerans>
+  <afkondiging>
+    <al>Hebben goedgevonden en verstaan:</al>
+  </afkondiging>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></aanhef>
+    <wettekst>
+      <hoofdstuk bwb-ng-variabel-deel="/Hoofdstuk1" stam-id="17923253" versie-id="31707082" id="C45274751" label-id="17818904" inwerking="2026-08-15" label="Hoofdstuk 1" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Hoofdstuk</label>
+    <nr status="officieel">1</nr>
+    <titel status="officieel">Begripsbepaling</titel>
+  </kop><artikel bwb-ng-variabel-deel="/Hoofdstuk1/Artikel1" stam-id="17923243" versie-id="31707072" id="C45274741" label-id="17818894" inwerking="2026-08-15" label="Artikel 1" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">1</nr>
+    <titel status="officieel">(begripsbepaling)</titel>
+  </kop>
+  <al>In dit besluit en de daarop berustende bepalingen wordt verstaan onder wet: <extref label-id="17817204" verwijzing-id="3457144" doc="onbekend">Wet weerbaarheid kritieke entiteiten</extref>.</al>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;artikel=1&amp;g=2026-08-15" onderdeel="artikel=1" korte-verwijzing="1.0:c:BWBR0052874&amp;artikel=1"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=1&amp;artikel=1&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="artikel=1" korte-verwijzing="jci1.3:c:BWBR0052874&amp;artikel=1"/></jcis></meta-data></artikel><meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;hoofdstuk=1&amp;g=2026-08-15" onderdeel="hoofdstuk=1" korte-verwijzing="1.0:c:BWBR0052874&amp;hoofdstuk=1"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=1&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="hoofdstuk=1" korte-verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=1"/></jcis></meta-data></hoofdstuk>
+      <hoofdstuk bwb-ng-variabel-deel="/Hoofdstuk2" stam-id="17923273" versie-id="31707102" id="C45274771" label-id="17818924" inwerking="2026-08-15" label="Hoofdstuk 2" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Hoofdstuk</label>
+    <nr status="officieel">2</nr>
+    <titel status="officieel">Ondersteuning aan kritieke entiteiten</titel>
+  </kop><artikel bwb-ng-variabel-deel="/Hoofdstuk2/Artikel2" stam-id="17923263" versie-id="31707092" id="C45274761" label-id="17818914" inwerking="2026-08-15" label="Artikel 2" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">2</nr>
+    <titel status="officieel">(ondersteuning aan kritieke entiteiten)</titel>
+  </kop>
+  <al>Bij regeling van Onze Minister die het aangaat, na overleg met Onze Minister, kunnen regels worden gesteld over de samenwerking en ondersteuning, bedoeld in <extref label-id="17816614" verwijzing-id="3457145" doc="onbekend">artikel 10, tweede lid, van de wet</extref>.</al>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;artikel=2&amp;g=2026-08-15" onderdeel="artikel=2" korte-verwijzing="1.0:c:BWBR0052874&amp;artikel=2"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=2&amp;artikel=2&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="artikel=2" korte-verwijzing="jci1.3:c:BWBR0052874&amp;artikel=2"/></jcis></meta-data></artikel><meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;hoofdstuk=2&amp;g=2026-08-15" onderdeel="hoofdstuk=2" korte-verwijzing="1.0:c:BWBR0052874&amp;hoofdstuk=2"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=2&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="hoofdstuk=2" korte-verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=2"/></jcis></meta-data></hoofdstuk>
+      <hoofdstuk bwb-ng-variabel-deel="/Hoofdstuk3" stam-id="17923293" versie-id="31707122" id="C45274791" label-id="17818944" inwerking="2026-08-15" label="Hoofdstuk 3" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Hoofdstuk</label>
+    <nr status="officieel">3</nr>
+    <titel status="officieel">Risicobeoordeling door de kritieke entiteit</titel>
+  </kop><artikel bwb-ng-variabel-deel="/Hoofdstuk3/Artikel3" stam-id="17923283" versie-id="31707112" id="C45274781" label-id="17818934" inwerking="2026-08-15" label="Artikel 3" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">3</nr>
+    <titel status="officieel">(risicobeoordeling door de kritieke entiteit)</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Hoofdstuk3/Artikel3/Lid1" label-id="17818934L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>De kritieke entiteit heeft vastgesteld beleid over het uitvoeren van de risicobeoordeling, bedoeld in <extref label-id="17816684" verwijzing-id="3457146" doc="onbekend">artikel 14 van de wet</extref>. De entiteit legt dat beleid schriftelijk vast, past dat beleid aantoonbaar toe en monitort de uitvoering en effectiviteit van dat beleid.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=3&amp;artikel=3&amp;lid=1&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Hoofdstuk3/Artikel3/Lid2" label-id="17818934L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>De kritieke entiteit houdt bij het uitvoeren van de risicobeoordeling, bedoeld in <extref label-id="17816684" verwijzing-id="3457147" doc="onbekend">artikel 14 van de wet</extref>, rekening met de mate waarin de dienstverlening van haar rechtstreekse leveranciers en rechtstreekse dienstverleners een risico kan vormen voor haar eigen verlening van een essentiële dienst.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=3&amp;artikel=3&amp;lid=2&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="lid=2"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Hoofdstuk3/Artikel3/Lid3" label-id="17818934L3">
+    <lidnr status="officieel">3</lidnr>
+    <al>De kritieke entiteit legt de uitgevoerde risicobeoordeling, bedoeld in <extref label-id="17816684" verwijzing-id="3457148" doc="onbekend">artikel 14 van de wet</extref>, schriftelijk vast.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=3&amp;artikel=3&amp;lid=3&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="lid=3"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Hoofdstuk3/Artikel3/Lid4" label-id="17818934L4">
+    <lidnr status="officieel">4</lidnr>
+    <al>De kritieke entiteit evalueert het beleid, bedoeld in het eerste lid, ten minste elke vier jaar na de eerste risicobeoordeling, of eerder, indien hiertoe aanleiding bestaat, en legt het resultaat daarvan schriftelijk vast. De entiteit past naar aanleiding van die evaluaties het beleid waar nodig aan.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=3&amp;artikel=3&amp;lid=4&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="lid=4"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;artikel=3&amp;g=2026-08-15" onderdeel="artikel=3" korte-verwijzing="1.0:c:BWBR0052874&amp;artikel=3"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=3&amp;artikel=3&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="artikel=3" korte-verwijzing="jci1.3:c:BWBR0052874&amp;artikel=3"/></jcis></meta-data></artikel><meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;hoofdstuk=3&amp;g=2026-08-15" onderdeel="hoofdstuk=3" korte-verwijzing="1.0:c:BWBR0052874&amp;hoofdstuk=3"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=3&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="hoofdstuk=3" korte-verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=3"/></jcis></meta-data></hoofdstuk>
+      <hoofdstuk bwb-ng-variabel-deel="/Hoofdstuk4" stam-id="17923413" versie-id="31707242" id="C45274911" label-id="17819064" inwerking="2026-08-15" label="Hoofdstuk 4" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Hoofdstuk</label>
+    <nr status="officieel">4</nr>
+    <titel status="officieel">Zorgplicht</titel>
+  </kop><artikel bwb-ng-variabel-deel="/Hoofdstuk4/Artikel4" stam-id="17923303" versie-id="31707132" id="C45274801" label-id="17818954" inwerking="2026-08-15" label="Artikel 4" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">4</nr>
+    <titel status="officieel">(uitvoering van <extref label-id="17816704" verwijzing-id="3457149" doc="onbekend">artikel 15 van de wet</extref>)</titel>
+  </kop>
+  <al>Ter uitvoering van <extref label-id="17816704" verwijzing-id="3457150" doc="onbekend">artikel 15 van de wet</extref> neemt de kritieke entiteit ten minste de maatregelen, bedoeld in de <intref doc="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=5&amp;z=2026-08-15&amp;g=2026-08-15" label-id="17818964,17818974,17818984,17818994,17819004,17819014,17819024,17819034,17819044" verwijzing-id="3457161" bwb-id="BWBR0052874" bwb-ng-variabel-deel="/Hoofdstuk4/Artikel5">artikelen 5 tot en met 13</intref>.</al>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;artikel=4&amp;g=2026-08-15" onderdeel="artikel=4" korte-verwijzing="1.0:c:BWBR0052874&amp;artikel=4"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=4&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="artikel=4" korte-verwijzing="jci1.3:c:BWBR0052874&amp;artikel=4"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Hoofdstuk4/Artikel5" stam-id="17923313" versie-id="31707142" id="C45274811" label-id="17818964" inwerking="2026-08-15" label="Artikel 5" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">5</nr>
+    <titel status="officieel">(identificatie kritieke infrastructuur)</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Hoofdstuk4/Artikel5/Lid1" label-id="17818964L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>De kritieke entiteit heeft vastgesteld beleid over de identificatie van haar kritieke infrastructuur. De entiteit legt dat beleid schriftelijk vast en past dat beleid aantoonbaar toe.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=5&amp;lid=1&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Hoofdstuk4/Artikel5/Lid2" label-id="17818964L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>De kritieke entiteit heeft een actueel overzicht van haar kritieke infrastructuur. Dat overzicht omvat ten minste een beschrijving van de noodzakelijkheid van de desbetreffende voorziening, faciliteit, apparatuur, netwerk of systeem, of een onderdeel daarvan, voor de verlening van de essentiële dienst.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=5&amp;lid=2&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="lid=2"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;artikel=5&amp;g=2026-08-15" onderdeel="artikel=5" korte-verwijzing="1.0:c:BWBR0052874&amp;artikel=5"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=5&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="artikel=5" korte-verwijzing="jci1.3:c:BWBR0052874&amp;artikel=5"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Hoofdstuk4/Artikel6" stam-id="17923323" versie-id="31707152" id="C45274821" label-id="17818974" inwerking="2026-08-15" label="Artikel 6" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">6</nr>
+    <titel status="officieel">(verwerving, ontwikkeling, onderhoud, herstel en beëindiging van kritieke infrastructuur)</titel>
+  </kop>
+  <al>De kritieke entiteit heeft vastgesteld beleid over het verwerven, ontwikkelen, onderhouden, herstellen en beëindigen van haar kritieke infrastructuur. De entiteit legt dat beleid schriftelijk vast en past dat beleid aantoonbaar toe.</al>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;artikel=6&amp;g=2026-08-15" onderdeel="artikel=6" korte-verwijzing="1.0:c:BWBR0052874&amp;artikel=6"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=6&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="artikel=6" korte-verwijzing="jci1.3:c:BWBR0052874&amp;artikel=6"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Hoofdstuk4/Artikel7" stam-id="17923333" versie-id="31707162" id="C45274831" label-id="17818984" inwerking="2026-08-15" label="Artikel 7" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">7</nr>
+    <titel status="officieel">(rechtstreekse leveranciers en rechtstreekse dienstverleners)</titel>
+  </kop>
+  <al>De kritieke entiteit identificeert haar rechtstreekse leveranciers en rechtstreekse dienstverleners, voor zover zij gerelateerd zijn aan de essentiële dienst, en heeft vastgesteld beleid over de rol van deze rechtstreekse leveranciers en rechtstreekse dienstverleners ten aanzien van de weerbaarheid en instandhouding van de essentiële dienst. Die identificatie en vaststelling geschiedt op basis van de risicobeoordeling, bedoeld in <extref label-id="17816684" verwijzing-id="3457151" doc="onbekend">artikel 14 van de wet</extref>, met inachtneming van het bepaalde in <intref doc="jci1.3:c:BWBR0052874&amp;hoofdstuk=3&amp;artikel=3&amp;z=2026-08-15&amp;g=2026-08-15" label-id="17818934" verwijzing-id="3457162" bwb-id="BWBR0052874" bwb-ng-variabel-deel="/Hoofdstuk3/Artikel3">artikel 3, tweede lid</intref>. De entiteit legt dat beleid schriftelijk vast en past dat beleid aantoonbaar toe.</al>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;artikel=7&amp;g=2026-08-15" onderdeel="artikel=7" korte-verwijzing="1.0:c:BWBR0052874&amp;artikel=7"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=7&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="artikel=7" korte-verwijzing="jci1.3:c:BWBR0052874&amp;artikel=7"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Hoofdstuk4/Artikel8" stam-id="17923343" versie-id="31707172" id="C45274841" label-id="17818994" inwerking="2026-08-15" label="Artikel 8" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">8</nr>
+    <titel status="officieel">(bescherming)</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Hoofdstuk4/Artikel8/Lid1" label-id="17818994L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>De kritieke entiteit neemt maatregelen voor de adequate fysieke bescherming van haar gebouwen en haar kritieke infrastructuur. Daartoe neemt de entiteit in ieder geval de volgende maatregelen:</al>
+    <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+      <li bwb-ng-variabel-deel="/Hoofdstuk4/Artikel8/Lid1/Onderdeela">
+        <li.nr>a.</li.nr>
+        <al>het instellen van beveiligingszones;</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=8&amp;lid=1&amp;o=a&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="o=a"/></jcis></meta-data></li>
+      <li bwb-ng-variabel-deel="/Hoofdstuk4/Artikel8/Lid1/Onderdeelb">
+        <li.nr>b.</li.nr>
+        <al>het inrichten van toegangsbeveiliging;</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=8&amp;lid=1&amp;o=b&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="o=b"/></jcis></meta-data></li>
+      <li bwb-ng-variabel-deel="/Hoofdstuk4/Artikel8/Lid1/Onderdeelc">
+        <li.nr>c.</li.nr>
+        <al>het beveiligen van kantoren, ruimten, faciliteiten, bedrijfsmiddelen buiten het terrein en nutsvoorzieningen, die van essentieel belang zijn voor de instandhouding van haar kritieke infrastructuur;</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=8&amp;lid=1&amp;o=c&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="o=c"/></jcis></meta-data></li>
+      <li bwb-ng-variabel-deel="/Hoofdstuk4/Artikel8/Lid1/Onderdeeld">
+        <li.nr>d.</li.nr>
+        <al>het monitoren van de beveiliging; en</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=8&amp;lid=1&amp;o=d&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="o=d"/></jcis></meta-data></li>
+      <li bwb-ng-variabel-deel="/Hoofdstuk4/Artikel8/Lid1/Onderdeele">
+        <li.nr>e.</li.nr>
+        <al>het plaatsen van apparatuur op een veilige locatie en het treffen van beschermingsmaatregelen voor die apparatuur.</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=8&amp;lid=1&amp;o=e&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="o=e"/></jcis></meta-data></li>
+    </lijst>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=8&amp;lid=1&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Hoofdstuk4/Artikel8/Lid2" label-id="17818994L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>Indien de kritieke entiteit risico’s heeft geïdentificeerd ten aanzien van natuurrampen en klimaatverandering, neemt zij in ieder geval maatregelen in het kader van die risico’s die op of rondom haar huidige en toekomstige locaties kunnen bestaan, zowel ondergronds als bovengronds.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=8&amp;lid=2&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="lid=2"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Hoofdstuk4/Artikel8/Lid3" label-id="17818994L3">
+    <lidnr status="officieel">3</lidnr>
+    <al>De kritieke entiteit legt de maatregelen, bedoeld in het eerste lid, schriftelijk vast.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=8&amp;lid=3&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="lid=3"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;artikel=8&amp;g=2026-08-15" onderdeel="artikel=8" korte-verwijzing="1.0:c:BWBR0052874&amp;artikel=8"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=8&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="artikel=8" korte-verwijzing="jci1.3:c:BWBR0052874&amp;artikel=8"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Hoofdstuk4/Artikel9" stam-id="17923353" versie-id="31707182" id="C45274851" label-id="17819004" inwerking="2026-08-15" label="Artikel 9" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">9</nr>
+    <titel status="officieel">(crisismanagementplan en bedrijfscontinuïteitsplan)</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Hoofdstuk4/Artikel9/Lid1" label-id="17819004L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>De kritieke entiteit heeft vastgestelde plannen voor het beheersen van crises en incidenten en voor het waarborgen van de bedrijfscontinuïteit. De entiteit legt die plannen schriftelijk vast, past deze plannen aantoonbaar toe in geval van een incident en beoefent deze plannen periodiek.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=9&amp;lid=1&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Hoofdstuk4/Artikel9/Lid2" label-id="17819004L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>Het plan voor het beheersen van crises en incidenten, bedoeld in het eerste lid, bestaat in ieder geval uit:</al>
+    <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+      <li bwb-ng-variabel-deel="/Hoofdstuk4/Artikel9/Lid2/Onderdeela">
+        <li.nr>a.</li.nr>
+        <al>een beschrijving van de rollen, verantwoordelijkheden en bevoegdheden van het personeel ten tijde van een crisis of incident;</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=9&amp;lid=2&amp;o=a&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="o=a"/></jcis></meta-data></li>
+      <li bwb-ng-variabel-deel="/Hoofdstuk4/Artikel9/Lid2/Onderdeelb">
+        <li.nr>b.</li.nr>
+        <al>procedures en mogelijke maatregelen voor het bestrijden, beperken en herstellen van een incident of crisis en het daartegen bestand zijn, teneinde de gevolgen daarvan te beperken; en</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=9&amp;lid=2&amp;o=b&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="o=b"/></jcis></meta-data></li>
+      <li bwb-ng-variabel-deel="/Hoofdstuk4/Artikel9/Lid2/Onderdeelc">
+        <li.nr>c.</li.nr>
+        <al>indien van toepassing, procedures voor het gebruik van beveiligde noodcommunicatiesystemen binnen de entiteit.</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=9&amp;lid=2&amp;o=c&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="o=c"/></jcis></meta-data></li>
+    </lijst>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=9&amp;lid=2&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="lid=2"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Hoofdstuk4/Artikel9/Lid3" label-id="17819004L3">
+    <lidnr status="officieel">3</lidnr>
+    <al>Het plan voor het waarborgen van de bedrijfscontinuïteit, bedoeld in het eerste lid, bestaat in ieder geval uit:</al>
+    <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+      <li bwb-ng-variabel-deel="/Hoofdstuk4/Artikel9/Lid3/Onderdeela">
+        <li.nr>a.</li.nr>
+        <al>procedures en mogelijke maatregelen voor noodvoorzieningen;</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=9&amp;lid=3&amp;o=a&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="o=a"/></jcis></meta-data></li>
+      <li bwb-ng-variabel-deel="/Hoofdstuk4/Artikel9/Lid3/Onderdeelb">
+        <li.nr>b.</li.nr>
+        <al>procedures en mogelijke maatregelen om de essentiële dienst te beschermen voor uitval en zo spoedig mogelijk te herstellen na een incident; en</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=9&amp;lid=3&amp;o=b&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="o=b"/></jcis></meta-data></li>
+      <li bwb-ng-variabel-deel="/Hoofdstuk4/Artikel9/Lid3/Onderdeelc">
+        <li.nr>c.</li.nr>
+        <al>indien van toepassing, procedures voor het gebruik van beveiligde noodcommunicatiesystemen binnen de entiteit.</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=9&amp;lid=3&amp;o=c&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="o=c"/></jcis></meta-data></li>
+    </lijst>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=9&amp;lid=3&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="lid=3"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;artikel=9&amp;g=2026-08-15" onderdeel="artikel=9" korte-verwijzing="1.0:c:BWBR0052874&amp;artikel=9"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=9&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="artikel=9" korte-verwijzing="jci1.3:c:BWBR0052874&amp;artikel=9"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Hoofdstuk4/Artikel10" stam-id="17923363" versie-id="31707192" id="C45274861" label-id="17819014" inwerking="2026-08-15" label="Artikel 10" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">10</nr>
+    <titel status="officieel">(personeel)</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Hoofdstuk4/Artikel10/Lid1" label-id="17819014L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>De kritieke entiteit heeft vastgesteld beleid over de rollen, bevoegdheden en verantwoordelijkheden van haar personeel dat verantwoordelijk is voor haar weerbaarheid of het beheer van haar kritieke infrastructuur. De entiteit legt dat beleid schriftelijk vast en past dat beleid aantoonbaar toe.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=10&amp;lid=1&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Hoofdstuk4/Artikel10/Lid2" label-id="17819014L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>Het beleid, bedoeld in het eerste lid, omvat in ieder geval de identificatie van categorieën personeelsleden die kritieke functies vervullen.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=10&amp;lid=2&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="lid=2"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Hoofdstuk4/Artikel10/Lid3" label-id="17819014L3">
+    <lidnr status="officieel">3</lidnr>
+    <al>Het beleid, bedoeld in het eerste lid, omvat in ieder geval de verzorging van periodieke bewustwordings- en opleidingsactiviteiten en oefeningen voor het personeel, gericht op het ontwikkelen en behouden van de kwalificaties, de kennis, het bewustzijn, de vaardigheden en het gedrag, welke noodzakelijk zijn voor de weerbaarheid van de kritieke entiteit. In die activiteiten en opleidingen worden in ieder geval de maatregelen die moeten worden genomen op grond van <extref label-id="17816704" verwijzing-id="3457152" doc="onbekend">artikel 15, eerste lid, van de wet</extref>, behandeld.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=10&amp;lid=3&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="lid=3"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;artikel=10&amp;g=2026-08-15" onderdeel="artikel=10" korte-verwijzing="1.0:c:BWBR0052874&amp;artikel=10"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=10&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="artikel=10" korte-verwijzing="jci1.3:c:BWBR0052874&amp;artikel=10"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Hoofdstuk4/Artikel11" stam-id="17923373" versie-id="31707202" id="C45274871" label-id="17819024" inwerking="2026-08-15" label="Artikel 11" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">11</nr>
+    <titel status="officieel">(toegang tot gevoelige informatie)</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Hoofdstuk4/Artikel11/Lid1" label-id="17819024L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>De kritieke entiteit heeft vastgesteld beleid over de beveiliging, integriteit en vertrouwelijkheid van gevoelige informatie die van belang is voor haar weerbaarheid. De entiteit legt dat beleid schriftelijk vast en past dat beleid aantoonbaar toe.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=11&amp;lid=1&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Hoofdstuk4/Artikel11/Lid2" label-id="17819024L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>Het beleid, bedoeld in het eerste lid, omvat in ieder geval:</al>
+    <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+      <li bwb-ng-variabel-deel="/Hoofdstuk4/Artikel11/Lid2/Onderdeela">
+        <li.nr>a.</li.nr>
+        <al>de rubricering van gevoelige informatie; en</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=11&amp;lid=2&amp;o=a&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="o=a"/></jcis></meta-data></li>
+      <li bwb-ng-variabel-deel="/Hoofdstuk4/Artikel11/Lid2/Onderdeelb">
+        <li.nr>b.</li.nr>
+        <al>de toegang tot gevoelige informatie.</al>
+      <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=11&amp;lid=2&amp;o=b&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="o=b"/></jcis></meta-data></li>
+    </lijst>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=11&amp;lid=2&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="lid=2"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;artikel=11&amp;g=2026-08-15" onderdeel="artikel=11" korte-verwijzing="1.0:c:BWBR0052874&amp;artikel=11"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=11&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="artikel=11" korte-verwijzing="jci1.3:c:BWBR0052874&amp;artikel=11"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Hoofdstuk4/Artikel12" stam-id="17923383" versie-id="31707212" id="C45274881" label-id="17819034" inwerking="2026-08-15" label="Artikel 12" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">12</nr>
+    <titel status="officieel">(attenderingen, adviezen en informatie)</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Hoofdstuk4/Artikel12/Lid1" label-id="17819034L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>Indien de kritieke entiteit gericht wordt geattendeerd op de voor haar weerbaarheid relevante risico’s en dreigingen, beoordeelt zij of op basis daarvan aanpassingen of aanvullingen nodig zijn van de maatregelen ter uitvoering van <extref label-id="17816704" verwijzing-id="3457153" doc="onbekend">artikel 15 van de wet</extref>. De entiteit legt de uitkomsten van die beoordeling schriftelijk vast.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=12&amp;lid=1&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Hoofdstuk4/Artikel12/Lid2" label-id="17819034L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>Het eerste lid is van overeenkomstige toepassing op gerichte adviezen en informatie, die relevant zijn voor de weerbaarheid van de kritieke entiteit, en zijn ontvangen van relevante organisaties, waaronder bevoegde autoriteiten, andere betrokken overheidsinstanties, rechtstreekse leveranciers en rechtstreekse dienstverleners.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=12&amp;lid=2&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="lid=2"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;artikel=12&amp;g=2026-08-15" onderdeel="artikel=12" korte-verwijzing="1.0:c:BWBR0052874&amp;artikel=12"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=12&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="artikel=12" korte-verwijzing="jci1.3:c:BWBR0052874&amp;artikel=12"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Hoofdstuk4/Artikel13" stam-id="17923393" versie-id="31707222" id="C45274891" label-id="17819044" inwerking="2026-08-15" label="Artikel 13" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">13</nr>
+    <titel status="officieel">(evaluatie)</titel>
+  </kop>
+  <al>De kritieke entiteit evalueert de doeltreffendheid van de maatregelen die zij heeft genomen op grond van <extref label-id="17816704" verwijzing-id="3457154" doc="onbekend">artikel 15, eerste lid, van de wet</extref> en de effecten ervan in de praktijk ten minste elke vier jaar, of eerder, indien hiertoe aanleiding bestaat, en legt het resultaat daarvan schriftelijk vast. De entiteit past naar aanleiding van de uitkomst van die evaluaties de maatregelen waar nodig aan.</al>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;artikel=13&amp;g=2026-08-15" onderdeel="artikel=13" korte-verwijzing="1.0:c:BWBR0052874&amp;artikel=13"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=13&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="artikel=13" korte-verwijzing="jci1.3:c:BWBR0052874&amp;artikel=13"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Hoofdstuk4/Artikel14" stam-id="17923403" versie-id="31707232" id="C45274901" label-id="17819054" inwerking="2026-08-15" label="Artikel 14" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">14</nr>
+    <titel status="officieel">(nadere regels)</titel>
+  </kop>
+  <al>Bij regeling van Onze Minister die het aangaat, na overleg met Onze Minister, kunnen nadere regels worden gesteld over de maatregelen, bedoeld in <extref label-id="17816704" verwijzing-id="3457155" doc="onbekend">artikel 15, eerste lid, van de wet</extref>, waarbij onderscheid kan worden gemaakt tussen sectoren, subsectoren, categorieën van entiteiten en entiteiten.</al>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;artikel=14&amp;g=2026-08-15" onderdeel="artikel=14" korte-verwijzing="1.0:c:BWBR0052874&amp;artikel=14"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;artikel=14&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="artikel=14" korte-verwijzing="jci1.3:c:BWBR0052874&amp;artikel=14"/></jcis></meta-data></artikel><meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;hoofdstuk=4&amp;g=2026-08-15" onderdeel="hoofdstuk=4" korte-verwijzing="1.0:c:BWBR0052874&amp;hoofdstuk=4"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="hoofdstuk=4" korte-verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=4"/></jcis></meta-data></hoofdstuk>
+      <hoofdstuk bwb-ng-variabel-deel="/Hoofdstuk5" stam-id="17923453" versie-id="31707282" id="C45274951" label-id="17819104" inwerking="2026-08-15" label="Hoofdstuk 5" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Hoofdstuk</label>
+    <nr status="officieel">5</nr>
+    <titel status="officieel">Meldplicht</titel>
+  </kop><artikel bwb-ng-variabel-deel="/Hoofdstuk5/Artikel15" stam-id="17923423" versie-id="31707252" id="C45274921" label-id="17819074" inwerking="2026-08-15" label="Artikel 15" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">15</nr>
+    <titel status="officieel">(aanzienlijke verstoring)</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Hoofdstuk5/Artikel15/Lid1" label-id="17819074L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>Bij regeling van Onze Minister die het aangaat, na overleg met Onze Minister, kunnen aanvullende parameters als bedoeld in <extref label-id="17816744" verwijzing-id="3457156" doc="onbekend">artikel 17, derde lid, onderdeel d, van de wet</extref> worden vastgesteld.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=5&amp;artikel=15&amp;lid=1&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Hoofdstuk5/Artikel15/Lid2" label-id="17819074L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>Bij regeling van Onze Minister die het aangaat, na overleg met Onze Minister, kunnen de criteria worden vastgesteld op basis waarvan wordt bepaald of een verstoring aanzienlijk is als bedoeld in <extref label-id="17816744" verwijzing-id="3457157" doc="onbekend">artikel 17, derde lid, van de wet</extref>, waarbij onderscheid kan worden gemaakt tussen sectoren, subsectoren, categorieën van entiteiten en entiteiten. In plaats van de vaststelling van die criteria bij regeling kan Onze Minister die het aangaat, na overleg met Onze Minister, die criteria ten aanzien van specifieke entiteiten vaststellen bij besluit.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=5&amp;artikel=15&amp;lid=2&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="lid=2"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Hoofdstuk5/Artikel15/Lid3" label-id="17819074L3">
+    <lidnr status="officieel">3</lidnr>
+    <al>Onze Minister die het aangaat evalueert ten minste elke vier jaar de doeltreffendheid van de criteria, bedoeld in het tweede lid, en de effecten daarvan in de praktijk. Indien nodig past hij de criteria, na overleg met Onze Minister, aan.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=5&amp;artikel=15&amp;lid=3&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="lid=3"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;artikel=15&amp;g=2026-08-15" onderdeel="artikel=15" korte-verwijzing="1.0:c:BWBR0052874&amp;artikel=15"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=5&amp;artikel=15&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="artikel=15" korte-verwijzing="jci1.3:c:BWBR0052874&amp;artikel=15"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Hoofdstuk5/Artikel16" stam-id="17923433" versie-id="31707262" id="C45274931" label-id="17819084" inwerking="2026-08-15" label="Artikel 16" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">16</nr>
+    <titel status="officieel">(gegevens waar een melding uit moet bestaan)</titel>
+  </kop>
+  <al>De melding, bedoeld in <extref label-id="17816744" verwijzing-id="3457158" doc="onbekend">artikel 17, eerste lid, van de wet</extref>, omvat naast de gegevens, genoemd in artikel 17, tweede lid, van de wet, tevens de volgende gegevens:</al>
+  <lijst level="single" nr-sluiting="." start="1" type="expliciet">
+    <li bwb-ng-variabel-deel="/Hoofdstuk5/Artikel16/Onderdeela">
+      <li.nr>a.</li.nr>
+      <al>het vermoedelijke tijdstip van de aanvang van het incident;</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=5&amp;artikel=16&amp;o=a&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="o=a"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Hoofdstuk5/Artikel16/Onderdeelb">
+      <li.nr>b.</li.nr>
+      <al>zo mogelijk, een prognose van de hersteltijd; en</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=5&amp;artikel=16&amp;o=b&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="o=b"/></jcis></meta-data></li>
+    <li bwb-ng-variabel-deel="/Hoofdstuk5/Artikel16/Onderdeelc">
+      <li.nr>c.</li.nr>
+      <al>zo mogelijk, de door de kritieke entiteit genomen of te nemen maatregelen om de gevolgen van het incident te beperken of herhaling hiervan te voorkomen.</al>
+    <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=5&amp;artikel=16&amp;o=c&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="o=c"/></jcis></meta-data></li>
+  </lijst>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;artikel=16&amp;g=2026-08-15" onderdeel="artikel=16" korte-verwijzing="1.0:c:BWBR0052874&amp;artikel=16"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=5&amp;artikel=16&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="artikel=16" korte-verwijzing="jci1.3:c:BWBR0052874&amp;artikel=16"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Hoofdstuk5/Artikel17" stam-id="17923443" versie-id="31707272" id="C45274941" label-id="17819094" inwerking="2026-08-15" label="Artikel 17" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">17</nr>
+    <titel status="officieel">(wijze waarop een melding geschiedt)</titel>
+  </kop>
+  <al>De melding, bedoeld in <extref label-id="17816744" verwijzing-id="3457159" doc="onbekend">artikel 17, eerste lid, van de wet</extref>, wordt door de kritieke entiteit gedaan bij een hiervoor door Onze Minister ingericht meldpunt.</al>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;artikel=17&amp;g=2026-08-15" onderdeel="artikel=17" korte-verwijzing="1.0:c:BWBR0052874&amp;artikel=17"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=5&amp;artikel=17&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="artikel=17" korte-verwijzing="jci1.3:c:BWBR0052874&amp;artikel=17"/></jcis></meta-data></artikel><meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;hoofdstuk=5&amp;g=2026-08-15" onderdeel="hoofdstuk=5" korte-verwijzing="1.0:c:BWBR0052874&amp;hoofdstuk=5"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=5&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="hoofdstuk=5" korte-verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=5"/></jcis></meta-data></hoofdstuk>
+      <hoofdstuk bwb-ng-variabel-deel="/Hoofdstuk6" stam-id="17923473" versie-id="31707302" id="C45274971" label-id="17819124" inwerking="2026-08-15" label="Hoofdstuk 6" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Hoofdstuk</label>
+    <nr status="officieel">6</nr>
+    <titel status="officieel">Persoonsgegevens</titel>
+  </kop><artikel bwb-ng-variabel-deel="/Hoofdstuk6/Artikel18" stam-id="17923463" versie-id="31707292" id="C45274961" label-id="17819114" inwerking="2026-08-15" label="Artikel 18" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">18</nr>
+    <titel status="officieel">(bewaring van persoonsgegevens)</titel>
+  </kop>
+  <lid bwb-ng-variabel-deel="/Hoofdstuk6/Artikel18/Lid1" label-id="17819114L1">
+    <lidnr status="officieel">1</lidnr>
+    <al>De persoonsgegevens die door de bevoegde autoriteit, Onze Minister en het centrale contactpunt bij of krachtens de wet worden verwerkt, worden niet langer bewaard dan noodzakelijk is ter uitvoering van hun taken op grond van de wet, doch uiterlijk binnen 60 maanden na de eerste verwerking verwijderd.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=6&amp;artikel=18&amp;lid=1&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="lid=1"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Hoofdstuk6/Artikel18/Lid2" label-id="17819114L2">
+    <lidnr status="officieel">2</lidnr>
+    <al>In afwijking van het eerste lid worden de persoonsgegevens die door de bevoegde autoriteit bij of krachtens de wet worden verwerkt met het oog op toezichtstrajecten en daarmee samenhangende bestuursrechtelijke procedures, niet langer bewaard dan daarvoor noodzakelijk is, doch uiterlijk binnen 120 maanden na de eerste verwerking verwijderd.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=6&amp;artikel=18&amp;lid=2&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="lid=2"/></jcis></meta-data></lid>
+  <lid bwb-ng-variabel-deel="/Hoofdstuk6/Artikel18/Lid3" label-id="17819114L3">
+    <lidnr status="officieel">3</lidnr>
+    <al>Het tweede lid is van overeenkomstige toepassing ten aanzien van de persoonsgegevens die door de bevoegde autoriteit worden verwerkt met het oog op het toezicht op de naleving van het bepaalde in de op grond van artikel 13, zesde lid, van de CER-richtlijn vastgestelde uitvoeringshandelingen, voor zover in die uitvoeringshandelingen is bepaald dat deze verbindend zijn en rechtstreeks toepasselijk zijn in elke lidstaat van de Europese Unie.</al>
+  <meta-data><jcis><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=6&amp;artikel=18&amp;lid=3&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="lid=3"/></jcis></meta-data></lid>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;artikel=18&amp;g=2026-08-15" onderdeel="artikel=18" korte-verwijzing="1.0:c:BWBR0052874&amp;artikel=18"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=6&amp;artikel=18&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="artikel=18" korte-verwijzing="jci1.3:c:BWBR0052874&amp;artikel=18"/></jcis></meta-data></artikel><meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;hoofdstuk=6&amp;g=2026-08-15" onderdeel="hoofdstuk=6" korte-verwijzing="1.0:c:BWBR0052874&amp;hoofdstuk=6"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=6&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="hoofdstuk=6" korte-verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=6"/></jcis></meta-data></hoofdstuk>
+      <hoofdstuk bwb-ng-variabel-deel="/Hoofdstuk7" stam-id="17923503" versie-id="31707332" id="C45275001" label-id="17819154" inwerking="2026-08-15" label="Hoofdstuk 7" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Hoofdstuk</label>
+    <nr status="officieel">7</nr>
+    <titel status="officieel">Slotbepalingen</titel>
+  </kop><artikel bwb-ng-variabel-deel="/Hoofdstuk7/Artikel19" stam-id="17923483" versie-id="31707312" id="C45274981" label-id="17819134" inwerking="2026-08-15" label="Artikel 19" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">19</nr>
+    <titel status="officieel">(inwerkingtreding)</titel>
+  </kop>
+  <al>De <extref label-id="17817204" verwijzing-id="3457160" doc="onbekend">Wet weerbaarheid kritieke entiteiten</extref> en dit besluit treden in werking met ingang van 15 augustus 2026.</al>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;artikel=19&amp;g=2026-08-15" onderdeel="artikel=19" korte-verwijzing="1.0:c:BWBR0052874&amp;artikel=19"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=7&amp;artikel=19&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="artikel=19" korte-verwijzing="jci1.3:c:BWBR0052874&amp;artikel=19"/></jcis></meta-data></artikel><artikel bwb-ng-variabel-deel="/Hoofdstuk7/Artikel20" stam-id="17923493" versie-id="31707322" id="C45274991" label-id="17819144" inwerking="2026-08-15" label="Artikel 20" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <kop>
+    <label>Artikel</label>
+    <nr status="officieel">20</nr>
+    <titel status="officieel">(citeertitel)</titel>
+  </kop>
+  <al>Dit besluit wordt aangehaald als: Besluit weerbaarheid kritieke entiteiten.</al>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;artikel=20&amp;g=2026-08-15" onderdeel="artikel=20" korte-verwijzing="1.0:c:BWBR0052874&amp;artikel=20"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=7&amp;artikel=20&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="artikel=20" korte-verwijzing="jci1.3:c:BWBR0052874&amp;artikel=20"/></jcis></meta-data></artikel><meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;hoofdstuk=7&amp;g=2026-08-15" onderdeel="hoofdstuk=7" korte-verwijzing="1.0:c:BWBR0052874&amp;hoofdstuk=7"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=7&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="hoofdstuk=7" korte-verwijzing="jci1.3:c:BWBR0052874&amp;hoofdstuk=7"/></jcis></meta-data></hoofdstuk>
+    </wettekst>
+    <wetsluiting bwb-ng-variabel-deel="/SlotformulierEnOndertekening" stam-id="17923513" versie-id="31707342" id="C45275011" label-id="17819164" inwerking="2026-08-15" bron="Stb.2026-190" effect="nieuwe-regeling" ondertekening_bron="2026-07-08" publicatie_bron="2026-07-10" publicatie_iwt="2026-07-10" status="goed">
+  <slotformulering>
+    <al>Lasten en bevelen dat dit besluit met de daarbij behorende nota van toelichting in het Staatsblad zal worden geplaatst.</al>
+  </slotformulering>
+  <gegeven>
+    <dagtekening>
+      <plaats>’s-Gravenhage</plaats>
+      <datum isodatum="2026-07-08">8 juli 2026</datum>
+    </dagtekening>
+    <koning>Willem-Alexander</koning>
+  </gegeven>
+  <ondertekening>
+    <functie>De Minister van Justitie en Veiligheid,</functie>
+    <naam>
+      <voornaam>D.M. van</voornaam>
+      <achternaam>Weel</achternaam>
+    </naam>
+  </ondertekening>
+  <uitgifte>
+    <datum isodatum="2026-07-10">de <nadruk type="cur">tiende</nadruk> juli 2026</datum>
+    <ondertekening>
+      <functie>De Minister van Justitie en Veiligheid,</functie>
+      <naam>
+        <voornaam>D.M. van</voornaam>
+        <achternaam>Weel</achternaam>
+      </naam>
+    </ondertekening>
+  </uitgifte>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata></meta-data></wetsluiting>
+  </wet-besluit>
+<meta-data><brondata><oorspronkelijk><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie></oorspronkelijk><inwerkingtreding><publicatie effect="nieuwe-regeling" soort="Stb" urlidentifier="stb-2026-190"><publicatiejaar>2026</publicatiejaar><publicatienr>190</publicatienr><uitgiftedatum isodatum="2026-07-10">10-07-2026</uitgiftedatum><ondertekeningsdatum isodatum="2026-07-08">08-07-2026</ondertekeningsdatum></publicatie><inwerkingtreding.datum isodatum="2026-08-15">15-08-2026</inwerkingtreding.datum></inwerkingtreding></brondata><jcis><jci versie="1.0" verwijzing="1.0:c:BWBR0052874&amp;g=2026-08-15" onderdeel="wetgeving" korte-verwijzing="1.0:c:BWBR0052874"/><jci versie="1.3" verwijzing="jci1.3:c:BWBR0052874&amp;z=2026-08-15&amp;g=2026-08-15" onderdeel="wetgeving" korte-verwijzing="jci1.3:c:BWBR0052874"/></jcis></meta-data></wetgeving></toestand>
