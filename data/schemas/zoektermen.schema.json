@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/govtechnl/onegov3-inkooptafel/data/schemas/zoektermen.schema.json",
+  "title": "Search terms per sovereignty theme, traced to their sources",
+  "type": "object",
+  "required": [
+    "ecsf_factoren",
+    "themas"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "ecsf_factoren": {
+      "description": "Contributing factors of the EU Cloud Sovereignty Framework (source id: ecsf), quoted from section 4. The numbering within an objective is ours.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "sov",
+          "tekst"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^SOV-[1-8]\\.[0-9]+$"
+          },
+          "sov": {
+            "enum": [
+              "SOV-1",
+              "SOV-2",
+              "SOV-3",
+              "SOV-4",
+              "SOV-5",
+              "SOV-6",
+              "SOV-7",
+              "SOV-8"
+            ]
+          },
+          "tekst": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "themas": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "sov",
+          "termen"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sov": {
+            "description": "The ECSF objectives of the factors the terms of this theme refer to. Empty for a theme that refers to the framework as a whole.",
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "SOV-1",
+                "SOV-2",
+                "SOV-3",
+                "SOV-4",
+                "SOV-5",
+                "SOV-6",
+                "SOV-7",
+                "SOV-8"
+              ]
+            }
+          },
+          "termen": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "term"
+              ],
+              "additionalProperties": false,
+              "anyOf": [
+                {
+                  "required": [
+                    "svb"
+                  ]
+                },
+                {
+                  "required": [
+                    "ecsf"
+                  ]
+                }
+              ],
+              "properties": {
+                "term": {
+                  "description": "Matched case-insensitively, with spaces and hyphens interchangeable, also at the start of a longer word. A term fully in capitals (EER, BYOK) is matched case-sensitively as a whole word.",
+                  "type": "string",
+                  "minLength": 2
+                },
+                "svb": {
+                  "description": "Ids of the measures in data/svb-maatregelen.yaml whose title or text contains the term literally.",
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^SVB-[ABC]-[A-Z]{2}-[0-9]{2}$"
+                  }
+                },
+                "ecsf": {
+                  "description": "Ids from ecsf_factoren that the term expresses, or 'ECSF' for the framework as a whole.",
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^(ECSF|SOV-[1-8]\\.[0-9]+)$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

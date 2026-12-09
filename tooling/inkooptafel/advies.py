@@ -16,7 +16,8 @@ from pathlib import Path
 from . import catalog, toets
 
 SEAL_ORDER = ["SEAL-0", "SEAL-1", "SEAL-2", "SEAL-3", "SEAL-4"]
-TYPE_LABEL = {"eis": "Eis", "gunningscriterium": "Gunningscriterium"}
+TYPE_LABEL = {"eis": "Eis", "gunningscriterium": "Gunningscriterium",
+              "contractclausule": "Contractclausule"}
 
 
 def matches(when: dict, p: dict) -> bool:

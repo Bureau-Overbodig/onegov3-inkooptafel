@@ -17,6 +17,8 @@ SCHEMA_DIR = DATA_DIR / "schemas"
 CATALOGUES = {
     "toets": "toets.yaml",
     "sources": "sources.yaml",
+    "voorwaarden": "voorwaarden.yaml",
+    "zoektermen": "zoektermen.yaml",
 }
 
 
@@ -47,5 +49,5 @@ def load_file(schema: str, path: Path) -> Any:
 
 
 def load(name: str) -> Any:
-    """Load a catalogue shipped in data/ by name ('toets' or 'sources')."""
+    """Load a catalogue shipped in data/ by name (a key of CATALOGUES)."""
     return load_file(name, DATA_DIR / CATALOGUES[name])
