@@ -130,10 +130,15 @@ Het aantal vragen hangt af van de antwoorden: bij licenties zonder toegang tot g
 
 De losse pagina onthoudt alles in één browser. Om hem aan gemeenten en andere overheden aan te bieden is er een kleine server onder gezet. **Dit is een demo**: de inlog is een keuzelijst zonder wachtwoord, de gebruikers zijn verzonnen en de server luistert alleen op je eigen computer.
 
+De server heeft de Python-omgeving van de tooling nodig (voor `yaml` en de classificatietoets). Zet die één keer op zoals in [`tooling/README.md`](../../../tooling/README.md) en activeer hem in elke nieuwe terminal. Vanuit deze map (`pilot2`):
+
 ```bash
+source ../../../tooling/.venv/bin/activate     # Windows: ..\..\..\tooling\.venv\Scripts\Activate.ps1
 python server/gemma_bouw.py     # één keer: haalt het GEMMA-model op en maakt server/data/gemma.json
 python server/app.py            # http://127.0.0.1:8770
 ```
+
+Krijg je `ModuleNotFoundError: No module named 'yaml'`, dan is de omgeving niet geactiveerd.
 
 Zonder server werkt `ui/index.html` precies zoals voorheen. Onder de server komt erbij:
 
