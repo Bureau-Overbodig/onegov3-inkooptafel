@@ -11,6 +11,7 @@ Only official publisher endpoints are used:
 - documents: the publisher's own download URL
 - Dutch law: KOOP BWB open-data repository (latest consolidated version via manifest.xml)
 - EU law: Publications Office (Cellar) content negotiation, Dutch language version
+- web pages: the publisher's page as HTML (pages:), text without scripts and styles
 
 Text extraction uses `pdftotext` (poppler) for PDF and the standard library for xlsx/docx/xml/xhtml.
 """
@@ -20,6 +21,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import html
+import json
 import re
 import shutil
 import subprocess
@@ -145,13 +147,36 @@ def text_xhtml(src: Path) -> str:
     return "\n".join(line.strip() for line in s.splitlines() if line.strip())
 
 
+def json_text(src: Path) -> str:
+    """TenderNed-publicatie (JSON): alle tekstvelden, met hun naam."""
+    out: list[str] = []
+
+    def walk(v, key: str = "") -> None:
+        if isinstance(v, dict):
+            for k, x in v.items():
+                walk(x, k)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x, key)
+        elif isinstance(v, str) and v.strip():
+            out.append(f"{key}: {v.strip()}")
+
+    walk(json.loads(src.read_text(encoding="utf-8")))
+    return "\n".join(out)
+
+
 def extract(path: Path) -> None:
     dst = TEXT / (path.stem + ".txt")
     suffix = path.suffix.lower()
     if suffix == ".pdf":
         text_pdf(path, dst)
         return
-    text = {".xlsx": text_xlsx, ".docx": text_docx, ".xml": text_bwb, ".xhtml": text_xhtml}[suffix](path)
+    if suffix == ".json":
+        text = json_text(path)
+    else:
+        text = {".xlsx": text_xlsx, ".docx": text_docx, ".xml": text_bwb, ".xhtml": text_xhtml, ".html": text_xhtml}[
+            suffix
+        ](path)
     dst.write_text(text, encoding="utf-8")
 
 
