@@ -35,6 +35,7 @@ Notable changes to the team submission. Format: [Keep a Changelog](https://keepa
 - Case validation (`controleer_casus`) and property-based tests over all cases.
 
 ### Fixed
+- `README.md` still said no third-party documents are in the repo; since `bronnen/documenten/` it says which ones are and why.
 - `pilot2/bouwstenen.yaml` (B-ESCROW) and the GGD golden advice cited GIBIT art. 39 as covering source-code escrow. Art. 39.2 only names data escrow (plus a third-party guarantee and a step-in arrangement), and art. 29.5 excludes handing over source code; the reasons now say so and the building block notes that it supplements the GIBIT. Same correction as for pilot 1.
 - `pilot/bibliotheek.yaml`: GIBIT-39 and AUT-02 claimed that GIBIT 2025 art. 39 covers source-code escrow. Art. 39.2 names data escrow, a guarantee by a third party and a tripartite step-in arrangement; art. 29.5 excludes handing over source code on exit. Text and explanation corrected; `ui/data.js` and the BAG example regenerated.
 - UI relevance ignored requirements that are only a wish at the chosen SEAL level.

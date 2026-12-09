@@ -14,7 +14,7 @@ Werk in uitvoering tijdens OneGov #3 (9-10 december 2026).
 
 ## Afspraken
 
-- **Geen documenten van derden in de repo.** Die staan in het manifest met URL en sha256, en `fetch.py` haalt ze op naar `bronnen/cache/` (gitignored).
+- **Alleen documenten van derden die we zeker mogen verspreiden.** Wetten, EU-documenten, rijksdocumenten zonder voorbehoud en IBD-documenten onder CC BY-NC-SA staan in `bronnen/documenten/`, met de grondslag per document in [`bronnen/README.md`](bronnen/README.md). De rest staat in het [manifest](bronnen/manifest.yaml) met URL en sha256, en `fetch.py` haalt die op naar `bronnen/cache/` (gitignored).
 - **Geen Alkemio-materiaal** (kadernota, DACC-demo) in de repo, in prompts of in het deck.
 - De samenvattingen zijn in eigen woorden geschreven, met korte citaten en verwijzingen. Waar een LLM heeft geholpen met samenvatten (Claude, via Claude Code), is het resultaat nagelezen tegen de brontekst. Eigen inschattingen staan erbij als zodanig.
 - De documentatie is in het Nederlands, omdat de bronnen en de doelgroep (inkopers) Nederlands zijn.
