@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soevereiniteit in je aanbesteding · Pitch-n-Patch</title>
+<!--
+  Korte presentatie vóór de demo: context, hoe de tool werkt, hoe je hem gebruikt.
+  Open dit bestand in een browser. Pijltjes of spatie: volgende/vorige dia. F: volledig scherm. P of Ctrl-P: afdrukken (één dia per pagina).
+  De diagrammen komen uit ../pilot2/ui/diagrammen/ (gegenereerd uit het model), dus ze lopen altijd gelijk met de tool.
+  De aantallen in de tekst zijn van 9 december 2026 (pilot2/README.md heeft de actuele cijfers).
+-->
+<style>
+  :root {
+    --ink: #1b2430; --muted: #5b6573; --line: #d9dde3; --bg: #f4f5f7; --card: #fff;
+    --accent: #154273; --accent-soft: #e8eef6; --warn: #9a5b00; --warn-soft: #fdf3e2; --ok: #1e7b4f; --ok-soft: #e6f4ec;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0f1720; color: var(--ink); }
+  .deck { position: fixed; inset: 0; display: grid; place-items: center; }
+  .slide {
+    position: absolute; width: 1280px; height: 720px; background: var(--bg); border-radius: 6px; overflow: hidden;
+    padding: 64px 80px 56px; display: none; flex-direction: column; transform-origin: center center;
+  }
+  .slide.on { display: flex; }
+  .slide h1 { font-size: 52px; line-height: 1.1; margin: 0 0 18px; color: var(--accent); letter-spacing: -0.5px; }
+  .slide h2 { font-size: 38px; line-height: 1.15; margin: 0 0 26px; color: var(--accent); letter-spacing: -0.3px; }
+  .slide p, .slide li { font-size: 24px; line-height: 1.45; margin: 0 0 12px; }
+  .slide ul { margin: 0; padding-left: 28px; }
+  .slide li { margin-bottom: 10px; }
+  .kicker { font-size: 16px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 18px !important; }
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 22px; display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex: 1; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
+  .card h3 { margin: 0 0 10px; font-size: 22px; color: var(--accent); }
+  .card p, .card li { font-size: 19px; }
+  .big { font-size: 64px; font-weight: 750; color: var(--accent); line-height: 1; }
+  .stat { text-align: left; }
+  .stat .lbl { font-size: 18px; color: var(--muted); margin-top: 6px; }
+  .quote { border-left: 5px solid var(--accent); background: var(--card); padding: 20px 26px; border-radius: 0 12px 12px 0; font-size: 26px; line-height: 1.45; }
+  figure { margin: 0; flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 300px; gap: 26px; }
+  figure img { width: 100%; height: 100%; min-height: 0; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
+  figcaption { font-size: 20px; line-height: 1.45; color: var(--ink); align-self: center; }
+  .diag { padding-top: 40px; }
+  .diag h2 { margin-bottom: 16px; }
+  figure.stack { grid-template-columns: 1fr; grid-template-rows: 1fr auto; gap: 12px; }
+  figure.stack figcaption { align-self: start; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 6px; }
+  .step .n { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 20px; margin-bottom: 10px; }
+  .tag { display: inline-block; font-size: 15px; font-weight: 650; border-radius: 6px; padding: 2px 9px; margin: 0 4px 4px 0; background: var(--accent-soft); color: var(--accent); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  table { border-collapse: collapse; width: 100%; background: var(--card); border-radius: 12px; overflow: hidden; }
+  td, th { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); font-size: 19px; vertical-align: top; }
+  th { color: var(--muted); font-weight: 650; font-size: 16px; text-transform: uppercase; letter-spacing: .5px; }
+  kbd { font-family: inherit; font-size: .85em; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; background: #fff; }
+  a { color: var(--accent); }
+  .title { justify-content: center; background: linear-gradient(135deg, #fff 0%, var(--accent-soft) 100%); }
+  .title h1 { font-size: 64px; }
+  .title .sub { font-size: 28px; color: var(--ink); max-width: 900px; }
+  .nav { position: fixed; right: 16px; bottom: 12px; color: #9aa4b2; font-size: 13px; }
+  @media print {
+    html, body { background: #fff; }
+    .deck { position: static; display: block; }
+    .slide { position: relative; display: flex !important; transform: none !important; page-break-after: always; border-radius: 0; margin: 0 auto; }
+    .nav { display: none; }
+    @page { size: 1280px 720px; margin: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+  <!-- 1 -->
+  <section class="slide title" aria-label="Titel">
+    <div class="kicker">OneGov hackathon #3 · Inkooptafel · team Pitch-n-Patch</div>
+    <h1>Soevereiniteit in je aanbesteding</h1>
+    <p class="sub">Een handvol vragen. Daarna weet je welke teksten over soevereiniteit in je aanbesteding horen, en waarom.</p>
+    <p class="muted small" style="margin-top:28px">Eerst kort de context, dan de demo.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide" aria-label="Het probleem">
+    <div class="kicker">Het probleem</div>
+    <h2>Beleid genoeg. Maar wat zet je in déze aanbesteding?</h2>
+    <div class="grid2">
+      <div>
+        <ul>
+          <li>De inkoper krijgt <b>tientallen bronnen</b>: ECSF, VNG-handreiking, SVB-maatregelen, IBD, DICTU, GIBIT, rijksbeleid, AVG, Data Act, CRA …</li>
+          <li>Samen <b>honderden eisen</b>, vaak dubbel, soms tegenstrijdig, en niet geschreven voor één concrete opdracht.</li>
+          <li>Te veel opnemen is <b>disproportioneel</b> (en jaagt leveranciers weg). Te weinig maakt je <b>afhankelijk</b>.</li>
+        </ul>
+      </div>
+      <div class="card" style="align-self:start">
+        <h3>De vraag van de inkoper</h3>
+        <p>"Ik koop BAG-software als SaaS in, met vier gemeenten. Welke soevereiniteitseisen horen erin, welke niet, en hoe verantwoord ik dat?"</p>
+      </div>
+    </div>
+    <div class="foot"><span>Pitch-n-Patch</span><span>2</span></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide" aria-label="Het doel">
+    <div class="kicker">Het doel, en daar toetsen we alles aan</div>
+    <h2>Alleen op basis van een handvol vragen een compleet en juist advies</h2>
+    <div class="quote">Wat moet een inkoper op het gebied van soevereiniteit opnemen in zijn aanbesteding, <b>puur op basis van de antwoorden op een aantal vragen</b>? Een bestaand document mag alleen antwoorden <b>voorstellen</b>; de inkoper beslist.</div>
+    <div class="grid3" style="margin-top:28px">
+      <div class="card"><h3>Alleen soevereiniteit</h3><p>Vijf vragen: wie kan erbij, onder welk recht, waar staan de gegevens, kun je weg, kun je doordraaien. Gewone beveiliging en privacy vallen erbuiten.</p></div>
+      <div class="card"><h3>Proportioneel</h3><p>Het SEAL-niveau ligt vooraf vast. De zwaardere variant komt alleen als een antwoord daar aanleiding toe geeft.</p></div>
+      <div class="card"><h3>Navolgbaar</h3><p>Bij elke tekst: waarom, welke antwoorden het bepaalden, de beslistabel en de bronnen met vindplaats.</p></div>
+    </div>
+    <div class="foot"><span>Pitch-n-Patch</span><span>3</span></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide diag" aria-label="Hoe we aan de vragen kwamen">
+    <div class="kicker">Hoe werkt het · 1</div>
+    <h2>We begonnen bij wat erin kan staan, niet bij een vragenlijst</h2>
+    <figure>
+      <img src="../pilot2/ui/diagrammen/vragen.svg" alt="Van 47 bronnen via 361 bronpassages, de toets of ze soevereiniteit raken, naar 38 bouwstenen met 44 teksten, en daaruit 16 vragen.">
+      <figcaption>Alle passages kregen een label: raakt het soevereiniteit of niet. Dezelfde eis uit vier bronnen wordt één bouwsteen. Per bouwsteen: wat moet je weten om te kiezen? Dat zijn de vragen.</figcaption>
+    </figure>
+    <div class="foot"><span>Pitch-n-Patch</span><span>4</span></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide diag" aria-label="Van antwoorden naar advies">
+    <div class="kicker">Hoe werkt het · 2</div>
+    <h2>Per bouwsteen beslist een beslistabel</h2>
+    <figure>
+      <img src="../pilot2/ui/diagrammen/advies.svg" alt="Een voorstel per vraag, jouw antwoord, per bouwsteen een beslistabel, en drie uitkomsten: opnemen, open of niet nodig. Open leidt tot de volgende vraag.">
+      <figcaption>Geen taalmodel in de beslissing: dezelfde antwoorden geven altijd hetzelfde advies. "Weet ik niet" maakt een punt open, en dan volgt de vraag die het beslist.</figcaption>
+    </figure>
+    <div class="foot"><span>Pitch-n-Patch</span><span>5</span></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide diag" aria-label="Eén beslissing uitgewerkt">
+    <div class="kicker">Hoe werkt het · 3</div>
+    <h2>Eén beslissing uitgewerkt: het exitplan bij de BAG</h2>
+    <figure class="stack">
+      <img src="../pilot2/ui/diagrammen/voorbeeld.svg" alt="De beslistabel voor het exitplan bij de BAG-casus: de eerste twee regels kloppen niet, de derde wel; het wordt een exitplan in de overeenkomst.">
+      <figcaption>Precies deze tabel staat in het advies bij elke tekst, onder "Wanneer komt dit erin?".</figcaption>
+    </figure>
+    <div class="foot"><span>Pitch-n-Patch</span><span>6</span></div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide" aria-label="Hoe weten we dat het klopt">
+    <div class="kicker">Hoe weten we dat het klopt</div>
+    <h2>Het doel is een set tests</h2>
+    <table>
+      <tr><th style="width:24%">Doel</th><th>Wat de test afdwingt</th></tr>
+      <tr><td><b>Alleen de vragen</b></td><td>Het advies krijgt alleen antwoorden; een casus bevat niets anders.</td></tr>
+      <tr><td><b>Volledig</b></td><td>Elke bronpassage die soevereiniteit raakt, valt onder een bouwsteen; de rest staat er met reden buiten.</td></tr>
+      <tr><td><b>Alle bronnen</b></td><td>Elke bron uit <code>data/sources.yaml</code> (47) staat in het register, met wat ermee is gedaan.</td></tr>
+      <tr><td><b>Beslist en nodig</b></td><td>Elke combinatie van antwoorden beslist elke bouwsteen; elke vraag verandert ergens de uitkomst.</td></tr>
+      <tr><td><b>Juist</b></td><td>De gouden adviezen voor vijf casussen komen exact uit.</td></tr>
+      <tr><td><b>Netjes</b></td><td>Herkomst van de leverancier is nooit een eis; elke regel heeft een reden.</td></tr>
+    </table>
+    <div class="foot"><span>Pitch-n-Patch</span><span>7</span></div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide" aria-label="Zo gebruik je het">
+    <div class="kicker">Zo gebruik je het</div>
+    <h2>Drie stappen</h2>
+    <div class="steps">
+      <div class="card step"><div class="n">1</div><h3>Uitgangspunt</h3><p>Kies het SEAL-niveau (ligt vooraf vast). Optioneel: laat een casus of aankondiging antwoorden voorstellen.</p></div>
+      <div class="card step"><div class="n">2</div><h3>Vragen</h3><p>Eén vraag tegelijk: ja, nee, een keuze of <b>weet ik niet</b>. Je ziet meteen wat een antwoord doet. Alleen vragen die nog iets beslissen.</p><p class="muted small">Sneltoetsen: <kbd>1</kbd>–<kbd>9</kbd>, <kbd>?</kbd>, <kbd>Enter</kbd></p></div>
+      <div class="card step"><div class="n">3</div><h3>Advies</h3><p>Teksten per stuk: <span class="tag">Vóór publicatie</span><span class="tag">Programma van Eisen</span><span class="tag">Gunningscriteria</span><span class="tag">Overeenkomst</span>. Plus wat niet nodig is, met de reden.</p></div>
+    </div>
+    <p class="small" style="margin-top:26px">Overal: <b>Wat betekent wat?</b> legt elk label uit, <b>Hoe werkt het?</b> toont de diagrammen en per bron wat ermee is gedaan. Kopiëren naar je aanbestedingsstukken met één klik.</p>
+    <div class="foot"><span>Pitch-n-Patch</span><span>8</span></div>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide" aria-label="Demo">
+    <div class="kicker">Demo</div>
+    <h2>Drie inkopen, drie adviezen</h2>
+    <div class="grid3">
+      <div class="card stat"><div class="big">21</div><div class="lbl">teksten na 15 vragen</div><h3 style="margin-top:14px">BAG-software, SaaS</h3><p>SEAL-2, vier gemeenten, openbare gegevens: sober. Locatie in de EER, keten, exit; geen sleutels bij de gemeente, geen escrow.</p></div>
+      <div class="card stat"><div class="big">27</div><div class="lbl">teksten na 14 vragen</div><h3 style="margin-top:14px">GGD forensische zorg</h3><p>SEAL-3, bijzondere persoonsgegevens, nichemarkt: beheer vanuit de EER als eis, getest exitplan, escrow, SBOM.</p></div>
+      <div class="card stat"><div class="big">8</div><div class="lbl">teksten na 10 vragen</div><h3 style="margin-top:14px">Licenties via een reseller</h3><p>De software draait bij de GGD: geen datalocatie, wel eisen bij de maker, ondersteuningstermijn en geen uitschakeling op afstand.</p></div>
+    </div>
+    <p class="small" style="margin-top:24px">Open de tool: <a href="../pilot2/ui/index.html">pilot2/ui/index.html</a> (werkt offline).</p>
+    <div class="foot"><span>Pitch-n-Patch</span><span>9</span></div>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide" aria-label="Eerlijk over de grenzen">
+    <div class="kicker">Eerlijk over de grenzen</div>
+    <h2>Wat nog moet</h2>
+    <div class="grid2">
+      <ul>
+        <li><span class="tag warn">voorlopig</span> De gouden adviezen en de regels zijn door hetzelfde team (met AI) geschreven: laat een inkoper ze nalopen.</li>
+        <li><span class="tag warn">concept</span> De bouwsteenteksten zijn concepten; de meeste bronpassages zijn ingelezen maar nog niet nagelezen.</li>
+        <li><span class="tag warn">bewust anders</span> EuroStack en het CADA-voorstel willen herkomst als knock-out; wij maken er een gunningscriterium van (PIANOo).</li>
+      </ul>
+      <div class="card" style="align-self:start">
+        <h3>Wat al staat</h3>
+        <p><span class="tag ok">38 bouwstenen</span><span class="tag ok">44 teksten</span><span class="tag ok">16 vragen</span><span class="tag ok">47 bronnen in het register</span><span class="tag ok">219 tests</span></p>
+        <p class="small muted">Alles staat in de repo onder <code>submissions/pitch-n-patch/</code>: model in YAML, motor in Python en JavaScript (getest op gelijkheid), UI zonder server.</p>
+      </div>
+    </div>
+    <div class="foot"><span>Pitch-n-Patch</span><span>10</span></div>
+  </section>
+
+</main>
+<div class="nav" id="nav"></div>
+<script>
+  (() => {
+    const slides = [...document.querySelectorAll(".slide")];
+    let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+    const fit = () => {
+      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720) * 0.96;
+      slides.forEach((el) => (el.style.transform = `scale(${s})`));
+    };
+    const show = (n) => {
+      i = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((el, k) => el.classList.toggle("on", k === i));
+      document.getElementById("nav").textContent = `${i + 1} / ${slides.length} · ← → · F volledig scherm`;
+      history.replaceState(null, "", `#${i + 1}`);
+    };
+    document.addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); show(i + 1); }
+      else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); show(i - 1); }
+      else if (e.key === "Home") show(0);
+      else if (e.key === "End") show(slides.length - 1);
+      else if (e.key === "f" || e.key === "F") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+      else if (e.key === "p" || e.key === "P") window.print();
+    });
+    document.getElementById("deck").addEventListener("click", (e) => { if (!e.target.closest("a")) show(i + (e.clientX < window.innerWidth / 3 ? -1 : 1)); });
+    window.addEventListener("resize", fit);
+    fit(); show(i);
+  })();
+</script>
+</body>
+</html>
