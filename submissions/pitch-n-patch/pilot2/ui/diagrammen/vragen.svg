@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 716" role="img" aria-label="Hoe we aan de vragen kwamen: 10 bronnen, 246 passages, 194 over soevereiniteit, gebundeld in 35 bouwstenen, waaruit 16 vragen volgen." font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<title>Hoe we aan de vragen kwamen: 10 bronnen, 246 passages, 194 over soevereiniteit, gebundeld in 35 bouwstenen, waaruit 16 vragen volgen.</title>
+<defs><marker id="pijl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1b2430"/></marker><marker id="pijl-grijs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6573"/></marker><marker id="pijl-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a5b00"/></marker><marker id="pijl-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#154273"/></marker></defs>
+<rect width="880" height="716" fill="#fff"/>
+<rect x="40" y="30" width="440" height="96" rx="10" fill="#fff" stroke="#154273" stroke-width="1.6"/>
+<text x="260.0" y="54" font-size="15" text-anchor="middle" font-weight="650" fill="#154273">10 bronnen</text>
+<text x="260.0" y="76" font-size="12" text-anchor="middle" font-weight="400" fill="#1b2430">ABRO · DICTU-toetsingsinstrument · GIBIT 2025</text>
+<text x="260.0" y="93" font-size="12" text-anchor="middle" font-weight="400" fill="#1b2430">IBD Contracteisen PLC · SVB-checklists · SVB-maatregelen</text>
+<text x="260.0" y="110" font-size="12" text-anchor="middle" font-weight="400" fill="#1b2430">VNG Handreiking cloud · rijksbeleid</text>
+<text x="260.0" y="127" font-size="12" text-anchor="middle" font-weight="400" fill="#1b2430">wetten (AVG, Data Act, Cbw …)</text>
+<rect x="40" y="170" width="440" height="96" rx="10" fill="#fff" stroke="#154273" stroke-width="1.6"/>
+<text x="260.0" y="194" font-size="15" text-anchor="middle" font-weight="650" fill="#154273">246 bronpassages</text>
+<text x="260.0" y="216" font-size="12" text-anchor="middle" font-weight="400" fill="#1b2430">43 nagelezen door het team · 203 ingelezen, nog na te lezen</text>
+<text x="260.0" y="233" font-size="12" text-anchor="middle" font-weight="400" fill="#5b6573">· elk met bron en vindplaats</text>
+<rect x="40" y="310" width="440" height="96" rx="10" fill="#fff" stroke="#154273" stroke-width="1.6"/>
+<text x="260.0" y="334" font-size="15" text-anchor="middle" font-weight="650" fill="#154273">Raakt het soevereiniteit?</text>
+<text x="260.0" y="356" font-size="12" text-anchor="middle" font-weight="400" fill="#1b2430">V1 wie kan erbij · V2 onder welk recht · V3 waar staan de gegevens</text>
+<text x="260.0" y="373" font-size="12" text-anchor="middle" font-weight="400" fill="#1b2430">V4 kun je weg · V5 kun je doordraaien</text>
+<rect x="40" y="450" width="440" height="96" rx="10" fill="#fff" stroke="#154273" stroke-width="1.6"/>
+<text x="260.0" y="474" font-size="15" text-anchor="middle" font-weight="650" fill="#154273">35 bouwstenen, 41 teksten</text>
+<text x="260.0" y="496" font-size="12" text-anchor="middle" font-weight="400" fill="#1b2430">dezelfde eis uit verschillende bronnen wordt één bouwsteen</text>
+<text x="260.0" y="513" font-size="12" text-anchor="middle" font-weight="400" fill="#5b6573">· elk met concepttekst, soort tekst en beslistabel</text>
+<rect x="40" y="590" width="440" height="96" rx="10" fill="#e8eef6" stroke="#154273" stroke-width="1.6"/>
+<text x="260.0" y="614" font-size="15" text-anchor="middle" font-weight="650" fill="#154273">16 vragen + 3 afgeleide feiten</text>
+<text x="260.0" y="636" font-size="12" text-anchor="middle" font-weight="400" fill="#1b2430">per bouwsteen: wat moet je weten om te kiezen?</text>
+<text x="260.0" y="653" font-size="12" text-anchor="middle" font-weight="400" fill="#5b6573">· alleen wat vóór de aanbesteding te beantwoorden is</text>
+<polyline points="260.0,126 260.0,168" fill="none" stroke="#1b2430" stroke-width="1.6" marker-end="url(#pijl)"/>
+<text x="272.0" y="153" font-size="12" text-anchor="start" font-weight="400" fill="#5b6573">inlezen; de kern met de hand nalezen</text>
+<polyline points="260.0,266 260.0,308" fill="none" stroke="#1b2430" stroke-width="1.6" marker-end="url(#pijl)"/>
+<text x="272.0" y="293" font-size="12" text-anchor="start" font-weight="400" fill="#5b6573">elke passage een label geven</text>
+<polyline points="260.0,406 260.0,448" fill="none" stroke="#1b2430" stroke-width="1.6" marker-end="url(#pijl)"/>
+<text x="272.0" y="433" font-size="12" text-anchor="start" font-weight="400" fill="#5b6573">ja: 194 passages</text>
+<polyline points="260.0,546 260.0,588" fill="none" stroke="#1b2430" stroke-width="1.6" marker-end="url(#pijl)"/>
+<text x="272.0" y="573" font-size="12" text-anchor="start" font-weight="400" fill="#5b6573">beslispunten worden vragen</text>
+<rect x="540" y="310" width="300" height="96" rx="10" fill="#f1f2f4" stroke="#5b6573" stroke-width="1.6"/>
+<text x="690.0" y="334" font-size="15" text-anchor="middle" font-weight="650" fill="#5b6573">52 buiten dit advies</text>
+<text x="690.0" y="356" font-size="12" text-anchor="middle" font-weight="400" fill="#1b2430">informatiebeveiliging, certificaten</text>
+<text x="690.0" y="373" font-size="12" text-anchor="middle" font-weight="400" fill="#1b2430">privacy zonder doorgifte, eigen organisatie</text>
+<polyline points="480,358.0 538,358.0" fill="none" stroke="#5b6573" stroke-width="1.6" marker-end="url(#pijl-grijs)"/>
+<text x="500" y="350.0" font-size="12" text-anchor="start" font-weight="400" fill="#5b6573">nee</text>
+<rect x="540" y="450" width="300" height="96" rx="10" fill="#e6f4ec" stroke="#1e7b4f" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="690.0" y="474" font-size="15" text-anchor="middle" font-weight="650" fill="#1e7b4f">Toets: volledig</text>
+<text x="690.0" y="496" font-size="12" text-anchor="middle" font-weight="400" fill="#1b2430">elke soevereiniteitspassage</text>
+<text x="690.0" y="513" font-size="12" text-anchor="middle" font-weight="400" fill="#1b2430">valt onder een bouwsteen</text>
+<polyline points="540,498.0 482,498.0" fill="none" stroke="#5b6573" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#pijl-grijs)"/>
+<rect x="540" y="590" width="300" height="96" rx="10" fill="#e6f4ec" stroke="#1e7b4f" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="690.0" y="614" font-size="15" text-anchor="middle" font-weight="650" fill="#1e7b4f">Toets: nodig en beslist</text>
+<text x="690.0" y="636" font-size="12" text-anchor="middle" font-weight="400" fill="#1b2430">elke vraag verandert ergens de uitkomst;</text>
+<text x="690.0" y="653" font-size="12" text-anchor="middle" font-weight="400" fill="#1b2430">elke combinatie van antwoorden beslist alles</text>
+<polyline points="540,638.0 482,638.0" fill="none" stroke="#5b6573" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#pijl-grijs)"/>
+</svg>

@@ -16,6 +16,7 @@ UI = Path(__file__).resolve().parent
 sys.path.insert(0, str(UI.parent))
 
 import advies as A  # noqa: E402
+import diagrammen  # noqa: E402
 
 
 def build_data() -> dict:
@@ -82,4 +83,5 @@ def render() -> str:
 
 if __name__ == "__main__":
     (UI / "data.js").write_text(render(), encoding="utf-8")
-    print("ui/data.js bijgewerkt")
+    diagrammen.schrijf()
+    print("ui/data.js en ui/diagrammen/*.svg bijgewerkt")

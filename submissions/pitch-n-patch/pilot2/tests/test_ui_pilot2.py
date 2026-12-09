@@ -14,8 +14,10 @@ import pytest
 
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE / "ui"))
 
 import advies as A  # noqa: E402
+import diagrammen  # noqa: E402
 
 # Eigen modulenaam: pilot 1 heeft ook een ui/build.py, en pytest draait beide.
 _spec = importlib.util.spec_from_file_location("build_pilot2", HERE / "ui" / "build.py")
@@ -91,3 +93,8 @@ def test_elke_bouwsteen_heeft_bronpassages_in_de_ui():
     for bid, b in data["bouwstenen"].items():
         assert b["passages"], bid
         assert all(p["source"] in data["bronnen"] for p in b["passages"]), bid
+
+
+def test_diagrammen_zijn_actueel():
+    for naam, inhoud in diagrammen.render().items():
+        assert (HERE / "ui" / "diagrammen" / naam).read_text(encoding="utf-8") == inhoud, "draai: python ui/build.py"

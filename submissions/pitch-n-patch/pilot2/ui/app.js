@@ -86,7 +86,7 @@
   // ---------------------------------------------------------------- navigatie
   function ga(view) {
     state.view = view;
-    for (const v of ["start", "vragen", "advies"]) $(`#v-${v}`).classList.toggle("on", v === view);
+    for (const v of ["start", "vragen", "advies", "hoe"]) $(`#v-${v}`).classList.toggle("on", v === view);
     document.querySelectorAll(".steps button").forEach((b) => {
       b.classList.toggle("on", b.dataset.view === view);
       b.disabled = b.dataset.view !== "start" && !state.seal;
@@ -347,7 +347,7 @@
       `<dt>${esc(a.uitleg)}</dt><dd>Ja als: ${a.of.map((c) => esc(regelTekst(c))).join("; <i>of</i> ")}.</dd>`).join("");
     return `<h2 id="uitleg-kop">Wat betekent wat?</h2>
       <h3 id="u-top">Hoe werkt deze tool?</h3>
-      <p>Je beantwoordt alleen de vragen die bij jouw inkoop iets uitmaken. Elk antwoord zet <b>bouwstenen</b> aan of uit: onderdelen die een aanbesteding over soevereiniteit kan bevatten, zoals datalocatie of een exitplan. Per bouwsteen beslist een <b>beslistabel</b> of hij erin komt, en in welke <b>variant</b>. Het resultaat is een lijst met teksten per aanbestedingsstuk, elk met waarom, op basis van welke antwoorden, en uit welke bronnen. Er zit geen taalmodel in: dezelfde antwoorden geven altijd hetzelfde advies.</p>
+      <p>Je beantwoordt alleen de vragen die bij jouw inkoop iets uitmaken. Elk antwoord zet <b>bouwstenen</b> aan of uit: onderdelen die een aanbesteding over soevereiniteit kan bevatten, zoals datalocatie of een exitplan. Per bouwsteen beslist een <b>beslistabel</b> of hij erin komt, en in welke <b>variant</b>. Het resultaat is een lijst met teksten per aanbestedingsstuk, elk met waarom, op basis van welke antwoorden, en uit welke bronnen. Er zit geen taalmodel in: dezelfde antwoorden geven altijd hetzelfde advies. <button class="link" data-view="hoe">Bekijk de diagrammen</button></p>
       <h3 id="u-seal">SEAL-niveau</h3>
       <p>Sovereignty Effective Assurance Level, uit het ${bronNaam(D.seal.bron.source)}. Het ligt vooraf vast en bepaalt hoe zwaar de eisen zijn.</p>
       <dl>${Object.entries(D.seal.niveaus).map(([s, n]) => `<dt>${s}</dt><dd><b>${esc(n.titel)}</b>: ${esc(n.uitleg)}</dd>`).join("")}</dl>
@@ -439,7 +439,7 @@
     if (!el) return;
     const ds = el.dataset;
     if ("uitleg" in ds) { ev.preventDefault(); openUitleg(ds.uitleg); return; }
-    if ("view" in ds) return ga(ds.view);
+    if ("view" in ds) { if ($("#uitleg").open) $("#uitleg").close(); return ga(ds.view); }
     if ("seal" in ds) { state.seal = ds.seal; return renderStart(); }
     if ("casus" in ds) {
       state.casus = ds.casus || null;

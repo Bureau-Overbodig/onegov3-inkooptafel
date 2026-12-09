@@ -20,12 +20,14 @@
     <button data-view="vragen" disabled>2 · Vragen</button>
     <button data-view="advies" disabled>3 · Advies</button>
   </nav>
+  <button class="uitlegknop" data-view="hoe">Hoe werkt het?</button>
   <button class="uitlegknop" data-uitleg="top" aria-haspopup="dialog">Wat betekent wat?</button>
 </header>
 
 <main class="wrap">
   <section class="view on" id="v-start" aria-labelledby="start-kop">
     <h2 id="start-kop">Waar begin je?</h2>
+    <p class="lead"><button class="link" data-view="hoe">Eerst zien hoe het werkt?</button></p>
     <p class="lead">Deze tool vertelt welke teksten over <b>soevereiniteit</b> in je aanbesteding horen: eisen, gunningscriteria en contractbepalingen, plus wat je vóór publicatie zelf vastlegt. Gewone beveiliging en privacy horen er ook in, maar vallen buiten dit advies.</p>
     <div class="block">
       <h3><span class="num">1</span>Welk SEAL-niveau geldt voor deze inkoop?</h3>
@@ -52,6 +54,24 @@
   </section>
 
   <section class="view" id="v-advies" aria-label="Advies"></section>
+
+  <section class="view" id="v-hoe" aria-labelledby="hoe-kop">
+    <h2 id="hoe-kop">Hoe werkt het?</h2>
+    <p class="lead">Drie plaatjes: hoe we van de bronnen bij de vragen kwamen, hoe jouw antwoorden tot het advies leiden, en één beslissing helemaal uitgewerkt. De aantallen komen rechtstreeks uit het model.</p>
+    <figure class="diagram">
+      <img src="diagrammen/vragen.svg" alt="Van bronnen naar vragen: bronpassages, de toets of ze soevereiniteit raken, bundeling in bouwstenen, en per bouwsteen de vragen die nodig zijn om te kiezen.">
+      <figcaption><b>1. Hoe we aan de vragen kwamen.</b> We begonnen bij wat in de aanbesteding kan staan, niet bij een vragenlijst. Alle passages uit de bronnen kregen een label: raakt het soevereiniteit of niet. Wat het raakt, is gebundeld in bouwstenen; dezelfde eis uit vier bronnen wordt één bouwsteen. Per bouwsteen is de vraag: wat moet je weten om te kiezen of hij erin komt, en in welke variant? Die beslispunten zijn de vragen. Twee toetsen bewaken het: geen passage valt buiten de bouwstenen, en geen vraag is overbodig.</figcaption>
+    </figure>
+    <figure class="diagram">
+      <img src="diagrammen/advies.svg" alt="Van antwoorden naar advies: een voorstel per vraag, jouw antwoord, per bouwsteen een beslistabel, en drie uitkomsten: opnemen, open of niet nodig.">
+      <figcaption><b>2. Hoe antwoorden tot advies leiden.</b> Een document mag een antwoord voorstellen; jij beslist. Na elk antwoord rekent elke bouwsteen zijn beslistabel door, samen met het SEAL-niveau. Klopt een regel, dan komt de bouwsteen erin, in die variant. Ontbreekt een antwoord, dan blijft hij open en volgt de vraag die hem beslist. Klopt geen regel, dan is hij niet nodig, met de reden erbij. Zijn er geen open bouwstenen meer, dan is het advies compleet.</figcaption>
+    </figure>
+    <figure class="diagram">
+      <img src="diagrammen/voorbeeld.svg" alt="Uitgewerkt voorbeeld: de beslistabel voor het exitplan bij de BAG-casus. De eerste twee regels kloppen niet, de derde wel; het advies neemt een exitplan op in de overeenkomst.">
+      <figcaption><b>3. Eén beslissing uitgewerkt.</b> Het exitplan bij de BAG-casus. De regels worden van boven naar beneden bekeken. De zware variant (een getest exitplan) geldt alleen bij een hoog risico of als er weinig alternatieven zijn. Bij de BAG-casus is geen van beide het geval, dus wordt het een gewoon exitplan in de overeenkomst. Precies deze tabel staat in het advies bij elke tekst, onder "Wanneer komt dit erin?".</figcaption>
+    </figure>
+    <p><button class="primary" data-view="start">Naar het begin →</button></p>
+  </section>
 </main>
 
 <dialog id="uitleg" aria-labelledby="uitleg-kop">

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 464" role="img" aria-label="Voorbeeld van een beslistabel: Exitplan en exitondersteuning bij SaaS BAG-applicatie. De eerste regel die klopt beslist; hier wordt het: exitplan." font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<title>Voorbeeld van een beslistabel: Exitplan en exitondersteuning bij SaaS BAG-applicatie. De eerste regel die klopt beslist; hier wordt het: exitplan.</title>
+<defs><marker id="pijl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1b2430"/></marker><marker id="pijl-grijs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6573"/></marker><marker id="pijl-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a5b00"/></marker><marker id="pijl-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#154273"/></marker></defs>
+<rect width="1060" height="464" fill="#fff"/>
+<text x="30" y="34" font-size="16" text-anchor="start" font-weight="650" fill="#1b2430">Voorbeeld: Exitplan en exitondersteuning bij de casus SaaS BAG-applicatie (SEAL-2)</text>
+<text x="30" y="56" font-size="12" text-anchor="start" font-weight="400" fill="#5b6573">De regels worden van boven naar beneden bekeken; de eerste die klopt, beslist.</text>
+<text x="40" y="88" font-size="12" text-anchor="start" font-weight="650" fill="#5b6573">Als</text>
+<text x="560" y="88" font-size="12" text-anchor="start" font-weight="650" fill="#5b6573">Dan</text>
+<text x="740" y="88" font-size="12" text-anchor="start" font-weight="650" fill="#5b6573">Bij deze casus</text>
+<rect x="30" y="100" width="1000" height="54" rx="6" fill="#fff" stroke="#c9ced6"/>
+<text x="40" y="120" font-size="12" text-anchor="start" font-weight="400" fill="#1b2430">De leverancier heeft je gegevens of systemen in handen en gevoelig</text>
+<text x="40" y="136" font-size="12" text-anchor="start" font-weight="400" fill="#1b2430">genoeg voor de zwaardere varianten</text>
+<text x="560" y="120" font-size="12" text-anchor="start" font-weight="600" fill="#1b2430">getest exitplan</text>
+<text x="740" y="120" font-size="12" text-anchor="start" font-weight="400" fill="#5b6573">klopt niet: Gevoelig genoeg voor de</text>
+<text x="740" y="136" font-size="12" text-anchor="start" font-weight="400" fill="#5b6573">zwaardere varianten: nee</text>
+<rect x="30" y="162" width="1000" height="54" rx="6" fill="#fff" stroke="#c9ced6"/>
+<text x="40" y="182" font-size="12" text-anchor="start" font-weight="400" fill="#1b2430">De leverancier heeft je gegevens of systemen in handen en genoeg</text>
+<text x="40" y="198" font-size="12" text-anchor="start" font-weight="400" fill="#1b2430">alternatieven: nee</text>
+<text x="560" y="182" font-size="12" text-anchor="start" font-weight="600" fill="#1b2430">getest exitplan</text>
+<text x="740" y="182" font-size="12" text-anchor="start" font-weight="400" fill="#5b6573">klopt niet: Genoeg alternatieven: ja</text>
+<rect x="30" y="224" width="1000" height="38" rx="6" fill="#e8eef6" stroke="#c9ced6"/>
+<text x="40" y="244" font-size="12" text-anchor="start" font-weight="400" fill="#1b2430">De leverancier heeft je gegevens of systemen in handen</text>
+<text x="560" y="244" font-size="12" text-anchor="start" font-weight="600" fill="#1b2430">exitplan</text>
+<text x="740" y="244" font-size="12" text-anchor="start" font-weight="650" fill="#154273">klopt: dit wordt het</text>
+<rect x="30" y="270" width="1000" height="38" rx="6" fill="#f1f2f4" stroke="#c9ced6"/>
+<text x="40" y="290" font-size="12" text-anchor="start" font-weight="400" fill="#1b2430">anders</text>
+<text x="560" y="290" font-size="12" text-anchor="start" font-weight="600" fill="#1b2430">niet opnemen</text>
+<text x="740" y="290" font-size="12" text-anchor="start" font-weight="400" fill="#5b6573">niet meer bekeken</text>
+<polyline points="530,312 530,336" fill="none" stroke="#154273" stroke-width="1.6" marker-end="url(#pijl-accent)"/>
+<rect x="30" y="338" width="1000" height="96" rx="10" fill="#fff" stroke="#154273" stroke-width="1.6"/>
+<text x="46" y="362" font-size="13" text-anchor="start" font-weight="650" fill="#154273">In het advies, onder Overeenkomst:</text>
+<text x="46" y="384" font-size="12" text-anchor="start" font-weight="400" fill="#1b2430">Opdrachtnemer levert een exitplan (gegevens, migratie, verwijdering met bewijs) en ondersteunt bij beëindiging de overstap naar opdrachtgever of een</text>
+<text x="46" y="400" font-size="12" text-anchor="start" font-weight="400" fill="#1b2430">opvolger tegen vooraf afgesproken tarieven.</text>
+<text x="46" y="422" font-size="12" text-anchor="start" font-weight="400" fill="#5b6573">Waarom: De leverancier heeft je gegevens: zonder exitplan kun je niet weg (VNG G09).</text>
+</svg>

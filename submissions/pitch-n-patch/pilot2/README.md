@@ -15,6 +15,22 @@ python advies.py --check                               # volledigheid tegen alle
 pytest -q tests                                        # het doel als tests
 ```
 
+## Hoe het werkt, in drie plaatjes
+
+De diagrammen worden gegenereerd uit het model (`python ui/build.py`), dus de aantallen kloppen altijd.
+
+**1. Hoe we aan de vragen kwamen**
+
+![Van bronnen naar vragen](ui/diagrammen/vragen.svg)
+
+**2. Hoe antwoorden tot advies leiden**
+
+![Van antwoorden naar advies](ui/diagrammen/advies.svg)
+
+**3. Eén beslissing uitgewerkt: het exitplan bij de BAG-casus**
+
+![Voorbeeld van een beslistabel](ui/diagrammen/voorbeeld.svg)
+
 ## Waarom opnieuw (ten opzichte van `../pilot`)
 
 Pilot 1 begon bij de bronnen: alle eisen importeren en hopen dat de vragen eruit filteren. Dat leverde 246 items op, dubbelingen, en 159 items waar geen enkele vraag iets aan veranderde. Ook kon niemand aantonen dat het advies compleet was.
