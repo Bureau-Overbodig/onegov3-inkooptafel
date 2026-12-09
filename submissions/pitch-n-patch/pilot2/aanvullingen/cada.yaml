@@ -1,0 +1,50 @@
+# Cloud and AI Development Act (CADA), voorstel COM(2026) 502 van 3 juni 2026: nog geen geldend recht.
+# Verwerkt als signaal van wat eraan komt: de criteria voor de 'Union assurance levels' (bijlage II) en de plichten
+# voor aanbestedende diensten (art. 29, 30, 32). Herkomsteisen (vestiging in de EU) nemen we niet over als eis: zie
+# soevereiniteit.yaml en bronnen/regels-informatie-naar-eis.md. Tekst: bronnen/documenten/cada-*.pdf.
+eisen:
+- {id: CADA-29, source: cada, locator: "art. 29", kandidaat: true, basis: voorstel,
+   titel: "Risicobeoordeling: welk assurance level is per activiteit nodig?",
+   tekst: "Lidstaten en overheden bepalen met een risicobeoordeling welk niveau (2 tot en met 4) per publieke activiteit nodig is."}
+- {id: CADA-30, source: cada, locator: "art. 30", kandidaat: true, basis: voorstel,
+   titel: "Minimaal assurance level 1; bij relevantie voor de openbare orde niveau 2 tot 4",
+   tekst: "Aanbestedende diensten kopen clouddiensten in met ten minste Union assurance level 1; als de risicobeoordeling relevantie voor de openbare orde vaststelt, alleen diensten met niveau 2, 3 of 4."}
+- {id: CADA-32, source: cada, locator: "art. 32", kandidaat: true, basis: voorstel,
+   titel: "Criteria voor toegevoegde waarde voor de Unie",
+   tekst: "Aanbestedende diensten passen bij cloud en AI criteria toe voor de toegevoegde waarde voor de Unie."}
+- {id: CADA-L1-VESTIGING, source: cada, locator: "bijlage II, 1.1 (a); 2.1 (a)", kandidaat: true, basis: voorstel,
+   titel: "Aanbieder (en vanaf niveau 2 de onderaannemers) gevestigd in de EU",
+   tekst: "De aanbieder is gevestigd in de Unie; vanaf niveau 2 ook de betrokken onderaannemers."}
+- {id: CADA-L1-LOCATIE, source: cada, locator: "bijlage II, 1.1 (b) en (c)", kandidaat: true, basis: voorstel,
+   titel: "Infrastructuur en klantgegevens, inclusief metadata en telemetrie, in de EU",
+   tekst: "Infrastructuur en klantgegevens, inclusief metadata en telemetrie, blijven in de Unie, vóór, tijdens en na het gebruik, tenzij de overheid uitdrukkelijk anders vraagt."}
+- {id: CADA-SUPPORT, source: cada, locator: "bijlage II, 1.1 (d); 2.1 (h)", kandidaat: true, basis: voorstel,
+   titel: "Support buiten de EU traceerbaar; vanaf niveau 2 alleen binnen de EU",
+   tekst: "Uitbestede support buiten de Unie is traceerbaar en beheerst; vanaf niveau 2 vindt support uitsluitend binnen de Unie plaats."}
+- {id: CADA-ONDERAANNEMERS, source: cada, locator: "bijlage II, 1.1 (f)", kandidaat: true, basis: voorstel,
+   titel: "Volledige transparantie over onderaannemers, met due diligence en toezicht",
+   tekst: "De aanbieder is volledig transparant over onderaannemers en legt hun contractuele verplichtingen en doorlopend toezicht op."}
+- {id: CADA-KWETSBAARHEDEN, source: cada, locator: "bijlage II, 1.1 (g); 2.1 (i) iii", kandidaat: true, basis: voorstel,
+   titel: "Geen plicht om kwetsbaarheden eerst aan autoriteiten van een derde land te melden",
+   tekst: "Bij zeggenschap van buiten de EU toont de aanbieder aan dat het recht van dat land hem niet verplicht kwetsbaarheden aan de autoriteiten daar te melden voordat ze bekend zijn."}
+- {id: CADA-PERSONEEL, source: cada, locator: "bijlage II, 2.1 (b) en (d)", kandidaat: true, basis: voorstel,
+   titel: "Personeel in de EU; screening als de overheid dat nodig vindt",
+   tekst: "Personeel dat de dienst levert, zit in de Unie; de overheid kan aanvullende screening vragen."}
+- {id: CADA-CERTIFICAAT, source: cada, locator: "bijlage II, 1.1 (e); 2.1 (e)", kandidaat: true, basis: voorstel,
+   titel: "Cyberbeveiligingscertificaat",
+   tekst: "Een Europees (of nationaal) cyberbeveiligingscertificaat van ten minste niveau 'substantieel'."}
+- {id: CADA-AI, source: cada, locator: "bijlage II, 2.1 (f)", kandidaat: true, basis: voorstel,
+   titel: "Gegevens niet gebruikt om AI van een derde land te trainen",
+   tekst: "Gegevens uit het gebruik van de dienst worden niet gebruikt om AI-systemen van een derde land te trainen of bij te stellen, en gaan niet buiten de Unie."}
+- {id: CADA-DERDELANDCONTROLE, source: cada, locator: "bijlage II, 2.1 (g) i-iv", kandidaat: true, basis: voorstel,
+   titel: "Maatregelen tegen zeggenschap van een derde land: toegang, continuïteit, sancties",
+   tekst: "Bij zeggenschap van buiten de EU: maatregelen zodat dat land geen toegang tot klantgegevens krijgt, de dienst niet kan verstoren en de aanbieder geen buitenlandse sancties of embargo's kan laten toepassen."}
+- {id: CADA-SBOM, source: cada, locator: "bijlage II, 2.1 (i) i", kandidaat: true, basis: voorstel,
+   titel: "Volledige en actuele SBOM en lijst van afhankelijkheden",
+   tekst: "Een volledige, actuele softwarestuklijst (SBOM) en een lijst van afhankelijkheden, beschikbaar voor de auditor."}
+- {id: CADA-OP-AFSTAND, source: cada, locator: "bijlage II, 2.1 (i) ii en (j)", kandidaat: true, basis: voorstel,
+   titel: "Functies op afstand blokkeren; broncode-audit en migratieplan bij software van buiten de EU",
+   tekst: "Functies waarmee een apparaat, systeem of software op afstand gemanipuleerd of verstoord kan worden (ook via updates) zijn geblokkeerd; beveiligingscomponenten van buiten de EU krijgen een broncode-audit en een migratieplan voor als de leverancier wegvalt of een derde land beperkingen oplegt."}
+- {id: CADA-SCHEIDING, source: cada, locator: "bijlage II, 2.1 (k)", kandidaat: true, basis: voorstel,
+   titel: "Scheiding tussen de EU-moeder en dochters buiten de EU",
+   tekst: "Een aanbieder met dochters buiten de EU scheidt die juridisch, technisch en organisatorisch van de EU-moeder."}

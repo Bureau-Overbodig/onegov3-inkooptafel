@@ -1,5 +1,5 @@
-// Gegenereerd door ui/build.py uit vragen.yaml, bouwstenen.yaml, soevereiniteit.yaml, seal.yaml, casussen/
-// en de bibliotheek van pilot 1. Niet met de hand wijzigen.
+// Gegenereerd door ui/build.py uit vragen.yaml, bouwstenen.yaml, soevereiniteit.yaml, seal.yaml,
+// bronnen.yaml, casussen/, aanvullingen/ en de bibliotheek van pilot 1. Niet met de hand wijzigen.
 window.DATA = {
  "vragen": {
   "dienstmodel": {
@@ -188,12 +188,12 @@ window.DATA = {
     "eer": {
      "label": "in de EER",
      "vorm": "eis",
-     "tekst": "Opdrachtnemer slaat de gegevens van opdrachtgever op en verwerkt ze uitsluitend binnen de EER. Dit geldt ook voor back-ups, metadata, logbestanden en telemetrie. Opdrachtnemer geeft per locatie aan welke gegevens daar staan."
+     "tekst": "Opdrachtnemer slaat de gegevens van opdrachtgever op en verwerkt ze uitsluitend binnen de EER. Dit geldt ook voor back-ups, metadata, logbestanden en telemetrie. Opdrachtnemer geeft per locatie aan welke gegevens daar staan en meldt een voorgenomen wijziging van locatie vooraf."
     },
     "nl_eer_abro": {
      "label": "in Nederland of de EER (ABRO)",
      "vorm": "eis",
-     "tekst": "Opdrachtnemer slaat de gegevens op en verwerkt ze uitsluitend in Nederland of, waar de ABRO dat toestaat, binnen de EER, inclusief back-ups, metadata, logbestanden en telemetrie. Toegang van buiten deze locaties is uitgesloten."
+     "tekst": "Opdrachtnemer slaat de gegevens op en verwerkt ze uitsluitend in Nederland of, waar de ABRO dat toestaat, binnen de EER, inclusief back-ups, metadata, logbestanden en telemetrie. Toegang van buiten deze locaties is uitgesloten. Een voorgenomen wijziging van locatie meldt hij vooraf."
     }
    },
    "regels": [
@@ -285,6 +285,62 @@ window.DATA = {
      "source": "avg",
      "locator": "art. 44 (algemeen beginsel inzake doorgiften)",
      "nagelezen": false
+    },
+    {
+     "id": "CADA-L1-LOCATIE",
+     "titel": "Infrastructuur en klantgegevens, inclusief metadata en telemetrie, in de EU",
+     "source": "cada",
+     "locator": "bijlage II, 1.1 (b) en (c)",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV3-LOCATIE",
+     "titel": "Opslag en verwerking strikt in Europese jurisdicties, zonder terugval naar derde landen",
+     "source": "ecsf",
+     "locator": "§2, SOV-3",
+     "nagelezen": false
+    },
+    {
+     "id": "GEMMA-S2-LOCATIE",
+     "titel": "S2: verwerking volledig binnen de EU/EER",
+     "source": "gemma",
+     "locator": "S2 Soevereine overheidscloud (VNG Handreiking cloud, bijlage 8)",
+     "nagelezen": false
+    },
+    {
+     "id": "GEMMA-S3-LOCATIE",
+     "titel": "S3: datalocatie binnen de EU",
+     "source": "gemma",
+     "locator": "S3 EU/NL cloud met eisen (VNG Handreiking cloud, bijlage 8)",
+     "nagelezen": false
+    },
+    {
+     "id": "DORA-30-2B",
+     "titel": "Locaties van levering en gegevensverwerking, en melding van wijzigingen",
+     "source": "dora",
+     "locator": "art. 30 lid 2 onder b",
+     "nagelezen": false
+    },
+    {
+     "id": "RCB-5.2-GERUBRICEERD",
+     "titel": "Geen publieke cloud voor staatsgeheimen en TBB 1-3",
+     "source": "rijks-cloudbeleid",
+     "locator": "§5.2 Gerubriceerde data",
+     "nagelezen": false
+    },
+    {
+     "id": "ES-IV-DATA",
+     "titel": "Gegevens (ook metadata en back-ups) in de EU; aanbieder kan cryptografisch niet bij de gegevens",
+     "source": "eurostack-buy-european",
+     "locator": "Framework, §2 dimensie IV",
+     "nagelezen": false
+    },
+    {
+     "id": "TZ-AANBESTEDING",
+     "titel": "Concrete eisen in aanbesteding: datalocatie, open standaarden, interoperabiliteit, exit, lock-in",
+     "source": "toezichthouders-digitale-autonomie",
+     "locator": "Aanbevelingen; 'Neem digitale autonomie mee in aanbesteding en inkoop'",
+     "nagelezen": false
     }
    ]
   },
@@ -348,6 +404,34 @@ window.DATA = {
      "titel": "Control-plane onder EU-jurisdictie",
      "source": "handreiking-cloud",
      "locator": "bijlage 10, P03 (risico R3); selectie per BBN §4.3",
+     "nagelezen": false
+    },
+    {
+     "id": "CADA-SUPPORT",
+     "titel": "Support buiten de EU traceerbaar; vanaf niveau 2 alleen binnen de EU",
+     "source": "cada",
+     "locator": "bijlage II, 1.1 (d); 2.1 (h)",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV4-BEHEER",
+     "titel": "Beheer en support vanuit de EU, onder EU-recht",
+     "source": "ecsf",
+     "locator": "§2, SOV-4",
+     "nagelezen": false
+    },
+    {
+     "id": "GEMMA-S1-CONTROLE",
+     "titel": "S1: volledige operationele controle, geen externe control planes",
+     "source": "gemma",
+     "locator": "S1 Hoog geclassificeerd (VNG Handreiking cloud, bijlage 8)",
+     "nagelezen": false
+    },
+    {
+     "id": "ES-III-OPERATIONEEL",
+     "titel": "Datacenters, control plane en bevoorrecht personeel in Europa",
+     "source": "eurostack-buy-european",
+     "locator": "Framework, §2 dimensie III",
      "nagelezen": false
     }
    ]
@@ -491,6 +575,62 @@ window.DATA = {
      "source": "handreiking-cloud",
      "locator": "bijlage 10, G03 (risico R1); selectie per BBN §4.3",
      "nagelezen": false
+    },
+    {
+     "id": "CADA-ONDERAANNEMERS",
+     "titel": "Volledige transparantie over onderaannemers, met due diligence en toezicht",
+     "source": "cada",
+     "locator": "bijlage II, 1.1 (f)",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV4-ONDERAANNEMERS",
+     "titel": "Locatie en zeggenschap van kritieke onderaannemers",
+     "source": "ecsf",
+     "locator": "§2, SOV-4",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV5-KETEN",
+     "titel": "Zicht op de hele keten van (sub)leveranciers, met auditrecht",
+     "source": "ecsf",
+     "locator": "§2, SOV-5",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV6-ONTWERP",
+     "titel": "Zicht op ontwerp, datastromen en afhankelijkheden",
+     "source": "ecsf",
+     "locator": "§2, SOV-6",
+     "nagelezen": false
+    },
+    {
+     "id": "GEMMA-S2-KETEN",
+     "titel": "S2: transparantie in de keten",
+     "source": "gemma",
+     "locator": "S2 Soevereine overheidscloud (VNG Handreiking cloud, bijlage 8)",
+     "nagelezen": false
+    },
+    {
+     "id": "GEMMA-S4-TRANSPARANTIE",
+     "titel": "S4: transparantie van de leverancier",
+     "source": "gemma",
+     "locator": "S4 Marktcloud (VNG Handreiking cloud, bijlage 8)",
+     "nagelezen": false
+    },
+    {
+     "id": "BIO-5.21.02",
+     "titel": "Inzicht in de keten van toeleveranciers vóór het contract",
+     "source": "bio2",
+     "locator": "overheidsmaatregel 5.21.02",
+     "nagelezen": false
+    },
+    {
+     "id": "BIO-5.21.04",
+     "titel": "Wijzigingen in de keten doorgeven",
+     "source": "bio2",
+     "locator": "overheidsmaatregel 5.21.04",
+     "nagelezen": false
     }
    ]
   },
@@ -524,6 +664,95 @@ window.DATA = {
      "source": "ibd-plc",
      "locator": "Classificatieproces PLC, §2.2 Ketenpositie",
      "nagelezen": true
+    },
+    {
+     "id": "CADA-ONDERAANNEMERS",
+     "titel": "Volledige transparantie over onderaannemers, met due diligence en toezicht",
+     "source": "cada",
+     "locator": "bijlage II, 1.1 (f)",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV5-KETEN",
+     "titel": "Zicht op de hele keten van (sub)leveranciers, met auditrecht",
+     "source": "ecsf",
+     "locator": "§2, SOV-5",
+     "nagelezen": false
+    },
+    {
+     "id": "BIO-5.21.03",
+     "titel": "Eisen gelden onverminderd in de keten",
+     "source": "bio2",
+     "locator": "overheidsmaatregel 5.21.03",
+     "nagelezen": false
+    }
+   ]
+  },
+  "B-SBOM": {
+   "titel": "Softwarestuklijst (SBOM) en afhankelijkheden",
+   "v": [
+    "V1",
+    "V4"
+   ],
+   "varianten": {
+    "eis": {
+     "vorm": "eis",
+     "tekst": "Opdrachtnemer stelt een actuele softwarestuklijst (SBOM, in SPDX- of CycloneDX-formaat) beschikbaar van de software die hij levert of voor de dienst gebruikt, met de belangrijkste afhankelijkheden en hun leveranciers, en werkt die bij elke ingrijpende wijziging bij."
+    }
+   },
+   "regels": [
+    {
+     "als": {
+      "dienstmodel": "licentie"
+     },
+     "dan": "eis",
+     "waarom": "De software draait bij jou: je moet zelf kunnen zien uit welke componenten hij bestaat en van wie die komen. De CRA verplicht de fabrikant een SBOM op te stellen, maar niet om hem aan jou te geven (bijlage II): vraag hem dus."
+    },
+    {
+     "als": {
+      "hoog_risico": true
+     },
+     "dan": "eis",
+     "waarom": "Hoog risico: zicht op de herkomst van software en updates (ECSF SOV-5); het CADA-voorstel vraagt een SBOM vanaf assurance level 2."
+    }
+   ],
+   "anders": "Bij een dienst zonder hoog risico draagt de leverancier de zorg voor zijn componenten; de keten zie je via de subverwerkers.",
+   "gibit": null,
+   "passages": [
+    {
+     "id": "GIBIT-25",
+     "titel": "Software Bill of Materials (SBOM)",
+     "source": "gibit",
+     "locator": "GIBIT 2025, art. 25",
+     "nagelezen": true
+    },
+    {
+     "id": "CADA-SBOM",
+     "titel": "Volledige en actuele SBOM en lijst van afhankelijkheden",
+     "source": "cada",
+     "locator": "bijlage II, 2.1 (i) i",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV5-SOFTWARE",
+     "titel": "Herkomst van software, packaging en updates",
+     "source": "ecsf",
+     "locator": "§2, SOV-5",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV6-ONTWERP",
+     "titel": "Zicht op ontwerp, datastromen en afhankelijkheden",
+     "source": "ecsf",
+     "locator": "§2, SOV-6",
+     "nagelezen": false
+    },
+    {
+     "id": "WET-CRA-SBOM",
+     "titel": "Softwarestuklijst (SBOM)",
+     "source": "cra",
+     "locator": "bijlage I, deel II, punt 1; bijlage II, punt 9",
+     "nagelezen": false
     }
    ]
   },
@@ -616,6 +845,27 @@ window.DATA = {
      "titel": "Maatregelen tegen toegang door overheden van derde landen",
      "source": "data-act",
      "locator": "art. 32 lid 1 en lid 5",
+     "nagelezen": false
+    },
+    {
+     "id": "CADA-DERDELANDCONTROLE",
+     "titel": "Maatregelen tegen zeggenschap van een derde land: toegang, continuïteit, sancties",
+     "source": "cada",
+     "locator": "bijlage II, 2.1 (g) i-iv",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV2-EXTRATERRITORIAAL",
+     "titel": "Blootstelling aan niet-EU-wetten met extraterritoriale werking",
+     "source": "ecsf",
+     "locator": "§2, SOV-2",
+     "nagelezen": false
+    },
+    {
+     "id": "GEMMA-S2-AFSCHERMING",
+     "titel": "S2: juridische afscherming tegen extraterritoriale claims",
+     "source": "gemma",
+     "locator": "S2 Soevereine overheidscloud (VNG Handreiking cloud, bijlage 8)",
      "nagelezen": false
     }
    ]
@@ -747,6 +997,27 @@ window.DATA = {
      "source": "handreiking-cloud",
      "locator": "bijlage 10, P04 (risico R5); selectie per BBN §4.3",
      "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV3-ZICHT",
+     "titel": "Zicht op wie wanneer en waar gegevens benadert, ook bij AI-gebruik",
+     "source": "ecsf",
+     "locator": "§2, SOV-3",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV7-LOGS",
+     "titel": "Klant of EU-autoriteit kan logs en monitoring zelf inzien",
+     "source": "ecsf",
+     "locator": "§2, SOV-7",
+     "nagelezen": false
+    },
+    {
+     "id": "EMVI-5",
+     "titel": "EMVI5: governance en transparantie",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 11, EMVI5 Governance en transparantie",
+     "nagelezen": false
     }
    ]
   },
@@ -835,6 +1106,48 @@ window.DATA = {
      "source": "svb-maatregelenbibliotheek",
      "locator": "maatregel C-OS-09 (profiel C); onderliggend: EU | SOV-7 | SEAL-4 maximaal",
      "nagelezen": false
+    },
+    {
+     "id": "CADA-SUPPORT",
+     "titel": "Support buiten de EU traceerbaar; vanaf niveau 2 alleen binnen de EU",
+     "source": "cada",
+     "locator": "bijlage II, 1.1 (d); 2.1 (h)",
+     "nagelezen": false
+    },
+    {
+     "id": "CADA-PERSONEEL",
+     "titel": "Personeel in de EU; screening als de overheid dat nodig vindt",
+     "source": "cada",
+     "locator": "bijlage II, 2.1 (b) en (d)",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV4-BEHEER",
+     "titel": "Beheer en support vanuit de EU, onder EU-recht",
+     "source": "ecsf",
+     "locator": "§2, SOV-4",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV7-SOC",
+     "titel": "SOC en responsteams alleen onder EU-jurisdictie",
+     "source": "ecsf",
+     "locator": "§2, SOV-7",
+     "nagelezen": false
+    },
+    {
+     "id": "GEMMA-S1-EU",
+     "titel": "S1: hardware, software en beheer binnen EU- of nationale controle",
+     "source": "gemma",
+     "locator": "S1 Hoog geclassificeerd (VNG Handreiking cloud, bijlage 8)",
+     "nagelezen": false
+    },
+    {
+     "id": "ES-III-OPERATIONEEL",
+     "titel": "Datacenters, control plane en bevoorrecht personeel in Europa",
+     "source": "eurostack-buy-european",
+     "locator": "Framework, §2 dimensie III",
+     "nagelezen": false
     }
    ]
   },
@@ -915,6 +1228,34 @@ window.DATA = {
      "source": "svb-maatregelenbibliotheek",
      "locator": "maatregel C-DS-02 (profiel C); onderliggend: ABRO | 5.4.1 | referentiepunt / Profiel C",
      "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV3-SLEUTELS",
+     "titel": "Alleen de klant heeft effectieve controle over de cryptografische sleutels",
+     "source": "ecsf",
+     "locator": "§2, SOV-3",
+     "nagelezen": false
+    },
+    {
+     "id": "GEMMA-S2-SLEUTELS",
+     "titel": "S2: encryptiesleutels onder gemeentelijke controle",
+     "source": "gemma",
+     "locator": "S2 Soevereine overheidscloud (VNG Handreiking cloud, bijlage 8)",
+     "nagelezen": false
+    },
+    {
+     "id": "RCB-4.6-SLEUTELS",
+     "titel": "Versleuteling; bij vertrouwelijke gegevens sleutelbeheer bij voorkeur niet bij de leverancier",
+     "source": "rijks-cloudbeleid",
+     "locator": "§4.6 Opslag en verwerking van belangrijke gegevens",
+     "nagelezen": false
+    },
+    {
+     "id": "ES-IV-DATA",
+     "titel": "Gegevens (ook metadata en back-ups) in de EU; aanbieder kan cryptografisch niet bij de gegevens",
+     "source": "eurostack-buy-european",
+     "locator": "Framework, §2 dimensie IV",
+     "nagelezen": false
     }
    ]
   },
@@ -982,6 +1323,41 @@ window.DATA = {
      "source": "handreiking-cloud",
      "locator": "bijlage 10, G24 (risico R5); selectie per BBN §4.3",
      "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV5-KETEN",
+     "titel": "Zicht op de hele keten van (sub)leveranciers, met auditrecht",
+     "source": "ecsf",
+     "locator": "§2, SOV-5",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV7-AUDIT",
+     "titel": "Onafhankelijke audits met volledige toegang",
+     "source": "ecsf",
+     "locator": "§2, SOV-7",
+     "nagelezen": false
+    },
+    {
+     "id": "EMVI-5",
+     "titel": "EMVI5: governance en transparantie",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 11, EMVI5 Governance en transparantie",
+     "nagelezen": false
+    },
+    {
+     "id": "BIO-5.20.04",
+     "titel": "Mogelijkheid voor een externe audit",
+     "source": "bio2",
+     "locator": "overheidsmaatregel 5.20.04",
+     "nagelezen": false
+    },
+    {
+     "id": "DORA-30-3E",
+     "titel": "Onbeperkte rechten van toegang, inspectie en audit, ook door een derde",
+     "source": "dora",
+     "locator": "art. 30 lid 3 onder e",
+     "nagelezen": false
     }
    ]
   },
@@ -1027,6 +1403,20 @@ window.DATA = {
      "titel": "AI-verwerking Profiel C maximaal of selectief gescheiden beheerst",
      "source": "svb-maatregelenbibliotheek",
      "locator": "maatregel C-DS-06 (profiel C); onderliggend: EU | SOV-3 | SEAL-4 maximaal",
+     "nagelezen": false
+    },
+    {
+     "id": "CADA-AI",
+     "titel": "Gegevens niet gebruikt om AI van een derde land te trainen",
+     "source": "cada",
+     "locator": "bijlage II, 2.1 (f)",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV3-AI",
+     "titel": "AI-modellen en pipelines onder EU-controle",
+     "source": "ecsf",
+     "locator": "§2, SOV-3",
      "nagelezen": false
     }
    ]
@@ -1142,6 +1532,27 @@ window.DATA = {
      "source": "handreiking-cloud",
      "locator": "bijlage 10, G12 (risico R3); selectie per BBN §4.3",
      "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV1-ZEGGENSCHAP",
+     "titel": "Zeggenschap binnen de EU en waarborgen tegen wijziging van zeggenschap",
+     "source": "ecsf",
+     "locator": "§2, SOV-1",
+     "nagelezen": false
+    },
+    {
+     "id": "BIO-5.23.01",
+     "titel": "Clouddiensten: ontbindingsgronden en belangrijke wijzigingen bij de leverancier",
+     "source": "bio2",
+     "locator": "overheidsmaatregel 5.23.01",
+     "nagelezen": false
+    },
+    {
+     "id": "DORA-30-3B",
+     "titel": "Melding van ontwikkelingen met materiële gevolgen",
+     "source": "dora",
+     "locator": "art. 30 lid 3 onder b",
+     "nagelezen": false
     }
    ]
   },
@@ -1153,7 +1564,7 @@ window.DATA = {
    "varianten": {
     "eis": {
      "vorm": "eis",
-     "tekst": "De inschrijver geeft per schakel in de keten (eigen organisatie, moeder, hosting, platform, support) aan onder welk recht die valt, en welke wetgeving van buiten de EU toegang tot gegevens kan afdwingen."
+     "tekst": "De inschrijver geeft per schakel in de keten (eigen organisatie, moeder, hosting, platform, support) aan onder welk recht die valt, welke wetgeving van buiten de EU toegang tot gegevens kan afdwingen, en of die wetgeving verplicht kwetsbaarheden te melden aan autoriteiten van buiten de EU voordat ze bekend zijn."
     }
    },
    "regels": [
@@ -1193,6 +1604,48 @@ window.DATA = {
      "titel": "Jurisdictionele context beoordeeld",
      "source": "svb-maatregelenbibliotheek",
      "locator": "maatregel A-OS-05 (profiel A); onderliggend: EU | SOV-2 | SEAL-1/2 basis",
+     "nagelezen": false
+    },
+    {
+     "id": "CADA-KWETSBAARHEDEN",
+     "titel": "Geen plicht om kwetsbaarheden eerst aan autoriteiten van een derde land te melden",
+     "source": "cada",
+     "locator": "bijlage II, 1.1 (g); 2.1 (i) iii",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV2-EXTRATERRITORIAAL",
+     "titel": "Blootstelling aan niet-EU-wetten met extraterritoriale werking",
+     "source": "ecsf",
+     "locator": "§2, SOV-2",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV4-ONDERAANNEMERS",
+     "titel": "Locatie en zeggenschap van kritieke onderaannemers",
+     "source": "ecsf",
+     "locator": "§2, SOV-4",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV5-HARDWARE",
+     "titel": "Herkomst van hardware en jurisdictie van firmware",
+     "source": "ecsf",
+     "locator": "§2, SOV-5",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV7-MELDINGEN",
+     "titel": "Meldingen van lekken en kwetsbaarheden volgens EU-regels",
+     "source": "ecsf",
+     "locator": "§2, SOV-7",
+     "nagelezen": false
+    },
+    {
+     "id": "GEMMA-S1-EU",
+     "titel": "S1: hardware, software en beheer binnen EU- of nationale controle",
+     "source": "gemma",
+     "locator": "S1 Hoog geclassificeerd (VNG Handreiking cloud, bijlage 8)",
      "nagelezen": false
     }
    ]
@@ -1248,6 +1701,55 @@ window.DATA = {
      "source": "svb-maatregelenbibliotheek",
      "locator": "maatregel C-TS-06 (profiel C); onderliggend: EuroStack | Buy European Framework §5 step 2 | maximaal",
      "nagelezen": false
+    },
+    {
+     "id": "CADA-L1-VESTIGING",
+     "titel": "Aanbieder (en vanaf niveau 2 de onderaannemers) gevestigd in de EU",
+     "source": "cada",
+     "locator": "bijlage II, 1.1 (a); 2.1 (a)",
+     "nagelezen": false
+    },
+    {
+     "id": "CADA-DERDELANDCONTROLE",
+     "titel": "Maatregelen tegen zeggenschap van een derde land: toegang, continuïteit, sancties",
+     "source": "cada",
+     "locator": "bijlage II, 2.1 (g) i-iv",
+     "nagelezen": false
+    },
+    {
+     "id": "CADA-SCHEIDING",
+     "titel": "Scheiding tussen de EU-moeder en dochters buiten de EU",
+     "source": "cada",
+     "locator": "bijlage II, 2.1 (k)",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV2-EXTRATERRITORIAAL",
+     "titel": "Blootstelling aan niet-EU-wetten met extraterritoriale werking",
+     "source": "ecsf",
+     "locator": "§2, SOV-2",
+     "nagelezen": false
+    },
+    {
+     "id": "GEMMA-S2-AFSCHERMING",
+     "titel": "S2: juridische afscherming tegen extraterritoriale claims",
+     "source": "gemma",
+     "locator": "S2 Soevereine overheidscloud (VNG Handreiking cloud, bijlage 8)",
+     "nagelezen": false
+    },
+    {
+     "id": "EMVI-3",
+     "titel": "EMVI3: juridische soevereiniteit",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 11, EMVI3 Juridische soevereiniteit",
+     "nagelezen": false
+    },
+    {
+     "id": "ES-I-JURISDICTIE",
+     "titel": "Moederbedrijf in de EU als selectiecriterium (pass/fail)",
+     "source": "eurostack-buy-european",
+     "locator": "Framework, §2 dimensie I en §5 stap 1",
+     "nagelezen": false
     }
    ]
   },
@@ -1259,7 +1761,7 @@ window.DATA = {
    "varianten": {
     "contract": {
      "vorm": "contract",
-     "tekst": "Op de overeenkomst is Nederlands recht van toepassing; geschillen worden voorgelegd aan de bevoegde Nederlandse rechter."
+     "tekst": "Op de overeenkomst is Nederlands recht van toepassing; geschillen worden voorgelegd aan de bevoegde Nederlandse rechter. Algemene voorwaarden van opdrachtnemer zijn niet van toepassing."
     }
    },
    "regels": [
@@ -1284,6 +1786,20 @@ window.DATA = {
      "titel": "Toepasselijk recht (juridisch)",
      "source": "dictu-toetsingsinstrument",
      "locator": "H5, criterium 5.1.3",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV2-RECHT",
+     "titel": "Recht dat geldt voor de aanbieder en het contract",
+     "source": "ecsf",
+     "locator": "§2, SOV-2",
+     "nagelezen": false
+    },
+    {
+     "id": "BIO-5.20.02",
+     "titel": "Algemene voorwaarden van de leverancier uitsluiten",
+     "source": "bio2",
+     "locator": "overheidsmaatregel 5.20.02",
      "nagelezen": false
     }
    ]
@@ -1381,6 +1897,69 @@ window.DATA = {
      "source": "handreiking-cloud",
      "locator": "bijlage 10, G15 (risico R3); selectie per BBN §4.3",
      "nagelezen": false
+    },
+    {
+     "id": "CADA-29",
+     "titel": "Risicobeoordeling: welk assurance level is per activiteit nodig?",
+     "source": "cada",
+     "locator": "art. 29",
+     "nagelezen": false
+    },
+    {
+     "id": "CADA-30",
+     "titel": "Minimaal assurance level 1; bij relevantie voor de openbare orde niveau 2 tot 4",
+     "source": "cada",
+     "locator": "art. 30",
+     "nagelezen": false
+    },
+    {
+     "id": "GEMMA-S4-RISICO",
+     "titel": "S4: jurisdictierisico (R3) expliciet accepteren",
+     "source": "gemma",
+     "locator": "S4 Marktcloud (VNG Handreiking cloud, bijlage 8)",
+     "nagelezen": false
+    },
+    {
+     "id": "RCB-3.1",
+     "titel": "Risicoanalyse vooraf; restrisico formeel accepteren",
+     "source": "rijks-cloudbeleid",
+     "locator": "§3.1 Risicoafweging",
+     "nagelezen": false
+    },
+    {
+     "id": "RCB-DTIA",
+     "titel": "DTIA bij doorgifte naar een land zonder adequaatheidsbesluit",
+     "source": "rijks-cloudbeleid",
+     "locator": "§3.1 Risicoafweging (DPIA en DTIA)",
+     "nagelezen": false
+    },
+    {
+     "id": "RCB-4.3-ESSENTIEEL",
+     "titel": "Publieke cloud van niet-EU-aanbieders afgeraden voor onder meer essentiële entiteiten (Cbw)",
+     "source": "rijks-cloudbeleid",
+     "locator": "§4.3 Kritieke of essentiële entiteiten",
+     "nagelezen": false
+    },
+    {
+     "id": "RCB-4.6-BIJZONDER",
+     "titel": "Bijzondere persoonsgegevens bij voorkeur niet in de publieke cloud",
+     "source": "rijks-cloudbeleid",
+     "locator": "§4.6 Opslag en verwerking van belangrijke gegevens",
+     "nagelezen": false
+    },
+    {
+     "id": "RCB-5.2-GERUBRICEERD",
+     "titel": "Geen publieke cloud voor staatsgeheimen en TBB 1-3",
+     "source": "rijks-cloudbeleid",
+     "locator": "§5.2 Gerubriceerde data",
+     "nagelezen": false
+    },
+    {
+     "id": "DPIA-DOORGIFTE",
+     "titel": "DPIA beschrijft doorgifte buiten de EER en de risico's",
+     "source": "dpia-framework",
+     "locator": "3.8 Verwerkingslocaties",
+     "nagelezen": false
     }
    ]
   },
@@ -1429,6 +2008,13 @@ window.DATA = {
      "titel": "Niet-EU-oplossing expliciet tijdelijk, periodiek heroverwogen ⚠️",
      "source": "handreiking-cloud",
      "locator": "bijlage 10, G21 (risico R4); selectie per BBN §4.3",
+     "nagelezen": false
+    },
+    {
+     "id": "TZ-LOCKIN",
+     "titel": "Bij elke aanvullende clouddienst het lock-inrisico expliciet meewegen",
+     "source": "toezichthouders-digitale-autonomie",
+     "locator": "Aanbevelingen",
      "nagelezen": false
     }
    ]
@@ -1523,6 +2109,27 @@ window.DATA = {
      "source": "handreiking-cloud",
      "locator": "bijlage 10, S08 (risico R2); selectie per BBN §4.3",
      "nagelezen": false
+    },
+    {
+     "id": "WET-ARCH-01",
+     "titel": "Gegevens blijven toegankelijk en duurzaam te bewaren",
+     "source": "archiefwet",
+     "locator": "art. 3",
+     "nagelezen": false
+    },
+    {
+     "id": "DORA-30-2D",
+     "titel": "Toegang, herstel en teruggave van gegevens, ook bij insolventie of beëindiging",
+     "source": "dora",
+     "locator": "art. 30 lid 2 onder d",
+     "nagelezen": false
+    },
+    {
+     "id": "WET-WOO-6.1",
+     "titel": "Digitale documenten duurzaam toegankelijk",
+     "source": "woo",
+     "locator": "art. 6.1",
+     "nagelezen": false
     }
    ]
   },
@@ -1580,6 +2187,55 @@ window.DATA = {
      "titel": "Geen afhankelijkheid van leveranciersspecifieke componenten",
      "source": "handreiking-cloud",
      "locator": "bijlage 10, G10 (risico R2); selectie per BBN §4.3",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV6-STANDAARDEN",
+     "titel": "Gedocumenteerde, niet-propriëtaire API's en protocollen, open standaarden",
+     "source": "ecsf",
+     "locator": "§2, SOV-6",
+     "nagelezen": false
+    },
+    {
+     "id": "GEMMA-S3-STANDAARDEN",
+     "titel": "S3: open standaarden aanbevolen",
+     "source": "gemma",
+     "locator": "S3 EU/NL cloud met eisen (VNG Handreiking cloud, bijlage 8)",
+     "nagelezen": false
+    },
+    {
+     "id": "NORA-NAP07",
+     "titel": "Modulair, met minimale externe koppelingen",
+     "source": "nora",
+     "locator": "NAP07 Bouw diensten modulair op",
+     "nagelezen": false
+    },
+    {
+     "id": "NORA-NAP08",
+     "titel": "Standaardiseer waar mogelijk",
+     "source": "nora",
+     "locator": "NAP08 Standaardiseer waar mogelijk",
+     "nagelezen": false
+    },
+    {
+     "id": "ES-II-TECHNISCH",
+     "titel": "Open standaarden en overwegend open source",
+     "source": "eurostack-buy-european",
+     "locator": "Framework, §2 dimensie II",
+     "nagelezen": false
+    },
+    {
+     "id": "TZ-AANBESTEDING",
+     "titel": "Concrete eisen in aanbesteding: datalocatie, open standaarden, interoperabiliteit, exit, lock-in",
+     "source": "toezichthouders-digitale-autonomie",
+     "locator": "Aanbevelingen; 'Neem digitale autonomie mee in aanbesteding en inkoop'",
+     "nagelezen": false
+    },
+    {
+     "id": "VNG-PP-OPEN",
+     "titel": "Gezamenlijk inkopen van open source, met open standaarden",
+     "source": "vng-position-paper-digitale-autonomie",
+     "locator": "Kernboodschappen",
      "nagelezen": false
     }
    ]
@@ -1754,6 +2410,83 @@ window.DATA = {
      "source": "handreiking-cloud",
      "locator": "bijlage 10, S06 (risico R6); selectie per BBN §4.3",
      "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV3-VERWIJDEREN",
+     "titel": "Aantoonbaar onomkeerbaar verwijderen",
+     "source": "ecsf",
+     "locator": "§2, SOV-3",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV4-MIGRATIE",
+     "titel": "Migreren of integreren met EU-alternatieven zonder lock-in",
+     "source": "ecsf",
+     "locator": "§2, SOV-4",
+     "nagelezen": false
+    },
+    {
+     "id": "GEMMA-S2-MIGRATIE",
+     "titel": "S2: migratie moet mogelijk blijven",
+     "source": "gemma",
+     "locator": "S2 Soevereine overheidscloud (VNG Handreiking cloud, bijlage 8)",
+     "nagelezen": false
+    },
+    {
+     "id": "GEMMA-S3-EXIT",
+     "titel": "S3: exitstrategie verplicht",
+     "source": "gemma",
+     "locator": "S3 EU/NL cloud met eisen (VNG Handreiking cloud, bijlage 8)",
+     "nagelezen": false
+    },
+    {
+     "id": "GEMMA-S4-EXIT",
+     "titel": "S4: exitmogelijkheid (basis)",
+     "source": "gemma",
+     "locator": "S4 Marktcloud (VNG Handreiking cloud, bijlage 8)",
+     "nagelezen": false
+    },
+    {
+     "id": "BIO-5.20.06",
+     "titel": "Afhankelijkheid vooraf beoordelen; exitstrategie in het contract",
+     "source": "bio2",
+     "locator": "overheidsmaatregel 5.20.06",
+     "nagelezen": false
+    },
+    {
+     "id": "DORA-30-3F",
+     "titel": "Exitstrategie met een verplichte overgangsperiode",
+     "source": "dora",
+     "locator": "art. 30 lid 3 onder f",
+     "nagelezen": false
+    },
+    {
+     "id": "RCB-3.2",
+     "titel": "Getoetst exitplan met twee scenario's",
+     "source": "rijks-cloudbeleid",
+     "locator": "§3.2 Exit-plan",
+     "nagelezen": false
+    },
+    {
+     "id": "TZ-AANBESTEDING",
+     "titel": "Concrete eisen in aanbesteding: datalocatie, open standaarden, interoperabiliteit, exit, lock-in",
+     "source": "toezichthouders-digitale-autonomie",
+     "locator": "Aanbevelingen; 'Neem digitale autonomie mee in aanbesteding en inkoop'",
+     "nagelezen": false
+    },
+    {
+     "id": "TZ-OVERSTAP",
+     "titel": "Exit- en overgangsplannen ontwikkelen en testen; multivendor",
+     "source": "toezichthouders-digitale-autonomie",
+     "locator": "Aanbevelingen; 'Borg overstapmogelijkheden'",
+     "nagelezen": false
+    },
+    {
+     "id": "VNG-PP-EXIT",
+     "titel": "Ontbreken van goede exitprocedures als bron van afhankelijkheid",
+     "source": "vng-position-paper-digitale-autonomie",
+     "locator": "Analyse van afhankelijkheden",
+     "nagelezen": false
     }
    ]
   },
@@ -1825,6 +2558,13 @@ window.DATA = {
      "titel": "Dubbele dijkbewaking bij overdracht dienstverlening",
      "source": "svb-maatregelenbibliotheek",
      "locator": "maatregel C-TS-08 (profiel C); onderliggend: Rijksbrede Handreiking IT-sourcing | fase 6, activiteit 2 / dubbele dijkbewaking | maximaal",
+     "nagelezen": false
+    },
+    {
+     "id": "DORA-30-3F",
+     "titel": "Exitstrategie met een verplichte overgangsperiode",
+     "source": "dora",
+     "locator": "art. 30 lid 3 onder f",
      "nagelezen": false
     }
    ]
@@ -1903,6 +2643,13 @@ window.DATA = {
      "titel": "Omgevingen opnieuw op te bouwen",
      "source": "handreiking-cloud",
      "locator": "bijlage 10, P09 (risico R2); selectie per BBN §4.3",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV4-DOCUMENTATIE",
+     "titel": "Volledige documentatie, broncode en know-how",
+     "source": "ecsf",
+     "locator": "§2, SOV-4",
      "nagelezen": false
     }
    ]
@@ -1983,6 +2730,34 @@ window.DATA = {
      "source": "handreiking-cloud",
      "locator": "bijlage 10, S10 (risico R1); selectie per BBN §4.3",
      "nagelezen": false
+    },
+    {
+     "id": "CADA-OP-AFSTAND",
+     "titel": "Functies op afstand blokkeren; broncode-audit en migratieplan bij software van buiten de EU",
+     "source": "cada",
+     "locator": "bijlage II, 2.1 (i) ii en (j)",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV4-DOCUMENTATIE",
+     "titel": "Volledige documentatie, broncode en know-how",
+     "source": "ecsf",
+     "locator": "§2, SOV-4",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV6-LICENTIES",
+     "titel": "Open licenties met recht op auditen, aanpassen en herdistribueren",
+     "source": "ecsf",
+     "locator": "§2, SOV-6",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV7-PATCHEN",
+     "titel": "Zelf kunnen patchen zonder leverancier van buiten de EU",
+     "source": "ecsf",
+     "locator": "§2, SOV-7",
+     "nagelezen": false
     }
    ]
   },
@@ -2058,7 +2833,7 @@ window.DATA = {
    "varianten": {
     "gunning": {
      "vorm": "gunningscriterium",
-     "tekst": "Gunningscriterium: hoe eenvoudig kan opdrachtgever overstappen? Beoordeeld op exportmogelijkheden, open standaarden, overstapkosten en afhankelijkheden van eigen (propriëtaire) diensten (VNG bijlage 11, EMVI2)."
+     "tekst": "Gunningscriterium: hoe eenvoudig kan opdrachtgever overstappen? Beoordeeld op exportmogelijkheden, open standaarden en open licenties, overstapkosten, een uitvoerbaar migratiepad, contractuele flexibiliteit en afhankelijkheden van eigen (propriëtaire) diensten (VNG bijlage 11, EMVI2 en EMVI4)."
     }
    },
    "regels": [
@@ -2088,6 +2863,34 @@ window.DATA = {
      "source": "handreiking-cloud",
      "locator": "bijlage 11, EMVI2",
      "nagelezen": true
+    },
+    {
+     "id": "ECSF-SOV4-MIGRATIE",
+     "titel": "Migreren of integreren met EU-alternatieven zonder lock-in",
+     "source": "ecsf",
+     "locator": "§2, SOV-4",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV6-LICENTIES",
+     "titel": "Open licenties met recht op auditen, aanpassen en herdistribueren",
+     "source": "ecsf",
+     "locator": "§2, SOV-6",
+     "nagelezen": false
+    },
+    {
+     "id": "EMVI-4",
+     "titel": "EMVI4: toekomstvastheid en flexibiliteit",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 11, EMVI4 Toekomstvastheid en flexibiliteit",
+     "nagelezen": false
+    },
+    {
+     "id": "ES-II-TECHNISCH",
+     "titel": "Open standaarden en overwegend open source",
+     "source": "eurostack-buy-european",
+     "locator": "Framework, §2 dimensie II",
+     "nagelezen": false
     }
    ]
   },
@@ -2099,7 +2902,7 @@ window.DATA = {
    "varianten": {
     "afweging": {
      "vorm": "voorbereiding",
-     "tekst": "Overweeg vóór publicatie of je de opdracht in percelen verdeelt of een tweede leverancier achter de hand houdt, en leg de keuze vast (Aanbestedingswet art. 1.5: motiveer als je niet in percelen verdeelt)."
+     "tekst": "Overweeg vóór publicatie of je de opdracht in percelen verdeelt, een tweede leverancier achter de hand houdt of samen met andere gemeenten inkoopt, en leg de keuze vast (Aanbestedingswet art. 1.5: motiveer als je niet in percelen verdeelt)."
     }
    },
    "regels": [
@@ -2169,6 +2972,150 @@ window.DATA = {
      "titel": "Inzicht in de onderliggende infrastructuur",
      "source": "handreiking-cloud",
      "locator": "bijlage 10, P08 (risico R1); selectie per BBN §4.3",
+     "nagelezen": false
+    },
+    {
+     "id": "GEMMA-S3-SPREIDING",
+     "titel": "S3: spreiding verplicht (R1)",
+     "source": "gemma",
+     "locator": "S3 EU/NL cloud met eisen (VNG Handreiking cloud, bijlage 8)",
+     "nagelezen": false
+    },
+    {
+     "id": "TZ-OVERSTAP",
+     "titel": "Exit- en overgangsplannen ontwikkelen en testen; multivendor",
+     "source": "toezichthouders-digitale-autonomie",
+     "locator": "Aanbevelingen; 'Borg overstapmogelijkheden'",
+     "nagelezen": false
+    },
+    {
+     "id": "TZ-GEZAMENLIJK",
+     "titel": "Gezamenlijk inkopen via inkoopcollectieven en raamovereenkomsten",
+     "source": "toezichthouders-digitale-autonomie",
+     "locator": "Aanbevelingen",
+     "nagelezen": false
+    },
+    {
+     "id": "VNG-PP-OPEN",
+     "titel": "Gezamenlijk inkopen van open source, met open standaarden",
+     "source": "vng-position-paper-digitale-autonomie",
+     "locator": "Kernboodschappen",
+     "nagelezen": false
+    }
+   ]
+  },
+  "B-UPDATES": {
+   "titel": "Beveiligingsupdates gedurende een vaste ondersteuningstermijn",
+   "v": [
+    "V4",
+    "V5"
+   ],
+   "varianten": {
+    "eis": {
+     "vorm": "eis",
+     "tekst": "Opdrachtnemer vermeldt de ondersteuningstermijn waarin hij kosteloos beveiligingsupdates levert (ten minste vijf jaar, CRA art. 13 lid 8), meldt het einde van de ondersteuning ten minste twaalf maanden vooraf en geeft inzicht in de roadmap en levenscyclus van het product."
+    }
+   },
+   "regels": [
+    {
+     "als": {
+      "dienstmodel": "licentie"
+     },
+     "dan": "eis",
+     "waarom": "Software die bij jou draait, is zo lang bruikbaar als de leverancier hem bijwerkt. De CRA legt de termijn op aan de fabrikant; in het contract maak je hem afdwingbaar en voorkom je dat je vastzit aan onveilige software (VNG EMVI4: roadmap en levenscyclus)."
+    },
+    {
+     "als": {
+      "apparaten": true
+     },
+     "dan": "eis",
+     "waarom": "Apparaten zijn producten met digitale elementen: zonder updates moet je ze vervangen of onveilig laten draaien (CRA art. 13 lid 8)."
+    }
+   ],
+   "anders": "Bij een dienst (SaaS, platform, beheer) houdt de leverancier de software zelf bij; dat valt onder de dienstafspraken.",
+   "gibit": null,
+   "passages": [
+    {
+     "id": "EMVI-4",
+     "titel": "EMVI4: toekomstvastheid en flexibiliteit",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 11, EMVI4 Toekomstvastheid en flexibiliteit",
+     "nagelezen": false
+    },
+    {
+     "id": "WET-CRA-ONDERSTEUNING",
+     "titel": "Ondersteuningsperiode van ten minste vijf jaar",
+     "source": "cra",
+     "locator": "art. 13 lid 8",
+     "nagelezen": false
+    },
+    {
+     "id": "WET-CRA-UPDATES",
+     "titel": "Beveiligingsupdates onverwijld en kosteloos",
+     "source": "cra",
+     "locator": "bijlage I, deel II, punt 8",
+     "nagelezen": false
+    }
+   ]
+  },
+  "B-OP-AFSTAND": {
+   "titel": "Geen uitschakeling op afstand",
+   "v": [
+    "V5"
+   ],
+   "varianten": {
+    "eis": {
+     "vorm": "eis",
+     "tekst": "De software en apparaten bevatten geen functies waarmee opdrachtnemer, zijn toeleveranciers of een derde de werking op afstand kunnen uitschakelen, beperken of wijzigen (bijvoorbeeld via licentiecontrole of updates) zonder toestemming van opdrachtgever. Opdrachtnemer beschrijft welke functies op afstand bestaan en hoe opdrachtgever die kan blokkeren."
+    }
+   },
+   "regels": [
+    {
+     "als": {
+      "dienstmodel": [
+       "licentie",
+       "platform"
+      ],
+      "hoog_risico": true
+     },
+     "dan": "eis",
+     "waarom": "Hoog risico: een buitenlandse overheid of de leverancier mag de software die jij beheert niet op afstand kunnen stilleggen (ECSF SOV-1: doordraaien bij een verzoek tot staken; CADA bijlage II 2.1 (i) en (j))."
+    },
+    {
+     "als": {
+      "dienstmodel": [
+       "licentie",
+       "platform"
+      ],
+      "kritiek_proces": true
+     },
+     "dan": "eis",
+     "waarom": "Kritiek proces: uitschakeling op afstand is een direct continuïteitsrisico."
+    },
+    {
+     "als": {
+      "apparaten": true,
+      "hoog_risico": true
+     },
+     "dan": "eis",
+     "waarom": "Apparaten bij een hoog risico: ook die mogen niet op afstand uit te schakelen zijn."
+    }
+   ],
+   "anders": "Bij SaaS en beheer draait de dienst bij de leverancier: daar dekken het noodscenario en de exit dit risico. Zonder hoog risico of kritiek proces is de eis niet proportioneel.",
+   "gibit": null,
+   "passages": [
+    {
+     "id": "CADA-OP-AFSTAND",
+     "titel": "Functies op afstand blokkeren; broncode-audit en migratieplan bij software van buiten de EU",
+     "source": "cada",
+     "locator": "bijlage II, 2.1 (i) ii en (j)",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV1-DOORDRAAIEN",
+     "titel": "Doordraaien bij een verzoek tot staken of opschorten, of als de leverancier de support intrekt",
+     "source": "ecsf",
+     "locator": "§2, SOV-1",
      "nagelezen": false
     }
    ]
@@ -2301,6 +3248,27 @@ window.DATA = {
      "titel": "Herstel zonder leverancier",
      "source": "handreiking-cloud",
      "locator": "bijlage 10, P10 (risico R6); selectie per BBN §4.3",
+     "nagelezen": false
+    },
+    {
+     "id": "GEMMA-S1-HERSTEL",
+     "titel": "S1: maximale isolatie en volledig autonoom herstel",
+     "source": "gemma",
+     "locator": "S1 Hoog geclassificeerd (VNG Handreiking cloud, bijlage 8)",
+     "nagelezen": false
+    },
+    {
+     "id": "DORA-30-3C",
+     "titel": "Bedrijfsnoodplannen invoeren en testen",
+     "source": "dora",
+     "locator": "art. 30 lid 3 onder c",
+     "nagelezen": false
+    },
+    {
+     "id": "TZ-BACKUP",
+     "titel": "Back-ups bij voorkeur on-premise of buiten de primaire cloud",
+     "source": "toezichthouders-digitale-autonomie",
+     "locator": "Hoofdstuk over continuïteit",
      "nagelezen": false
     }
    ]
@@ -2483,6 +3451,13 @@ window.DATA = {
      "source": "handreiking-cloud",
      "locator": "bijlage 10, P11 (risico R6); selectie per BBN §4.3",
      "nagelezen": false
+    },
+    {
+     "id": "DORA-30-3C",
+     "titel": "Bedrijfsnoodplannen invoeren en testen",
+     "source": "dora",
+     "locator": "art. 30 lid 3 onder c",
+     "nagelezen": false
     }
    ]
   },
@@ -2525,6 +3500,34 @@ window.DATA = {
      "titel": "Periodieke rapportage crisisbestendigheid Profiel C",
      "source": "svb-maatregelenbibliotheek",
      "locator": "maatregel C-OS-19 (profiel C); onderliggend: Wwke/CER | aantoonbaarheid",
+     "nagelezen": false
+    },
+    {
+     "id": "CADA-DERDELANDCONTROLE",
+     "titel": "Maatregelen tegen zeggenschap van een derde land: toegang, continuïteit, sancties",
+     "source": "cada",
+     "locator": "bijlage II, 2.1 (g) i-iv",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV1-DOORDRAAIEN",
+     "titel": "Doordraaien bij een verzoek tot staken of opschorten, of als de leverancier de support intrekt",
+     "source": "ecsf",
+     "locator": "§2, SOV-1",
+     "nagelezen": false
+    },
+    {
+     "id": "ECSF-SOV2-EXPORTCONTROLE",
+     "titel": "Internationale regimes zoals exportcontrole",
+     "source": "ecsf",
+     "locator": "§2, SOV-2",
+     "nagelezen": false
+    },
+    {
+     "id": "RCB-3.2",
+     "titel": "Getoetst exitplan met twee scenario's",
+     "source": "rijks-cloudbeleid",
+     "locator": "§3.2 Exit-plan",
      "nagelezen": false
     },
     {
@@ -2572,6 +3575,13 @@ window.DATA = {
      "source": "svb-maatregelenbibliotheek",
      "locator": "maatregel A-OS-08 (profiel A); onderliggend: Rijksbrede Handreiking IT-sourcing | 5.1 | basis",
      "nagelezen": false
+    },
+    {
+     "id": "DORA-30-2D",
+     "titel": "Toegang, herstel en teruggave van gegevens, ook bij insolventie of beëindiging",
+     "source": "dora",
+     "locator": "art. 30 lid 2 onder d",
+     "nagelezen": false
     }
    ]
   },
@@ -2583,7 +3593,7 @@ window.DATA = {
    "varianten": {
     "gunning": {
      "vorm": "gunningscriterium",
-     "tekst": "Gunningscriterium: hoe borgt de inschrijver dat opdrachtgever doordraait als de dienst, de leverancier of zijn jurisdictie wegvalt? (VNG bijlage 11, EMVI6)."
+     "tekst": "Gunningscriterium: hoe borgt de inschrijver dat opdrachtgever doordraait als de dienst, de leverancier of zijn jurisdictie wegvalt? Beoordeeld op onafhankelijk herstel, geo-redundantie, spreiding over leveranciers en failover (VNG bijlage 11, EMVI1 en EMVI6)."
     }
    },
    "regels": [
@@ -2605,6 +3615,13 @@ window.DATA = {
      "source": "handreiking-cloud",
      "locator": "bijlage 11, EMVI6",
      "nagelezen": true
+    },
+    {
+     "id": "EMVI-1",
+     "titel": "EMVI1: marktspreiding en afhankelijkheden",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 11, EMVI1 Marktspreiding en afhankelijkheden",
+     "nagelezen": false
     }
    ]
   },
@@ -2692,22 +3709,36 @@ window.DATA = {
    "source": "ecsf",
    "locator": "SEAL-niveaus (Sovereignty Effective Assurance Levels)"
   },
+  "vergelijking": [
+   {
+    "source": "svb-handreiking-profielen",
+    "locator": "§2.4.1 Relatie met SEAL (indicatief)"
+   },
+   {
+    "source": "gemma",
+    "locator": "S1-S4 (VNG Handreiking cloud, bijlage 8); koppeling aan SEAL door het team"
+   }
+  ],
   "niveaus": {
    "SEAL-1": {
     "titel": "Juridische soevereiniteit",
-    "uitleg": "EU-recht is formeel van toepassing, maar beperkt afdwingbaar."
+    "uitleg": "EU-recht is formeel van toepassing, maar beperkt afdwingbaar.",
+    "ook": "GEMMA S4 (marktcloud)"
    },
    "SEAL-2": {
     "titel": "Datasoevereiniteit",
-    "uitleg": "EU-recht geldt en is afdwingbaar; er blijven wezenlijke afhankelijkheden buiten de EU."
+    "uitleg": "EU-recht geldt en is afdwingbaar; er blijven wezenlijke afhankelijkheden buiten de EU.",
+    "ook": "SVB-profiel A; GEMMA S3 (EU/NL-cloud met eisen)"
    },
    "SEAL-3": {
     "titel": "Digitale weerbaarheid",
-    "uitleg": "Wezenlijke invloed vanuit de EU; zeggenschap van buiten de EU is marginaal."
+    "uitleg": "Wezenlijke invloed vanuit de EU; zeggenschap van buiten de EU is marginaal.",
+    "ook": "SVB-profiel B; GEMMA S2 (soevereine overheidscloud)"
    },
    "SEAL-4": {
     "titel": "Volledige digitale soevereiniteit",
-    "uitleg": "Technologie en beheer volledig onder EU-zeggenschap, alleen onder EU-recht."
+    "uitleg": "Technologie en beheer volledig onder EU-zeggenschap, alleen onder EU-recht.",
+    "ook": "SVB-profiel C (selectief); GEMMA S1 (hoog geclassificeerd)"
    }
   }
  },
@@ -2798,13 +3829,65 @@ window.DATA = {
   }
  ],
  "bronnen": {
+  "aanbestedingsrichtlijn-2014-24": {
+   "name": "Directive 2014/24/EU on public procurement",
+   "url": "https://eur-lex.europa.eu/eli/dir/2014/24/oj"
+  },
+  "aanbestedingswet": {
+   "name": "Aanbestedingswet 2012 and Aanbestedingsbesluit",
+   "url": "https://wetten.overheid.nl/BWBR0032203"
+  },
   "abro": {
    "name": "Algemene Beveiligingseisen voor Rijksoverheidsopdrachten (ABRO 2026)",
    "url": "https://open.overheid.nl/details/a13699d9-fcf4-43ef-b282-ece9519e9b81"
   },
+  "ai-act": {
+   "name": "AI Act (EU)",
+   "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+  },
+  "ams-inkooptool-lijst": {
+   "name": "Requirement library of the DACC procurement-requirements tool",
+   "url": null
+  },
+  "archiefwet": {
+   "name": "Archiefwet",
+   "url": "https://zoek.officielebekendmakingen.nl/stb-2026-149.html"
+  },
+  "atlas-svb": {
+   "name": "ATLAS (Assessment Tool voor Leveranciers, Autonomie en Soevereiniteit), SVB",
+   "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/ATLAS_v0.7.html"
+  },
   "avg": {
    "name": "Algemene verordening gegevensbescherming (AVG / GDPR)",
    "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+  },
+  "bio2": {
+   "name": "Baseline Informatiebeveiliging Overheid 2 (BIO2)",
+   "url": "https://www.bio-overheid.nl"
+  },
+  "bzk-referentiekader": {
+   "name": "Referentiekader digitale autonomie (BZK)",
+   "url": null
+  },
+  "cada": {
+   "name": "Cloud and AI Development Act (CADA, EU proposal)",
+   "url": "https://digital-strategy.ec.europa.eu/en/library/proposal-cloud-and-ai-development-act-cada"
+  },
+  "cbw": {
+   "name": "Cyberbeveiligingswet (Cbw, Dutch implementation of NIS2)",
+   "url": "https://www.eerstekamer.nl/wetsvoorstel/36764_cyberbeveiligingswet"
+  },
+  "cer-richtlijn": {
+   "name": "Critical Entities Resilience directive (EU) 2022/2557",
+   "url": "https://eur-lex.europa.eu/eli/dir/2022/2557/oj"
+  },
+  "cra": {
+   "name": "Cyber Resilience Act (EU)",
+   "url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj"
+  },
+  "dacc-volwassenheidsmodel": {
+   "name": "Volwassenheidsmodel Digitale Autonomie (DACC)",
+   "url": "https://vng.nl/nieuws/nieuw-model-geeft-gemeenten-meer-grip-op-digitale-autonomie"
   },
   "data-act": {
    "name": "Data Act (EU)",
@@ -2814,21 +3897,77 @@ window.DATA = {
    "name": "Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU)",
    "url": "https://www.dictu.nl/sites/default/files/bestanden/website/DICTU%20Toetsingsinstrument%20Soevereiniteit%20Clouddiensten%20v1.0.1.pdf"
   },
+  "dora": {
+   "name": "Digital Operational Resilience Act (DORA)",
+   "url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj"
+  },
+  "dpia-framework": {
+   "name": "DPIA framework",
+   "url": "https://www.kcbr.nl/sites/default/files/2026-08/088_T1_20260818%20Model%20DPIA%20Rijksdienst.pdf"
+  },
   "ecsf": {
    "name": "European Cloud Sovereignty Framework (SEAL levels)",
    "url": "https://commission.europa.eu/document/download/09579818-64a6-4dd5-9577-446ab6219113_en?filename=Cloud-Sovereignty-Framework.pdf"
+  },
+  "eurostack-buy-european": {
+   "name": "EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement",
+   "url": "https://eurostack.eu/wp-content/uploads/2025/09/a-proposed-framework-for-a-buy-european-regulation-of-strategic-digital-procurement-29-09-25.pdf"
+  },
+  "gemma": {
+   "name": "GEMMA (Gemeentelijke Model Architectuur)",
+   "url": "https://www.gemmaonline.nl"
   },
   "gibit": {
    "name": "GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT)",
    "url": "https://vng.nl/artikelen/gebruik-vng-model-algemene-inkoopvoorwaarden-of-gibit"
   },
+  "gids-proportionaliteit": {
+   "name": "Gids Proportionaliteit, 3e herziening",
+   "url": "https://www.pianoo.nl/sites/default/files/media/documents/2021-10/gids_proportionaliteit_3e_herziening-januari2022.pdf"
+  },
   "handreiking-cloud": {
    "name": "Handreiking Cloud",
    "url": "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf"
   },
+  "handreiking-exit": {
+   "name": "Handreiking exitstrategie en tijdlijnen / technologierisico's",
+   "url": null
+  },
+  "handreikingen-ict-sourcing": {
+   "name": "Rijksbrede handreiking IT-sourcing (BZK)",
+   "url": "https://www.digitaleoverheid.nl/wp-content/uploads/sites/8/2026/02/85096-BZK-Rijksbrede-Handreiking-IT-sourcing-TG.pdf"
+  },
+  "hent-amsterdam": {
+   "name": "HenT tender (Hosting en Technisch applicatiebeheer), gemeente Amsterdam",
+   "url": "https://www.tenderned.nl/aankondigingen/overzicht/391737"
+  },
+  "ibd-bio2-kritieke-processen": {
+   "name": "BIO2 kritieke processen gemeenten (IBD)",
+   "url": "https://www.informatiebeveiligingsdienst.nl/product/bio2-kritieke-processen-gemeenten/"
+  },
   "ibd-plc": {
    "name": "Proportioneel Leveranciers- en Contractmanagement (PLC), IBD",
    "url": "https://www.informatiebeveiligingsdienst.nl/plc-proportioneel-leveranciers-en-contractmanagement/"
+  },
+  "nis2": {
+   "name": "NIS2 directive (EU) 2022/2555",
+   "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj"
+  },
+  "nora": {
+   "name": "NORA (Nederlandse Overheid Referentie Architectuur)",
+   "url": "https://www.noraonline.nl"
+  },
+  "pianoo": {
+   "name": "PIANOo Expertisecentrum Aanbesteden",
+   "url": "https://www.pianoo.nl/"
+  },
+  "pianoo-derde-landen": {
+   "name": "PIANOo: Aanbesteden en derde landen",
+   "url": "https://www.pianoo.nl/nl/inkoopproces/fase-1-voorbereiden/inkoopstrategie/aanbesteden-en-derde-landen"
+  },
+  "quickscan-soevereiniteit": {
+   "name": "Quick scan soevereiniteit (Gemeente Venlo / VNG)",
+   "url": "https://vng.nl/artikelen/digitale-autonomie-wat-kunnen-gemeenten-nu-al-doen"
   },
   "rijks-cloudbeleid": {
    "name": "Rijksbreed cloudbeleid (revision of 3 July 2026)",
@@ -2838,9 +3977,832 @@ window.DATA = {
    "name": "Checklists soevereiniteit Profiel A, B en C (SVB, concept)",
    "url": "https://github.com/govtechnl/onegov3-inkooptafel/tree/main/resources/svb"
   },
+  "svb-handreiking-profielen": {
+   "name": "Handreiking Soevereiniteitsprofielen (SVB, hackathonversie)",
+   "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Soevereiniteitsprofielen.pdf"
+  },
+  "svb-kadernota": {
+   "name": "Kadernota bestuurlijke bandbreedtes digitale voorzieningenplaatsing (SVB, concept)",
+   "url": null
+  },
   "svb-maatregelenbibliotheek": {
    "name": "Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie)",
    "url": "https://github.com/govtechnl/onegov3-inkooptafel/blob/main/resources/svb/Handreiking_Maatregelen_en_bewijsvoering.pdf"
+  },
+  "toezichthouders-digitale-autonomie": {
+   "name": "De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI)",
+   "url": "https://www.acm.nl/system/files/documents/de-route-naar-digitale-autonomie.pdf"
+  },
+  "uavg": {
+   "name": "Uitvoeringswet Algemene verordening gegevensbescherming (UAVG)",
+   "url": "https://wetten.overheid.nl/BWBR0040940"
+  },
+  "vng-bestek-cloud": {
+   "name": "VNG handreiking Eisen aan gemeentelijke cloudvoorzieningen (with PvE and award criteria, incl. PaaS / IaaS)",
+   "url": "https://vng.nl/sites/default/files/2026-07/handreiking-cloud-voor-gemeenten.pdf"
+  },
+  "vng-position-paper-digitale-autonomie": {
+   "name": "VNG position paper Digitale autonomie",
+   "url": "https://vng.nl/sites/default/files/2025-10/position-paper-digitale-autonomie.pdf"
+  },
+  "wet-bag": {
+   "name": "Wet basisregistratie adressen en gebouwen (Wet BAG)",
+   "url": "https://wetten.overheid.nl/BWBR0023466"
+  },
+  "woo": {
+   "name": "Wet open overheid (Woo)",
+   "url": "https://wetten.overheid.nl/BWBR0045754"
+  },
+  "wwke": {
+   "name": "Wet weerbaarheid kritieke entiteiten (Wwke, Dutch implementation of the EU CER directive)",
+   "url": "https://zoek.officielebekendmakingen.nl/kst-36765-3.html"
+  }
+ },
+ "register": {
+  "avg": {
+   "rol": [
+    "passages"
+   ],
+   "hoe": "Art. 28 (verwerker, subverwerkers) en art. 44 (doorgifte) als passages; art. 35 (DPIA) valt buiten soevereiniteit.",
+   "afwijking": null,
+   "via": [],
+   "passages": 4,
+   "soevereiniteit": 3,
+   "bouwstenen": [
+    "B-LOCATIE",
+    "B-VERWERKER"
+   ],
+   "categorie": "nl-law"
+  },
+  "uavg": {
+   "rol": [
+    "via"
+   ],
+   "hoe": "Gelezen; geen aanvulling op de AVG die de inkoop van soevereiniteit raakt.",
+   "afwijking": null,
+   "via": [
+    "avg"
+   ],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "nl-law"
+  },
+  "woo": {
+   "rol": [
+    "passages"
+   ],
+   "hoe": "Art. 6.1: digitale documenten duurzaam toegankelijk, ook bij een leverancier; gedekt door de export-eis.",
+   "afwijking": null,
+   "via": [],
+   "passages": 1,
+   "soevereiniteit": 1,
+   "bouwstenen": [
+    "B-EXPORT"
+   ],
+   "categorie": "nl-law"
+  },
+  "archiefwet": {
+   "rol": [
+    "passages"
+   ],
+   "hoe": "Art. 3: archiefbescheiden in goede staat en toegankelijk; gedekt door de export-eis.",
+   "afwijking": null,
+   "via": [],
+   "passages": 1,
+   "soevereiniteit": 1,
+   "bouwstenen": [
+    "B-EXPORT"
+   ],
+   "categorie": "nl-law"
+  },
+  "wwke": {
+   "rol": [
+    "via"
+   ],
+   "hoe": "Geldt alleen voor aangewezen kritieke entiteiten; komt binnen via de SVB-maatregelen die ernaar verwijzen.",
+   "afwijking": null,
+   "via": [
+    "svb-maatregelenbibliotheek"
+   ],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "nl-law"
+  },
+  "cer-richtlijn": {
+   "rol": [
+    "via"
+   ],
+   "hoe": "Omgezet in de Wwke.",
+   "afwijking": null,
+   "via": [
+    "wwke"
+   ],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "eu-law"
+  },
+  "cbw": {
+   "rol": [
+    "passages",
+    "regels"
+   ],
+   "hoe": "Zorgplicht van de gemeente als essentiële entiteit (eigen organisatie, buiten het advies); kritieke processen zijn een vraag.",
+   "afwijking": null,
+   "via": [],
+   "passages": 1,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "nl-law"
+  },
+  "nis2": {
+   "rol": [
+    "via"
+   ],
+   "hoe": "Omgezet in de Cbw.",
+   "afwijking": null,
+   "via": [
+    "cbw"
+   ],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "eu-law"
+  },
+  "data-act": {
+   "rol": [
+    "passages",
+    "regels"
+   ],
+   "hoe": "Art. 25 (overstap), art. 32 (toegang door overheden van derde landen) en de rechten op gegevens van apparaten.",
+   "afwijking": null,
+   "via": [],
+   "passages": 3,
+   "soevereiniteit": 3,
+   "bouwstenen": [
+    "B-APPARATEN",
+    "B-OVERSTAP-DATAACT",
+    "B-VORDERINGEN"
+   ],
+   "categorie": "eu-law"
+  },
+  "ai-act": {
+   "rol": [
+    "passages"
+   ],
+   "hoe": "Art. 13 en 26 gelezen: plichten rond AI met een hoog risico zijn compliance, geen soevereiniteit. Het soevereiniteitsdeel van AI (training, plaats van verwerking) komt uit SVB, ECSF en CADA.",
+   "afwijking": null,
+   "via": [],
+   "passages": 2,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "eu-law"
+  },
+  "cra": {
+   "rol": [
+    "passages"
+   ],
+   "hoe": "SBOM (bijlage I deel II punt 1), ondersteuningsperiode (art. 13 lid 8) en kosteloze updates: de bouwstenen SBOM en ondersteuningstermijn. CE-markering valt buiten soevereiniteit.",
+   "afwijking": null,
+   "via": [],
+   "passages": 4,
+   "soevereiniteit": 3,
+   "bouwstenen": [
+    "B-SBOM",
+    "B-UPDATES"
+   ],
+   "categorie": "eu-law"
+  },
+  "dora": {
+   "rol": [
+    "passages"
+   ],
+   "hoe": "Geldt niet voor gemeenten. Art. 30 (contractbepalingen) gebruikt als referentie: het advies dekt locatie, teruggave, melding, noodplannen, audit en exit met overgangsperiode.",
+   "afwijking": null,
+   "via": [],
+   "passages": 7,
+   "soevereiniteit": 6,
+   "bouwstenen": [
+    "B-AUDIT",
+    "B-BACKUP",
+    "B-EXIT",
+    "B-EXIT-CONTINUITEIT",
+    "B-EXPORT",
+    "B-FAILLISSEMENT",
+    "B-LOCATIE",
+    "B-OVERNAME",
+    "B-UITWIJK"
+   ],
+   "categorie": "eu-law"
+  },
+  "cada": {
+   "rol": [
+    "passages"
+   ],
+   "hoe": "Voorstel, nog geen recht. Art. 29, 30 en de criteria voor assurance level 1 en 2 (bijlage II) als passages: signaal van wat eraan komt. Nieuw door CADA: SBOM en geen uitschakeling op afstand.",
+   "afwijking": "Vestiging in de EU (bijlage II 1.1 (a)) nemen we niet over als eis maar als gunningscriterium: herkomst is nooit een eis zolang de wet het niet voorschrijft (PIANOo derde landen).",
+   "via": [],
+   "passages": 15,
+   "soevereiniteit": 13,
+   "bouwstenen": [
+    "B-AI",
+    "B-BEHEER-EER",
+    "B-CONTROLPLANE",
+    "B-ESCROW",
+    "B-JURISDICTIE-GUNNING",
+    "B-JURISDICTIE-INFO",
+    "B-KETEN",
+    "B-LOCATIE",
+    "B-NOODSCENARIO",
+    "B-OP-AFSTAND",
+    "B-RESTRISICO",
+    "B-SBOM",
+    "B-SUBVERWERKERS",
+    "B-VORDERINGEN"
+   ],
+   "categorie": "eu-law"
+  },
+  "aanbestedingswet": {
+   "rol": [
+    "regels"
+   ],
+   "hoe": "Proportionaliteit (art. 1.10): de zwaardere variant alleen als een antwoord daar aanleiding toe geeft; percelen (art. 1.5) in de spreidingsafweging.",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "nl-law"
+  },
+  "aanbestedingsrichtlijn-2014-24": {
+   "rol": [
+    "via"
+   ],
+   "hoe": "Omgezet in de Aanbestedingswet 2012.",
+   "afwijking": null,
+   "via": [
+    "aanbestedingswet"
+   ],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "eu-law"
+  },
+  "wet-bag": {
+   "rol": [
+    "passages",
+    "regels"
+   ],
+   "hoe": "Aansluiting op de landelijke voorziening en doorlooptijd (functioneel, buiten soevereiniteit); basisregistraties zijn een vraag.",
+   "afwijking": null,
+   "via": [],
+   "passages": 2,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "nl-law"
+  },
+  "ecsf": {
+   "rol": [
+    "passages",
+    "regels"
+   ],
+   "hoe": "SEAL-0 t/m 4 bepalen het niveau vooraf. Alle factoren van SOV-1 t/m SOV-8 zijn passages: elk gedekt door een bouwsteen, of met reden buiten (economisch, herkomst, duurzaamheid, certificering).",
+   "afwijking": null,
+   "via": [],
+   "passages": 31,
+   "soevereiniteit": 25,
+   "bouwstenen": [
+    "B-AI",
+    "B-AUDIT",
+    "B-BEHEER-EER",
+    "B-BEHEERTOEGANG",
+    "B-CONTROLPLANE",
+    "B-ESCROW",
+    "B-EXIT",
+    "B-INRICHTING",
+    "B-JURISDICTIE-GUNNING",
+    "B-JURISDICTIE-INFO",
+    "B-KETEN",
+    "B-LOCATIE",
+    "B-LOCKIN-GUNNING",
+    "B-NOODSCENARIO",
+    "B-OP-AFSTAND",
+    "B-OVERNAME",
+    "B-RECHT",
+    "B-SBOM",
+    "B-SLEUTELS",
+    "B-STANDAARDEN",
+    "B-SUBVERWERKERS",
+    "B-VORDERINGEN"
+   ],
+   "categorie": "eu-framework"
+  },
+  "gemma": {
+   "rol": [
+    "passages",
+    "regels"
+   ],
+   "hoe": "De soevereiniteitsniveaus S1-S4 (via de VNG Handreiking cloud, bijlage 8): hun eisen zijn passages; de indicatieve koppeling aan SEAL staat in seal.yaml.",
+   "afwijking": "S3 noemt spreiding 'verplicht'. Wij vragen de spreidingsafweging alleen bij een kritiek proces met weinig alternatieven: voor één opdracht in de bedrijfsvoering is meer niet proportioneel.",
+   "via": [],
+   "passages": 17,
+   "soevereiniteit": 15,
+   "bouwstenen": [
+    "B-BACKUP",
+    "B-BEHEER-EER",
+    "B-CONTROLPLANE",
+    "B-EXIT",
+    "B-JURISDICTIE-GUNNING",
+    "B-JURISDICTIE-INFO",
+    "B-LOCATIE",
+    "B-RESTRISICO",
+    "B-SLEUTELS",
+    "B-SPREIDING",
+    "B-STANDAARDEN",
+    "B-SUBVERWERKERS",
+    "B-VORDERINGEN"
+   ],
+   "categorie": "framework"
+  },
+  "nora": {
+   "rol": [
+    "passages"
+   ],
+   "hoe": "De 17 architectuurprincipes gelezen: NAP07 (modulair) en NAP08 (standaardiseer) raken V4; de rest gaat over dienstverlening.",
+   "afwijking": null,
+   "via": [],
+   "passages": 3,
+   "soevereiniteit": 2,
+   "bouwstenen": [
+    "B-STANDAARDEN"
+   ],
+   "categorie": "framework"
+  },
+  "bio2": {
+   "rol": [
+    "passages"
+   ],
+   "hoe": "Overheidsmaatregelen bij leveranciersrelaties (5.19-5.23), continuïteit (5.30) en back-up (8.13) als passages; het meeste is beveiliging, de keten- en exitmaatregelen zijn gedekt.",
+   "afwijking": null,
+   "via": [],
+   "passages": 10,
+   "soevereiniteit": 7,
+   "bouwstenen": [
+    "B-AUDIT",
+    "B-EXIT",
+    "B-KETEN",
+    "B-OVERNAME",
+    "B-RECHT",
+    "B-SUBVERWERKERS"
+   ],
+   "categorie": "framework"
+  },
+  "dpia-framework": {
+   "rol": [
+    "passages"
+   ],
+   "hoe": "Model DPIA Rijksdienst (aug 2026): onderdeel 3.8 Verwerkingslocaties (doorgifte buiten de EER, DTIA) hoort bij de afweging van het jurisdictierisico.",
+   "afwijking": null,
+   "via": [],
+   "passages": 2,
+   "soevereiniteit": 1,
+   "bouwstenen": [
+    "B-RESTRISICO"
+   ],
+   "categorie": "framework"
+  },
+  "ibd-plc": {
+   "rol": [
+    "passages"
+   ],
+   "hoe": "Contracteisen PLC: normatieve basisset en borgingsniveaus.",
+   "afwijking": null,
+   "via": [],
+   "passages": 34,
+   "soevereiniteit": 22,
+   "bouwstenen": [
+    "B-AUDIT",
+    "B-BACKUP",
+    "B-BEHEERTOEGANG",
+    "B-ESCROW",
+    "B-EXIT",
+    "B-KETEN",
+    "B-LOCATIE",
+    "B-OVERNAME",
+    "B-RESELLER",
+    "B-SUBVERWERKERS",
+    "B-UITWIJK"
+   ],
+   "categorie": "framework"
+  },
+  "ibd-bio2-kritieke-processen": {
+   "rol": [
+    "regels"
+   ],
+   "hoe": "De lijst kritieke processen gemeenten is de toets bij de vraag of het proces kritiek is.",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "dataset"
+  },
+  "dacc-volwassenheidsmodel": {
+   "rol": [
+    "niet"
+   ],
+   "hoe": "Online vragenlijst achter een login (volwassenheidsmodel.digitaal-autonoom.nl); beoordeelt primaire processen, niet een aanbesteding. Beschrijving gelezen (VNG-nieuwsbericht).",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "framework"
+  },
+  "bzk-referentiekader": {
+   "rol": [
+    "niet"
+   ],
+   "hoe": "Nog niet gepubliceerd (aangekondigd voor Q2/Q3 2026, op 9 dec 2026 niet gevonden).",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "framework"
+  },
+  "atlas-svb": {
+   "rol": [
+    "via"
+   ],
+   "hoe": "Mock-up van de SVB; de maatregelen en profielen zelf zijn verwerkt.",
+   "afwijking": null,
+   "via": [
+    "svb-maatregelenbibliotheek",
+    "svb-handreiking-profielen"
+   ],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "practice"
+  },
+  "handreiking-cloud": {
+   "rol": [
+    "passages"
+   ],
+   "hoe": "Bijlage 10 (PvE, met BBN-selectie) en bijlage 11 (alle zes EMVI-criteria).",
+   "afwijking": null,
+   "via": [],
+   "passages": 67,
+   "soevereiniteit": 65,
+   "bouwstenen": [
+    "B-AUDIT",
+    "B-BACKUP",
+    "B-BEHEERTOEGANG",
+    "B-CONTINUITEIT-GUNNING",
+    "B-CONTROLPLANE",
+    "B-ESCROW",
+    "B-EXIT",
+    "B-EXIT-CONTINUITEIT",
+    "B-EXPORT",
+    "B-GEZAMENLIJK",
+    "B-HEROVERWEGING",
+    "B-INRICHTING",
+    "B-JURISDICTIE-GUNNING",
+    "B-LOCKIN-GUNNING",
+    "B-OVERNAME",
+    "B-RESTRISICO",
+    "B-SPREIDING",
+    "B-STANDAARDEN",
+    "B-SUBVERWERKERS",
+    "B-UITWIJK",
+    "B-UPDATES",
+    "B-VORDERINGEN"
+   ],
+   "categorie": "guidance"
+  },
+  "vng-bestek-cloud": {
+   "rol": [
+    "via"
+   ],
+   "hoe": "Hetzelfde document als de VNG Handreiking cloud ('basis-bestek'): PvE en EMVI zijn daar verwerkt.",
+   "afwijking": null,
+   "via": [
+    "handreiking-cloud"
+   ],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "procurement"
+  },
+  "handreikingen-ict-sourcing": {
+   "rol": [
+    "via",
+    "regels"
+   ],
+   "hoe": "Onderliggend bij 15 SVB-maatregelen; de leveringsvormen bepalen de vraag naar het dienstmodel, C-2.7 de spreidingsafweging.",
+   "afwijking": null,
+   "via": [
+    "svb-maatregelenbibliotheek"
+   ],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "guidance"
+  },
+  "handreiking-exit": {
+   "rol": [
+    "niet"
+   ],
+   "hoe": "Niet openbaar gevonden (9 dec 2026). Exit komt via VNG, IBD, GIBIT, BIO2, DORA (referentie) en de Data Act.",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "guidance"
+  },
+  "gibit": {
+   "rol": [
+    "passages",
+    "regels"
+   ],
+   "hoe": "Bij elke bouwsteen staat welk GIBIT-artikel hem al (deels) regelt.",
+   "afwijking": null,
+   "via": [],
+   "passages": 4,
+   "soevereiniteit": 3,
+   "bouwstenen": [
+    "B-FAILLISSEMENT",
+    "B-OVERNAME",
+    "B-SBOM"
+   ],
+   "categorie": "procurement"
+  },
+  "dictu-toetsingsinstrument": {
+   "rol": [
+    "passages"
+   ],
+   "hoe": "15 criteria: functionele criteria als eis (SEAL-4) of wens; schaalcriteria als gunningscriterium.",
+   "afwijking": null,
+   "via": [],
+   "passages": 19,
+   "soevereiniteit": 19,
+   "bouwstenen": [
+    "B-BEHEER-EER",
+    "B-BEHEERTOEGANG",
+    "B-CONTROLPLANE",
+    "B-ESCROW",
+    "B-EXIT",
+    "B-EXPORT",
+    "B-LOCATIE",
+    "B-OVERNAME",
+    "B-RECHT",
+    "B-SLEUTELS",
+    "B-SUBVERWERKERS",
+    "B-VORDERINGEN"
+   ],
+   "categorie": "guidance"
+  },
+  "gids-proportionaliteit": {
+   "rol": [
+    "regels"
+   ],
+   "hoe": "Voorschrift 3.5 G, certificaten 'of gelijkwaardig', en het mildere middel (escrow in plaats van een omzeteis).",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "guidance"
+  },
+  "pianoo-derde-landen": {
+   "rol": [
+    "regels"
+   ],
+   "hoe": "Herkomst van de leverancier nooit als knock-out; de test bewaakt dat.",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "guidance"
+  },
+  "pianoo": {
+   "rol": [
+    "niet"
+   ],
+   "hoe": "Algemene inkoopkennis (sector ICT gelezen); geen eisen of regels over soevereiniteit.",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "guidance"
+  },
+  "quickscan-soevereiniteit": {
+   "rol": [
+    "niet"
+   ],
+   "hoe": "Alleen na aanmelding (soevereiniteit@venlo.nl); de VNG-pagina die hem beschrijft, is gelezen.",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "procurement"
+  },
+  "ams-inkooptool-lijst": {
+   "rol": [
+    "niet"
+   ],
+   "hoe": "Niet met teams gedeeld (strategisch gevoelig; de jury gebruikt hem als checklist).",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "dataset"
+  },
+  "abro": {
+   "rol": [
+    "passages"
+   ],
+   "hoe": "Datalocatie (H5) en sleutelbeheer (5.4.1) als referentie bij gerubriceerde gegevens.",
+   "afwijking": null,
+   "via": [],
+   "passages": 2,
+   "soevereiniteit": 2,
+   "bouwstenen": [
+    "B-LOCATIE",
+    "B-SLEUTELS"
+   ],
+   "categorie": "framework"
+  },
+  "svb-maatregelenbibliotheek": {
+   "rol": [
+    "passages"
+   ],
+   "hoe": "Alle 113 maatregelen behalve 4 organisatiespecifieke, per profiel A/B/C.",
+   "afwijking": null,
+   "via": [],
+   "passages": 110,
+   "soevereiniteit": 79,
+   "bouwstenen": [
+    "B-AI",
+    "B-AUDIT",
+    "B-BACKUP",
+    "B-BEHEER-EER",
+    "B-BEHEERTOEGANG",
+    "B-CONTROLPLANE",
+    "B-EXIT",
+    "B-EXIT-CONTINUITEIT",
+    "B-EXPORT",
+    "B-FAILLISSEMENT",
+    "B-INRICHTING",
+    "B-JURISDICTIE-GUNNING",
+    "B-JURISDICTIE-INFO",
+    "B-LOCATIE",
+    "B-NOODSCENARIO",
+    "B-OVERNAME",
+    "B-RESTRISICO",
+    "B-SLEUTELS",
+    "B-SPREIDING",
+    "B-STANDAARDEN",
+    "B-SUBVERWERKERS",
+    "B-UITWIJK",
+    "B-VORDERINGEN"
+   ],
+   "categorie": "dataset"
+  },
+  "svb-handreiking-profielen": {
+   "rol": [
+    "regels"
+   ],
+   "hoe": "De koppeling van profiel A/B/C aan SEAL-2/3/4 (§2.4.1, indicatief) staat in seal.yaml.",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "guidance"
+  },
+  "svb-checklists": {
+   "rol": [
+    "passages",
+    "via"
+   ],
+   "hoe": "De criteria overlappen met de maatregelen; de kern/verdieping/signaal-structuur is gebruikt.",
+   "afwijking": null,
+   "via": [
+    "svb-maatregelenbibliotheek"
+   ],
+   "passages": 2,
+   "soevereiniteit": 2,
+   "bouwstenen": [
+    "B-BEHEERTOEGANG",
+    "B-JURISDICTIE-INFO"
+   ],
+   "categorie": "guidance"
+  },
+  "svb-kadernota": {
+   "rol": [
+    "niet"
+   ],
+   "hoe": "Alleen gedeeld via Alkemio: mag niet in de repository of de tool.",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "policy"
+  },
+  "rijks-cloudbeleid": {
+   "rol": [
+    "passages"
+   ],
+   "hoe": "Referentie voor gemeenten: risicoanalyse en restrisico, getoetst exitplan met twee scenario's, sleutels, bijzondere en gerubriceerde gegevens, essentiële entiteiten, DTIA.",
+   "afwijking": null,
+   "via": [],
+   "passages": 8,
+   "soevereiniteit": 8,
+   "bouwstenen": [
+    "B-EXIT",
+    "B-LOCATIE",
+    "B-NOODSCENARIO",
+    "B-RESTRISICO",
+    "B-SLEUTELS"
+   ],
+   "categorie": "policy"
+  },
+  "toezichthouders-digitale-autonomie": {
+   "rol": [
+    "passages"
+   ],
+   "hoe": "De aanbevelingen (concrete eisen, geteste exit, lock-in meewegen, gezamenlijk inkopen, back-ups buiten de cloud) als passages.",
+   "afwijking": null,
+   "via": [],
+   "passages": 5,
+   "soevereiniteit": 5,
+   "bouwstenen": [
+    "B-BACKUP",
+    "B-EXIT",
+    "B-HEROVERWEGING",
+    "B-LOCATIE",
+    "B-SPREIDING",
+    "B-STANDAARDEN"
+   ],
+   "categorie": "policy"
+  },
+  "vng-position-paper-digitale-autonomie": {
+   "rol": [
+    "passages"
+   ],
+   "hoe": "Open source en open standaarden gezamenlijk inkopen; exitprocedures.",
+   "afwijking": null,
+   "via": [],
+   "passages": 2,
+   "soevereiniteit": 2,
+   "bouwstenen": [
+    "B-EXIT",
+    "B-SPREIDING",
+    "B-STANDAARDEN"
+   ],
+   "categorie": "policy"
+  },
+  "eurostack-buy-european": {
+   "rol": [
+    "passages"
+   ],
+   "hoe": "Industrie-initiatief, geen overheidsbeleid. De vijf dimensies als passages.",
+   "afwijking": "EuroStack wil vestiging van de moeder in Europa als knock-out. Wij wegen dat mee als gunningscriterium op functionele afscherming; een knock-out op herkomst mag niet zonder wettelijke grondslag (PIANOo derde landen).",
+   "via": [],
+   "passages": 5,
+   "soevereiniteit": 4,
+   "bouwstenen": [
+    "B-BEHEER-EER",
+    "B-CONTROLPLANE",
+    "B-JURISDICTIE-GUNNING",
+    "B-LOCATIE",
+    "B-LOCKIN-GUNNING",
+    "B-SLEUTELS",
+    "B-STANDAARDEN"
+   ],
+   "categorie": "framework"
+  },
+  "hent-amsterdam": {
+   "rol": [
+    "casus"
+   ],
+   "hoe": "Aankondiging op TenderNed (391737): testcasus, alleen als voorgestelde antwoorden.",
+   "afwijking": null,
+   "via": [],
+   "passages": 0,
+   "soevereiniteit": 0,
+   "bouwstenen": [],
+   "categorie": "practice"
   }
  }
 };

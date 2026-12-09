@@ -1,0 +1,191 @@
+# Bronnenregister: hoe elke bron uit data/sources.yaml in pilot 2 is verwerkt. tests/test_bronnen.py dwingt af dat
+# geen bron ontbreekt en dat elke verwijzing klopt.
+#
+# rol (één of meer):
+#   passages  de bron levert passages aan de bibliotheek (pilot/bibliotheek* of aanvullingen/*.yaml). Elke passage
+#             heeft een soevereiniteitslabel en valt onder een bouwsteen, of staat met reden buiten (soevereiniteit.yaml).
+#   regels    de bron bepaalt hoe het model beslist. 'waar' wijst de plek aan: vraag:<id>, bouwsteen:<id>, seal,
+#             test:<naam van een test in tests/>, of een bestand onder submissions/pitch-n-patch/.
+#   via       de inhoud komt binnen via een andere bron ('via': de ids), bijvoorbeeld een richtlijn via de Nederlandse
+#             wet die hem omzet, of een document dat ook onder een ander id staat.
+#   casus     de bron is een testcasus ('casus': bestand in casussen/).
+#   niet      niet te verwerken; 'hoe' zegt waarom. Alleen als het echt niet kan: niet openbaar, of niet van toepassing.
+#
+# Waar we van een bron afwijken, staat dat in 'afwijking'.
+
+bronnen:
+  # ---------------------------------------------------------------- wetten
+  avg:
+    rol: [passages]
+    hoe: "Art. 28 (verwerker, subverwerkers) en art. 44 (doorgifte) als passages; art. 35 (DPIA) valt buiten soevereiniteit."
+  uavg:
+    rol: [via]
+    via: [avg]
+    hoe: "Gelezen; geen aanvulling op de AVG die de inkoop van soevereiniteit raakt."
+  woo:
+    rol: [passages]
+    hoe: "Art. 6.1: digitale documenten duurzaam toegankelijk, ook bij een leverancier; gedekt door de export-eis."
+  archiefwet:
+    rol: [passages]
+    hoe: "Art. 3: archiefbescheiden in goede staat en toegankelijk; gedekt door de export-eis."
+  wwke:
+    rol: [via]
+    via: [svb-maatregelenbibliotheek]
+    hoe: "Geldt alleen voor aangewezen kritieke entiteiten; komt binnen via de SVB-maatregelen die ernaar verwijzen."
+  cer-richtlijn:
+    rol: [via]
+    via: [wwke]
+    hoe: "Omgezet in de Wwke."
+  cbw:
+    rol: [passages, regels]
+    waar: ["vraag:kritiek_proces"]
+    hoe: "Zorgplicht van de gemeente als essentiële entiteit (eigen organisatie, buiten het advies); kritieke processen zijn een vraag."
+  nis2:
+    rol: [via]
+    via: [cbw]
+    hoe: "Omgezet in de Cbw."
+  data-act:
+    rol: [passages, regels]
+    waar: ["vraag:apparaten", "bouwsteen:B-OVERSTAP-DATAACT", "bouwsteen:B-VORDERINGEN"]
+    hoe: "Art. 25 (overstap), art. 32 (toegang door overheden van derde landen) en de rechten op gegevens van apparaten."
+  ai-act:
+    rol: [passages]
+    hoe: "Art. 13 en 26 gelezen: plichten rond AI met een hoog risico zijn compliance, geen soevereiniteit. Het soevereiniteitsdeel van AI (training, plaats van verwerking) komt uit SVB, ECSF en CADA."
+  cra:
+    rol: [passages]
+    hoe: "SBOM (bijlage I deel II punt 1), ondersteuningsperiode (art. 13 lid 8) en kosteloze updates: de bouwstenen SBOM en ondersteuningstermijn. CE-markering valt buiten soevereiniteit."
+  dora:
+    rol: [passages]
+    hoe: "Geldt niet voor gemeenten. Art. 30 (contractbepalingen) gebruikt als referentie: het advies dekt locatie, teruggave, melding, noodplannen, audit en exit met overgangsperiode."
+  cada:
+    rol: [passages]
+    hoe: "Voorstel, nog geen recht. Art. 29, 30 en de criteria voor assurance level 1 en 2 (bijlage II) als passages: signaal van wat eraan komt. Nieuw door CADA: SBOM en geen uitschakeling op afstand."
+    afwijking: "Vestiging in de EU (bijlage II 1.1 (a)) nemen we niet over als eis maar als gunningscriterium: herkomst is nooit een eis zolang de wet het niet voorschrijft (PIANOo derde landen)."
+  aanbestedingswet:
+    rol: [regels]
+    waar: ["bouwsteen:B-SPREIDING", "bronnen/regels-informatie-naar-eis.md"]
+    hoe: "Proportionaliteit (art. 1.10): de zwaardere variant alleen als een antwoord daar aanleiding toe geeft; percelen (art. 1.5) in de spreidingsafweging."
+  aanbestedingsrichtlijn-2014-24:
+    rol: [via]
+    via: [aanbestedingswet]
+    hoe: "Omgezet in de Aanbestedingswet 2012."
+  wet-bag:
+    rol: [passages, regels]
+    waar: ["vraag:basisregistratie", "bouwsteen:B-BASISREGISTRATIE"]
+    hoe: "Aansluiting op de landelijke voorziening en doorlooptijd (functioneel, buiten soevereiniteit); basisregistraties zijn een vraag."
+
+  # ---------------------------------------------------------------- kaders
+  ecsf:
+    rol: [passages, regels]
+    waar: ["seal"]
+    hoe: "SEAL-0 t/m 4 bepalen het niveau vooraf. Alle factoren van SOV-1 t/m SOV-8 zijn passages: elk gedekt door een bouwsteen, of met reden buiten (economisch, herkomst, duurzaamheid, certificering)."
+  gemma:
+    rol: [passages, regels]
+    waar: ["seal"]
+    hoe: "De soevereiniteitsniveaus S1-S4 (via de VNG Handreiking cloud, bijlage 8): hun eisen zijn passages; de indicatieve koppeling aan SEAL staat in seal.yaml."
+    afwijking: "S3 noemt spreiding 'verplicht'. Wij vragen de spreidingsafweging alleen bij een kritiek proces met weinig alternatieven: voor één opdracht in de bedrijfsvoering is meer niet proportioneel."
+  nora:
+    rol: [passages]
+    hoe: "De 17 architectuurprincipes gelezen: NAP07 (modulair) en NAP08 (standaardiseer) raken V4; de rest gaat over dienstverlening."
+  bio2:
+    rol: [passages]
+    hoe: "Overheidsmaatregelen bij leveranciersrelaties (5.19-5.23), continuïteit (5.30) en back-up (8.13) als passages; het meeste is beveiliging, de keten- en exitmaatregelen zijn gedekt."
+  dpia-framework:
+    rol: [passages]
+    hoe: "Model DPIA Rijksdienst (aug 2026): onderdeel 3.8 Verwerkingslocaties (doorgifte buiten de EER, DTIA) hoort bij de afweging van het jurisdictierisico."
+  ibd-plc:
+    rol: [passages]
+    hoe: "Contracteisen PLC: normatieve basisset en borgingsniveaus."
+  ibd-bio2-kritieke-processen:
+    rol: [regels]
+    waar: ["vraag:kritiek_proces"]
+    hoe: "De lijst kritieke processen gemeenten is de toets bij de vraag of het proces kritiek is."
+  dacc-volwassenheidsmodel:
+    rol: [niet]
+    hoe: "Online vragenlijst achter een login (volwassenheidsmodel.digitaal-autonoom.nl); beoordeelt primaire processen, niet een aanbesteding. Beschrijving gelezen (VNG-nieuwsbericht)."
+  bzk-referentiekader:
+    rol: [niet]
+    hoe: "Nog niet gepubliceerd (aangekondigd voor Q2/Q3 2026, op 9 dec 2026 niet gevonden)."
+  atlas-svb:
+    rol: [via]
+    via: [svb-maatregelenbibliotheek, svb-handreiking-profielen]
+    hoe: "Mock-up van de SVB; de maatregelen en profielen zelf zijn verwerkt."
+
+  # ---------------------------------------------------------------- handreikingen en inkoop
+  handreiking-cloud:
+    rol: [passages]
+    hoe: "Bijlage 10 (PvE, met BBN-selectie) en bijlage 11 (alle zes EMVI-criteria)."
+  vng-bestek-cloud:
+    rol: [via]
+    via: [handreiking-cloud]
+    hoe: "Hetzelfde document als de VNG Handreiking cloud ('basis-bestek'): PvE en EMVI zijn daar verwerkt."
+  handreikingen-ict-sourcing:
+    rol: [via, regels]
+    via: [svb-maatregelenbibliotheek]
+    waar: ["vraag:dienstmodel", "bouwsteen:B-SPREIDING"]
+    hoe: "Onderliggend bij 15 SVB-maatregelen; de leveringsvormen bepalen de vraag naar het dienstmodel, C-2.7 de spreidingsafweging."
+  handreiking-exit:
+    rol: [niet]
+    hoe: "Niet openbaar gevonden (9 dec 2026). Exit komt via VNG, IBD, GIBIT, BIO2, DORA (referentie) en de Data Act."
+  gibit:
+    rol: [passages, regels]
+    waar: ["pilot2/bouwstenen.yaml"]
+    hoe: "Bij elke bouwsteen staat welk GIBIT-artikel hem al (deels) regelt."
+  dictu-toetsingsinstrument:
+    rol: [passages]
+    hoe: "15 criteria: functionele criteria als eis (SEAL-4) of wens; schaalcriteria als gunningscriterium."
+  gids-proportionaliteit:
+    rol: [regels]
+    waar: ["bronnen/regels-informatie-naar-eis.md", "bouwsteen:B-ESCROW"]
+    hoe: "Voorschrift 3.5 G, certificaten 'of gelijkwaardig', en het mildere middel (escrow in plaats van een omzeteis)."
+  pianoo-derde-landen:
+    rol: [regels]
+    waar: ["test:test_herkomst_is_nooit_een_eis"]
+    hoe: "Herkomst van de leverancier nooit als knock-out; de test bewaakt dat."
+  pianoo:
+    rol: [niet]
+    hoe: "Algemene inkoopkennis (sector ICT gelezen); geen eisen of regels over soevereiniteit."
+  quickscan-soevereiniteit:
+    rol: [niet]
+    hoe: "Alleen na aanmelding (soevereiniteit@venlo.nl); de VNG-pagina die hem beschrijft, is gelezen."
+  ams-inkooptool-lijst:
+    rol: [niet]
+    hoe: "Niet met teams gedeeld (strategisch gevoelig; de jury gebruikt hem als checklist)."
+  abro:
+    rol: [passages]
+    hoe: "Datalocatie (H5) en sleutelbeheer (5.4.1) als referentie bij gerubriceerde gegevens."
+
+  # ---------------------------------------------------------------- SVB
+  svb-maatregelenbibliotheek:
+    rol: [passages]
+    hoe: "Alle 113 maatregelen behalve 4 organisatiespecifieke, per profiel A/B/C."
+  svb-handreiking-profielen:
+    rol: [regels]
+    waar: ["seal"]
+    hoe: "De koppeling van profiel A/B/C aan SEAL-2/3/4 (§2.4.1, indicatief) staat in seal.yaml."
+  svb-checklists:
+    rol: [passages, via]
+    via: [svb-maatregelenbibliotheek]
+    hoe: "De criteria overlappen met de maatregelen; de kern/verdieping/signaal-structuur is gebruikt."
+  svb-kadernota:
+    rol: [niet]
+    hoe: "Alleen gedeeld via Alkemio: mag niet in de repository of de tool."
+
+  # ---------------------------------------------------------------- beleid en visies
+  rijks-cloudbeleid:
+    rol: [passages]
+    hoe: "Referentie voor gemeenten: risicoanalyse en restrisico, getoetst exitplan met twee scenario's, sleutels, bijzondere en gerubriceerde gegevens, essentiële entiteiten, DTIA."
+  toezichthouders-digitale-autonomie:
+    rol: [passages]
+    hoe: "De aanbevelingen (concrete eisen, geteste exit, lock-in meewegen, gezamenlijk inkopen, back-ups buiten de cloud) als passages."
+  vng-position-paper-digitale-autonomie:
+    rol: [passages]
+    hoe: "Open source en open standaarden gezamenlijk inkopen; exitprocedures."
+  eurostack-buy-european:
+    rol: [passages]
+    hoe: "Industrie-initiatief, geen overheidsbeleid. De vijf dimensies als passages."
+    afwijking: "EuroStack wil vestiging van de moeder in Europa als knock-out. Wij wegen dat mee als gunningscriterium op functionele afscherming; een knock-out op herkomst mag niet zonder wettelijke grondslag (PIANOo derde landen)."
+  hent-amsterdam:
+    rol: [casus]
+    casus: hent-amsterdam.yaml
+    hoe: "Aankondiging op TenderNed (391737): testcasus, alleen als voorgestelde antwoorden."

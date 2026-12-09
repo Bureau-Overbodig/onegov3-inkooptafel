@@ -1,6 +1,9 @@
 casus: reseller-standaardprogrammatuur.yaml
 aannames:
   toegang_gegevens: false         # de raamovereenkomst als geheel: software die bij de GGD draait
+  persoonsgegevens: true          # de software verwerkt bij de GGD ook dossiers van cliënten
+  bijzondere_persoonsgegevens: true  # gezondheidsgegevens: GGD
+  gerubriceerd: false
   inrichting: false
   kritiek_proces: false
   ai: false
@@ -41,9 +44,18 @@ verwacht:
   B-FAILLISSEMENT: niet
   B-CONTINUITEIT-GUNNING: niet
   B-BASISREGISTRATIE: niet
+  B-SBOM: eis
+  B-UPDATES: eis
+  B-OP-AFSTAND: eis
 redenering: |
   Licenties via een reseller, software die bij de GGD draait: de leverancier heeft geen gegevens in handen, dus het
   grootste deel van de soevereiniteitseisen is niet van toepassing. Wat blijft: de eisen moeten bij de maker
   terechtkomen (de reseller toont dat aan), de gegevens moeten in een open formaat uit de software kunnen, open
   standaarden, Nederlands recht, en een meldplicht bij overname (support en updates kunnen wegvallen). Het advies is
   kort, en dat is juist: het toont de inkoper dat de rest bewust niet nodig is.
+
+  Na de verwerking van alle bronnen: de software draait bij de GGD, dus vraag je een SBOM (de CRA verplicht de maker
+  er een op te stellen, maar niet om hem te delen), een ondersteuningstermijn met kosteloze beveiligingsupdates (CRA
+  art. 13 lid 8) en, omdat er gezondheidsgegevens in staan, geen functies om de software op afstand uit te schakelen
+  (CADA bijlage II 2.1 (i)). Daarvoor was een nieuwe aanname nodig: verwerkt de software persoonsgegevens, en
+  bijzondere? Bij een GGD: ja. Zonder die aanname geeft de wizard nu een extra vraag.

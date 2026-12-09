@@ -31,16 +31,16 @@ bouwstenen:
       eer:
         label: "in de EER"
         vorm: eis
-        tekst: "Opdrachtnemer slaat de gegevens van opdrachtgever op en verwerkt ze uitsluitend binnen de EER. Dit geldt ook voor back-ups, metadata, logbestanden en telemetrie. Opdrachtnemer geeft per locatie aan welke gegevens daar staan."
+        tekst: "Opdrachtnemer slaat de gegevens van opdrachtgever op en verwerkt ze uitsluitend binnen de EER. Dit geldt ook voor back-ups, metadata, logbestanden en telemetrie. Opdrachtnemer geeft per locatie aan welke gegevens daar staan en meldt een voorgenomen wijziging van locatie vooraf."
       nl_eer_abro:
         label: "in Nederland of de EER (ABRO)"
         vorm: eis
-        tekst: "Opdrachtnemer slaat de gegevens op en verwerkt ze uitsluitend in Nederland of, waar de ABRO dat toestaat, binnen de EER, inclusief back-ups, metadata, logbestanden en telemetrie. Toegang van buiten deze locaties is uitgesloten."
+        tekst: "Opdrachtnemer slaat de gegevens op en verwerkt ze uitsluitend in Nederland of, waar de ABRO dat toestaat, binnen de EER, inclusief back-ups, metadata, logbestanden en telemetrie. Toegang van buiten deze locaties is uitgesloten. Een voorgenomen wijziging van locatie meldt hij vooraf."
     regels:
       - {als: {gegevens_bij_leverancier: true, gerubriceerd: true}, dan: nl_eer_abro, waarom: "Gerubriceerde gegevens: de ABRO geldt als referentie (H5, 5.1.4 en 5.1.5)."}
       - {als: {gegevens_bij_leverancier: true}, dan: eer, waarom: "De leverancier heeft je gegevens. De IBD-basisset vraagt ketentransparantie over locatie; de EER is de ondergrens die past bij AVG-doorgifte (art. 44) zonder herkomsteis."}
     anders: "De leverancier heeft geen gegevens in handen."
-    dekt: [LOC-01, ABRO-01, WET-AVG-04]
+    dekt: [LOC-01, ABRO-01, WET-AVG-04, ECSF-SOV3-LOCATIE, CADA-L1-LOCATIE, GEMMA-S2-LOCATIE, GEMMA-S3-LOCATIE, DORA-30-2B, RCB-5.2-GERUBRICEERD, ES-IV-DATA, TZ-AANBESTEDING]
     themas: ["Datalocatie EU/EER"]
 
   B-CONTROLPLANE:
@@ -54,6 +54,7 @@ bouwstenen:
       - {als: {dienstmodel: [platform, beheer]}, dan: eis, waarom: "Bij platform en beheer staat de beheeromgeving los van de gegevens; de locatie van de gegevens zegt dan niets over waar de controle zit (VNG P03, DICTU 5.4.1)."}
       - {als: {dienstmodel: saas, hoog_risico: true}, dan: eis, waarom: "Bij SaaS hoort de beheeromgeving bij de dienst; bij een hoog risico vraag je hem toch expliciet."}
     anders: "Bij SaaS zonder hoog risico valt dit onder de datalocatie; bij licenties is er geen beheeromgeving bij de leverancier."
+    dekt: [ECSF-SOV4-BEHEER, CADA-SUPPORT, GEMMA-S1-CONTROLE, ES-III-OPERATIONEEL]
     themas: ["Control plane in de EU"]
 
   # ================================================================ V1 Wie kan erbij?
@@ -81,7 +82,7 @@ bouwstenen:
     regels:
       - {als: {gegevens_bij_leverancier: true}, dan: eis, waarom: "Wie erbij kan, gaat verder dan je contractpartij (VNG S03, S09; AVG art. 28 lid 2)."}
     anders: "De leverancier heeft geen gegevens in handen."
-    dekt: [VNG-S03, VNG-S09]
+    dekt: [VNG-S03, VNG-S09, ECSF-SOV4-ONDERAANNEMERS, ECSF-SOV5-KETEN, ECSF-SOV6-ONTWERP, CADA-ONDERAANNEMERS, GEMMA-S2-KETEN, GEMMA-S4-TRANSPARANTIE, BIO-5.21.02, BIO-5.21.04]
     themas: ["Subverwerkers en keten"]
 
   B-KETEN:
@@ -94,7 +95,20 @@ bouwstenen:
     regels:
       - {als: {gegevens_bij_leverancier: true, keten_derde: true}, dan: contract, waarom: "De dienst draait (deels) bij een derde: zonder doorlegging gelden je eisen daar niet (IBD PLC §2.2 ketenpositie)."}
     anders: "Er is geen derde partij met toegang in de keten."
-    dekt: [KETEN-01]
+    dekt: [KETEN-01, ECSF-SOV5-KETEN, CADA-ONDERAANNEMERS, BIO-5.21.03]
+
+  B-SBOM:
+    titel: "Softwarestuklijst (SBOM) en afhankelijkheden"
+    v: [V1, V4]
+    varianten:
+      eis:
+        vorm: eis
+        tekst: "Opdrachtnemer stelt een actuele softwarestuklijst (SBOM, in SPDX- of CycloneDX-formaat) beschikbaar van de software die hij levert of voor de dienst gebruikt, met de belangrijkste afhankelijkheden en hun leveranciers, en werkt die bij elke ingrijpende wijziging bij."
+    regels:
+      - {als: {dienstmodel: licentie}, dan: eis, waarom: "De software draait bij jou: je moet zelf kunnen zien uit welke componenten hij bestaat en van wie die komen. De CRA verplicht de fabrikant een SBOM op te stellen, maar niet om hem aan jou te geven (bijlage II): vraag hem dus."}
+      - {als: {hoog_risico: true}, dan: eis, waarom: "Hoog risico: zicht op de herkomst van software en updates (ECSF SOV-5); het CADA-voorstel vraagt een SBOM vanaf assurance level 2."}
+    anders: "Bij een dienst zonder hoog risico draagt de leverancier de zorg voor zijn componenten; de keten zie je via de subverwerkers."
+    dekt: [ECSF-SOV5-SOFTWARE, ECSF-SOV6-ONTWERP, WET-CRA-SBOM, CADA-SBOM, GIBIT-25]
 
   B-RESELLER:
     titel: "Bij een reseller: eisen bij de maker of aanbieder"
@@ -118,7 +132,7 @@ bouwstenen:
     regels:
       - {als: {gegevens_bij_leverancier: true}, dan: contract, waarom: "Geldt voor elke leverancier, ook een Europese (trede 2 van de herkomstladder): het is functioneel en dus geen herkomsteis. Voor clouddiensten is het een wettelijke plicht (Data Act art. 32)."}
     anders: "De leverancier heeft geen gegevens in handen."
-    dekt: [JUR-01, WET-DA-02]
+    dekt: [JUR-01, WET-DA-02, ECSF-SOV2-EXTRATERRITORIAAL, CADA-DERDELANDCONTROLE, GEMMA-S2-AFSCHERMING]
     themas: ["Datavorderingen betwisten en melden"]
 
   B-BEHEERTOEGANG:
@@ -131,7 +145,7 @@ bouwstenen:
     regels:
       - {als: {gegevens_bij_leverancier: true}, dan: eis, waarom: "Wie erbij kan, moet je kunnen zien (VNG S04, G23; SVB-checklist profiel B, O2)."}
     anders: "De leverancier heeft geen toegang."
-    dekt: [VNG-S04, SVB-O2, SVB-B-DS-05, VNG-G23, VNG-P04]
+    dekt: [VNG-S04, SVB-O2, SVB-B-DS-05, VNG-G23, VNG-P04, ECSF-SOV3-ZICHT, ECSF-SOV7-LOGS, EMVI-5]
     themas: ["Privileged access en personeel"]
 
   B-BEHEER-EER:
@@ -148,7 +162,7 @@ bouwstenen:
       - {als: {gegevens_bij_leverancier: true, hoog_risico: true}, dan: eis, waarom: "Bij een hoog risico (SEAL-3+, kritiek proces of bijzondere persoonsgegevens) bepaalt wie beheert wie erbij kan. Functioneel geformuleerd, niet als nationaliteit (DICTU 5.4.2, geherformuleerd)."}
       - {als: {gegevens_bij_leverancier: true, seal: SEAL-2}, dan: gunning, waarom: "Op SEAL-2 is dit een wens: gunningscriterium in plaats van eis."}
     anders: "Op SEAL-1 zonder verhoogd risico, of zonder gegevens bij de leverancier, niet nodig."
-    dekt: [PERS-01, PERS-02, DICTU-5.5.2, SVB-B-OS-11, SVB-C-DS-05, SVB-C-OS-08, SVB-C-OS-09]
+    dekt: [PERS-01, PERS-02, DICTU-5.5.2, SVB-B-OS-11, SVB-C-DS-05, SVB-C-OS-08, SVB-C-OS-09, ECSF-SOV4-BEHEER, ECSF-SOV7-SOC, CADA-SUPPORT, CADA-PERSONEEL, GEMMA-S1-EU, ES-III-OPERATIONEEL]
 
   B-SLEUTELS:
     titel: "Sleutelbeheer"
@@ -164,7 +178,7 @@ bouwstenen:
       - {als: {gegevens_bij_leverancier: true, gerubriceerd: true}, dan: eis, waarom: "Gerubriceerde gegevens: de ABRO vraagt sleutels bij de opdrachtgever."}
       - {als: {gegevens_bij_leverancier: true, hoog_risico: true}, dan: gunning, waarom: "Het rijksbeleid zegt 'bij voorkeur' sleutels bij de klant: dat maakt het een gunningscriterium, geen eis."}
     anders: "Zonder hoog risico of gerubriceerde gegevens is sleutelbeheer bij de leverancier aanvaardbaar."
-    dekt: [KEY-01, ABRO-02]
+    dekt: [KEY-01, ABRO-02, ECSF-SOV3-SLEUTELS, GEMMA-S2-SLEUTELS, RCB-4.6-SLEUTELS, ES-IV-DATA]
     themas: ["Sleutelbeheer bij de klant"]
 
   B-AUDIT:
@@ -177,6 +191,7 @@ bouwstenen:
     regels:
       - {als: {gegevens_bij_leverancier: true}, dan: contract, waarom: "Zonder controle zijn de eisen over wie erbij kan niet te verifiëren (VNG G22, G24; IBD-basisset)."}
     anders: "De leverancier heeft geen gegevens in handen."
+    dekt: [ECSF-SOV5-KETEN, ECSF-SOV7-AUDIT, EMVI-5, BIO-5.20.04, DORA-30-3E]
     themas: ["Auditrecht"]
 
   B-AI:
@@ -189,7 +204,7 @@ bouwstenen:
     regels:
       - {als: {ai: true}, dan: eis, waarom: "AI in de dienst gebruikt je gegevens; zonder afspraak kunnen ze in een model belanden (SVB §4.6 profiel B)."}
     anders: "Geen AI in de dienst."
-    dekt: [AI-01]
+    dekt: [AI-01, ECSF-SOV3-AI, CADA-AI]
     themas: ["AI: datagebruik en modellen"]
 
   # ================================================================ V2 Onder welk recht, wie heeft zeggenschap?
@@ -204,7 +219,7 @@ bouwstenen:
     regels:
       - {als: {dienstmodel: [saas, platform, beheer, licentie]}, dan: contract, waarom: "Een overname kan de jurisdictie van de leverancier van de ene op de andere dag veranderen (GIBIT art. 26; VNG G12). Geldt voor elk dienstmodel: ook support op licenties kan wegvallen."}
     anders: "Altijd van toepassing zodra het dienstmodel bekend is."
-    dekt: [GIBIT-26]
+    dekt: [GIBIT-26, ECSF-SOV1-ZEGGENSCHAP, BIO-5.23.01, DORA-30-3B]
     themas: ["Eigendom, zeggenschap, change of control"]
     gibit: "art. 26 (Overname van onderneming)"
 
@@ -214,12 +229,12 @@ bouwstenen:
     varianten:
       eis:
         vorm: eis
-        tekst: "De inschrijver geeft per schakel in de keten (eigen organisatie, moeder, hosting, platform, support) aan onder welk recht die valt, en welke wetgeving van buiten de EU toegang tot gegevens kan afdwingen."
+        tekst: "De inschrijver geeft per schakel in de keten (eigen organisatie, moeder, hosting, platform, support) aan onder welk recht die valt, welke wetgeving van buiten de EU toegang tot gegevens kan afdwingen, en of die wetgeving verplicht kwetsbaarheden te melden aan autoriteiten van buiten de EU voordat ze bekend zijn."
     regels:
       - {als: {gegevens_bij_leverancier: true, seal: [SEAL-2, SEAL-3, SEAL-4]}, dan: eis, waarom: "Je kunt het jurisdictierisico alleen wegen als je het kent (SVB-voorvraag J). Het is informatie, geen uitsluitingsgrond."}
       - {als: {gegevens_bij_leverancier: true, kritiek_proces: true}, dan: eis, waarom: "Kritiek proces: ook op SEAL-1 wil je de jurisdictie kennen."}
     anders: "Op SEAL-1 zonder kritiek proces, of zonder gegevens bij de leverancier, niet nodig."
-    dekt: [JUR-02, SVB-A-OS-05]
+    dekt: [JUR-02, SVB-A-OS-05, ECSF-SOV2-EXTRATERRITORIAAL, ECSF-SOV4-ONDERAANNEMERS, ECSF-SOV5-HARDWARE, ECSF-SOV7-MELDINGEN, CADA-KWETSBAARHEDEN, GEMMA-S1-EU]
 
   B-JURISDICTIE-GUNNING:
     titel: "Gunningscriterium: bescherming tegen toegang onder niet-EU-recht"
@@ -231,7 +246,7 @@ bouwstenen:
     regels:
       - {als: {gegevens_bij_leverancier: true, hoog_risico: true}, dan: gunning, waarom: "Bij een hoog risico weeg je het jurisdictierisico mee. Als eis zou het herkomst zijn (poort 7; PIANOo derde landen); als gunningscriterium op functionele maatregelen mag het (DICTU 5.1.x; VNG G11)."}
     anders: "Zonder hoog risico weegt de meld- en betwistplicht voldoende."
-    dekt: [VNG-G11, SVB-B-OS-13, SVB-C-OS-10, SVB-C-TS-06]
+    dekt: [VNG-G11, SVB-B-OS-13, SVB-C-OS-10, SVB-C-TS-06, ECSF-SOV2-EXTRATERRITORIAAL, CADA-L1-VESTIGING, CADA-DERDELANDCONTROLE, CADA-SCHEIDING, GEMMA-S2-AFSCHERMING, EMVI-3, ES-I-JURISDICTIE]
 
   B-RECHT:
     titel: "Nederlands recht en Nederlandse rechter"
@@ -239,11 +254,11 @@ bouwstenen:
     varianten:
       contract:
         vorm: contract
-        tekst: "Op de overeenkomst is Nederlands recht van toepassing; geschillen worden voorgelegd aan de bevoegde Nederlandse rechter."
+        tekst: "Op de overeenkomst is Nederlands recht van toepassing; geschillen worden voorgelegd aan de bevoegde Nederlandse rechter. Algemene voorwaarden van opdrachtnemer zijn niet van toepassing."
     regels:
       - {als: {dienstmodel: [saas, platform, beheer, licentie]}, dan: contract, waarom: "Het recht van het contract bepaalt waar je je recht haalt (DICTU 5.1.3). Standaard bij iedere aanbesteding, maar bij leveranciersvoorwaarden van buiten de EU geen vanzelfsprekendheid."}
     anders: "Altijd van toepassing zodra het dienstmodel bekend is."
-    dekt: [DICTU-5.1.3]
+    dekt: [DICTU-5.1.3, ECSF-SOV2-RECHT, BIO-5.20.02]
 
   B-RESTRISICO:
     titel: "Vóór publicatie: afweging van het jurisdictierisico vastleggen"
@@ -261,7 +276,7 @@ bouwstenen:
       - {als: {niet_eu_markt: true, kritiek_proces: true}, dan: motivering, waarom: "Kritiek proces en aanbieders onder niet-EU-recht in de markt: het rijksbeleid raadt af, dus je moet de keuze onderbouwen."}
       - {als: {niet_eu_markt: true, gegevens_bij_leverancier: true}, dan: afweging, waarom: "Er zijn aanbieders onder niet-EU-recht; herkomst mag geen knock-out zijn, dus je bepaalt vooraf welk risico je accepteert."}
     anders: "Geen aanbieders onder niet-EU-recht in de markt, of geen gegevens bij de leverancier."
-    dekt: [KRIT-01, BBN-01, VNG-G16, SVB-B-OS-01, SVB-C-OS-01, SVB-C-OS-11, SVB-C-OS-15, VNG-G15]
+    dekt: [KRIT-01, BBN-01, VNG-G16, SVB-B-OS-01, SVB-C-OS-01, SVB-C-OS-11, SVB-C-OS-15, VNG-G15, CADA-29, CADA-30, GEMMA-S4-RISICO, RCB-3.1, RCB-DTIA, RCB-4.3-ESSENTIEEL, RCB-4.6-BIJZONDER, RCB-5.2-GERUBRICEERD, DPIA-DOORGIFTE]
 
   B-HEROVERWEGING:
     titel: "Periodieke heroverweging en informatie over alternatieven"
@@ -273,7 +288,7 @@ bouwstenen:
     regels:
       - {als: {gegevens_bij_leverancier: true, niet_eu_markt: true, hoog_risico: true}, dan: contract, waarom: "Bij een hoog risico en aanbieders onder niet-EU-recht hoort een keuze voor zo'n aanbieder tijdelijk te zijn en opnieuw bekeken te worden (VNG G18, G19, G21)."}
     anders: "Alleen nodig als je bij een hoog risico mogelijk kiest voor een aanbieder onder niet-EU-recht."
-    dekt: [VNG-G18, VNG-G19, VNG-G21]
+    dekt: [VNG-G18, VNG-G19, VNG-G21, TZ-LOCKIN]
 
   # ================================================================ V4 Kun je weg?
 
@@ -287,7 +302,7 @@ bouwstenen:
     regels:
       - {als: {dienstmodel: [saas, platform, beheer, licentie]}, dan: eis, waarom: "Zonder export kun je niet weg, ook niet bij software die bij jou draait (VNG G07; DICTU 5.3.1). De gegevens zijn van de gemeente."}
     anders: "Altijd van toepassing zodra het dienstmodel bekend is."
-    dekt: [VNG-G07]
+    dekt: [VNG-G07, WET-WOO-6.1, WET-ARCH-01, DORA-30-2D]
     themas: ["Data-export en portabiliteit", "Data-eigendom bij de gemeente"]
 
   B-STANDAARDEN:
@@ -300,6 +315,7 @@ bouwstenen:
     regels:
       - {als: {dienstmodel: [saas, platform, beheer, licentie]}, dan: eis, waarom: "Open standaarden maken overstappen en koppelen mogelijk; ze verminderen lock-in."}
     anders: "Altijd van toepassing zodra het dienstmodel bekend is."
+    dekt: [ECSF-SOV6-STANDAARDEN, GEMMA-S3-STANDAARDEN, NORA-NAP07, NORA-NAP08, ES-II-TECHNISCH, TZ-AANBESTEDING, VNG-PP-OPEN]
     themas: ["Open standaarden en interoperabiliteit"]
 
   B-EXIT:
@@ -319,7 +335,7 @@ bouwstenen:
       - {als: {gegevens_bij_leverancier: true, vervangbaarheid: false}, dan: getest, waarom: "Weinig alternatieven: een niet-geteste exit is een papieren exit (IBD PLC §9.4)."}
       - {als: {gegevens_bij_leverancier: true}, dan: basis, waarom: "De leverancier heeft je gegevens: zonder exitplan kun je niet weg (VNG G09)."}
     anders: "Bij licenties zonder toegang heb je de gegevens zelf; de export volstaat."
-    dekt: [VNG-G09, AUT-01, SVB-B-TS-03, SVB-C-TS-05]
+    dekt: [VNG-G09, AUT-01, SVB-B-TS-03, SVB-C-TS-05, ECSF-SOV3-VERWIJDEREN, ECSF-SOV4-MIGRATIE, GEMMA-S2-MIGRATIE, GEMMA-S3-EXIT, GEMMA-S4-EXIT, BIO-5.20.06, DORA-30-3F, RCB-3.2, TZ-AANBESTEDING, TZ-OVERSTAP, VNG-PP-EXIT]
     themas: ["Exit en migratieplan"]
     gibit: "art. 29 (Exit-plan, overstap, beperkte voortzetting)"
 
@@ -345,7 +361,7 @@ bouwstenen:
     regels:
       - {als: {gegevens_bij_leverancier: true}, dan: contract, waarom: "Anders kan de leverancier de exit gebruiken als drukmiddel (VNG S05)."}
     anders: "De leverancier heeft geen gegevens in handen."
-    dekt: [VNG-S05, SVB-C-TS-08]
+    dekt: [VNG-S05, SVB-C-TS-08, DORA-30-3F]
 
   B-INRICHTING:
     titel: "Inrichting en configuratie overdraagbaar"
@@ -358,7 +374,7 @@ bouwstenen:
       - {als: {dienstmodel: [platform, beheer]}, dan: eis, waarom: "Bij platform en beheer is de omgeving zelf het werk; zonder inrichting kun je niet herbouwen (VNG P01, P02, P09)."}
       - {als: {gegevens_bij_leverancier: true, inrichting: true}, dan: eis, waarom: "Er wordt veel ingericht: alleen de gegevens meenemen is dan geen overstap."}
     anders: "Weinig inrichting, of licenties zonder toegang."
-    dekt: [VNG-P01, SVB-A-TS-03, SVB-A-TS-05, VNG-P02, VNG-P07, VNG-P09]
+    dekt: [VNG-P01, SVB-A-TS-03, SVB-A-TS-05, VNG-P02, VNG-P07, VNG-P09, ECSF-SOV4-DOCUMENTATIE]
 
   B-ESCROW:
     titel: "Escrow of broncode bij faillissement of stoppen"
@@ -372,7 +388,7 @@ bouwstenen:
       - {als: {inrichting: true, kritiek_proces: true}, dan: contract, waarom: "Maatwerk in een kritiek proces: het mildere middel dan een zware omzeteis (Gids Proportionaliteit)."}
       - {als: {gegevens_bij_leverancier: true, vervangbaarheid: false, continuiteit: hoog}, dan: contract, waarom: "Weinig alternatieven en ernstige gevolgen bij uitval: het faillissement van de leverancier is dan het grootste risico, ook bij een standaardproduct (GIBIT art. 39 en verder). Toegevoegd na vergelijking met het gouden advies voor de GGD-casus."}
     anders: "Geen maatwerk dat verloren gaat, genoeg alternatieven, of geen ernstige gevolgen bij uitval."
-    dekt: [AUT-02]
+    dekt: [AUT-02, ECSF-SOV4-DOCUMENTATIE, ECSF-SOV6-LICENTIES, ECSF-SOV7-PATCHEN, CADA-OP-AFSTAND]
     themas: ["Escrow en continuïteit bij faillissement", "Open source en broncode"]
 
   B-GEZAMENLIJK:
@@ -405,12 +421,12 @@ bouwstenen:
     varianten:
       gunning:
         vorm: gunningscriterium
-        tekst: "Gunningscriterium: hoe eenvoudig kan opdrachtgever overstappen? Beoordeeld op exportmogelijkheden, open standaarden, overstapkosten en afhankelijkheden van eigen (propriëtaire) diensten (VNG bijlage 11, EMVI2)."
+        tekst: "Gunningscriterium: hoe eenvoudig kan opdrachtgever overstappen? Beoordeeld op exportmogelijkheden, open standaarden en open licenties, overstapkosten, een uitvoerbaar migratiepad, contractuele flexibiliteit en afhankelijkheden van eigen (propriëtaire) diensten (VNG bijlage 11, EMVI2 en EMVI4)."
     regels:
       - {als: {gegevens_bij_leverancier: true, vervangbaarheid: false}, dan: gunning, waarom: "Weinig alternatieven: onderscheid de inschrijvers op hoe makkelijk je later weg kunt."}
       - {als: {gegevens_bij_leverancier: true, hoog_risico: true}, dan: gunning, waarom: "Bij een hoog risico weeg je lock-in mee."}
     anders: "Bij genoeg alternatieven en zonder hoog risico volstaan de eisen."
-    dekt: [EMVI-2]
+    dekt: [EMVI-2, ECSF-SOV4-MIGRATIE, ECSF-SOV6-LICENTIES, EMVI-4, ES-II-TECHNISCH]
 
   B-SPREIDING:
     titel: "Vóór publicatie: spreiding over leveranciers of percelen overwegen"
@@ -418,13 +434,41 @@ bouwstenen:
     varianten:
       afweging:
         vorm: voorbereiding
-        tekst: "Overweeg vóór publicatie of je de opdracht in percelen verdeelt of een tweede leverancier achter de hand houdt, en leg de keuze vast (Aanbestedingswet art. 1.5: motiveer als je niet in percelen verdeelt)."
+        tekst: "Overweeg vóór publicatie of je de opdracht in percelen verdeelt, een tweede leverancier achter de hand houdt of samen met andere gemeenten inkoopt, en leg de keuze vast (Aanbestedingswet art. 1.5: motiveer als je niet in percelen verdeelt)."
     regels:
       - {als: {kritiek_proces: true, vervangbaarheid: false}, dan: afweging, waarom: "Kritiek proces en weinig alternatieven: een concentratierisico dat je vooraf moet afwegen (IT-sourcing C-2.7)."}
     anders: "Geen kritiek proces met weinig alternatieven."
+    dekt: [GEMMA-S3-SPREIDING, TZ-OVERSTAP, TZ-GEZAMENLIJK, VNG-PP-OPEN]
     themas: ["Multi-vendor en concentratie"]
 
   # ================================================================ V5 Kun je doordraaien?
+
+  B-UPDATES:
+    titel: "Beveiligingsupdates gedurende een vaste ondersteuningstermijn"
+    v: [V4, V5]
+    varianten:
+      eis:
+        vorm: eis
+        tekst: "Opdrachtnemer vermeldt de ondersteuningstermijn waarin hij kosteloos beveiligingsupdates levert (ten minste vijf jaar, CRA art. 13 lid 8), meldt het einde van de ondersteuning ten minste twaalf maanden vooraf en geeft inzicht in de roadmap en levenscyclus van het product."
+    regels:
+      - {als: {dienstmodel: licentie}, dan: eis, waarom: "Software die bij jou draait, is zo lang bruikbaar als de leverancier hem bijwerkt. De CRA legt de termijn op aan de fabrikant; in het contract maak je hem afdwingbaar en voorkom je dat je vastzit aan onveilige software (VNG EMVI4: roadmap en levenscyclus)."}
+      - {als: {apparaten: true}, dan: eis, waarom: "Apparaten zijn producten met digitale elementen: zonder updates moet je ze vervangen of onveilig laten draaien (CRA art. 13 lid 8)."}
+    anders: "Bij een dienst (SaaS, platform, beheer) houdt de leverancier de software zelf bij; dat valt onder de dienstafspraken."
+    dekt: [WET-CRA-ONDERSTEUNING, WET-CRA-UPDATES, EMVI-4]
+
+  B-OP-AFSTAND:
+    titel: "Geen uitschakeling op afstand"
+    v: [V5]
+    varianten:
+      eis:
+        vorm: eis
+        tekst: "De software en apparaten bevatten geen functies waarmee opdrachtnemer, zijn toeleveranciers of een derde de werking op afstand kunnen uitschakelen, beperken of wijzigen (bijvoorbeeld via licentiecontrole of updates) zonder toestemming van opdrachtgever. Opdrachtnemer beschrijft welke functies op afstand bestaan en hoe opdrachtgever die kan blokkeren."
+    regels:
+      - {als: {dienstmodel: [licentie, platform], hoog_risico: true}, dan: eis, waarom: "Hoog risico: een buitenlandse overheid of de leverancier mag de software die jij beheert niet op afstand kunnen stilleggen (ECSF SOV-1: doordraaien bij een verzoek tot staken; CADA bijlage II 2.1 (i) en (j))."}
+      - {als: {dienstmodel: [licentie, platform], kritiek_proces: true}, dan: eis, waarom: "Kritiek proces: uitschakeling op afstand is een direct continuïteitsrisico."}
+      - {als: {apparaten: true, hoog_risico: true}, dan: eis, waarom: "Apparaten bij een hoog risico: ook die mogen niet op afstand uit te schakelen zijn."}
+    anders: "Bij SaaS en beheer draait de dienst bij de leverancier: daar dekken het noodscenario en de exit dit risico. Zonder hoog risico of kritiek proces is de eis niet proportioneel."
+    dekt: [ECSF-SOV1-DOORDRAAIEN, CADA-OP-AFSTAND]
 
   B-BACKUP:
     titel: "Back-up en herstel, ook zonder de leverancier"
@@ -443,7 +487,7 @@ bouwstenen:
       - {als: {gegevens_bij_leverancier: true, kritiek_proces: true}, dan: onafhankelijk, waarom: "Kritiek proces: herstel mag niet afhangen van één leverancier."}
       - {als: {gegevens_bij_leverancier: true, continuiteit: midden}, dan: inzicht, waarom: "Merkbare gevolgen: je wilt weten dat herstel werkt (VNG G32)."}
     anders: "Bij lage gevolgen van uitval, of zonder gegevens bij de leverancier, volstaan de gewone afspraken."
-    dekt: [VNG-G32, VNG-G35]
+    dekt: [VNG-G32, VNG-G35, GEMMA-S1-HERSTEL, DORA-30-3C, TZ-BACKUP]
     themas: ["Back-up en onafhankelijk herstel"]
 
   B-UITWIJK:
@@ -457,7 +501,7 @@ bouwstenen:
       - {als: {gegevens_bij_leverancier: true, continuiteit: hoog}, dan: eis, waarom: "Ernstige gevolgen bij uitval (VNG G29)."}
       - {als: {gegevens_bij_leverancier: true, kritiek_proces: true}, dan: eis, waarom: "Kritiek proces."}
     anders: "Uitwijk alleen bij hoge gevolgen of een kritiek proces (proportionaliteit)."
-    dekt: [VNG-G29]
+    dekt: [VNG-G29, DORA-30-3C]
     themas: ["Geo-redundantie en uitwijk", "Continuïteit en incidentrespons"]
 
   B-NOODSCENARIO:
@@ -473,7 +517,7 @@ bouwstenen:
     anders: "Alleen nodig als een buitenlandse overheid de dienst kan stoppen en uitval ernstig is."
     bronnen:
       - {source: rijks-cloudbeleid, locator: "§3.2 Exitplan: geplande exit en disruptieve onderbreking"}
-    dekt: [SVB-C-OS-19]
+    dekt: [SVB-C-OS-19, ECSF-SOV1-DOORDRAAIEN, ECSF-SOV2-EXPORTCONTROLE, CADA-DERDELANDCONTROLE, RCB-3.2]
 
   B-FAILLISSEMENT:
     titel: "Continuïteit bij faillissement of stoppen van de leverancier"
@@ -485,7 +529,7 @@ bouwstenen:
     regels:
       - {als: {gegevens_bij_leverancier: true}, dan: contract, waarom: "Als de leverancier wegvalt, moet je bij je gegevens kunnen (GIBIT art. 39)."}
     anders: "De leverancier heeft geen gegevens in handen."
-    dekt: [GIBIT-39]
+    dekt: [GIBIT-39, DORA-30-2D]
     themas: ["Financiële gezondheid leverancier"]
     gibit: "art. 39 (Waarborgen continuïteit)"
 
@@ -495,11 +539,11 @@ bouwstenen:
     varianten:
       gunning:
         vorm: gunningscriterium
-        tekst: "Gunningscriterium: hoe borgt de inschrijver dat opdrachtgever doordraait als de dienst, de leverancier of zijn jurisdictie wegvalt? (VNG bijlage 11, EMVI6)."
+        tekst: "Gunningscriterium: hoe borgt de inschrijver dat opdrachtgever doordraait als de dienst, de leverancier of zijn jurisdictie wegvalt? Beoordeeld op onafhankelijk herstel, geo-redundantie, spreiding over leveranciers en failover (VNG bijlage 11, EMVI1 en EMVI6)."
     regels:
       - {als: {gegevens_bij_leverancier: true, continuiteit: hoog}, dan: gunning, waarom: "Ernstige gevolgen bij uitval: onderscheid inschrijvers op continuïteit."}
     anders: "Alleen bij hoge gevolgen van uitval."
-    dekt: [EMVI-6]
+    dekt: [EMVI-6, EMVI-1]
 
   B-BASISREGISTRATIE:
     titel: "Vóór publicatie: basisregistratie en publieke cloud afwegen"

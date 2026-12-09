@@ -46,6 +46,9 @@ verwacht:
   B-FAILLISSEMENT: contract
   B-CONTINUITEIT-GUNNING: niet
   B-BASISREGISTRATIE: afweging
+  B-SBOM: niet
+  B-UPDATES: niet
+  B-OP-AFSTAND: niet
 redenering: |
   Een kleine opdracht met grotendeels openbare gegevens: het advies moet sober zijn. Wat er wel in hoort, komt
   doordat de leverancier de gegevens en het beheer heeft (SaaS): locatie in de EER, wie erbij kan (subverwerkers,
@@ -54,3 +57,7 @@ redenering: |
   publieke cloud hoort vóór publicatie. Beheer vanuit de EER is op SEAL-2 een wens, geen eis. Niet nodig: sleutels
   bij de gemeente, uitwijk, escrow, een getest exitplan, gunningscriteria op lock-in of continuïteit: daarvoor is
   het risico te laag en de markt groot genoeg. Met mogelijk niet-Europese aanbieders leg je vooraf het restrisico vast.
+
+  Na de verwerking van alle bronnen (ECSF, CADA, CRA): geen SBOM, geen ondersteuningstermijn, geen verbod op
+  uitschakeling op afstand. Het is SaaS zonder hoog risico: de leverancier houdt de software bij en de keten zie je via
+  de subverwerkers.

@@ -40,6 +40,9 @@ verwacht:
   B-FAILLISSEMENT: contract
   B-CONTINUITEIT-GUNNING: gunning
   B-BASISREGISTRATIE: afweging
+  B-SBOM: eis
+  B-UPDATES: niet
+  B-OP-AFSTAND: niet
 redenering: |
   De zwaarste casus: de leverancier beheert een groot deel van het landschap, inclusief kritieke processen en
   bijzondere persoonsgegevens, voor maximaal 13 jaar. Bijna alles hoort erin, en in de zwaarste variant. De aankondiging
@@ -48,3 +51,7 @@ redenering: |
   overdraagbare inrichting (infrastructure as code), escrow, uitwijk en een noodscenario voor als een buitenlandse
   overheid de dienst stopt. Vooraf: motiveer de keuze als een aanbieder onder niet-EU-recht valt (kritiek proces), en
   overweeg spreiding over percelen. Sleutels bij de gemeente als eis alleen bij gerubriceerde gegevens.
+
+  Na de verwerking van alle bronnen: een SBOM als eis, want bij een hoog risico wil je de componenten van het
+  hostings- en beheerplatform kennen. Geen verbod op uitschakeling op afstand: de leverancier beheert de omgeving
+  zelf, daar dekken noodscenario en exit het risico.

@@ -350,7 +350,8 @@
       <p>Je beantwoordt alleen de vragen die bij jouw inkoop iets uitmaken. Elk antwoord zet <b>bouwstenen</b> aan of uit: onderdelen die een aanbesteding over soevereiniteit kan bevatten, zoals datalocatie of een exitplan. Per bouwsteen beslist een <b>beslistabel</b> of hij erin komt, en in welke <b>variant</b>. Het resultaat is een lijst met teksten per aanbestedingsstuk, elk met waarom, op basis van welke antwoorden, en uit welke bronnen. Er zit geen taalmodel in: dezelfde antwoorden geven altijd hetzelfde advies. <button class="link" data-view="hoe">Bekijk de diagrammen</button></p>
       <h3 id="u-seal">SEAL-niveau</h3>
       <p>Sovereignty Effective Assurance Level, uit het ${bronNaam(D.seal.bron.source)}. Het ligt vooraf vast en bepaalt hoe zwaar de eisen zijn.</p>
-      <dl>${Object.entries(D.seal.niveaus).map(([s, n]) => `<dt>${s}</dt><dd><b>${esc(n.titel)}</b>: ${esc(n.uitleg)}</dd>`).join("")}</dl>
+      <dl>${Object.entries(D.seal.niveaus).map(([s, n]) => `<dt>${s}</dt><dd><b>${esc(n.titel)}</b>: ${esc(n.uitleg)}${n.ook ? `<br><span class="muted small">Vergelijkbaar: ${esc(n.ook)}</span>` : ""}</dd>`).join("")}</dl>
+      <p class="muted small">De vergelijking is alleen ter oriëntatie: het advies rekent met SEAL. ${D.seal.vergelijking.map((v) => `${esc(D.bronnen[v.source]?.name || v.source)}, ${esc(v.locator)}`).join("; ")}.</p>
       <h3 id="u-v">V1 tot V5: welke soevereiniteitsvraag</h3>
       <p>Elke bouwsteen beantwoordt minstens één van vijf vragen. Wat geen van deze vragen raakt (gewone beveiliging, privacy, dienstverlening), valt buiten dit advies.</p>
       <dl>${Object.entries(D.soevereiniteit).map(([v, d]) => `<dt id="u-${v}">${v}</dt><dd><b>${esc(d.titel)}</b> ${esc(d.uitleg)}</dd>`).join("")}</dl>
@@ -474,6 +475,32 @@
     else if (ev.key === "Enter" && state.huidig in state.antwoorden && ev.target.tagName !== "BUTTON") volgende();
   });
 
+  // ---------------------------------------------------------------- alle bronnen (bronnen.yaml)
+  const ROL = {
+    passages: ["passages", "levert passages aan de bibliotheek; elk gedekt door een bouwsteen of met reden buiten soevereiniteit"],
+    regels: ["regels", "bepaalt hoe het model beslist (SEAL, een vraag, een toets)"],
+    via: ["via", "komt binnen via een andere bron"],
+    casus: ["casus", "gebruikt als testcasus, alleen als voorgestelde antwoorden"],
+    niet: ["niet verwerkt", "niet te verwerken: zie de reden"],
+  };
+  function renderBronnen() {
+    const rijen = Object.entries(D.register).sort((a, b) => (a[1].rol.includes("niet") - b[1].rol.includes("niet")) || bronNaam(a[0]).localeCompare(bronNaam(b[0])));
+    const niet = rijen.filter(([, r]) => r.rol.includes("niet")).length;
+    $("#bronnenlijst").innerHTML = `
+      <p class="lead">${rijen.length} bronnen uit <code>data/sources.yaml</code>; ${rijen.length - niet} verwerkt, ${niet} niet te verwerken (met reden). Een test faalt als er een bron bij komt zonder dat hier staat wat ermee gebeurt.</p>
+      <table class="bronnen"><thead><tr><th>Bron</th><th>Hoe</th><th>Passages</th><th>In bouwstenen</th></tr></thead><tbody>
+      ${rijen.map(([id, r]) => `<tr class="${r.rol.includes("niet") ? "niet" : ""}">
+        <td>${bronNaam(id)}</td>
+        <td>${r.rol.map((x) => `<span class="b rol-${x}" title="${esc(ROL[x][1])}">${esc(ROL[x][0])}</span>`).join(" ")}
+          <div class="small">${esc(r.hoe)}${r.via.length ? ` <span class="muted">Via: ${r.via.map(bronNaam).join(", ")}.</span>` : ""}</div>
+          ${r.afwijking ? `<div class="small afwijking"><b>Afwijking:</b> ${esc(r.afwijking)}</div>` : ""}</td>
+        <td class="num">${r.passages ? `${r.soevereiniteit} <span class="muted">van ${r.passages}</span>` : "–"}</td>
+        <td class="small">${r.bouwstenen.length ? r.bouwstenen.map((b) => esc(D.bouwstenen[b].titel)).join("; ") : "–"}</td></tr>`).join("")}
+      </tbody></table>
+      <p class="muted small">Passages: hoeveel passages van die bron soevereiniteit raken, van het totaal. De rest staat met reden buiten dit advies (soevereiniteit.yaml).</p>`;
+  }
+
+  renderBronnen();
   herstel();
   ga("start");
 })();

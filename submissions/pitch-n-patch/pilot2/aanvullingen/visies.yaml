@@ -1,0 +1,35 @@
+# Visies en voorstellen zonder eisteksten: EuroStack, de toezichthouders, het VNG position paper. Hun aanbevelingen
+# zijn hier passages, zodat de volledigheidstest laat zien dat het advies ze afdekt (of met reden niet).
+eisen:
+# ---------------------------------------------------------------- EuroStack: voorgesteld 'Buy European'-kader (industrie, geen overheid)
+- {id: ES-I-JURISDICTIE, source: eurostack-buy-european, locator: "Framework, §2 dimensie I en §5 stap 1", kandidaat: true, basis: belangenorganisatie,
+   titel: "Moederbedrijf in de EU als selectiecriterium (pass/fail)",
+   tekst: "De uiteindelijke moeder is gevestigd in Europa en vrij van beslissende zeggenschap van buiten de EU; voorgesteld als knock-out."}
+- {id: ES-II-TECHNISCH, source: eurostack-buy-european, locator: "Framework, §2 dimensie II", kandidaat: true, basis: belangenorganisatie,
+   titel: "Open standaarden en overwegend open source", tekst: "Gebouwd op open standaarden en overwegend open source, voor interoperabiliteit en omkeerbaarheid."}
+- {id: ES-III-OPERATIONEEL, source: eurostack-buy-european, locator: "Framework, §2 dimensie III", kandidaat: true, basis: belangenorganisatie,
+   titel: "Datacenters, control plane en bevoorrecht personeel in Europa", tekst: "De hele leveringsketen, van datacenter tot beheeromgeving en bevoorrecht personeel, zit in Europa."}
+- {id: ES-IV-DATA, source: eurostack-buy-european, locator: "Framework, §2 dimensie IV", kandidaat: true, basis: belangenorganisatie,
+   titel: "Gegevens (ook metadata en back-ups) in de EU; aanbieder kan cryptografisch niet bij de gegevens",
+   tekst: "Alle klantgegevens staan in de EU; technische maatregelen maken het de aanbieder onmogelijk onversleutelde gegevens in te zien."}
+- {id: ES-V-ECONOMISCH, source: eurostack-buy-european, locator: "Framework, §2 dimensie V", kandidaat: true, basis: belangenorganisatie,
+   titel: "Netto bijdrage aan de Europese economie, R&D in Europa", tekst: "Het merendeel van de R&D voor de kerntechnologie vindt in Europa plaats."}
+# ---------------------------------------------------------------- Toezichthouders: De route naar digitale autonomie (ACM, AFM, AP, DNB, RDI, juni 2026)
+- {id: TZ-AANBESTEDING, source: toezichthouders-digitale-autonomie, locator: "Aanbevelingen; 'Neem digitale autonomie mee in aanbesteding en inkoop'", kandidaat: true, basis: beleid,
+   titel: "Concrete eisen in aanbesteding: datalocatie, open standaarden, interoperabiliteit, exit, lock-in",
+   tekst: "Vertaal digitale autonomie naar concrete, functionele eisen in aanbestedingsdocumenten en contracten."}
+- {id: TZ-OVERSTAP, source: toezichthouders-digitale-autonomie, locator: "Aanbevelingen; 'Borg overstapmogelijkheden'", kandidaat: true, basis: beleid,
+   titel: "Exit- en overgangsplannen ontwikkelen en testen; multivendor",
+   tekst: "Realiseer overstapmogelijkheden met geteste exit- en overgangsplannen en multivendor-strategieën."}
+- {id: TZ-LOCKIN, source: toezichthouders-digitale-autonomie, locator: "Aanbevelingen", kandidaat: true, basis: beleid,
+   titel: "Bij elke aanvullende clouddienst het lock-inrisico expliciet meewegen",
+   tekst: "Weeg bij elke beslissing om aanvullende clouddiensten af te nemen het risico op vendor lock-in mee."}
+- {id: TZ-GEZAMENLIJK, source: toezichthouders-digitale-autonomie, locator: "Aanbevelingen", kandidaat: true, basis: beleid,
+   titel: "Gezamenlijk inkopen via inkoopcollectieven en raamovereenkomsten", tekst: "Bundel vraag om sterker te staan tegenover grote aanbieders."}
+- {id: TZ-BACKUP, source: toezichthouders-digitale-autonomie, locator: "Hoofdstuk over continuïteit", kandidaat: true, basis: beleid,
+   titel: "Back-ups bij voorkeur on-premise of buiten de primaire cloud", tekst: "Back-ups bij voorkeur buiten de primaire cloudomgeving, voor herstel na incidenten daar."}
+# ---------------------------------------------------------------- VNG Position paper digitale autonomie (okt 2025)
+- {id: VNG-PP-OPEN, source: vng-position-paper-digitale-autonomie, locator: "Kernboodschappen", kandidaat: true, basis: beleid,
+   titel: "Gezamenlijk inkopen van open source, met open standaarden", tekst: "Gemeenten kopen gezamenlijk in op open source oplossingen en passen open standaarden toe."}
+- {id: VNG-PP-EXIT, source: vng-position-paper-digitale-autonomie, locator: "Analyse van afhankelijkheden", kandidaat: true, basis: beleid,
+   titel: "Ontbreken van goede exitprocedures als bron van afhankelijkheid", tekst: "Gebrek aan open standaarden en goede exitprocedures maakt gemeenten afhankelijk."}

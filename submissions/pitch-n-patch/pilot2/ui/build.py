@@ -47,6 +47,8 @@ def build_data() -> dict:
 
     seal = A.load_yaml(A.HERE / "seal.yaml")
     gebruikt.add(seal["bron"]["source"])
+    gebruikt |= {v["source"] for v in seal.get("vergelijking") or []}
+    register = bronnenregister(model, srcs)
     casussen = []
     for p in sorted((A.HERE / "casussen").glob("*.yaml")):
         d = A.load_yaml(p)
@@ -69,14 +71,41 @@ def build_data() -> dict:
         "vormen": [{"id": k, "titel": t, "uitleg": u} for k, (t, u) in A.VORMEN.items()],
         "seal": seal,
         "casussen": casussen,
-        "bronnen": {i: {"name": srcs[i]["name"], "url": srcs[i].get("url")} for i in sorted(gebruikt) if i in srcs},
+        "bronnen": {
+            i: {"name": srcs[i]["name"], "url": srcs[i].get("url")}
+            for i in sorted(gebruikt | set(register))
+            if i in srcs
+        },
+        "register": register,
     }
+
+
+def bronnenregister(model: A.Model, srcs: dict) -> dict:
+    """Per bron uit data/sources.yaml: hoe hij is verwerkt (bronnen.yaml), met aantallen uit de bibliotheek."""
+    items = A.bibliotheek()
+    per = A.dekking(model, items)
+    out = {}
+    for sid, r in A.load_yaml(A.HERE / "bronnen.yaml")["bronnen"].items():
+        eigen = [it for it in items if it["source"] == sid]
+        soev = [it for it in eigen if A.v_label(model, it)]
+        bs = sorted({bid for bid, lst in per.items() if any(it["source"] == sid for it in lst)})
+        out[sid] = {
+            "rol": r["rol"],
+            "hoe": r["hoe"],
+            "afwijking": r.get("afwijking"),
+            "via": r.get("via") or [],
+            "passages": len(eigen),
+            "soevereiniteit": len(soev),
+            "bouwstenen": bs,
+            "categorie": srcs.get(sid, {}).get("category"),
+        }
+    return out
 
 
 def render() -> str:
     return (
-        "// Gegenereerd door ui/build.py uit vragen.yaml, bouwstenen.yaml, soevereiniteit.yaml, seal.yaml, casussen/\n"
-        "// en de bibliotheek van pilot 1. Niet met de hand wijzigen.\n"
+        "// Gegenereerd door ui/build.py uit vragen.yaml, bouwstenen.yaml, soevereiniteit.yaml, seal.yaml,\n"
+        "// bronnen.yaml, casussen/, aanvullingen/ en de bibliotheek van pilot 1. Niet met de hand wijzigen.\n"
         "window.DATA = " + json.dumps(build_data(), ensure_ascii=False, indent=1) + ";\n"
     )
 

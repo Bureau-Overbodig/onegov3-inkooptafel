@@ -48,6 +48,9 @@ verwacht:
   B-FAILLISSEMENT: contract
   B-CONTINUITEIT-GUNNING: gunning
   B-BASISREGISTRATIE: niet
+  B-SBOM: eis
+  B-UPDATES: niet
+  B-OP-AFSTAND: niet
 redenering: |
   Bijzondere persoonsgegevens van overledenen en arrestanten, een nichemarkt en ernstige gevolgen bij uitval. Wie
   erbij kan weegt zwaar: beheer vanuit de EER als eis, sleutels als gunningscriterium. De markt is klein en een overstap
@@ -56,3 +59,8 @@ redenering: |
   gevolgen van uitval is het faillissement van de leverancier het grootste continuïteitsrisico, ook bij een
   standaardproduct (GIBIT art. 39 en verder). Daarom is de regel aangepast. Geen afweging over niet-Europese aanbieders:
   volgens de aanname zitten die niet in de markt; bevestig dat in de marktverkenning, want anders verandert het advies.
+
+  Na de verwerking van alle bronnen: een SBOM als eis, want bij bijzondere persoonsgegevens wil je zien uit welke
+  software de dienst bestaat en van wie die komt (ECSF SOV-5; CADA vanaf assurance level 2). Uitschakeling op afstand
+  en de ondersteuningstermijn horen bij software die je zelf draait; hier is het SaaS, dus het noodscenario en de
+  exit dekken dat.
