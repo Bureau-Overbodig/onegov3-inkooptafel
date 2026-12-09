@@ -16,6 +16,13 @@ Samenvattingen van de belangrijkste openbare bronnen voor de eisenbibliotheek, o
 | [`soevereiniteitsrelevantie.md`](soevereiniteitsrelevantie.md) | Eigen analyse van **alle** bronnen | Gericht | ⭐ Per bron: wat telt voor soevereiniteit (vijf vragen V1–V5), wat je kunt overslaan, soort informatie en bindende kracht voor een gemeente |
 | [`regels-informatie-naar-eis.md`](regels-informatie-naar-eis.md) | Eigen voorstel | — | ⭐ Acht toetsvragen om van een passage uit een bron tot een eis, wens, criterium of niets te komen, de herkomstladder, regels per thema en zes ontbrekende scope-feiten |
 | [`kruistabel.md`](kruistabel.md) | Eigen koppeling | — | ⭐ 25 thema's naast elkaar over alle bronnen heen, met een inschatting van de scope per thema |
+| [`gibit-2025.md`](gibit-2025.md) | VNG, *GIBIT 2025*: artikelen en toelichting per artikel (feb 2026) | Gericht | ⭐ Wat de GIBIT voor soevereiniteit wel en niet regelt (niets over jurisdictie; art. 39 is data-escrow, geen broncode; auditrecht met drempel; normen alleen als je ze kiest) |
+| [`bio2.md`](bio2.md) | BZK, *BIO2* v1.3 (jan 2026), alleen de overheidsmaatregelen | Gericht | Exitstrategie in elk contract (5.20.06), eigen auditmogelijkheid (5.20.04), keten (5.21), beëindiging (5.23) |
+| [`ibd-plc-templates-en-register.md`](ibd-plc-templates-en-register.md) | IBD, *GIBIT-activeringstemplates* en *Register leveranciersclassificatie* PLC v1.0 (sep 2026) | Volledig | GIBIT-rechten activeren (brief A tot D); drie dimensies en borgingsniveau 1 tot 3; ketenpositie als scope-vraag |
+| [`vng-digitale-autonomie.md`](vng-digitale-autonomie.md) | VNG, position paper *Digitale autonomie* (okt 2025) en twee webpagina's (2026) | Volledig | De hoster achter de SaaS als urgente afhankelijkheid; korte looptijden; ongevraagde functies standaard uit |
+| [`toezichthouders-route.md`](toezichthouders-route.md) | ACM, AFM, AP, DNB en RDI, *De route naar digitale autonomie* (jun 2026) | Gericht | Per proces het passende niveau; Europese fallback voor vitale processen; functioneel specificeren |
+| [`eurostack.md`](eurostack.md) | EuroStack, *Buy European* (twee stukken, sep 2025) | Gericht | Lobbystuk van de industrie: vijf dimensies, zeggenschap toetsen met UBO-stukken; herkomst als knock-out past niet voor gemeenten |
+| [`pianoo-en-nora.md`](pianoo-en-nora.md) | PIANOo, *Aanbesteden en derde landen* en *Sector ICT*; NORA-architectuurprincipes | Gericht | De VS is partij bij de GPA, dus herkomst is geen knock-out; landen zonder GPA of akkoord mag je uitsluiten |
 
 ## De documenten zelf ophalen
 
@@ -52,19 +59,19 @@ Opgehaald op 9 dec 2026. ✅ = samengevat in een eigen `.md`, ⬜ = alleen opgeh
 | `ibd-plc-contracteisen-v1.0-2026-09` | informatiebeveiligingsdienst.nl/product/bio2-contracteisen-plc | v1.0, sep 2026 | 29 p | ⬜ ⭐ contracteisen per borgingsniveau, met voorbeeldteksten; sluit aan op GIBIT |
 | `ibd-plc-introductie-v1.0-2026-09` | informatiebeveiligingsdienst.nl/product/bio2-introductie-… | v1.0, sep 2026 | 41 p | ⬜ ⭐ proportioneel leveranciersbeheer: dienstkritiek × ketenpositie × digitale autonomie → borgingsniveau 1–3 |
 | `ibd-plc-classificatieproces-v1.0-2026-09` | informatiebeveiligingsdienst.nl/product/bio2-classificatieproces-plc | v1.0, sep 2026 | 18 p | ⬜ |
-| `ibd-plc-gibit-activeringstemplates-v1.0` (.docx) | informatiebeveiligingsdienst.nl/product/bio2-gibit-activeringstemplates-plc | v1.0, sep 2026 | 4 brieven | ⬜ (GIBIT-rechten inroepen: SBOM, exitplan, TPM-verklaring, controle) |
-| `ibd-plc-register-leveranciersclassificatie-v1.0` (.xlsx) | informatiebeveiligingsdienst.nl/product/bio2-register-… | v1.0, sep 2026 | 2 sheets | ⬜ |
+| `ibd-plc-gibit-activeringstemplates-v1.0` (.docx) | informatiebeveiligingsdienst.nl/product/bio2-gibit-activeringstemplates-plc | v1.0, sep 2026 | 4 brieven | ✅ (GIBIT-rechten inroepen: SBOM, exitplan, TPM-verklaring, controle) |
+| `ibd-plc-register-leveranciersclassificatie-v1.0` (.xlsx) | informatiebeveiligingsdienst.nl/product/bio2-register-… | v1.0, sep 2026 | 2 sheets | ✅ |
 | `ibd-bio2-kritieke-processen-gemeenten-v1.1` (.xlsx) | informatiebeveiligingsdienst.nl/product/bio2-kritieke-processen-gemeenten | v1.1, dec 2025 | 12 processen + BIA | ⬜ (input voor stap 01) |
-| `gibit-2025-toelichting-per-artikel` | vng.nl/sites/default/files/2026-03/gibit-2025-toelichting-per-artikel.pdf | GIBIT 2025, feb 2026 | 45 p | ⬜ ⭐ artikelsgewijze toelichting (de contracttekst zelf zit in de Overeenkomstengenerator) |
-| `gibit-2025-artikelen` | vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf | GIBIT 2025 (versie van 19 mrt 2026) | 40 p | ⬜ ⭐ **de contracttekst**: art. 22 Toegang tot Data, 25 SBOM, 26 Overname, 28 Controlerecht/audits, 29 Exit-plan/overstap, 31 Verwerkersrelatie, 32 Informatiebeveiliging, 36 Opgeslagen Data, 38 Periodieke derdenverklaring, 39 Continuïteit |
+| `gibit-2025-toelichting-per-artikel` | vng.nl/sites/default/files/2026-03/gibit-2025-toelichting-per-artikel.pdf | GIBIT 2025, feb 2026 | 45 p | ✅ ⭐ artikelsgewijze toelichting (de contracttekst zelf zit in de Overeenkomstengenerator) |
+| `gibit-2025-artikelen` | vng.nl/sites/default/files/2026-03/gibit-2025-artikelen.pdf | GIBIT 2025 (versie van 19 mrt 2026) | 40 p | ✅ ⭐ **de contracttekst**: art. 22 Toegang tot Data, 25 SBOM, 26 Overname, 28 Controlerecht/audits, 29 Exit-plan/overstap, 31 Verwerkersrelatie, 32 Informatiebeveiliging, 36 Opgeslagen Data, 38 Periodieke derdenverklaring, 39 Continuïteit |
 | `abro-2026` | open.overheid.nl/details/a13699d9-fcf4-43ef-b282-ece9519e9b81 (via rijksoverheid.nl/abro) | ABRO 2026, in werking 1 jan 2026 | 91 p | ⬜ ⭐ de eisnummers die de SVB citeert (5.1.4 datalocatie incl. metadata, 5.4.1 sleutelbeheer) staan erin |
 | `abro-2026-faq` | open.overheid.nl/details/58eba12d-0008-4b90-85df-15e88898fb5d | | 7 p | ⬜ |
-| `eurostack-buy-european-framework-2025-09` | eurostack.eu (A Proposed Framework for a "Buy European" Regulation) | 29 sep 2025 | 6 p | ⬜ (belangenorganisatie van de industrie, geen overheid) |
-| `eurostack-buy-european-strategic-procurement-2025-09` | eurostack.eu (Buy European: a framework for strategic procurement) | 29 sep 2025 | 18 p | ⬜ (idem; JOTED-criteria, hoofdkantoor in Europa als knock-out) |
-| `bio2-v1.3-2026-01` | bio-overheid.nl | v1.3, 9 jan 2026 (Stcrt. 5 mrt 2026) | 29 p | ⬜ |
+| `eurostack-buy-european-framework-2025-09` | eurostack.eu (A Proposed Framework for a "Buy European" Regulation) | 29 sep 2025 | 6 p | ✅ (belangenorganisatie van de industrie, geen overheid) |
+| `eurostack-buy-european-strategic-procurement-2025-09` | eurostack.eu (Buy European: a framework for strategic procurement) | 29 sep 2025 | 18 p | ✅ (idem; JOTED-criteria, hoofdkantoor in Europa als knock-out) |
+| `bio2-v1.3-2026-01` | bio-overheid.nl | v1.3, 9 jan 2026 (Stcrt. 5 mrt 2026) | 29 p | ✅ |
 | `herziening-rijksbreed-cloudbeleid-2026-07` | tweedekamer.nl, document 2026D35295 | 3 jul 2026 | 13 p | ⬜ |
-| `toezichthouders-route-naar-digitale-autonomie-2026-06` | acm.nl | jun 2026 | 15 p | ⬜ (ACM, AFM, AP, DNB, RDI) |
-| `vng-position-paper-digitale-autonomie-2025-10` | vng.nl/sites/default/files/2025-10/position-paper-digitale-autonomie.pdf | okt 2025 | 11 p | ⬜ |
+| `toezichthouders-route-naar-digitale-autonomie-2026-06` | acm.nl | jun 2026 | 15 p | ✅ (ACM, AFM, AP, DNB, RDI) |
+| `vng-position-paper-digitale-autonomie-2025-10` | vng.nl/sites/default/files/2025-10/position-paper-digitale-autonomie.pdf | okt 2025 | 11 p | ✅ |
 | `cada-voorstel-com-2026-502` | digital-strategy.ec.europa.eu → ec.europa.eu/newsroom/dae/redirection/document/129111 | COM(2026) 502, 3 jun 2026 | 129 p | ⬜ (EU-breed kader voor de beoordeling van cloud- en AI-soevereiniteit, in het Engels) |
 | `cada-bijlagen-com-2026-502` | ec.europa.eu/newsroom/dae/redirection/document/129112 | 3 jun 2026 | 23 p | ⬜ |
 

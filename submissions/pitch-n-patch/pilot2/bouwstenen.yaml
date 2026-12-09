@@ -191,7 +191,7 @@ bouwstenen:
     regels:
       - {als: {gegevens_bij_leverancier: true}, dan: contract, waarom: "Zonder controle zijn de eisen over wie erbij kan niet te verifiëren (VNG G22, G24; IBD-basisset)."}
     anders: "De leverancier heeft geen gegevens in handen."
-    dekt: [ECSF-SOV5-KETEN, ECSF-SOV7-AUDIT, EMVI-5, BIO-5.20.04, DORA-30-3E]
+    dekt: [ECSF-SOV5-KETEN, ECSF-SOV7-AUDIT, EMVI-5, BIO-5.20.04, DORA-30-3E, AUDIT-01, AUDIT-02]
     themas: ["Auditrecht"]
 
   B-AI:
@@ -204,7 +204,7 @@ bouwstenen:
     regels:
       - {als: {ai: true}, dan: eis, waarom: "AI in de dienst gebruikt je gegevens; zonder afspraak kunnen ze in een model belanden (SVB §4.6 profiel B)."}
     anders: "Geen AI in de dienst."
-    dekt: [AI-01, ECSF-SOV3-AI, CADA-AI]
+    dekt: [AI-01, ECSF-SOV3-AI, CADA-AI, FUNC-01]
     themas: ["AI: datagebruik en modellen"]
 
   # ================================================================ V2 Onder welk recht, wie heeft zeggenschap?
@@ -288,7 +288,7 @@ bouwstenen:
     regels:
       - {als: {gegevens_bij_leverancier: true, niet_eu_markt: true, hoog_risico: true}, dan: contract, waarom: "Bij een hoog risico en aanbieders onder niet-EU-recht hoort een keuze voor zo'n aanbieder tijdelijk te zijn en opnieuw bekeken te worden (VNG G18, G19, G21)."}
     anders: "Alleen nodig als je bij een hoog risico mogelijk kiest voor een aanbieder onder niet-EU-recht."
-    dekt: [VNG-G18, VNG-G19, VNG-G21, TZ-LOCKIN]
+    dekt: [VNG-G18, VNG-G19, VNG-G21, TZ-LOCKIN, LOOP-01]
 
   # ================================================================ V4 Kun je weg?
 
@@ -335,7 +335,7 @@ bouwstenen:
       - {als: {gegevens_bij_leverancier: true, vervangbaarheid: false}, dan: getest, waarom: "Weinig alternatieven: een niet-geteste exit is een papieren exit (IBD PLC §9.4)."}
       - {als: {gegevens_bij_leverancier: true}, dan: basis, waarom: "De leverancier heeft je gegevens: zonder exitplan kun je niet weg (VNG G09)."}
     anders: "Bij licenties zonder toegang heb je de gegevens zelf; de export volstaat."
-    dekt: [VNG-G09, AUT-01, SVB-B-TS-03, SVB-C-TS-05, ECSF-SOV3-VERWIJDEREN, ECSF-SOV4-MIGRATIE, GEMMA-S2-MIGRATIE, GEMMA-S3-EXIT, GEMMA-S4-EXIT, BIO-5.20.06, DORA-30-3F, RCB-3.2, TZ-AANBESTEDING, TZ-OVERSTAP, VNG-PP-EXIT]
+    dekt: [VNG-G09, AUT-01, SVB-B-TS-03, SVB-C-TS-05, ECSF-SOV3-VERWIJDEREN, ECSF-SOV4-MIGRATIE, GEMMA-S2-MIGRATIE, GEMMA-S3-EXIT, GEMMA-S4-EXIT, BIO-5.20.06, DORA-30-3F, RCB-3.2, TZ-AANBESTEDING, TZ-OVERSTAP, VNG-PP-EXIT, BIO-EXIT]
     themas: ["Exit en migratieplan"]
     gibit: "art. 29 (Exit-plan, overstap, beperkte voortzetting)"
 

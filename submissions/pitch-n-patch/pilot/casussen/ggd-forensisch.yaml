@@ -19,6 +19,7 @@ feiten:
   kritieke_entiteit: onbekend
   gerubriceerd: onbekend         # medische gegevens van arrestanten: wel vertrouwelijk, gerubriceerd is niet gezegd
   jurisdictie_keten: onbekend
+  bronsysteem_toegang: onbekend  # hangt af van wat er gekocht wordt
   vervangbaarheid: onbekend      # vervanging van eigenbouw: is er een markt?
   portabiliteit: onbekend
   verbonden_apparaten: false     # de scope is een applicatie

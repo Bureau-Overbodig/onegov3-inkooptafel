@@ -163,6 +163,13 @@ feiten:
     toelichting: "hoog = open standaarden, direct exporteerbaar; midden = export kan maar kost veel inspanning of geld; laag = eigen formaten, geen standaard export, configuratie niet gedocumenteerd"
     waarom: "Bij lage portabiliteit wil je een uitgewerkt exitplan met datamigratie en export van de configuratie."
 
+  bronsysteem_toegang:
+    thema: toegang
+    vraag: "Krijgt de leverancier directe toegang tot een bronsysteem (zoals een basisregistratie) of tot het BSN, of wordt de dienst een single point of failure?"
+    type: ja_nee
+    toelichting: "Dit is de ketenpositie uit het leveranciersregister van de IBD (PLC): hoog = directe toegang tot bronsystemen of BSN-gegevens, of een single point of failure."
+    waarom: "Een leverancier met zo'n positie in de keten hoort zwaarder geborgd te worden, met vaker een onafhankelijke controle."
+
   bbn:
     thema: gegevens
     vraag: "Welk basisbeveiligingsniveau (BBN) heeft het proces?"

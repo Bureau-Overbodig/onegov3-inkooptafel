@@ -19,6 +19,7 @@ feiten:
   kritieke_entiteit: onbekend
   gerubriceerd: onbekend
   jurisdictie_keten: onbekend    # de producent van de software, niet de reseller
+  bronsysteem_toegang: false  # een reseller krijgt geen toegang
   vervangbaarheid: onbekend
   portabiliteit: onbekend
   verbonden_apparaten: false     # licenties, geen apparaten

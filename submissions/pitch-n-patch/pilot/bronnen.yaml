@@ -73,7 +73,7 @@ bronnen:
     toelichting: "Omgezet in de Wwke."
   bio2:
     rol: onderliggend
-    toelichting: "Onderliggend bij SVB- en IBD-eisen (o.a. 5.14, 5.17, 8.08, 8.13, 8.15). Het document zelf moet handmatig worden gedownload."
+    toelichting: "Onderliggend bij SVB- en IBD-eisen (o.a. 5.14, 5.17, 8.08, 8.13, 8.15), en direct bron van BIO-EXIT (5.20.06) en AUDIT-01 (5.20.04). Het document zelf moet handmatig worden gedownload."
   handreikingen-ict-sourcing:
     rol: onderliggend
     toelichting: "Onderliggend bij 15 SVB-maatregelen; de leveringsvormen staan in bronnen/dimensies.md. Nog niet direct als eisen opgenomen."
@@ -117,8 +117,8 @@ bronnen:
     rol: achtergrond
     toelichting: "Visie van toezichthouders; geen eisen."
   vng-position-paper-digitale-autonomie:
-    rol: achtergrond
-    toelichting: "Positie van de VNG; geen eisen."
+    rol: eisen
+    toelichting: "Positie van de VNG. Levert één eis (FUNC-01: nieuwe functies met gegevensdeling staan standaard uit) en de onderbouwing van de vraag naar de hoster."
   handreiking-exit:
     rol: niet
     toelichting: "Niet openbaar gevonden; exit komt nu via VNG, IBD, GIBIT en Data Act."
@@ -138,8 +138,8 @@ bronnen:
     rol: niet
     toelichting: "Bonusvraag van de challenge; niet uitgewerkt."
   quickscan-soevereiniteit:
-    rol: niet
-    toelichting: "Niet uitgewerkt."
+    rol: eisen
+    toelichting: "De quick scan zelf is niet uitgewerkt; de VNG-pagina waarop hij staat levert het aandachtspunt over korte looptijden (LOOP-01)."
   bzk-referentiekader:
     rol: niet
     toelichting: "Niet uitgewerkt."

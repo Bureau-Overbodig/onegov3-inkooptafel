@@ -1283,6 +1283,20 @@ window.DATA = {
    "gibit": null,
    "passages": [
     {
+     "id": "AUDIT-01",
+     "titel": "Periodiek auditrecht, ook zonder aanleiding",
+     "source": "bio2",
+     "locator": "BIO2 v1.3, overheidsmaatregel 5.20.04; vgl. GIBIT 2025 art. 28.3 en IBD GIBIT-activeringstemplates PLC v1.0, brief D",
+     "nagelezen": true
+    },
+    {
+     "id": "AUDIT-02",
+     "titel": "Auditrecht per kwartaal bij toegang tot een bronsysteem of het BSN",
+     "source": "ibd-plc",
+     "locator": "Register leveranciersclassificatie PLC v1.0, legenda (ketenpositie, borgingsniveau 3); GIBIT-activeringstemplates PLC v1.0, brief D",
+     "nagelezen": true
+    },
+    {
      "id": "IBD-B12",
      "titel": "Recht op een externe audit",
      "source": "ibd-plc",
@@ -1389,6 +1403,13 @@ window.DATA = {
      "titel": "Geen training op gegevens van de gemeente",
      "source": "svb-maatregelenbibliotheek",
      "locator": "§4.6 profiel B; checklist profiel B, D1.5",
+     "nagelezen": true
+    },
+    {
+     "id": "FUNC-01",
+     "titel": "Nieuwe functies met gegevensdeling staan standaard uit",
+     "source": "vng-position-paper-digitale-autonomie",
+     "locator": "Position paper digitale autonomie (okt 2025), §5 'Strategische keuzes'",
      "nagelezen": true
     },
     {
@@ -1990,6 +2011,13 @@ window.DATA = {
    "gibit": null,
    "passages": [
     {
+     "id": "LOOP-01",
+     "titel": "Korte looptijd bij weinig alternatieven",
+     "source": "quickscan-soevereiniteit",
+     "locator": "VNG, 'Digitale autonomie: wat kunnen gemeenten nu al doen?' (8 juli 2026), onder 'Gebruik inkoop als strategisch instrument'",
+     "nagelezen": true
+    },
+    {
      "id": "VNG-G18",
      "titel": "Recht op periodieke heroverweging",
      "source": "handreiking-cloud",
@@ -2290,6 +2318,13 @@ window.DATA = {
      "titel": "Exitplan vooraf geregeld",
      "source": "handreiking-cloud",
      "locator": "bijlage 10, G09",
+     "nagelezen": true
+    },
+    {
+     "id": "BIO-EXIT",
+     "titel": "Exitstrategie in elk contract",
+     "source": "bio2",
+     "locator": "BIO2 v1.3, overheidsmaatregel 5.20.06",
      "nagelezen": true
     },
     {
@@ -4347,8 +4382,8 @@ window.DATA = {
    "hoe": "Overheidsmaatregelen bij leveranciersrelaties (5.19-5.23), continuïteit (5.30) en back-up (8.13) als passages; het meeste is beveiliging, de keten- en exitmaatregelen zijn gedekt.",
    "afwijking": null,
    "via": [],
-   "passages": 10,
-   "soevereiniteit": 7,
+   "passages": 12,
+   "soevereiniteit": 9,
    "bouwstenen": [
     "B-AUDIT",
     "B-EXIT",
@@ -4380,8 +4415,8 @@ window.DATA = {
    "hoe": "Contracteisen PLC: normatieve basisset en borgingsniveaus.",
    "afwijking": null,
    "via": [],
-   "passages": 34,
-   "soevereiniteit": 22,
+   "passages": 35,
+   "soevereiniteit": 23,
    "bouwstenen": [
     "B-AUDIT",
     "B-BACKUP",
@@ -4532,7 +4567,7 @@ window.DATA = {
    "hoe": "Bij elke bouwsteen staat welk GIBIT-artikel hem al (deels) regelt.",
    "afwijking": null,
    "via": [],
-   "passages": 4,
+   "passages": 5,
    "soevereiniteit": 3,
    "bouwstenen": [
     "B-FAILLISSEMENT",
@@ -4604,14 +4639,16 @@ window.DATA = {
   },
   "quickscan-soevereiniteit": {
    "rol": [
-    "niet"
+    "passages"
    ],
-   "hoe": "Alleen na aanmelding (soevereiniteit@venlo.nl); de VNG-pagina die hem beschrijft, is gelezen.",
+   "hoe": "De quickscan zelf alleen na aanmelding (soevereiniteit@venlo.nl). De VNG-pagina die hem beschrijft, is gelezen: de tip voor een korte looptijd als passage (LOOP-01).",
    "afwijking": null,
    "via": [],
-   "passages": 0,
-   "soevereiniteit": 0,
-   "bouwstenen": [],
+   "passages": 1,
+   "soevereiniteit": 1,
+   "bouwstenen": [
+    "B-HEROVERWEGING"
+   ],
    "categorie": "procurement"
   },
   "ams-inkooptool-lijst": {
@@ -4760,12 +4797,13 @@ window.DATA = {
    "rol": [
     "passages"
    ],
-   "hoe": "Open source en open standaarden gezamenlijk inkopen; exitprocedures.",
+   "hoe": "Open source en open standaarden gezamenlijk inkopen; exitprocedures; nieuwe functies voor gegevensdeling of AI standaard uit (FUNC-01).",
    "afwijking": null,
    "via": [],
-   "passages": 2,
-   "soevereiniteit": 2,
+   "passages": 3,
+   "soevereiniteit": 3,
    "bouwstenen": [
+    "B-AI",
     "B-EXIT",
     "B-SPREIDING",
     "B-STANDAARDEN"

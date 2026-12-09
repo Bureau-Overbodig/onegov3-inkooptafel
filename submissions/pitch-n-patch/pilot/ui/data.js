@@ -194,6 +194,12 @@ window.PILOT_DATA = {
      "locator": "H5, 5.4.1"
     },
     {
+     "id": "FUNC-01",
+     "titel": "Nieuwe functies met gegevensdeling staan standaard uit",
+     "source": "vng-position-paper-digitale-autonomie",
+     "locator": "Position paper digitale autonomie (okt 2025), §5 'Strategische keuzes'"
+    },
+    {
      "id": "DICTU-5.1.1",
      "titel": "Vestiging (juridisch)",
      "source": "dictu-toetsingsinstrument",
@@ -1472,6 +1478,18 @@ window.PILOT_DATA = {
      "locator": "Classificatieproces PLC, §2.2 Ketenpositie"
     },
     {
+     "id": "BIO-EXIT",
+     "titel": "Exitstrategie in elk contract",
+     "source": "bio2",
+     "locator": "BIO2 v1.3, overheidsmaatregel 5.20.06"
+    },
+    {
+     "id": "AUDIT-01",
+     "titel": "Periodiek auditrecht, ook zonder aanleiding",
+     "source": "bio2",
+     "locator": "BIO2 v1.3, overheidsmaatregel 5.20.04; vgl. GIBIT 2025 art. 28.3 en IBD GIBIT-activeringstemplates PLC v1.0, brief D"
+    },
+    {
      "id": "IBD-B01",
      "titel": "Schriftelijke beveiligingsafspraken en GIBIT van toepassing",
      "source": "ibd-plc",
@@ -1635,6 +1653,12 @@ window.PILOT_DATA = {
      "titel": "Overname van de leverancier (activeren via GIBIT)",
      "source": "gibit",
      "locator": "art. 26 (Overname van onderneming)"
+    },
+    {
+     "id": "GIBIT-NORM",
+     "titel": "Verklaar de beveiligingsnormen van toepassing",
+     "source": "gibit",
+     "locator": "GIBIT 2025 art. 8.1 en 32.1; Toelichting per artikel bij art. 8"
     },
     {
      "id": "AUT-01",
@@ -1986,6 +2010,12 @@ window.PILOT_DATA = {
    "waarom": "Bij lage vervangbaarheid heb je extra borging nodig: escrow ook van configuraties en sleutels.",
    "herkomst": [
     {
+     "id": "LOOP-01",
+     "titel": "Korte looptijd bij weinig alternatieven",
+     "source": "quickscan-soevereiniteit",
+     "locator": "VNG, 'Digitale autonomie: wat kunnen gemeenten nu al doen?' (8 juli 2026), onder 'Gebruik inkoop als strategisch instrument'"
+    },
+    {
      "id": "AUT-02",
      "titel": "Escrow ook van configuraties en sleutels",
      "source": "ibd-plc",
@@ -2010,6 +2040,21 @@ window.PILOT_DATA = {
      "titel": "Uitgewerkt exitplan met datamigratie en export van configuratie",
      "source": "ibd-plc",
      "locator": "Contracteisen PLC, §6.3 borgingsniveau 3; Introductie PLC, §9.4.1 en tabel 6"
+    }
+   ]
+  },
+  "bronsysteem_toegang": {
+   "thema": "toegang",
+   "vraag": "Krijgt de leverancier directe toegang tot een bronsysteem (zoals een basisregistratie) of tot het BSN, of wordt de dienst een single point of failure?",
+   "type": "ja_nee",
+   "toelichting": "Dit is de ketenpositie uit het leveranciersregister van de IBD (PLC): hoog = directe toegang tot bronsystemen of BSN-gegevens, of een single point of failure.",
+   "waarom": "Een leverancier met zo'n positie in de keten hoort zwaarder geborgd te worden, met vaker een onafhankelijke controle.",
+   "herkomst": [
+    {
+     "id": "AUDIT-02",
+     "titel": "Auditrecht per kwartaal bij toegang tot een bronsysteem of het BSN",
+     "source": "ibd-plc",
+     "locator": "Register leveranciersclassificatie PLC v1.0, legenda (ketenpositie, borgingsniveau 3); GIBIT-activeringstemplates PLC v1.0, brief D"
     }
    ]
   },
@@ -3282,6 +3327,143 @@ window.PILOT_DATA = {
    "tekst": "Beoordeeld wordt welk deel van het beheer met privileged access wordt uitgevoerd door personeel in dienst van een EU-entiteit, werkend vanuit Europa, en of dat is geaudit.",
    "uitleg": "De herkomst van personeel mag als gunningscriterium meetellen, als knock-out is het riskant.",
    "bewijs": "Beschrijving van de beheerorganisatie."
+  },
+  {
+   "id": "BIO-EXIT",
+   "titel": "Exitstrategie in elk contract",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "rol_leverancier": [
+     "dienstverlener",
+     "softwaremaker"
+    ]
+   },
+   "basis": "baseline",
+   "source": "bio2",
+   "locator": "BIO2 v1.3, overheidsmaatregel 5.20.06",
+   "verified": true,
+   "tekst": "Het contract bevat een uitgewerkte exitstrategie: welke gegevens, configuratie en documentatie bij het einde worden overgedragen, in welk formaat, binnen welke termijn, en welke medewerking de leverancier daarbij verleent.",
+   "uitleg": "De BIO2 maakt een uitgewerkte exitstrategie een vast onderdeel van elk contract, ongeacht het niveau of het dienstmodel. Bij een clouddienst vanaf SEAL-2 vult VNG-G09 dit verder in; met de GIBIT activeer je art. 29 met de IBD-brief B.",
+   "bewijs": "Exitstrategie als bijlage bij de overeenkomst."
+  },
+  {
+   "id": "AUDIT-01",
+   "titel": "Periodiek auditrecht, ook zonder aanleiding",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "rol_leverancier": [
+     "dienstverlener",
+     "softwaremaker"
+    ]
+   },
+   "basis": "baseline",
+   "source": "bio2",
+   "locator": "BIO2 v1.3, overheidsmaatregel 5.20.04; vgl. GIBIT 2025 art. 28.3 en IBD GIBIT-activeringstemplates PLC v1.0, brief D",
+   "verified": true,
+   "tekst": "Opdrachtgever mag ten minste jaarlijks de naleving van de beveiligingsverplichtingen laten controleren door een onafhankelijke deskundige, zonder dat daarvoor gerede twijfel over de nakoming nodig is. De leverancier verleent daaraan medewerking.",
+   "uitleg": "De BIO2 vraagt dat je zelf kunt controleren, ook ter validatie van wat de leverancier rapporteert. GIBIT art. 28.3 staat een controle pas toe bij gerede twijfel of een gerechtvaardigd belang. De GIBIT dekt dit dus maar deels: neem het ook met de GIBIT als eigen bepaling op. De IBD heeft hiervoor brief D.",
+   "bewijs": "Auditclausule in de overeenkomst."
+  },
+  {
+   "id": "AUDIT-02",
+   "titel": "Auditrecht per kwartaal bij toegang tot een bronsysteem of het BSN",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "bronsysteem_toegang": true
+   },
+   "basis": "referentie",
+   "source": "ibd-plc",
+   "locator": "Register leveranciersclassificatie PLC v1.0, legenda (ketenpositie, borgingsniveau 3); GIBIT-activeringstemplates PLC v1.0, brief D",
+   "verified": true,
+   "tekst": "Opdrachtgever mag ieder kwartaal de naleving van de beveiligingsverplichtingen laten controleren door een onafhankelijke deskundige, zonder dat daarvoor gerede twijfel nodig is.",
+   "uitleg": "Een leverancier met directe toegang tot een bronsysteem of het BSN, of die een single point of failure is, heeft volgens de IBD een kritieke ketenpositie. Dan hoort een zwaarder borgingsniveau, met een audit per kwartaal in plaats van jaarlijks.",
+   "bewijs": "Auditclausule in de overeenkomst."
+  },
+  {
+   "id": "GIBIT-NORM",
+   "titel": "Verklaar de beveiligingsnormen van toepassing",
+   "type": "aandachtspunt",
+   "adressaat": "gemeente",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "gibit": true
+   },
+   "basis": "contract",
+   "source": "gibit",
+   "locator": "GIBIT 2025 art. 8.1 en 32.1; Toelichting per artikel bij art. 8",
+   "verified": true,
+   "tekst": "Noem in de overeenkomst welke normen voor informatiebeveiliging gelden (bijvoorbeeld de Gemeentelijke ICT-kwaliteitsnormen of de BIO2).",
+   "uitleg": "Sinds de GIBIT 2025 gelden de Gemeentelijke ICT-kwaliteitsnormen alleen als partijen ze kiezen. Art. 32.1 laat de leverancier instaan voor 'de normen uit art. 8.1': noem je geen normen, dan is die bepaling leeg."
+  },
+  {
+   "id": "LOOP-01",
+   "titel": "Korte looptijd bij weinig alternatieven",
+   "type": "aandachtspunt",
+   "adressaat": "gemeente",
+   "levels": [
+    "SEAL-1",
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "vervangbaarheid": "laag"
+   },
+   "basis": "referentie",
+   "source": "quickscan-soevereiniteit",
+   "locator": "VNG, 'Digitale autonomie: wat kunnen gemeenten nu al doen?' (8 juli 2026), onder 'Gebruik inkoop als strategisch instrument'",
+   "verified": true,
+   "tekst": "Kies een korte basislooptijd met opties tot verlenging, en leg vast op welke momenten je de keuze voor deze leverancier heroverweegt.",
+   "uitleg": "De VNG raadt aan terughoudend te zijn met lange looptijden, zodat er ruimte blijft om over te stappen. Dat weegt het zwaarst als er weinig alternatieven zijn."
+  },
+  {
+   "id": "FUNC-01",
+   "titel": "Nieuwe functies met gegevensdeling staan standaard uit",
+   "type": "eis",
+   "onderdeel": "overeenkomst",
+   "adressaat": "dienstverlener",
+   "levels": [
+    "SEAL-2",
+    "SEAL-3",
+    "SEAL-4"
+   ],
+   "als": {
+    "dienstmodel": "saas"
+   },
+   "basis": "referentie",
+   "source": "vng-position-paper-digitale-autonomie",
+   "locator": "Position paper digitale autonomie (okt 2025), §5 'Strategische keuzes'",
+   "verified": true,
+   "tekst": "Nieuwe functies die gegevens van opdrachtgever naar andere verwerkers of AI-diensten sturen, staan standaard uit. De leverancier kondigt ze vooraf aan en zet ze alleen aan na schriftelijke toestemming van opdrachtgever.",
+   "uitleg": "De VNG noemt als concreet risico dat ongewenste functies, zoals generatieve AI, worden uitgerold zonder dat de gemeente daarvoor kiest. Zo houd je die keuze zelf.",
+   "bewijs": "Bepaling in de overeenkomst; beschrijving van het releasebeleid."
   },
   {
    "id": "AUT-01",
@@ -9558,7 +9740,7 @@ window.PILOT_DATA = {
    "name": "Baseline Informatiebeveiliging Overheid 2 (BIO2)",
    "url": "https://www.bio-overheid.nl",
    "rol": "onderliggend",
-   "toelichting": "Onderliggend bij SVB- en IBD-eisen (o.a. 5.14, 5.17, 8.08, 8.13, 8.15). Het document zelf moet handmatig worden gedownload."
+   "toelichting": "Onderliggend bij SVB- en IBD-eisen (o.a. 5.14, 5.17, 8.08, 8.13, 8.15), en direct bron van BIO-EXIT (5.20.06) en AUDIT-01 (5.20.04). Het document zelf moet handmatig worden gedownload."
   },
   "bzk-referentiekader": {
    "name": "Referentiekader digitale autonomie (BZK)",
@@ -9713,8 +9895,8 @@ window.PILOT_DATA = {
   "quickscan-soevereiniteit": {
    "name": "Quick scan soevereiniteit (Gemeente Venlo / VNG)",
    "url": "https://vng.nl/artikelen/digitale-autonomie-wat-kunnen-gemeenten-nu-al-doen",
-   "rol": "niet",
-   "toelichting": "Niet uitgewerkt."
+   "rol": "eisen",
+   "toelichting": "De quick scan zelf is niet uitgewerkt; de VNG-pagina waarop hij staat levert het aandachtspunt over korte looptijden (LOOP-01)."
   },
   "rijks-cloudbeleid": {
    "name": "Rijksbreed cloudbeleid (revision of 3 July 2026)",
@@ -9767,8 +9949,8 @@ window.PILOT_DATA = {
   "vng-position-paper-digitale-autonomie": {
    "name": "VNG position paper Digitale autonomie",
    "url": "https://vng.nl/sites/default/files/2025-10/position-paper-digitale-autonomie.pdf",
-   "rol": "achtergrond",
-   "toelichting": "Positie van de VNG; geen eisen."
+   "rol": "eisen",
+   "toelichting": "Positie van de VNG. Levert één eis (FUNC-01: nieuwe functies met gegevensdeling staan standaard uit) en de onderbouwing van de vraag naar de hoster."
   },
   "wet-bag": {
    "name": "Wet basisregistratie adressen en gebouwen (Wet BAG)",
@@ -9823,6 +10005,7 @@ window.PILOT_DATA = {
     "kritieke_entiteit": "onbekend",
     "gerubriceerd": false,
     "jurisdictie_keten": "onbekend",
+    "bronsysteem_toegang": true,
     "vervangbaarheid": "onbekend",
     "portabiliteit": "onbekend",
     "verbonden_apparaten": false
@@ -9851,6 +10034,7 @@ window.PILOT_DATA = {
     "kritieke_entiteit": "onbekend",
     "gerubriceerd": "onbekend",
     "jurisdictie_keten": "onbekend",
+    "bronsysteem_toegang": "onbekend",
     "vervangbaarheid": "onbekend",
     "portabiliteit": "onbekend",
     "verbonden_apparaten": false
@@ -9877,6 +10061,7 @@ window.PILOT_DATA = {
     "kritieke_entiteit": "onbekend",
     "gerubriceerd": "onbekend",
     "jurisdictie_keten": "onbekend",
+    "bronsysteem_toegang": "onbekend",
     "vervangbaarheid": "onbekend",
     "portabiliteit": "onbekend",
     "verbonden_apparaten": false
@@ -9905,6 +10090,7 @@ window.PILOT_DATA = {
     "kritieke_entiteit": "onbekend",
     "gerubriceerd": "onbekend",
     "jurisdictie_keten": "onbekend",
+    "bronsysteem_toegang": false,
     "vervangbaarheid": "onbekend",
     "portabiliteit": "onbekend",
     "verbonden_apparaten": false

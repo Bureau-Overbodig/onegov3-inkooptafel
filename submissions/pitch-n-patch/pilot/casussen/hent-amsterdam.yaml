@@ -19,6 +19,7 @@ feiten:
   kritieke_entiteit: onbekend    # 126 applicaties: waarschijnlijk zitten er kritieke processen tussen
   gerubriceerd: onbekend
   jurisdictie_keten: onbekend
+  bronsysteem_toegang: onbekend  # volgt uit welke systemen op de hosting draaien
   vervangbaarheid: onbekend
   portabiliteit: onbekend
   verbonden_apparaten: false     # hosting en beheer, geen apparaten

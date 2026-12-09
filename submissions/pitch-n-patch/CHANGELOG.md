@@ -4,6 +4,11 @@ Notable changes to the team submission. Format: [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
+### Added
+- Insights from the nine sources fetched on 9 Dec 2026 (GIBIT 2025 articles and explanation, BIO2 v1.3, IBD PLC activation templates and supplier register, VNG position paper and pages, the regulators' paper, EuroStack, PIANOo and NORA). Seven summaries in our own words in `bronnen/` (no source text; the documents themselves stay out of the repository), listed in `bronnen/README.md`.
+- `pilot/bibliotheek.yaml`: six items from those sources. `BIO-EXIT` (BIO2 5.20.06: an exit strategy in every contract, from SEAL-1, not for resellers); `AUDIT-01` (BIO2 5.20.04: yearly audit without the "reasonable doubt" threshold of GIBIT art. 28.3, so it stays a requirement when the GIBIT applies); `AUDIT-02` (quarterly audit when the supplier has direct access to a source system or the BSN, from the IBD register); `GIBIT-NORM` (with the GIBIT, name the security standards, because art. 32.1 is empty otherwise); `LOOP-01` (short term when there are few alternatives, VNG); `FUNC-01` (new data-sharing or AI features off by default for SaaS, VNG position paper). New scope question `bronsysteem_toegang` (IBD chain position), answered in the four cases. Tests, `ui/data.js` and the examples updated.
+- `pilot2`: the six items are labelled in `soevereiniteit.yaml` and covered by B-EXIT, B-AUDIT, B-AI and B-HEROVERWEGING (`GIBIT-NORM` is security, not sovereignty). The quick scan source now supplies a passage (the VNG page that describes it).
+
 ### Fixed
 - `pilot2/bouwstenen.yaml` (B-ESCROW) and the GGD golden advice cited GIBIT art. 39 as covering source-code escrow. Art. 39.2 only names data escrow (plus a third-party guarantee and a step-in arrangement), and art. 29.5 excludes handing over source code; the reasons now say so and the building block notes that it supplements the GIBIT. Same correction as for pilot 1.
 

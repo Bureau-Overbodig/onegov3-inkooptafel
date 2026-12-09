@@ -1,6 +1,6 @@
 # Soevereiniteit in de aanbesteding: Standaardprogrammatuur via een reseller, GGD Hollands Noorden
 
-**SEAL-2** · 1 nagelezen eisen en gunningscriteria, plus 0 kandidaten uit de bronnen (van 133 op dit niveau); 0 via de GIBIT, 8 open vragen.
+**SEAL-2** · 1 nagelezen eisen en gunningscriteria, plus 0 kandidaten uit de bronnen (van 139 op dit niveau); 0 via de GIBIT, 10 open vragen.
 
 ## 1. Vóór publicatie: zelf regelen
 
@@ -26,6 +26,12 @@ _Wat de organisatie zelf moet uitzoeken of vastleggen voordat de aanbesteding de
 
 - **Uitzoeken:** Welk basisbeveiligingsniveau (BBN) heeft het proces?  
   De VNG-handreiking kiest haar eisen per BBN: wat bij BBN1 een wens is, is bij BBN2 of BBN3 vereist. Ook stelt zij bij BBN2 en BBN3 extra voorwaarden aan diensten die niet onder EU-recht vallen. Het SEAL-niveau is daar niet hetzelfde als. Hangt ervan af: `BBN-01`
+
+- **Uitzoeken:** Neem je de GIBIT 2025 op als inkoopvoorwaarden?  
+  Veel contractafspraken (exit, verwerkersovereenkomst, SBOM, overname) staan al in de GIBIT. Die hoef je niet opnieuw als eis te schrijven, alleen te activeren. Hangt ervan af: `GIBIT-NORM`
+
+- **Uitzoeken:** Bestaat er een reëel alternatief als je van leverancier wilt wisselen?  
+  Bij lage vervangbaarheid heb je extra borging nodig: escrow ook van configuraties en sleutels. Hangt ervan af: `LOOP-01`
 
 - **Uitzoeken:** Kun je gegevens en configuratie eenvoudig meenemen naar een andere leverancier?  
   Bij lage portabiliteit wil je een uitgewerkt exitplan met datamigratie en export van de configuratie. Hangt ervan af: `AUT-01`
@@ -127,6 +133,14 @@ _Wat je bewust niet vraagt, en waarom. Daarmee onderbouw je dat je eisen proport
 
 - `PERS-02` Gunningscriterium: Europees beheerpersoneel: hoort niet bij SEAL-2 (wel bij SEAL-3, SEAL-4)
 
+- `BIO-EXIT` Exitstrategie in elk contract: geldt alleen als rol_leverancier = dienstverlener of softwaremaker (hier: reseller)
+
+- `AUDIT-01` Periodiek auditrecht, ook zonder aanleiding: geldt alleen als rol_leverancier = dienstverlener of softwaremaker (hier: reseller)
+
+- `AUDIT-02` Auditrecht per kwartaal bij toegang tot een bronsysteem of het BSN: geldt alleen als bronsysteem_toegang = ja (hier: nee)
+
+- `FUNC-01` Nieuwe functies met gegevensdeling staan standaard uit: geldt alleen als dienstmodel = saas (hier: licentie)
+
 - `AUT-02` Escrow ook van configuraties en sleutels: hoort niet bij SEAL-2 (wel bij SEAL-3, SEAL-4)
 
 - `APP-01` Gegevens van verbonden apparaten toegankelijk voor de gemeente: geldt alleen als verbonden_apparaten = ja (hier: nee)
@@ -159,7 +173,7 @@ Ook geraadpleegd, zonder bijdrage aan dit advies:
 - NIS2 directive (EU) 2022/2555 (onderliggend): Omgezet in de Cbw; via de Cbw toegepast.
 - Wet weerbaarheid kritieke entiteiten (Wwke, Dutch implementation of the EU CER directive) (onderliggend): Geldt alleen voor aangewezen kritieke entiteiten; via SVB-maatregelen (wettelijk/anticiperend).
 - Critical Entities Resilience directive (EU) 2022/2557 (onderliggend): Omgezet in de Wwke.
-- Baseline Informatiebeveiliging Overheid 2 (BIO2) (onderliggend): Onderliggend bij SVB- en IBD-eisen (o.a. 5.14, 5.17, 8.08, 8.13, 8.15). Het document zelf moet handmatig worden gedownload.
+- Baseline Informatiebeveiliging Overheid 2 (BIO2) (onderliggend): Onderliggend bij SVB- en IBD-eisen (o.a. 5.14, 5.17, 8.08, 8.13, 8.15), en direct bron van BIO-EXIT (5.20.06) en AUDIT-01 (5.20.04). Het document zelf moet handmatig worden gedownload.
 - Rijksbrede handreiking IT-sourcing (BZK) (onderliggend): Onderliggend bij 15 SVB-maatregelen; de leveringsvormen staan in bronnen/dimensies.md. Nog niet direct als eisen opgenomen.
 - Algemene Beveiligingseisen voor Rijksoverheidsopdrachten (ABRO 2026) (onderliggend): Onderliggend bij 15 SVB-maatregelen. De ABRO geldt voor rijksopdrachten, niet direct voor gemeenten.
 - EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement (onderliggend): Onderliggend bij SVB-maatregelen (verzwarend) en de basis van het DICTU-instrument.
@@ -167,13 +181,14 @@ Ook geraadpleegd, zonder bijdrage aan dit advies:
 - PIANOo: Aanbesteden en derde landen (regels): Herkomst van de leverancier nooit als knock-out: de kwaliteitscheck weigert zo'n eis.
 - Rijksbreed cloudbeleid (revision of 3 July 2026) (achtergrond): Rijksbeleid; geen eisen voor gemeenten.
 - De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI) (achtergrond): Visie van toezichthouders; geen eisen.
-- VNG position paper Digitale autonomie (achtergrond): Positie van de VNG; geen eisen.
+- VNG position paper Digitale autonomie (eisen): Positie van de VNG. Levert één eis (FUNC-01: nieuwe functies met gegevensdeling staan standaard uit) en de onderbouwing van de vraag naar de hoster.
 - DPIA framework (achtergrond): Model DPIA Rijksdienst: genoemd bij de DPIA-eis (WET-AVG-03).
 - GEMMA (Gemeentelijke Model Architectuur) (achtergrond): Architectuur; de S1-S4-indeling staat in de samenvatting van de Handreiking cloud.
+- Quick scan soevereiniteit (Gemeente Venlo / VNG) (eisen): De quick scan zelf is niet uitgewerkt; de VNG-pagina waarop hij staat levert het aandachtspunt over korte looptijden (LOOP-01).
 - HenT tender (Hosting en Technisch applicatiebeheer), gemeente Amsterdam (achtergrond): Casus (TenderNed); gebruikt als testcasus.
 - PIANOo Expertisecentrum Aanbesteden (achtergrond): Algemene inkoopkennis.
 
-Niet gebruikt: Kadernota bestuurlijke bandbreedtes digitale voorzieningenplaatsing (SVB, concept) (Alleen gedeeld via Alkemio; mag niet in de repository of de tool.); AI Act (EU) (Nog niet uitgewerkt; de AI-vraag gebruikt nu een SVB-maatregel.); Cyber Resilience Act (EU) (Nog niet uitgewerkt; de verplichtingen gelden gefaseerd. SBOM en CVD komen nu via de IBD en de GIBIT.); Digital Operational Resilience Act (DORA) (Geldt voor de financiële sector, niet voor gemeenten.); Wet open overheid (Woo) (Nog niet uitgewerkt.); Cloud and AI Development Act (CADA, EU proposal) (Voorstel van de Commissie, nog geen geldend recht.); Handreiking exitstrategie en tijdlijnen / technologierisico's (Niet openbaar gevonden; exit komt nu via VNG, IBD, GIBIT en Data Act.); VNG handreiking Eisen aan gemeentelijke cloudvoorzieningen (with PvE and award criteria, incl. PaaS / IaaS) (Nog niet uitgewerkt; overlapt naar verwachting met de Handreiking cloud.); NORA (Nederlandse Overheid Referentie Architectuur) (Architectuurkader; geen eisen voor deze tool.); Volwassenheidsmodel Digitale Autonomie (DACC) (Bonusvraag van de challenge; niet uitgewerkt.); Quick scan soevereiniteit (Gemeente Venlo / VNG) (Niet uitgewerkt.); Referentiekader digitale autonomie (BZK) (Niet uitgewerkt.); Requirement library of the DACC procurement-requirements tool (Lijst van tools; geen eisen.)
+Niet gebruikt: Kadernota bestuurlijke bandbreedtes digitale voorzieningenplaatsing (SVB, concept) (Alleen gedeeld via Alkemio; mag niet in de repository of de tool.); AI Act (EU) (Nog niet uitgewerkt; de AI-vraag gebruikt nu een SVB-maatregel.); Cyber Resilience Act (EU) (Nog niet uitgewerkt; de verplichtingen gelden gefaseerd. SBOM en CVD komen nu via de IBD en de GIBIT.); Digital Operational Resilience Act (DORA) (Geldt voor de financiële sector, niet voor gemeenten.); Wet open overheid (Woo) (Nog niet uitgewerkt.); Cloud and AI Development Act (CADA, EU proposal) (Voorstel van de Commissie, nog geen geldend recht.); Handreiking exitstrategie en tijdlijnen / technologierisico's (Niet openbaar gevonden; exit komt nu via VNG, IBD, GIBIT en Data Act.); VNG handreiking Eisen aan gemeentelijke cloudvoorzieningen (with PvE and award criteria, incl. PaaS / IaaS) (Nog niet uitgewerkt; overlapt naar verwachting met de Handreiking cloud.); NORA (Nederlandse Overheid Referentie Architectuur) (Architectuurkader; geen eisen voor deze tool.); Volwassenheidsmodel Digitale Autonomie (DACC) (Bonusvraag van de challenge; niet uitgewerkt.); Referentiekader digitale autonomie (BZK) (Niet uitgewerkt.); Requirement library of the DACC procurement-requirements tool (Lijst van tools; geen eisen.)
 
 ## Antwoorden waarop dit advies rust
 
@@ -195,6 +210,7 @@ Niet gebruikt: Kadernota bestuurlijke bandbreedtes digitale voorzieningenplaatsi
 - Kan de leverancier, zijn moederbedrijf, een onderaannemer, het beheer of het support onder recht van een land buiten de EU/EER vallen? **onbekend**
 - Bestaat er een reëel alternatief als je van leverancier wilt wisselen? **onbekend**
 - Kun je gegevens en configuratie eenvoudig meenemen naar een andere leverancier? **onbekend**
+- Krijgt de leverancier directe toegang tot een bronsysteem (zoals een basisregistratie) of tot het BSN, of wordt de dienst een single point of failure? **nee**
 - Welk basisbeveiligingsniveau (BBN) heeft het proces? **onbekend**
 - Bevat de scope apparaten of sensoren die gegevens genereren (bijvoorbeeld camera's, verkeerssensoren of energiemeters)? **nee**
 
