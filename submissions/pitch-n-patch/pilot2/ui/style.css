@@ -250,6 +250,45 @@ dialog dd { margin: 0; }
   .artikel { break-inside: avoid; }
 }
 
+/* ---------------------------------------------------------------- omgeving per organisatie (alleen onder de server) */
+#omg-balk { background: var(--accent-soft); border-bottom: 1px solid var(--line); padding: 8px max(4vw, 16px); display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; font-size: 14.5px; }
+#omg-balk[hidden] { display: none; }
+/* Onder de server komt de uitslag van de toets uit "Processen"; het losse invulblok op de startpagina vervalt. */
+body.met-omgeving #toets { display: none; }
+#omg-balk .omg-knoppen { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+#omg-balk button { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 4px 12px; font-size: 14.5px; }
+#omg-balk button:hover { border-color: var(--accent); }
+button.klein { padding: 5px 12px; font-size: 14.5px; }
+.b.open { background: var(--open-soft); color: var(--open); }
+.omg-toewijzen { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.omg-toewijzen select, .omg-acties select { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+#v-omgeving h2 { margin-top: 8px; }
+#v-omgeving form label { display: block; margin: 12px 0; font-size: 15.5px; }
+#v-omgeving form input[type="text"], #v-omgeving form input[type="search"], #v-omgeving form select { display: block; width: 100%; max-width: 560px; margin-top: 4px; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+#v-omgeving form .rij { display: flex; gap: 8px; align-items: center; max-width: 640px; }
+#v-omgeving form .rij input { margin-top: 0; }
+.omg-nieuw { margin-top: 28px; }
+.omg-vraag { margin-bottom: 18px; }
+.omg-kaart { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; margin: 14px 0; }
+.omg-kaart h3 { margin: 0 0 4px; font-size: 18px; }
+.omg-profiel { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 10px 0; font-size: 15.5px; }
+.omg-profiel dt { color: var(--muted); }
+.omg-profiel dd { margin: 0; }
+.omg-acties { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0 0; }
+.omg-toets fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 14px 0; padding: 4px 16px 10px; }
+.omg-toets legend { font-weight: 700; padding: 0 6px; }
+.omg-toets label { display: grid; grid-template-columns: 1fr minmax(200px, 280px); gap: 6px 16px; align-items: start; margin: 10px 0 !important; font-size: 15px !important; }
+.omg-toets label.vink { display: block; }
+.omg-toets label select { margin-top: 0 !important; }
+.omg-component { border-left: 3px solid var(--accent-soft); padding: 2px 0 2px 14px; margin: 14px 0; }
+.omg-kies { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.omg-kies li { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: start; }
+.omg-kies li > .b { justify-self: start; }
+#v-omgeving button { white-space: nowrap; }
+.omg-voorstellen, .omg-toevoegen { margin-top: 28px; }
+.omg-voorstellen li { margin: 6px 0; }
+@media (max-width: 700px) { .omg-toets label { grid-template-columns: 1fr; } }
+@media print { #omg-balk { display: none !important; } }
 .proceshint { display: inline-block; margin: 0 0 14px; padding: 6px 12px; border-radius: 6px; background: #eef3fa; color: var(--accent); font-size: 15px; font-weight: 600; }
 fieldset.tproces { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px 12px; margin: 0 0 10px; }
 fieldset.tproces legend { font-weight: 700; padding: 0 6px; }

@@ -3,6 +3,9 @@
 //
 // Indeling: hulpjes · teksten en labels · de vraagstroom · stap 1 (start) · stap 2 (vragen) · stap 3 (advies)
 //           · uitleg (dialoog) · kopiëren · bewaren · gebeurtenissen.
+//
+// Draait de pagina onder de server (python server/app.py), dan neemt omgeving.js het bewaren over: sessies per
+// organisatie, toewijzen aan een rol, een logboek. Zonder server bestaat window.Omgeving niet en werkt alles als voorheen.
 (function () {
   "use strict";
   const D = window.DATA;
@@ -130,10 +133,14 @@
   const nogNieuw = () => (state.wijziging ? state.wijziging.nieuw.filter((q) => !(q in state.antwoorden) && openVragen().includes(q)) : []);
 
   // Voorgestelde antwoorden: eerst uit de classificatietoets (per proces, het zwaarste), dan uit een voorbeeld.
+  // Onder de server komt state.toets uit de toets die per proces is ingevuld (omgeving.js).
   const toetsVoorstel = () => (state.toets.length ? E.toetsVoorstel(state.toets) : null);
   const voorstel = (q) => {
     const t = toetsVoorstel();
     if (t && q in t.antwoorden) return { waarde: t.antwoorden[q], herkomst: t.herkomst[q].replace(/^classificatietoets(, |: )/, ""), bron: "de classificatietoets", toets: true };
+    // In een omgeving per organisatie (omgeving.js) volgt het soort organisatie uit de omgeving.
+    const o = window.Omgeving && window.Omgeving.voorstel(q);
+    if (o) return o;
     const c = state.casus && CASUS[state.casus];
     return c && q in c.antwoorden && !isOnbekend(c.antwoorden[q]) ? { waarde: c.antwoorden[q], herkomst: c.herkomst[q] || "", casus: c, bron: "het voorbeeld" } : null;
   };
@@ -165,8 +172,10 @@
 
   // ---------------------------------------------------------------- navigatie
   function ga(view) {
+    // Met een omgeving per organisatie (omgeving.js) kies je eerst een sessie; tot dan blijf je in het overzicht.
+    if (window.Omgeving && !window.Omgeving.magNaar(view)) view = "omgeving";
     state.view = view;
-    for (const v of ["start", "vragen", "advies", "hoe"]) $(`#v-${v}`).classList.toggle("on", v === view);
+    for (const v of ["start", "vragen", "advies", "hoe", "omgeving"]) $(`#v-${v}`).classList.toggle("on", v === view);
     document.querySelectorAll(".steps button").forEach((b) => {
       b.classList.toggle("on", b.dataset.view === view);
       b.disabled = b.dataset.view === "advies" && !state.seal && !Object.keys(state.antwoorden).length;
@@ -174,6 +183,7 @@
     if (view === "start") renderStart();
     if (view === "vragen") renderVraag();
     if (view === "advies") renderAdvies();
+    if (view === "omgeving") window.Omgeving.render();
     bewaar();
     window.scrollTo({ top: 0 });
   }
@@ -261,6 +271,7 @@
       ${v ? `<p class="prefill">Voorstel uit ${v.bron}: <b>${esc(antwoordTekst(q, v.waarde, true))}</b>${herkomstHTML(v)}. Kies het om te bevestigen.</p>` : ""}
       <div class="answers" role="group" aria-labelledby="vraagtekst" aria-describedby="sneltoets">${knoppen}</div>
       <button class="onb ${gekozen === ONBEKEND ? "on" : ""}" data-antw="onb" aria-pressed="${gekozen === ONBEKEND}">Weet ik niet</button>
+      ${window.Omgeving ? window.Omgeving.bijVraag(q) : ""}
       <details class="waarom"><summary>Waarom vragen we dit?</summary>
         ${d.toelichting ? `<p><b>Waar vind je het antwoord?</b> ${metBegrippen(d.toelichting, gezien)}</p>` : ""}
         <p>${metBegrippen(d.waarom, gezien)}</p>
@@ -539,6 +550,7 @@
       if (isOnbekend(a)) herkomst = "Jij: weet ik niet";
       else if (v && v.waarde === a) herkomst = `Voorstel uit ${v.bron}, door jou bevestigd${v.herkomst ? ` <span class="muted small">(${v.toets ? esc(v.herkomst) : `<q>${esc(v.herkomst.replace(/^"|"$/g, ""))}</q>`})</span>` : ""}`;
       else if (v) herkomst = `Jij (het voorstel was: ${esc(antwoordTekst(q, v.waarde))})`;
+      if (window.Omgeving) herkomst += window.Omgeving.wie(q);
       return `<tr><td>${esc(D.vragen[q].vraag)}</td><td><b>${esc(antwoordTekst(q, a, true))}</b></td><td>${herkomst}</td><td><button class="link" data-ga="${q}">wijzig</button></td></tr>`;
     }).join("");
     const nietGevraagd = VRAGEN.filter((q) => !s.gesteld.includes(q) && q !== s.volgende);
@@ -623,7 +635,7 @@
         <ul class="lijst">${open.map((bid) => {
           const bes = res[bid];
           const b = D.bouwstenen[bid];
-          return `<li><b>${esc(b.titel)}</b><br>Hangt af van: ${bes.ontbreekt.map((q) => q === "seal" ? `SEAL-niveau <button class="link small" data-actie="seal-wijzig">leg vast</button>` : `${esc(D.vragen[q].kort)} <button class="link small" data-ga="${q}">beantwoord</button>`).join(", ")}.
+          return `<li><b>${esc(b.titel)}</b><br>Hangt af van: ${bes.ontbreekt.map((q) => q === "seal" ? `SEAL-niveau <button class="link small" data-actie="seal-wijzig">leg vast</button>` : `${esc(D.vragen[q].kort)}${window.Omgeving ? window.Omgeving.ligtBij(q) : ""} <button class="link small" data-ga="${q}">beantwoord</button>`).join(", ")}.
             Mogelijke uitkomst: ${bes.mogelijk.map((m) => variantHTML(b, m)).join(", ")}${bes.mogelijk.length ? ", of" : ""} niet nodig.${beslistabel(b, bes)}</li>`;
         }).join("")}</ul></article></div>`);
     }
@@ -814,6 +826,8 @@
   // ---------------------------------------------------------------- bewaren (alleen in deze browser)
   const SLEUTEL = "soevereiniteit-pilot2";
   function bewaar() {
+    // Met een omgeving per organisatie bewaart de server (omgeving.js); anders deze browser.
+    if (window.Omgeving) return window.Omgeving.bewaar();
     try { localStorage.setItem(SLEUTEL, JSON.stringify({ seal: state.seal, sealPerProces: state.sealPerProces, sealBron: state.sealBron, sealReden: state.sealReden, sealVoorstel: state.sealVoorstel, casus: state.casus, toets: state.toets, antwoorden: state.antwoorden, acties: state.acties })); } catch { /* geen opslag: geen probleem */ }
   }
   function herstel() {
@@ -954,6 +968,15 @@
       </tbody></table>
       <p class="muted small">Passages: hoeveel passages van die bron soevereiniteit raken, van het totaal. De rest staat met reden buiten dit advies (soevereiniteit.yaml).</p>`;
   }
+
+  // Wat omgeving.js nodig heeft om een sessie van de server in deze pagina te zetten. Geen inhoud, geen beslisregels.
+  window.Pilot = {
+    D, state, ga, toast, renderVraag, beantwoord, antwoordTekst,
+    laad(d) {
+      Object.assign(state, { seal: null, sealPerProces: null, sealBron: null, sealReden: "", sealVoorstel: null, casus: null, toets: [], antwoorden: {}, acties: {}, huidig: null, effect: null, wijziging: null, sealKeuze: null, tab: null, sel: {} }, d);
+      if (state.casus && !CASUS[state.casus]) state.casus = null;
+    },
+  };
 
   renderBronnen();
   herstel();

@@ -20,6 +20,8 @@
   </nav>
   <button class="hulp" data-uitleg="top" aria-haspopup="dialog">Hulp</button>
 </header>
+<!-- Alleen zichtbaar onder de server (omgeving.js): in welke organisatie en sessie je werkt. -->
+<div id="omg-balk" hidden></div>
 
 <main class="wrap">
   <section class="view on smal" id="v-start" aria-labelledby="start-kop">
@@ -57,6 +59,8 @@
 
   <section class="view" id="v-advies" aria-label="Advies"></section>
 
+  <section class="view" id="v-omgeving" aria-label="Omgeving van je organisatie" aria-live="polite"></section>
+
   <section class="view" id="v-hoe" aria-labelledby="hoe-kop">
     <h2 id="hoe-kop">Hoe werkt het?</h2>
     <p class="lead">Drie plaatjes: hoe we van de bronnen bij de vragen kwamen, hoe jouw antwoorden tot het advies leiden, en één beslissing helemaal uitgewerkt. Daaronder per bron wat ermee is gedaan. De aantallen komen rechtstreeks uit het model.</p>
@@ -92,6 +96,7 @@
 <script src="data.js"></script>
 <script src="engine.js"></script>
 <script src="app.js"></script>
+<script src="omgeving.js"></script>
 <div id="begrip-pop" role="tooltip" hidden></div>
 </body>
 </html>

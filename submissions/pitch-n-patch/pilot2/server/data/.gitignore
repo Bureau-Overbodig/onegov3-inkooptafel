@@ -1,0 +1,3 @@
+# Lokaal gebouwd of gevuld; niet in de repository (zie gemma_bouw.py en app.py).
+*
+!.gitignore

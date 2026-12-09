@@ -1,0 +1,61 @@
+# Demo-organisaties voor de omgeving per organisatie. Geladen in een lege database.
+#
+# - De vier grote gemeenten (G4) en de organisaties uit de casussen.
+# - De gebruikers zijn verzonnen: per rol één persoon, met alleen een voornaam. Het zijn geen medewerkers.
+# - 'verwerkingen' is het openbare verwerkingsregister van de organisatie, als dat bestaat:
+#     publiosa      een register op registervanverwerkingen.nl (een initiatief van een bedrijf, geen officiële bron);
+#     opendatasoft  eigen open data van de gemeente.
+#   Zonder 'verwerkingen' is er geen openbaar register gevonden (gezocht op 9 december 2026).
+# - 'organisatie' is het voorgestelde antwoord op de vraag "Voor wat voor organisatie koop je in?".
+gebruikers:   # per rol dezelfde voornaam in elke organisatie
+  inkoop: Sanne
+  privacy: Priya
+  ciso: Karim
+  proceseigenaar: Petra
+  architect: Ahmed
+  jurist: Joris
+
+organisaties:
+  amsterdam:
+    naam: Gemeente Amsterdam
+    organisatie: decentraal
+    casussen: [hent-amsterdam]
+    verwerkingen: {soort: publiosa, url: "https://amsterdam.registervanverwerkingen.nl"}
+  rotterdam:
+    naam: Gemeente Rotterdam
+    organisatie: decentraal
+  den-haag:
+    naam: Gemeente Den Haag
+    organisatie: decentraal
+    verwerkingen:
+      soort: opendatasoft
+      url: "https://den-haag-opendata.opendatasoft.com/api/explore/v2.1/catalog/datasets/openbaar-register-verwerkingen-den-haag-avg/records"
+  utrecht:
+    naam: Gemeente Utrecht
+    organisatie: decentraal
+    verwerkingen: {soort: publiosa, url: "https://utrecht.registervanverwerkingen.nl"}
+  purmerend:
+    naam: Gemeente Purmerend
+    organisatie: decentraal
+    casussen: [bag-purmerend]
+    verwerkingen: {soort: publiosa, url: "https://purmerend.registervanverwerkingen.nl"}
+  ggd-hollands-noorden:
+    naam: GGD Hollands Noorden
+    organisatie: decentraal
+    casussen: [reseller-standaardprogrammatuur]
+  voorbeeld-ggd:
+    naam: Voorbeeld-GGD
+    organisatie: decentraal
+    casussen: [ggd-forensisch]
+  bsgw:
+    naam: BsGW (belastingsamenwerking gemeenten en waterschappen)
+    organisatie: decentraal
+    casussen: [bsgw-hosting]
+  den-helder:
+    naam: Gemeente Den Helder
+    organisatie: decentraal
+    casussen: [den-helder-datafundament]
+  montfoort:
+    naam: Gemeente Montfoort
+    organisatie: decentraal
+    casussen: [montfoort-financieel]

@@ -19,6 +19,9 @@ Bij een aanbesteding zijn vaak meerdere mensen betrokken, elk voor een ander dee
 - De actiepunten vóór publicatie hebben al een veld "wie"; die kunnen dezelfde rollen gebruiken.
 - Per antwoord bijhouden wie het gaf, in de verantwoording ("Je antwoorden en bronnen") en het dossier.
 
+### Stand (9 december 2026)
+Een eerste versie staat in `pilot2/server/`, als demo: het veld `wie` per vraag, toewijzen aan een rol, alleen je eigen vragen zien, per antwoord wie het gaf, en een logboek. Zie de README van pilot 2, "Omgeving per organisatie". Nog open: echte inlog, meldingen bij een toegewezen vraag, en rollen beheren per organisatie.
+
 ### Te bedenken
 - Samenwerken zonder server (de UI werkt nu offline vanuit één bestand). Opties: een link met de antwoorden erin, een exportbestand, of later een gedeelde opslag.
 - Wat te doen als twee mensen een vraag verschillend beantwoorden.

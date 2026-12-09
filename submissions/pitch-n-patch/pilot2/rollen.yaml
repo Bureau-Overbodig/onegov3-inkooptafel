@@ -1,0 +1,24 @@
+# De standaardrollen in een inkoopproces. Een organisatie kan er in haar eigen omgeving rollen bij zetten of ze
+# anders noemen; dit is het vertrekpunt. Per vraag staat in vragen.yaml (veld 'wie') bij welke rol het antwoord
+# meestal ligt. Dat is een voorstel bij het toewijzen, geen dwang: de verantwoordelijke beslist wie wat beantwoordt.
+#
+# Herkomst: docs/wensen.md ("Meerdere betrokkenen beantwoorden elk hun eigen vragen"), feedback tijdens de hackathon.
+rollen:
+  inkoop:
+    naam: Inkoop
+    uitleg: "Meestal verantwoordelijk voor de sessie: wat je inkoopt, de markt, samen inkopen."
+  privacy:
+    naam: Privacy officer
+    uitleg: "Persoonsgegevens en bijzondere persoonsgegevens."
+  ciso:
+    naam: CISO
+    uitleg: "Informatiebeveiliging: kritieke processen, gerubriceerde informatie, gevolgen van uitval."
+  proceseigenaar:
+    naam: Proceseigenaar
+    uitleg: "Kent het proces en de applicatie: inrichting, apparaten, basisregistratie, en de toets op het proces."
+  architect:
+    naam: Architect
+    uitleg: "Hoe de dienst technisch in elkaar zit: toegang tot gegevens, onderaannemers, AI, de werkplek."
+  jurist:
+    naam: Jurist
+    uitleg: "Aanbestedingsrecht en recht van buiten de EU."
