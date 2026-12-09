@@ -141,3 +141,29 @@ def test_cli_rendert_casus(capsys):
     assert pilot.main([str(PILOT / "casussen" / "bag-purmerend.yaml")]) == 0
     out = capsys.readouterr().out
     assert "## Eerst beantwoorden" in out and "## Weggelaten" in out and "Wet BAG" in out
+
+
+# ---------------------------------------------------------------- herkomst van de vragen
+
+
+def test_elke_vraag_heeft_een_bron():
+    for feit in FEITDEFS:
+        h = pilot.herkomst(feit, BIB, FEITDEFS)
+        assert h, f"vraag '{feit}' heeft geen bron"
+        for x in h:
+            assert x["source"] in SOURCES and x["locator"], (feit, x)
+
+
+def test_vraag_zonder_bron_is_een_fout():
+    defs = {**FEITDEFS, "lievelingskleur": {"vraag": "Welke kleur?", "type": "keuze", "opties": ["rood"]}}
+    fouten = [p for p in pilot.kwaliteitscheck(BIB, defs, SOURCES) if p[0] == "FOUT"]
+    assert any(p[1] == "lievelingskleur" for p in fouten)
+
+
+def test_proportionaliteit_gebruikt_alleen_gedeclareerde_bronnen():
+    """De regels in de code moeten dezelfde bron noemen als feiten.yaml."""
+    gedeclareerd = {(r["source"], r["locator"]) for d in FEITDEFS.values() for r in d.get("regels") or []}
+    for raam in (True, False):
+        feiten = {"opdrachtwaarde": 500000, "raamovereenkomst": raam, "gezamenlijke_inkoop": True}
+        for r in pilot.proportionaliteit(feiten):
+            assert any(r["source"] == s and loc in r["locator"] for s, loc in gedeclareerd), r["locator"]

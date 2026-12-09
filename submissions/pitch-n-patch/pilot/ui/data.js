@@ -10,12 +10,136 @@ window.PILOT_DATA = {
     "iaas",
     "licentie"
    ],
-   "waarom": "Bepaalt welke eisen technisch zinvol zijn. Een SaaS-leverancier vraag je geen Infrastructure as Code."
+   "waarom": "Bepaalt welke eisen technisch zinvol zijn. Een SaaS-leverancier vraag je geen Infrastructure as Code.",
+   "herkomst": [
+    {
+     "id": "WET-DA-01",
+     "titel": "Overstapvoorwaarden in het contract",
+     "source": "data-act",
+     "locator": "art. 25 lid 1 en lid 2 onder d, e en g"
+    },
+    {
+     "id": "VNG-G07",
+     "titel": "Volledige data-export in een open formaat",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G07"
+    },
+    {
+     "id": "VNG-G09",
+     "titel": "Exitplan vooraf geregeld",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G09"
+    },
+    {
+     "id": "VNG-S05",
+     "titel": "Dienst blijft beschikbaar tijdens de exitfase",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, S05"
+    },
+    {
+     "id": "GEZ-01",
+     "titel": "Gegevens per deelnemer gescheiden en apart over te dragen",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, S01 en G07 (toegepast per deelnemer)"
+    },
+    {
+     "id": "VNG-S03",
+     "titel": "Inzicht in subverwerkers en locaties",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, S03"
+    },
+    {
+     "id": "VNG-S09",
+     "titel": "Wijzigingen in subverwerkers actief melden",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, S09"
+    },
+    {
+     "id": "VNG-G11",
+     "titel": "Data en dienstverlening onder EU-recht",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G11"
+    },
+    {
+     "id": "VNG-G16",
+     "titel": "Niet-EU-leveranciers alleen als er geen alternatief is",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G16"
+    },
+    {
+     "id": "VNG-G26",
+     "titel": "Continuïteit en incidentafhandeling met responstijden",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G26"
+    },
+    {
+     "id": "VNG-G32",
+     "titel": "Inzicht in back-up en herstel",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G32"
+    },
+    {
+     "id": "VNG-G35",
+     "titel": "Herstel aantoonbaar getest",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G35"
+    },
+    {
+     "id": "VNG-G29",
+     "titel": "Geo-redundantie",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G29"
+    },
+    {
+     "id": "GIBIT-39",
+     "titel": "Continuïteit bij faillissement van de leverancier",
+     "source": "gibit",
+     "locator": "GIBIT 2025, art. 39 (Waarborgen continuïteit); vgl. VNG bijlage 10, S10 (escrow)"
+    },
+    {
+     "id": "VNG-S04",
+     "titel": "Toegang van de leverancier beperkt, gecontroleerd en gelogd",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, S04"
+    },
+    {
+     "id": "SVB-O2",
+     "titel": "Privileged access tot infrastructuurbeheer (PAM/PIM)",
+     "source": "svb-checklists",
+     "locator": "checklist profiel B, O2 Privileged access tot infrastructuurbeheer (PAM/PIM)"
+    },
+    {
+     "id": "EMVI-2",
+     "titel": "Gunningscriterium: portabiliteit en lock-in",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 11, EMVI2"
+    },
+    {
+     "id": "VNG-P01",
+     "titel": "Infrastructure as Code",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, P01"
+    }
+   ]
   },
   "persoonsgegevens": {
    "vraag": "Verwerkt de dienst persoonsgegevens? Denk ook aan gebruikersaccounts, dossiers, notities en logbestanden.",
    "type": "ja_nee",
-   "waarom": "Bij persoonsgegevens is de leverancier verwerker. De AVG verplicht dan een verwerkersovereenkomst."
+   "waarom": "Bij persoonsgegevens is de leverancier verwerker. De AVG verplicht dan een verwerkersovereenkomst.",
+   "herkomst": [
+    {
+     "id": "WET-AVG-01",
+     "titel": "Verwerkersovereenkomst",
+     "source": "avg",
+     "locator": "art. 28 lid 3"
+    },
+    {
+     "id": "WET-AVG-02",
+     "titel": "Subverwerkers alleen met toestemming",
+     "source": "avg",
+     "locator": "art. 28 lid 2"
+    }
+   ]
   },
   "wettelijke_registratie": {
    "vraag": "Worden met deze dienst basisregistraties bijgehouden? Kies alles wat van toepassing is.",
@@ -27,7 +151,21 @@ window.PILOT_DATA = {
     "woz",
     "bgt"
    ],
-   "waarom": "Voor een basisregistratie schrijft de wet voor hoe en hoe snel gegevens naar de landelijke voorziening gaan."
+   "waarom": "Voor een basisregistratie schrijft de wet voor hoe en hoe snel gegevens naar de landelijke voorziening gaan.",
+   "herkomst": [
+    {
+     "id": "WET-BAG-01",
+     "titel": "Koppeling met de landelijke voorziening BAG",
+     "source": "wet-bag",
+     "locator": "art. 31 lid 2 jo. art. 17 lid 2 onder b"
+    },
+    {
+     "id": "WET-BAG-02",
+     "titel": "Wijzigingen binnen een werkdag doorgeven",
+     "source": "wet-bag",
+     "locator": "art. 31 lid 1"
+    }
+   ]
   },
   "rol_leverancier": {
    "vraag": "Wat doet de partij die je contracteert: levert en draait zij de dienst, maakt zij de software, of verkoopt zij alleen door (reseller)?",
@@ -37,32 +175,136 @@ window.PILOT_DATA = {
     "softwaremaker",
     "reseller"
    ],
-   "waarom": "Een reseller draait niets. Eisen over data, locatie en continuïteit moet je dan bij de softwaremaker of de hoster neerleggen."
+   "waarom": "Een reseller draait niets. Eisen over data, locatie en continuïteit moet je dan bij de softwaremaker of de hoster neerleggen.",
+   "herkomst": [
+    {
+     "id": "RES-01",
+     "titel": "Bij een reseller liggen de eisen bij de softwaremaker en de hoster",
+     "source": "ibd-plc",
+     "locator": "Classificatieproces PLC, §2.2 Ketenpositie"
+    }
+   ]
   },
   "bijzondere_persoonsgegevens": {
    "vraag": "Gaat het om gevoelige persoonsgegevens: medische gegevens, strafrechtelijke gegevens, of andere bijzondere categorieën?",
    "type": "ja_nee",
-   "waarom": "Bij grootschalige verwerking daarvan is een DPIA verplicht, en vraag je de leverancier daaraan mee te werken."
+   "waarom": "Bij grootschalige verwerking daarvan is een DPIA verplicht, en vraag je de leverancier daaraan mee te werken.",
+   "herkomst": [
+    {
+     "id": "WET-AVG-03",
+     "titel": "DPIA vóór contractering, met medewerking van de leverancier",
+     "source": "avg",
+     "locator": "art. 35 lid 3 onder b (DPIA bij grootschalige verwerking van bijzondere categorieën); art. 28 lid 3 onder f (bijstand van de verwerker)"
+    }
+   ]
   },
   "beheertoegang_leverancier": {
    "vraag": "Krijgt de leverancier beheertoegang tot systemen of gegevens (bijvoorbeeld voor hosting, technisch beheer of support)?",
    "type": "ja_nee",
-   "waarom": "Wie beheertoegang heeft, kan bij de gegevens. Die toegang moet beperkt, gecontroleerd en gelogd zijn."
+   "waarom": "Wie beheertoegang heeft, kan bij de gegevens. Die toegang moet beperkt, gecontroleerd en gelogd zijn.",
+   "herkomst": [
+    {
+     "id": "VNG-S04",
+     "titel": "Toegang van de leverancier beperkt, gecontroleerd en gelogd",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, S04"
+    },
+    {
+     "id": "SVB-O2",
+     "titel": "Privileged access tot infrastructuurbeheer (PAM/PIM)",
+     "source": "svb-checklists",
+     "locator": "checklist profiel B, O2 Privileged access tot infrastructuurbeheer (PAM/PIM)"
+    }
+   ]
   },
   "raamovereenkomst": {
    "vraag": "Sluit je een raamovereenkomst waaronder later losse opdrachten (nadere overeenkomsten) worden geplaatst?",
    "type": "ja_nee",
-   "waarom": "Bij een raamovereenkomst reken je de grens voor een omzeteis anders uit."
+   "waarom": "Bij een raamovereenkomst reken je de grens voor een omzeteis anders uit.",
+   "regels": [
+    {
+     "regel": "Omzetgrens bij een raamovereenkomst",
+     "source": "aanbestedingswet",
+     "locator": "art. 2.90 lid 5 onder c en d"
+    }
+   ],
+   "herkomst": [
+    {
+     "id": "regel",
+     "titel": "Omzetgrens bij een raamovereenkomst",
+     "source": "aanbestedingswet",
+     "locator": "art. 2.90 lid 5 onder c en d"
+    }
+   ]
   },
   "gezamenlijke_inkoop": {
    "vraag": "Koop je samen met andere organisaties in (bijvoorbeeld andere gemeenten of GGD's)?",
    "type": "ja_nee",
-   "waarom": "De gegevens van elke deelnemer moeten dan gescheiden blijven, en elke deelnemer moet zelfstandig kunnen uitstappen."
+   "waarom": "De gegevens van elke deelnemer moeten dan gescheiden blijven, en elke deelnemer moet zelfstandig kunnen uitstappen.",
+   "regels": [
+    {
+     "regel": "Motiveren waarom niet in percelen wordt opgedeeld",
+     "source": "aanbestedingswet",
+     "locator": "art. 1.5 lid 2 en lid 3"
+    }
+   ],
+   "herkomst": [
+    {
+     "id": "GEZ-01",
+     "titel": "Gegevens per deelnemer gescheiden en apart over te dragen",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, S01 en G07 (toegepast per deelnemer)"
+    },
+    {
+     "id": "regel",
+     "titel": "Motiveren waarom niet in percelen wordt opgedeeld",
+     "source": "aanbestedingswet",
+     "locator": "art. 1.5 lid 2 en lid 3"
+    }
+   ]
   },
   "gibit": {
    "vraag": "Neem je de GIBIT 2025 op als inkoopvoorwaarden?",
    "type": "ja_nee",
-   "waarom": "Veel contractafspraken (exit, verwerkersovereenkomst, SBOM, overname) staan al in de GIBIT. Die hoef je niet opnieuw als eis te schrijven, alleen te activeren."
+   "waarom": "Veel contractafspraken (exit, verwerkersovereenkomst, SBOM, overname) staan al in de GIBIT. Die hoef je niet opnieuw als eis te schrijven, alleen te activeren.",
+   "herkomst": [
+    {
+     "id": "WET-AVG-01",
+     "titel": "Verwerkersovereenkomst (activeren via GIBIT)",
+     "source": "gibit",
+     "locator": "art. 31 (Verwerkersrelatie)"
+    },
+    {
+     "id": "WET-AVG-02",
+     "titel": "Subverwerkers alleen met toestemming (activeren via GIBIT)",
+     "source": "gibit",
+     "locator": "art. 31 (Verwerkersrelatie, via de verwerkersovereenkomst)"
+    },
+    {
+     "id": "VNG-G09",
+     "titel": "Exitplan vooraf geregeld (activeren via GIBIT)",
+     "source": "gibit",
+     "locator": "art. 29 (Exit-plan, overstap, beperkte voortzetting)"
+    },
+    {
+     "id": "GIBIT-39",
+     "titel": "Continuïteit bij faillissement van de leverancier (activeren via GIBIT)",
+     "source": "gibit",
+     "locator": "art. 39 (Waarborgen continuïteit)"
+    },
+    {
+     "id": "GIBIT-25",
+     "titel": "Software Bill of Materials (SBOM) (activeren via GIBIT)",
+     "source": "gibit",
+     "locator": "art. 25 (Software Bill of Materials)"
+    },
+    {
+     "id": "GIBIT-26",
+     "titel": "Overname van de leverancier (activeren via GIBIT)",
+     "source": "gibit",
+     "locator": "art. 26 (Overname van onderneming)"
+    }
+   ]
   },
   "continuiteit": {
    "vraag": "Hoe erg is het als de dienst een werkdag niet werkt?",
@@ -73,23 +315,85 @@ window.PILOT_DATA = {
     "hoog"
    ],
    "toelichting": "laag = we merken het nauwelijks; midden = vervelend, een wettelijke termijn of dienstverlening komt in gevaar; hoog = burgers of ketens worden direct geraakt",
-   "waarom": "Bepaalt of je uitwijk en geo-redundantie vraagt, of dat back-up en herstel volstaan."
+   "waarom": "Bepaalt of je uitwijk en geo-redundantie vraagt, of dat back-up en herstel volstaan.",
+   "herkomst": [
+    {
+     "id": "VNG-G35",
+     "titel": "Herstel aantoonbaar getest",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G35"
+    },
+    {
+     "id": "VNG-G29",
+     "titel": "Geo-redundantie",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 10, G29"
+    },
+    {
+     "id": "EMVI-6",
+     "titel": "Gunningscriterium: continuïteit en herstel",
+     "source": "handreiking-cloud",
+     "locator": "bijlage 11, EMVI6"
+    }
+   ]
   },
   "ai": {
    "vraag": "Zit er AI in de dienst (bijvoorbeeld een taalmodel of automatische classificatie)?",
    "type": "ja_nee",
-   "waarom": "Bij AI vraag je naar training op jouw gegevens, de plek waar de AI draait, en de AI-verordening."
+   "waarom": "Bij AI vraag je naar training op jouw gegevens, de plek waar de AI draait, en de AI-verordening.",
+   "herkomst": [
+    {
+     "id": "AI-01",
+     "titel": "Geen training op gegevens van de gemeente",
+     "source": "svb-maatregelenbibliotheek",
+     "locator": "§4.6 profiel B; checklist profiel B, D1.5"
+    }
+   ]
   },
   "hosting_door_derde": {
    "vraag": "Draait de leverancier de dienst in een eigen datacenter, of bij een ander bedrijf (bijvoorbeeld een grote cloudaanbieder)?",
    "type": "ja_nee",
    "toelichting": "ja = bij een ander bedrijf",
-   "waarom": "Een eis aan 'de leverancier' raakt de hoster niet vanzelf. Je moet dan ook naar de keten vragen."
+   "waarom": "Een eis aan 'de leverancier' raakt de hoster niet vanzelf. Je moet dan ook naar de keten vragen.",
+   "herkomst": [
+    {
+     "id": "KETEN-01",
+     "titel": "Eisen gelden ook voor de hoster",
+     "source": "ibd-plc",
+     "locator": "Classificatieproces PLC, §2.2 Ketenpositie"
+    }
+   ]
   },
   "opdrachtwaarde": {
    "vraag": "Wat is de geraamde opdrachtwaarde in euro's, exclusief btw, over de hele looptijd?",
    "type": "getal",
-   "waarom": "Bepaalt wat je van een inschrijver mag vragen. Een omzeteis mag bijvoorbeeld niet hoger zijn dan driemaal de opdrachtwaarde."
+   "waarom": "Bepaalt wat je van een inschrijver mag vragen. Een omzeteis mag bijvoorbeeld niet hoger zijn dan driemaal de opdrachtwaarde.",
+   "regels": [
+    {
+     "regel": "Omzeteis ten hoogste driemaal de opdrachtwaarde",
+     "source": "aanbestedingswet",
+     "locator": "art. 2.90 lid 3 en lid 5"
+    },
+    {
+     "regel": "Referentie ten hoogste 60% van de opdrachtwaarde",
+     "source": "gids-proportionaliteit",
+     "locator": "voorschrift 3.5 G"
+    }
+   ],
+   "herkomst": [
+    {
+     "id": "regel",
+     "titel": "Omzeteis ten hoogste driemaal de opdrachtwaarde",
+     "source": "aanbestedingswet",
+     "locator": "art. 2.90 lid 3 en lid 5"
+    },
+    {
+     "id": "regel",
+     "titel": "Referentie ten hoogste 60% van de opdrachtwaarde",
+     "source": "gids-proportionaliteit",
+     "locator": "voorschrift 3.5 G"
+    }
+   ]
   }
  },
  "eisen": [

@@ -37,7 +37,7 @@ De uitvoer van deze drie runs staat in [`voorbeelden/`](voorbeelden/).
 | [`casussen/bag-purmerend.yaml`](casussen/bag-purmerend.yaml) | De casus: alleen wat in de openbare aankondiging staat, de rest is "onbekend" |
 | [`pilot.py`](pilot.py) | Selectie, open vragen, GIBIT, proportionaliteit, kwaliteitscheck, Markdown-uitvoer (alleen PyYAML) |
 | [`ui/`](ui/) | De demo: `index.html` + `engine.js` (dezelfde logica in JavaScript) + `data.js` (gegenereerd door `build.py`) |
-| [`tests/`](tests/) | 43 tests: de ideeën, de kwaliteitscheck, en of de UI en Python precies hetzelfde uitkomen |
+| [`tests/`](tests/) | 46 tests: de ideeën, de kwaliteitscheck, en of de UI en Python precies hetzelfde uitkomen |
 
 ## Wat de pilot laat zien (BAG, SEAL-2)
 
@@ -106,3 +106,14 @@ Een **nieuwe casus** voeg je zo toe:
 - of kies in de UI "Lege scope" en beantwoord de vragen live.
 
 **Wat het beperkt** is de bibliotheek (30 eisen), niet de motor. Een nieuw soort inkoop vraagt om nieuwe eisen en soms een nieuwe vraag in `feiten.yaml`, zoals nu `rol_leverancier` en `beheertoegang_leverancier`.
+
+## Elke vraag heeft een bron
+
+Er staat geen vraag in de lijst "omdat het handig is". Een vraag bestaat alleen als het antwoord een eis aan- of uitzet (`als` in `bibliotheek.yaml`) of een regel stuurt (`regels` in `feiten.yaml`, zoals de omzetgrens uit de Aanbestedingswet). Die eisen en regels hebben elk een bron en een vindplaats.
+
+- De herkomst wordt **afgeleid**, niet met de hand bijgehouden: `pilot.herkomst()`. Komt er een eis bij, dan groeit de herkomst van de vraag mee.
+- Een vraag zonder bron is een **FOUT** in `python pilot.py --check`.
+- `python pilot.py --vragen` geeft de hele vragenlijst met herkomst: [`voorbeelden/vragenlijst.md`](voorbeelden/vragenlijst.md).
+- In de UI staat onder elke vraag "Bepaalt 2 eisen · AVG". Klik erop voor de eisen, de artikelen en de links.
+
+Zo loopt de keten van vraag naar antwoord, naar eis, naar bron, en elke schakel is te controleren.

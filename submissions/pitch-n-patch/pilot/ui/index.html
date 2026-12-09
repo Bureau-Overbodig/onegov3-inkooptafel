@@ -92,6 +92,12 @@
   ul.weg .r { color: var(--muted); }
   ul.prop li { margin: 6px 0; }
   .src { color: var(--muted); font-size: 12.5px; }
+  details.herkomst { margin-top: 8px; font-size: 12px; color: var(--muted); }
+  details.herkomst summary { cursor: pointer; list-style: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  details.herkomst summary::before { content: "▸ "; }
+  details.herkomst[open] summary::before { content: "▾ "; }
+  details.herkomst ul { margin: 6px 0 0; padding-left: 16px; }
+  details.herkomst li { margin-bottom: 4px; color: var(--ink, inherit); }
   footer { color: var(--muted); font-size: 12px; padding: 0 28px 28px; max-width: 1400px; margin: 0 auto; }
   @media (max-width: 900px) { main { grid-template-columns: 1fr; } aside { position: static; max-height: none; } }
   @media print {
@@ -203,7 +209,20 @@
     return `<div class="q ${onb ? "unknown" : ""}" id="q-${compact ? "c-" : ""}${feit}">
       <div class="vraag">${esc(def.vraag)}</div>
       ${compact ? "" : `<div class="waarom">${esc(def.waarom)}${def.toelichting ? ` <br><i>${esc(def.toelichting)}</i>` : ""}</div>`}
-      <div class="opts">${opts}</div></div>`;
+      <div class="opts">${opts}</div>
+      ${compact ? "" : herkomstHTML(def)}</div>`;
+  }
+
+  // Waarom bestaat deze vraag: de eisen en regels die van het antwoord afhangen (berekend door build.py).
+  function telling(h) {
+    const e = h.filter((x) => x.id !== "regel").length, r = h.length - e;
+    return [e ? `${e} ${e === 1 ? "eis" : "eisen"}` : "", r ? `${r} ${r === 1 ? "regel" : "regels"}` : ""].filter(Boolean).join(" + ");
+  }
+  function herkomstHTML(def) {
+    const h = def.herkomst || [];
+    const namen = [...new Set(h.map((x) => (D.bronnen[x.source] || { name: x.source }).name))];
+    const items = h.map((x) => `<li>${x.id === "regel" ? "" : `<code>${esc(x.id)}</code> `}${esc(x.titel)}<br><span class="src">${bron(x)}</span></li>`).join("");
+    return `<details class="herkomst"><summary>Bepaalt ${telling(h)} · ${esc(namen.join(", "))}</summary><ul>${items}</ul></details>`;
   }
 
   function koppel(root) {

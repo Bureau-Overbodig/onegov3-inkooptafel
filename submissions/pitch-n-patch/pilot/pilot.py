@@ -172,6 +172,55 @@ def proportionaliteit(feiten: dict) -> list[dict]:
     return regels
 
 
+# ---------------------------------------------------------------- herkomst van de vragen
+
+
+def herkomst(feit: str, bibliotheek: dict, feitdefs: dict) -> list[dict]:
+    """Waarom bestaat deze vraag? Elke eis die van het antwoord afhangt, en elke regel die het gebruikt,
+    met bron en vindplaats. Afgeleid uit de bibliotheek, dus altijd actueel."""
+    out = []
+    for e in bibliotheek["eisen"]:
+        if feit in (e.get("als") or {}):
+            out.append({"id": e["id"], "titel": e["titel"], "source": e["source"], "locator": e["locator"]})
+        if feit == "gibit" and e.get("gibit"):
+            out.append(
+                {
+                    "id": e["id"],
+                    "titel": e["titel"] + " (activeren via GIBIT)",
+                    "source": "gibit",
+                    "locator": e["gibit"],
+                }
+            )
+    for r in feitdefs.get(feit, {}).get("regels") or []:
+        out.append({"id": "regel", "titel": r["regel"], "source": r["source"], "locator": r["locator"]})
+    return out
+
+
+def vragenlijst(bibliotheek: dict, feitdefs: dict, sources: dict) -> str:
+    L = [
+        "# Vragenlijst en herkomst",
+        "",
+        "Elke vraag bestaat omdat het antwoord een eis aan- of uitzet, of een regel stuurt. "
+        "Hieronder per vraag welke, met bron en vindplaats. Gegenereerd door `pilot.py --vragen`.",
+        "",
+    ]
+    for feit, d in feitdefs.items():
+        L += [
+            f"## {d['vraag']}",
+            "",
+            f"`{feit}` · {d['type']}" + (f": {', '.join(d['opties'])}" if d.get("opties") else ""),
+            "",
+            d.get("waarom", ""),
+            "",
+        ]
+        for h in herkomst(feit, bibliotheek, feitdefs):
+            naam = sources.get(h["source"], {}).get("name", h["source"])
+            label = "" if h["id"] == "regel" else f"`{h['id']}` "
+            L.append(f"- {label}{h['titel']}: _{naam}, {h['locator']}_")
+        L.append("")
+    return "\n".join(L)
+
+
 # ---------------------------------------------------------------- kwaliteitscheck
 
 
@@ -205,9 +254,17 @@ def kwaliteitscheck(bibliotheek: dict, feitdefs: dict, sources: dict) -> list[tu
             out.append(("LET OP", i, "wettelijke eis met beperkte niveaus; de wet geldt op elk niveau"))
         if eis.get("gevoelig") == "herkomst" and eis.get("type") == "eis":
             out.append(("FOUT", i, "eis over herkomst als knock-out: juridisch gevoelig (zie pianoo-derde-landen)"))
+        if eis.get("gibit") and "gibit" not in sources:
+            out.append(("FOUT", i, "verwijst naar de GIBIT, maar 'gibit' staat niet in data/sources.yaml"))
         bewijs = (eis.get("bewijs") or "").lower()
         if any(k in bewijs for k in ("iso", "certificaat", "soc 2")) and not eis.get("alternatief_bewijs"):
             out.append(("LET OP", i, "vraagt een certificaat zonder alternatief bewijs ('of gelijkwaardig')"))
+    for feit, d in feitdefs.items():
+        if not herkomst(feit, bibliotheek, feitdefs):
+            out.append(("FOUT", feit, "vraag zonder bron: geen eis of regel hangt van het antwoord af"))
+        for r in d.get("regels") or []:
+            if r.get("source") not in sources:
+                out.append(("FOUT", feit, f"regel verwijst naar onbekende bron '{r.get('source')}'"))
     return out
 
 
@@ -336,6 +393,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--antwoord", action="append", default=[], metavar="FEIT=WAARDE", help="beantwoord een vraag")
     ap.add_argument("--check", action="store_true", help="alleen de kwaliteitscheck op de bibliotheek")
     ap.add_argument("--bibliotheek", type=Path, default=HERE / "bibliotheek.yaml")
+    ap.add_argument("--vragen", action="store_true", help="toon alle vragen met hun herkomst (bron en vindplaats)")
     args = ap.parse_args(argv)
 
     bibliotheek = load_yaml(args.bibliotheek)
@@ -343,6 +401,9 @@ def main(argv: list[str] | None = None) -> int:
     sources = load_sources()
 
     problemen = kwaliteitscheck(bibliotheek, feitdefs, sources)
+    if args.vragen:
+        print(vragenlijst(bibliotheek, feitdefs, sources))
+        return 0
     if args.check or not args.casus:
         for niveau, i, msg in problemen:
             print(f"{niveau:7} {i}: {msg}")

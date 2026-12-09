@@ -1,5 +1,8 @@
 # Scope-feiten: wat de tool aan de inkoper vraagt.
 # Elke vraag is in gewone taal en heeft een "waarom": de inkoper moet zien wat het antwoord doet.
+# Elke vraag moet herleidbaar zijn naar een bron: via de eisen die erop voorwaardelijk zijn (bibliotheek.yaml, "als"),
+# of via een regel hieronder ("regels") die het antwoord gebruikt. Een vraag zonder bron is een FOUT in de
+# kwaliteitscheck: dan hoort hij niet in de lijst, of mist er een eis.
 # "onbekend" is altijd een geldig antwoord; de tool maakt er dan een open vraag van.
 
 feiten:
@@ -40,11 +43,19 @@ feiten:
     vraag: "Sluit je een raamovereenkomst waaronder later losse opdrachten (nadere overeenkomsten) worden geplaatst?"
     type: ja_nee
     waarom: "Bij een raamovereenkomst reken je de grens voor een omzeteis anders uit."
+    regels:
+      - regel: "Omzetgrens bij een raamovereenkomst"
+        source: aanbestedingswet
+        locator: "art. 2.90 lid 5 onder c en d"
 
   gezamenlijke_inkoop:
     vraag: "Koop je samen met andere organisaties in (bijvoorbeeld andere gemeenten of GGD's)?"
     type: ja_nee
     waarom: "De gegevens van elke deelnemer moeten dan gescheiden blijven, en elke deelnemer moet zelfstandig kunnen uitstappen."
+    regels:
+      - regel: "Motiveren waarom niet in percelen wordt opgedeeld"
+        source: aanbestedingswet
+        locator: "art. 1.5 lid 2 en lid 3"
 
   gibit:
     vraag: "Neem je de GIBIT 2025 op als inkoopvoorwaarden?"
@@ -73,3 +84,10 @@ feiten:
     vraag: "Wat is de geraamde opdrachtwaarde in euro's, exclusief btw, over de hele looptijd?"
     type: getal
     waarom: "Bepaalt wat je van een inschrijver mag vragen. Een omzeteis mag bijvoorbeeld niet hoger zijn dan driemaal de opdrachtwaarde."
+    regels:
+      - regel: "Omzeteis ten hoogste driemaal de opdrachtwaarde"
+        source: aanbestedingswet
+        locator: "art. 2.90 lid 3 en lid 5"
+      - regel: "Referentie ten hoogste 60% van de opdrachtwaarde"
+        source: gids-proportionaliteit
+        locator: "voorschrift 3.5 G"
