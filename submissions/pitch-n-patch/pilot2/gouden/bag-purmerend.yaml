@@ -1,5 +1,6 @@
 casus: bag-purmerend.yaml
 aannames:
+  processen_verschillend: false   # de casus noemt één proces
   persoonsgegevens: true          # accounts van medewerkers en dossiers met aanvragers; de casus vraagt dit te controleren
   bijzondere_persoonsgegevens: false
   gerubriceerd: false             # adres- en gebouwgegevens, grotendeels openbaar
@@ -28,6 +29,10 @@ verwacht:
   B-JURISDICTIE-GUNNING: niet
   B-RECHT: contract
   B-RESTRISICO: afweging
+  B-DIFFERENTIATIE: niet
+  B-AFBAKENING: niet
+  B-SCHEIDING: niet
+  B-HERCLASSIFICATIE: niet
   B-HEROVERWEGING: niet
   B-EXPORT: eis
   B-STANDAARDEN: eis

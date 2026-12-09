@@ -16,7 +16,7 @@
 <polyline points="570,68 648,68" fill="none" stroke="#1b2430" stroke-width="1.6" marker-end="url(#pijl)"/>
 <text x="609" y="60" font-size="12" text-anchor="middle" font-weight="400" fill="#5b6573">jij beslist</text>
 <rect x="250" y="170" width="440" height="96" rx="10" fill="#e8eef6" stroke="#154273" stroke-width="1.6"/>
-<text x="470.0" y="194" font-size="15" text-anchor="middle" font-weight="650" fill="#154273">Beslistabel per bouwsteen (39×)</text>
+<text x="470.0" y="194" font-size="15" text-anchor="middle" font-weight="650" fill="#154273">Beslistabel per bouwsteen (43×)</text>
 <text x="470.0" y="216" font-size="12" text-anchor="middle" font-weight="400" fill="#1b2430">SEAL-niveau (vooraf) + antwoorden + afgeleide feiten</text>
 <text x="470.0" y="233" font-size="12" text-anchor="middle" font-weight="400" fill="#5b6573">· de eerste regel die klopt, beslist</text>
 <polyline points="770,106 770,140 620,140 620,168" fill="none" stroke="#1b2430" stroke-width="1.6" marker-end="url(#pijl)"/>

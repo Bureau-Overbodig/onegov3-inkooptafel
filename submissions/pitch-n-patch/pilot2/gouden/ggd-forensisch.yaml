@@ -1,5 +1,6 @@
 casus: ggd-forensisch.yaml
 aannames:
+  processen_verschillend: false   # de casus noemt één proces
   dienstmodel: saas               # "buy the application from a market party, so that management is properly secured"
   via_reseller: false
   keten_derde: true               # een SaaS-aanbieder draait meestal bij een cloud- of hostingpartij
@@ -30,6 +31,10 @@ verwacht:
   B-JURISDICTIE-GUNNING: gunning
   B-RECHT: contract
   B-RESTRISICO: niet
+  B-DIFFERENTIATIE: niet
+  B-AFBAKENING: niet
+  B-SCHEIDING: niet
+  B-HERCLASSIFICATIE: niet
   B-HEROVERWEGING: niet
   B-EXPORT: eis
   B-STANDAARDEN: eis

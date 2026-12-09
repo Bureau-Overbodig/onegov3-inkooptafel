@@ -1,5 +1,6 @@
 casus: reseller-standaardprogrammatuur.yaml
 aannames:
+  processen_verschillend: false   # de casus noemt één proces
   toegang_gegevens: false         # de raamovereenkomst als geheel: software die bij de GGD draait
   persoonsgegevens: true          # de software verwerkt bij de GGD ook dossiers van cliënten
   bijzondere_persoonsgegevens: true  # gezondheidsgegevens: GGD
@@ -26,6 +27,10 @@ verwacht:
   B-JURISDICTIE-GUNNING: niet
   B-RECHT: contract
   B-RESTRISICO: niet
+  B-DIFFERENTIATIE: niet
+  B-AFBAKENING: niet
+  B-SCHEIDING: niet
+  B-HERCLASSIFICATIE: niet
   B-HEROVERWEGING: niet
   B-EXPORT: eis
   B-STANDAARDEN: eis
