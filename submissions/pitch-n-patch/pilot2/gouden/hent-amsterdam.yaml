@@ -1,5 +1,6 @@
 casus: hent-amsterdam.yaml
 aannames:
+  processen_verschillend: false   # de casus noemt één proces
   gerubriceerd: false             # gemeentelijke gegevens; geen staatsgeheimen
   niet_eu_markt: true             # grote hostingmarkt, inclusief partijen met een niet-Europese moeder
   ai: false                       # AI staat bij innovatie, niet als onderdeel van de dienst met gegevens
@@ -22,6 +23,7 @@ verwacht:
   B-JURISDICTIE-GUNNING: gunning
   B-RECHT: contract
   B-RESTRISICO: motivering
+  B-DIFFERENTIATIE: niet
   B-HEROVERWEGING: contract
   B-EXPORT: eis
   B-STANDAARDEN: eis

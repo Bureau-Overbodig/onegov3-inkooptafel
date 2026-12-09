@@ -56,20 +56,30 @@ window.DATA = {
    "toelichting": "Vóór de aanbesteding weet je dit vaak uit de marktverkenning: draaien de aanbieders op een eigen datacenter of op een publieke cloud?",
    "waarom": "Dan moeten de eisen door de hele keten gelden, niet alleen bij je contractpartij."
   },
+  "processen_verschillend": {
+   "kort": "Processen van verschillende zwaarte",
+   "vraag": "Gebruiken processen van duidelijk verschillende zwaarte deze dienst? Bijvoorbeeld vergunningen en jeugdzorgdossiers in hetzelfde zaaksysteem.",
+   "type": "ja_nee",
+   "toelichting": "Zo ja: beantwoord de vragen over gegevens en proces hierna voor het zwaarste proces. In het advies staat dan de keuze hoe je de zware eisen toepast.",
+   "waarom": "De SVB beoordeelt niet de inkoop als geheel, maar de workloads en onderdelen afzonderlijk: één dienst kan onderdelen hebben die een ander profiel vragen. Zo worden zware onderdelen niet weggemiddeld, en wordt niet alles zwaar door één onderdeel (Handreiking Soevereiniteitsprofielen §2.3)."
+  },
   "persoonsgegevens": {
    "kort": "Persoonsgegevens",
+   "niveau": "proces",
    "vraag": "Worden er persoonsgegevens verwerkt, ook in accounts, logbestanden of dossiers?",
    "type": "ja_nee",
    "waarom": "Dan is de leverancier verwerker (AVG art. 28), en is doorgifte buiten de EER aan regels gebonden."
   },
   "bijzondere_persoonsgegevens": {
    "kort": "Bijzondere persoonsgegevens",
+   "niveau": "proces",
    "vraag": "Gaat het ook om bijzondere persoonsgegevens (gezondheid, strafrechtelijke gegevens) of BSN op grote schaal?",
    "type": "ja_nee",
    "waarom": "Dan weegt wie erbij kan zwaarder: beheer vanuit de EER en sleutelbeheer worden eis of gunningscriterium."
   },
   "gerubriceerd": {
    "kort": "Gerubriceerde informatie",
+   "niveau": "proces",
    "vraag": "Gaat het om gerubriceerde informatie (Departementaal Vertrouwelijk of hoger) of om gegevens die de nationale veiligheid raken?",
    "type": "ja_nee",
    "toelichting": "Voor de meeste gegevens van gemeenten, provincies en waterschappen is het antwoord nee.",
@@ -77,6 +87,7 @@ window.DATA = {
   },
   "kritiek_proces": {
    "kort": "Kritiek proces",
+   "niveau": "proces",
    "vraag": "Is dit proces kritiek: een vitaal proces, het primaire proces van een essentiële entiteit, of (voor gemeenten) een proces op de IBD-lijst kritieke processen?",
    "type": "ja_nee",
    "toelichting": "Het gaat om dit proces, niet om de organisatie als geheel (elke gemeente valt onder de Cyberbeveiligingswet).",
@@ -91,6 +102,7 @@ window.DATA = {
   },
   "continuiteit": {
    "kort": "Gevolgen van een dag uitval",
+   "niveau": "proces",
    "vraag": "Hoe erg is het als de dienst een werkdag niet beschikbaar is?",
    "type": "keuze",
    "opties": {
@@ -107,6 +119,7 @@ window.DATA = {
   },
   "burgerimpact": {
    "kort": "Gevolgen voor inwoners",
+   "niveau": "proces",
    "vraag": "Hoe direct raakt deze dienst inwoners?",
    "type": "keuze",
    "opties": {
@@ -162,6 +175,7 @@ window.DATA = {
   },
   "basisregistratie": {
    "kort": "Basisregistratie",
+   "niveau": "proces",
    "vraag": "Gaat het om een basisregistratie (zoals BAG, BRP of BGT)?",
    "type": "ja_nee",
    "waarom": "Het rijksbrede cloudbeleid zegt dat brongegevens van basisregistraties niet (alleen) in een publieke cloud horen. Dat moet je vooraf afwegen."
@@ -2739,6 +2753,61 @@ window.DATA = {
      "source": "dpia-framework",
      "locator": "3.8 Verwerkingslocaties",
      "nagelezen": false
+    }
+   ],
+   "praktijk": []
+  },
+  "B-DIFFERENTIATIE": {
+   "titel": "Vóór publicatie: kiezen hoe je zware eisen toepast bij processen van verschillende zwaarte",
+   "v": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5"
+   ],
+   "varianten": {
+    "zwaar": {
+     "label": "zware eisen: voor alles, per onderdeel of per perceel",
+     "vorm": "voorbereiding",
+     "tekst": "Je hebt de vragen beantwoord voor het zwaarste proces, en dat leidt tot zware eisen. Beslis vóór publicatie hoe je die toepast: (1) voor de hele dienst: het eenvoudigst, maar mogelijk disproportioneel voor de lichtere processen; (2) alleen voor de gegevens en functies van het zware proces, in één contract: dan moet de leverancier dat aantoonbaar kunnen scheiden; of (3) in een apart perceel. Gedeelde functies, zoals identiteit en toegang, sleutelbeheer, logging, back-up en e-mail, krijgen de zwaarte van het zwaarste proces dat ze gebruikt (SVB, Handreiking Soevereiniteitsprofielen §2.3 en §2.4).",
+     "wie": "Eigenaren van de betrokken processen, met inkoop en CISO",
+     "wanneer": "Vóór publicatie, bij het vaststellen van de inkoopstrategie en de percelen"
+    },
+    "vastleggen": {
+     "label": "vastleggen voor welk proces het advies geldt",
+     "vorm": "voorbereiding",
+     "tekst": "Leg vast voor welk proces je de vragen hebt beantwoord, en waarom de andere processen niet zwaarder wegen. Komt er later een zwaarder proces bij op deze dienst, bekijk het advies dan opnieuw (SVB, Handreiking Soevereiniteitsprofielen §2.3).",
+     "wie": "Eigenaren van de betrokken processen",
+     "wanneer": "Vóór publicatie, in de inkoopstrategie"
+    }
+   },
+   "regels": [
+    {
+     "als": {
+      "processen_verschillend": true,
+      "hoog_risico": true
+     },
+     "dan": "zwaar",
+     "waarom": "Processen van verschillende zwaarte en zware eisen: de SVB beoordeelt onderdelen afzonderlijk, zodat niet alles zwaar wordt door één proces, en zware onderdelen niet worden weggemiddeld."
+    },
+    {
+     "als": {
+      "processen_verschillend": true
+     },
+     "dan": "vastleggen",
+     "waarom": "Processen van verschillende zwaarte, maar geen zware eisen: leg vast voor welk proces het advies geldt."
+    }
+   ],
+   "anders": "Eén soort proces, of processen van gelijke zwaarte: het advies geldt voor de hele dienst.",
+   "gibit": null,
+   "passages": [
+    {
+     "id": "",
+     "titel": "",
+     "nagelezen": true,
+     "source": "svb-handreiking-profielen",
+     "locator": "§2.3 (workloads en componenten afzonderlijk duiden) en §2.4"
     }
    ],
    "praktijk": []

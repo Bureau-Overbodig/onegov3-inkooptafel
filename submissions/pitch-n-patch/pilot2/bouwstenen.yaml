@@ -291,6 +291,29 @@ bouwstenen:
     anders: "Geen aanbieders onder niet-EU-recht in de markt, of geen gegevens bij de leverancier."
     dekt: [KRIT-01, BBN-01, VNG-G16, SVB-B-OS-01, SVB-C-OS-01, SVB-C-OS-11, SVB-C-OS-15, VNG-G15, CADA-29, CADA-30, GEMMA-S4-RISICO, RCB-2.1-AFWIJKEN, RCB-3.1, RCB-DTIA, RCB-4.3-ESSENTIEEL, RCB-4.6-BIJZONDER, RCB-5.2-GERUBRICEERD, DPIA-DOORGIFTE]
 
+  B-DIFFERENTIATIE:
+    titel: "Vóór publicatie: kiezen hoe je zware eisen toepast bij processen van verschillende zwaarte"
+    v: [V1, V2, V3, V4, V5]
+    varianten:
+      zwaar:
+        label: "zware eisen: voor alles, per onderdeel of per perceel"
+        vorm: voorbereiding
+        tekst: "Je hebt de vragen beantwoord voor het zwaarste proces, en dat leidt tot zware eisen. Beslis vóór publicatie hoe je die toepast: (1) voor de hele dienst: het eenvoudigst, maar mogelijk disproportioneel voor de lichtere processen; (2) alleen voor de gegevens en functies van het zware proces, in één contract: dan moet de leverancier dat aantoonbaar kunnen scheiden; of (3) in een apart perceel. Gedeelde functies, zoals identiteit en toegang, sleutelbeheer, logging, back-up en e-mail, krijgen de zwaarte van het zwaarste proces dat ze gebruikt (SVB, Handreiking Soevereiniteitsprofielen §2.3 en §2.4)."
+        wie: "Eigenaren van de betrokken processen, met inkoop en CISO"
+        wanneer: "Vóór publicatie, bij het vaststellen van de inkoopstrategie en de percelen"
+      vastleggen:
+        label: "vastleggen voor welk proces het advies geldt"
+        vorm: voorbereiding
+        tekst: "Leg vast voor welk proces je de vragen hebt beantwoord, en waarom de andere processen niet zwaarder wegen. Komt er later een zwaarder proces bij op deze dienst, bekijk het advies dan opnieuw (SVB, Handreiking Soevereiniteitsprofielen §2.3)."
+        wie: "Eigenaren van de betrokken processen"
+        wanneer: "Vóór publicatie, in de inkoopstrategie"
+    regels:
+      - {als: {processen_verschillend: true, hoog_risico: true}, dan: zwaar, waarom: "Processen van verschillende zwaarte en zware eisen: de SVB beoordeelt onderdelen afzonderlijk, zodat niet alles zwaar wordt door één proces, en zware onderdelen niet worden weggemiddeld."}
+      - {als: {processen_verschillend: true}, dan: vastleggen, waarom: "Processen van verschillende zwaarte, maar geen zware eisen: leg vast voor welk proces het advies geldt."}
+    anders: "Eén soort proces, of processen van gelijke zwaarte: het advies geldt voor de hele dienst."
+    bronnen:
+      - {source: svb-handreiking-profielen, locator: "§2.3 (workloads en componenten afzonderlijk duiden) en §2.4"}
+
   B-HEROVERWEGING:
     titel: "Periodieke heroverweging en informatie over alternatieven"
     v: [V2, V4]

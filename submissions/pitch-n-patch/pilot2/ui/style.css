@@ -249,3 +249,5 @@ dialog dd { margin: 0; }
   .papier { border: 0; box-shadow: none; padding: 0; }
   .artikel { break-inside: avoid; }
 }
+
+.proceshint { display: inline-block; margin: 0 0 14px; padding: 6px 12px; border-radius: 6px; background: #eef3fa; color: var(--accent); font-size: 15px; font-weight: 600; }

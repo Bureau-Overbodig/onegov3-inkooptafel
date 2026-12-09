@@ -2,6 +2,7 @@
 # voor een rijksorganisatie. Laat zien wat het soort organisatie aan het advies verandert.
 casus: reseller-standaardprogrammatuur.yaml
 aannames:
+  processen_verschillend: false   # de casus noemt één proces
   organisatie: rijk               # vervangt het casusantwoord: een ministerie in plaats van de GGD
   dienstmodel: saas               # de suite draait bij de aanbieder
   keten_derde: false              # de aanbieder van de suite draait die zelf
@@ -36,6 +37,7 @@ verwacht:
   B-JURISDICTIE-GUNNING: gunning
   B-RECHT: contract
   B-RESTRISICO: melding
+  B-DIFFERENTIATIE: niet
   B-HEROVERWEGING: contract
   B-EXPORT: eis
   B-STANDAARDEN: eis

@@ -473,6 +473,8 @@ def interactief(model: Model, antw: dict, voorstel: dict, herkomst: dict) -> dic
         d = model.vragen[q]
         opties = list(d["opties"]) if d["type"] == "keuze" else ["ja", "nee"]
         print(f"\n{d['vraag']}\n  {d['waarom']}")
+        if d.get("niveau") == "proces" and antw.get("processen_verschillend") is True:
+            print("  Beantwoord voor het zwaarste proces dat deze dienst gebruikt.")
         if d.get("toelichting"):
             print(f"  Tip: {d['toelichting']}")
         if q in voorstel and not is_onbekend(voorstel[q]):
