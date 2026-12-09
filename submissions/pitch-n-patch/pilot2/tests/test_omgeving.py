@@ -274,7 +274,7 @@ def test_de_uitslag_heeft_de_velden_van_toets_naar_vragen():
     """Het profiel wordt alleen omgezet naar de velden die toets-naar-vragen.yaml verwacht; de regels staan daar."""
     u = koppeling.uitslag(proces("BAG Beheer", TOETS))
     assert set(u) - {"naam"} <= set(M.toets["velden"])
-    assert u == {"naam": "BAG Beheer", "proceskritikaliteit": "kern", "b": 4, "b3": 3, "v": "vertrouwelijk",
+    assert u == {"naam": "BAG Beheer", "proceskritikaliteit": "kern", "b": 4, "i": 3, "b3": 3, "v": "vertrouwelijk",
                  "V3": None, "V5": "ja", "basisregistratie": "ja"}  # fmt: skip
     # Zonder oordeel van de proceseigenaar is kern of ondersteunend nog niet bekend: dan geen voorstel.
     zonder = {**TOETS, "proceskritikaliteit": {"gevolg_72u": "merkbaar", "noodoplossing": "deels"}}

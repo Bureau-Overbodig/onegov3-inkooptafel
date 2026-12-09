@@ -394,3 +394,45 @@ def test_de_afdruk_bevat_de_actiepunten_voor_publicatie():
     assert ".paneel { display: block !important;" in druk
     verborgen = druk[: druk.index("{ display: none !important; }")]
     assert not any(x in verborgen for x in (".actiepunten", ".actie,", ".actie ", ".velden", ".afbakening"))
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node niet beschikbaar")
+def test_ontbreekt_de_vertrouwelijkheid_dan_komt_er_een_actiepunt_voor_publicatie():
+    """Zonder V uit de classificatietoets is de gevoeligheid van de gegevens niet getoetst: dat moet vóór publicatie."""
+    scenario = (
+        TOT_SEAL
+        + """
+const zonder = P.extraActies().map((x) => x.id);
+P.state.toets = [{ naam: "Adresbeheer", proceskritikaliteit: "kern", b: 3 },
+                 { naam: "Belastingen", v: "vertrouwelijk" }];
+const deels = P.extraActies();
+const dossier = P.dossierTekst();
+const kop = P.kaderHTML();
+P.state.toets = [{ naam: "Adresbeheer", v: "openbaar" }, { naam: "Belastingen", v: "vertrouwelijk", i: 4 }];
+return { zonder, deels: deels.map((x) => x.tekst), dossier, kop, met: P.extraActies().length, kb: P.kbiv() };
+"""
+    )
+    r = pagina(scenario, gouden_antwoorden("bag-purmerend"))
+    assert r["zonder"] == ["X-VERTROUWELIJKHEID"]
+    assert len(r["deels"]) == 1 and "Adresbeheer" in r["deels"][0] and "Belastingen" not in r["deels"][0]
+    assert "Vertrouwelijkheid (V) bepalen in de classificatietoets" in r["dossier"]
+    assert "VÓÓR PUBLICATIE" in r["dossier"]
+    assert "SEAL" in r["kop"] and ">Kern<" in r["kop"]
+    assert r["met"] == 0
+    kb = r["kb"]
+    assert (kb["v"]["waarde"], kb["v"]["proces"], kb["i"]["waarde"]) == ("vertrouwelijk", "Belastingen", 4)
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node niet beschikbaar")
+def test_het_seal_voorstel_legt_de_samenloop_uit():
+    """De SVB telt drie of meer stelknoppen op stand 2 samen als profiel B; dat moet het scherm zeggen."""
+    r = pagina(
+        """
+const ids = Object.keys(P.D.seal_afleiding.stelknoppen);
+const k = (standen) => ({ knoppen: Object.fromEntries(ids.map((id, i) => [id, { stand: standen[i] }])) });
+return [[2, 2, 2, 1, 1, 1], [2, 1, 1, 1, 1, 1], [1, 3, 1, 1, 1, 1]].map((s) => P.profielReden(k(s)));
+"""
+    )
+    assert r[0].startswith("Samenloop: 3 stelknoppen staan op stand 2")
+    assert "Samenloop begint pas bij 3" in r[1]
+    assert "Eén stelknop op 3 is genoeg voor profiel B" in r[2]

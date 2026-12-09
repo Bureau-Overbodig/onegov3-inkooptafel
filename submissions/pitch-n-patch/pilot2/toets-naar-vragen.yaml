@@ -23,6 +23,8 @@ velden:
   naam: {soort: tekst, label: "Proces"}
   proceskritikaliteit: {soort: keuze, label: "Proceskritikaliteit", toets: "proceskritikaliteit.values", opties: [kritiek, kern, ondersteunend, onbekend]}
   b: {soort: score, label: "B (beschikbaarheid, hoogste score)", toets: "biv.beschikbaarheid"}
+  # De I-score gebruikt geen regel; hij staat erbij zodat het advies de hele K-BIV als context kan tonen.
+  i: {soort: score, label: "I (integriteit, hoogste score)", toets: "biv.integriteit"}
   b3: {soort: score, label: "B3 dienstverlening aan inwoners", toets: "biv.beschikbaarheid.questions B3"}
   v: {soort: keuze, label: "V (vertrouwelijkheid)", toets: "biv.vertrouwelijkheid.levels", opties: [openbaar, vertrouwelijk, geheim, onbekend]}
   V3: {soort: jnw, label: "V3 levensgevaar of onomkeerbare schade", toets: "biv.vertrouwelijkheid.questions V3"}

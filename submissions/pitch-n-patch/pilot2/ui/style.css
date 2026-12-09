@@ -318,6 +318,11 @@ dialog dd { margin: 0; }
   .paneel { display: block !important; break-before: page; }
   .papier { border: 0; box-shadow: none; padding: 0; }
   .artikel { break-inside: avoid; }
+  .kader .acties, .actie > input, .velden > button { display: none !important; }
+  .kader { float: none; position: static; justify-items: start; }
+  .actie { display: block; }
+  .actie .atekst { display: block; margin: 4px 0; }
+  .popvak { display: none; }
 }
 
 /* ---------------------------------------------------------------- omgeving per organisatie (alleen onder de server) */
@@ -446,3 +451,78 @@ table.perproces th, table.perproces td { text-align: left; padding: 7px 10px 7px
 .schaal.klein button { padding: 6px 4px; font-size: 14px; }
 details.perproces-advies { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 0 0 18px; background: var(--paper); }
 details.perproces-advies summary { cursor: pointer; }
+
+/* ---------- rustiger: pijltjes, stappen, iconen met uitleg bij aanwijzen ---------- */
+/* Uitklappers: een subtiel pijltje dat meedraait, in plaats van het driehoekje van de browser. */
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 10px 2px 2px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(-45deg); transition: transform .15s; opacity: .55; vertical-align: middle; flex: none; }
+details[open] > summary::before { transform: rotate(45deg); }
+details.pop > summary::before { content: none; }
+/* Keuzelijsten: zelfde pijltje rechts, zodat je ziet dat er iets te kiezen valt. */
+select { -webkit-appearance: none; appearance: none; padding-right: 30px !important; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2355616d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center !important; cursor: pointer; }
+
+/* Startscherm: drie genummerde stappen, het pijltje rechts. */
+.stappen-intro { margin: -14px 0 14px; }
+#v-start { counter-reset: stap; }
+#v-start details.stap-vooraf:not([hidden]) { counter-increment: stap; }
+#v-start details.stap-vooraf > summary { display: flex; align-items: center; gap: 12px; padding: 14px 0; }
+#v-start details.stap-vooraf > summary::before { content: counter(stap); order: -1; width: 26px; height: 26px; margin: 0; border: 0; border-radius: 50%; transform: none; opacity: 1; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-size: 14px; font-weight: 700; }
+#v-start details.stap-vooraf > summary::after { content: ""; margin-left: auto; width: 7px; height: 7px; border-right: 1.8px solid var(--faint); border-bottom: 1.8px solid var(--faint); transform: rotate(45deg); transition: transform .15s; flex: none; margin-right: 4px; }
+#v-start details.stap-vooraf[open] > summary::after { transform: rotate(-135deg); }
+#v-start details.stap-vooraf > summary:hover::after { border-color: var(--accent); }
+.stap-status:empty { display: none; }
+.chip { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 1px 9px; border-radius: 99px; background: var(--ok-soft); color: var(--ok); max-width: 26ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+#v-start .seal-uitleg:empty { display: none; }
+#v-start .seal-uitleg { min-height: 0; margin-bottom: 8px; }
+
+/* Een klein rond icoon met uitleg bij aanwijzen (data-tip). */
+.tip { display: inline-grid; place-items: center; width: 17px; height: 17px; padding: 0; border-radius: 50%; border: 1.3px solid var(--faint); background: none; color: var(--muted); font: 700 11px/1 var(--ui); font-style: normal; cursor: help; vertical-align: 2px; margin-left: 2px; }
+.tip:hover, .tip:focus-visible { border-color: var(--accent); color: var(--accent); }
+h2 .tip { vertical-align: 5px; }
+#begrip-pop .tipregel { display: block; margin-top: 6px; }
+.reden-profiel { font-size: 15px; padding: 10px 14px; background: var(--accent-soft); border-radius: 8px; }
+
+/* Advies: SEAL en K-BIV vast rechtsboven, met de acties eronder. Blijft staan als je scrolt. */
+@media screen { .afbakening { display: none; } }
+.kader { float: right; position: sticky; top: 12px; z-index: 6; margin: 0 0 12px 24px; display: grid; gap: 8px; justify-items: end; }
+.kcijfers { display: flex; align-items: stretch; gap: 4px; padding: 5px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 4px 16px rgba(24,33,43,.08); }
+.kc { display: grid; justify-items: center; min-width: 40px; padding: 3px 8px; border: 0; border-radius: 8px; background: none; cursor: help; line-height: 1.15; }
+.kc small { font-size: 11px; font-weight: 700; color: var(--faint); letter-spacing: .04em; }
+.kc b { font-size: 15.5px; color: var(--ink); }
+.kc:hover, .kc:focus-visible { background: var(--hover); }
+.kc.seal { background: var(--accent); cursor: pointer; padding: 3px 12px; }
+.kc.seal small { color: #c9d7ea; } .kc.seal b { color: #fff; font-size: 18px; }
+.kc.seal:hover { background: #163e6e; }
+.kc.leeg b { color: var(--faint); }
+.kc.let { background: var(--open-soft); } .kc.let b { color: var(--open); }
+.kc.seal.leeg { background: var(--open-soft); } .kc.seal.leeg b { color: var(--open); } .kc.seal.leeg small { color: var(--open); }
+.ksep { width: 1px; background: var(--line); margin: 2px 4px; }
+.kader .acties { gap: 4px; }
+.icoon.klein { width: 30px; height: 30px; border-radius: 7px; }
+.icoon.klein .ic { width: 16px; height: 16px; }
+#v-advies .adkop { display: block; }
+#v-advies .lead { margin-bottom: 18px; }
+.praktijknoot { display: inline; margin: 0; font-size: inherit; }
+#v-advies .kantlijn { top: 104px; max-height: calc(100vh - 120px); }
+
+/* Actiepunten: één regel per punt. Wie, deadline en waarom zitten achter iconen. */
+.actiepunten > h3 { display: flex; align-items: center; gap: 8px; }
+.actiepunten .voortgang { margin: 0 0 12px; font-size: 14px; color: var(--muted); font-weight: 400; }
+ol.acties { gap: 8px; }
+.actie { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 14px; border-left-width: 3px; }
+.actie > input[type="checkbox"] { width: 19px; height: 19px; margin: 0; flex: none; accent-color: var(--ok); }
+.actie .atitel { flex: 1; min-width: 0; border: 0; background: none; padding: 4px 0; text-align: left; font: 700 15.5px/1.35 var(--ui); color: var(--ink); cursor: pointer; }
+.actie .atitel:hover { color: var(--accent); }
+.actie .atekst { display: none; }
+.actie .velden { display: flex; gap: 6px; margin: 0; align-items: center; flex: none; }
+.actie.extra { border-left-color: var(--gevaar); }
+.actie.klaar { opacity: .75; }
+details.pop { position: relative; }
+details.pop > summary.icoon { width: auto; min-width: 30px; padding: 0 7px; display: inline-flex; gap: 5px; font-size: 13px; color: var(--muted); }
+details.pop > summary.gezet { color: var(--accent); border-color: #c6d4e6; background: var(--accent-soft); }
+details.pop > summary span:empty { display: none; }
+.popvak { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: 240px; padding: 10px 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px rgba(30,41,51,.14); }
+.popvak label { display: grid; gap: 4px; font-size: 13.5px; color: var(--muted); }
+.popvak input { font: inherit; font-size: 15px; color: var(--ink); padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; }
+@media (max-width: 960px) { .kader { position: static; float: none; justify-items: start; margin: 0 0 14px; } #v-advies .kantlijn { top: auto; } }
