@@ -1,0 +1,50 @@
+# Van de toets op procesniveau naar een voorgesteld antwoord op een vraag.
+#
+# Een aanbesteding gaat over een toepassing die meerdere processen ondersteunt. Per proces doet de organisatie de
+# classificatietoets (data/toets.yaml: kritikaliteit en BIV). Over de gekozen processen telt het zwaarste profiel:
+#   kritikaliteit   kritiek zodra één proces kritiek is; anders alleen bekend als elk proces is beoordeeld
+#   b               de hoogste B-score (1-5); onbekend zolang niet elk proces een B-score heeft
+#   v               per V-vraag: ja zodra één proces ja antwoordt; nee alleen als elk proces nee antwoordt
+#   basisregistratie  de naam van een gekozen proces of component noemt een basisregistratie (lijst hieronder)
+#
+# Per vraag beslist de eerste regel die klopt. Het resultaat is een VOORSTEL: het verschijnt bij de vraag met de
+# herkomst erbij en de gebruiker bevestigt of wijzigt het. De toets beantwoordt nooit zelf een vraag.
+#
+# Alleen de sterke verbanden staan hier. Bewust niet gekoppeld, en waarom:
+#   gerubriceerd                  "Geheim" in de toets (art. 87 Gemeentewet) is iets anders dan rubricering (VIRBI).
+#   bijzondere_persoonsgegevens   de toets vraagt er niet rechtstreeks naar (V3 gaat over levensgevaar).
+#   burgerimpact                  B3 en I4 raken eraan, maar beantwoorden de vraag niet.
+# Dit zijn keuzes van het team, niet van de bron; afstemmen met de auteur van de toets staat nog open.
+bron: "data/toets.yaml: stap 0 (proces) en de BIV-vragen; berekening in tooling/inkooptafel/toets.py"
+
+regels:
+  - vraag: kritiek_proces
+    als: {kritikaliteit: [kritiek]}
+    dan: true
+  - vraag: kritiek_proces
+    als: {kritikaliteit: [kern, ondersteunend]}
+    dan: false
+
+  # B-score: 5 = uren, 4 = een dagdeel, 3 = een week, 2 en 1 = langer. De vraag gaat over één werkdag uitval.
+  - vraag: continuiteit
+    als: {b: [4, 5]}
+    dan: hoog
+  - vraag: continuiteit
+    als: {b: [3]}
+    dan: midden
+  - vraag: continuiteit
+    als: {b: [1, 2]}
+    dan: laag
+
+  # V5: "Bevat de informatie niet-openbare persoonsgegevens, of maakt een combinatie iemand herkenbaar?"
+  # Alleen "ja" geeft een voorstel: "nee" sluit openbare persoonsgegevens niet uit.
+  - vraag: persoonsgegevens
+    als: {v: {V5: ja}}
+    dan: true
+
+  - vraag: basisregistratie
+    als: {basisregistratie: true}
+    dan: true
+
+# Woorden waaraan een basisregistratie in de naam van een proces of component wordt herkend (heel woord).
+basisregistraties: [basisregistratie, BAG, BRP, BGT, BRK, BRT, BRO, WOZ, BRV, NHR]

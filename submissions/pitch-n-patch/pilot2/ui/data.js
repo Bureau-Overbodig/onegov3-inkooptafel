@@ -5,6 +5,7 @@ window.DATA = {
  "vragen": {
   "organisatie": {
    "kort": "Soort organisatie",
+   "wie": "inkoop",
    "vraag": "Voor wat voor organisatie koop je in?",
    "type": "keuze",
    "opties": {
@@ -20,6 +21,7 @@ window.DATA = {
   },
   "dienstmodel": {
    "kort": "Wat je inkoopt",
+   "wie": "inkoop",
    "vraag": "Wat koop je in?",
    "type": "keuze",
    "opties": {
@@ -38,6 +40,7 @@ window.DATA = {
   },
   "toegang_gegevens": {
    "kort": "Leverancier kan bij gegevens",
+   "wie": "architect",
    "vraag": "Kan de leverancier toch bij je gegevens, bijvoorbeeld via support op afstand, telemetrie of een cloudfunctie in de software?",
    "type": "ja_nee",
    "toelichting": "Ook bij software die bij jou draait, kan de leverancier toegang hebben. Kijk naar supportafspraken en of de software gegevens naar de leverancier stuurt.",
@@ -45,12 +48,14 @@ window.DATA = {
   },
   "via_reseller": {
    "kort": "Via een reseller",
+   "wie": "inkoop",
    "vraag": "Koop je via een tussenpartij (reseller) in plaats van rechtstreeks bij de maker of aanbieder?",
    "type": "ja_nee",
    "waarom": "Een reseller draait niets. De eisen moeten dan bij de maker of aanbieder terechtkomen, en de reseller moet dat aantonen."
   },
   "keten_derde": {
    "kort": "Draait (deels) bij een derde",
+   "wie": "architect",
    "vraag": "Draait de dienst (deels) bij een andere partij dan de leverancier, bijvoorbeeld een groot cloudplatform?",
    "type": "ja_nee",
    "toelichting": "Vóór de aanbesteding weet je dit vaak uit de marktverkenning: draaien de aanbieders op een eigen datacenter of op een publieke cloud?",
@@ -58,18 +63,21 @@ window.DATA = {
   },
   "persoonsgegevens": {
    "kort": "Persoonsgegevens",
+   "wie": "privacy",
    "vraag": "Worden er persoonsgegevens verwerkt, ook in accounts, logbestanden of dossiers?",
    "type": "ja_nee",
    "waarom": "Dan is de leverancier verwerker (AVG art. 28), en is doorgifte buiten de EER aan regels gebonden."
   },
   "bijzondere_persoonsgegevens": {
    "kort": "Bijzondere persoonsgegevens",
+   "wie": "privacy",
    "vraag": "Gaat het ook om bijzondere persoonsgegevens (gezondheid, strafrechtelijke gegevens) of BSN op grote schaal?",
    "type": "ja_nee",
    "waarom": "Dan weegt wie erbij kan zwaarder: beheer vanuit de EER en sleutelbeheer worden eis of gunningscriterium."
   },
   "gerubriceerd": {
    "kort": "Gerubriceerde informatie",
+   "wie": "ciso",
    "vraag": "Gaat het om gerubriceerde informatie (Departementaal Vertrouwelijk of hoger) of om gegevens die de nationale veiligheid raken?",
    "type": "ja_nee",
    "toelichting": "Voor de meeste gegevens van gemeenten, provincies en waterschappen is het antwoord nee.",
@@ -77,6 +85,7 @@ window.DATA = {
   },
   "kritiek_proces": {
    "kort": "Kritiek proces",
+   "wie": "ciso",
    "vraag": "Is dit proces kritiek: een vitaal proces, het primaire proces van een essentiële entiteit, of (voor gemeenten) een proces op de IBD-lijst kritieke processen?",
    "type": "ja_nee",
    "toelichting": "Het gaat om dit proces, niet om de organisatie als geheel (elke gemeente valt onder de Cyberbeveiligingswet).",
@@ -84,6 +93,7 @@ window.DATA = {
   },
   "niet_eu_markt": {
    "kort": "Aanbieders onder niet-EU-recht in de markt",
+   "wie": "jurist",
    "vraag": "Komen er volgens de marktverkenning aanbieders in aanmerking die (via moeder, platform of support) onder recht van buiten de EU vallen?",
    "type": "ja_nee",
    "toelichting": "Je kent de winnaar nog niet. Het gaat erom of de markt zulke aanbieders bevat: dan moet je vooraf bepalen hoe je dat risico weegt.",
@@ -91,6 +101,7 @@ window.DATA = {
   },
   "continuiteit": {
    "kort": "Gevolgen van een dag uitval",
+   "wie": "ciso",
    "vraag": "Hoe erg is het als de dienst een werkdag niet beschikbaar is?",
    "type": "keuze",
    "opties": {
@@ -107,6 +118,7 @@ window.DATA = {
   },
   "burgerimpact": {
    "kort": "Gevolgen voor inwoners",
+   "wie": "proceseigenaar",
    "vraag": "Hoe direct raakt deze dienst inwoners?",
    "type": "keuze",
    "opties": {
@@ -124,12 +136,14 @@ window.DATA = {
   },
   "inrichting": {
    "kort": "Veel inrichting of maatwerk",
+   "wie": "proceseigenaar",
    "vraag": "Wordt er veel ingericht, geconfigureerd of maatwerk gebouwd dat je bij een overstap zou kwijtraken?",
    "type": "ja_nee",
    "waarom": "Dan moet ook de inrichting (configuratie, maatwerk, scripts) mee kunnen, niet alleen de gegevens."
   },
   "vervangbaarheid": {
    "kort": "Genoeg alternatieven",
+   "wie": "inkoop",
    "vraag": "Zijn er volgens de marktverkenning genoeg alternatieven om later over te stappen?",
    "type": "ja_nee",
    "toelichting": "Nee als er maar één of twee aanbieders zijn, of als een overstap jaren kost.",
@@ -137,24 +151,28 @@ window.DATA = {
   },
   "gezamenlijk": {
    "kort": "Samen inkopen",
+   "wie": "inkoop",
    "vraag": "Koop je samen met andere organisaties in?",
    "type": "ja_nee",
    "waarom": "Dan moet elke deelnemer zijn eigen gegevens apart kunnen meenemen."
   },
   "ai": {
    "kort": "AI die met je gegevens werkt",
+   "wie": "architect",
    "vraag": "Zit er AI in de dienst die met je gegevens werkt (bijvoorbeeld een taalmodel of automatische beoordeling)?",
    "type": "ja_nee",
    "waarom": "Dan wil je vastleggen dat je gegevens niet worden gebruikt om modellen te trainen, en waar de AI draait."
   },
   "apparaten": {
    "kort": "Apparaten of sensoren",
+   "wie": "proceseigenaar",
    "vraag": "Koop je apparaten of sensoren die gegevens maken (camera's, sensoren, meters)?",
    "type": "ja_nee",
    "waarom": "Dan geeft de Data Act je organisatie recht op die gegevens; dat neem je op."
   },
   "werkplek": {
    "kort": "E-mail of documenten",
+   "wie": "architect",
    "vraag": "Gaat het om e-mail of de opslag van documenten (bijvoorbeeld een kantoorsuite of samenwerkingsomgeving)?",
    "type": "ja_nee",
    "toelichting": "Een tijdelijke voorziening voor een project of een noodvoorziening telt niet mee.",
@@ -162,6 +180,7 @@ window.DATA = {
   },
   "basisregistratie": {
    "kort": "Basisregistratie",
+   "wie": "proceseigenaar",
    "vraag": "Gaat het om een basisregistratie (zoals BAG, BRP of BGT)?",
    "type": "ja_nee",
    "waarom": "Het rijksbrede cloudbeleid zegt dat brongegevens van basisregistraties niet (alleen) in een publieke cloud horen. Dat moet je vooraf afwegen."

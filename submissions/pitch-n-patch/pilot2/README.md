@@ -4,7 +4,7 @@
 
 Alles hieronder is aan dat doel getoetst. Een casus of een bestaand aanbestedingsstuk is niets meer dan een bron van voorgestelde antwoorden, precies zoals een AI-voorstel later zou werken. Een mens bevestigt elk antwoord.
 
-**De UI:** open [`ui/index.html`](ui/index.html) met een dubbelklik (werkt offline). Je krijgt alleen de vragen die bij jouw inkoop iets uitmaken. Ligt het SEAL-niveau nog niet vast, dan stelt de tool het daarna voor op basis van je antwoorden; jij legt het vast. Dan volgt het advies. Een casus kan antwoorden voorstellen.
+**De UI:** open [`ui/index.html`](ui/index.html) met een dubbelklik (werkt offline). Met `python server/app.py` krijg je er een [omgeving per organisatie](#omgeving-per-organisatie-server) bij: sessies, rollen, toewijzen, een logboek en de toets op procesniveau. Je krijgt alleen de vragen die bij jouw inkoop iets uitmaken. Ligt het SEAL-niveau nog niet vast, dan stelt de tool het daarna voor op basis van je antwoorden; jij legt het vast. Dan volgt het advies. Een casus kan antwoorden voorstellen.
 
 ```bash
 python advies.py -i                                    # nieuwe inkoop: vraag voor vraag, SEAL-niveau voorgesteld aan het eind
@@ -122,6 +122,41 @@ Het aantal vragen hangt af van de antwoorden: bij licenties zonder toegang tot g
   De grootte van een organisatie is bewust geen vraag: hoe zwaar de eisen zijn, hangt af van gegevens, proces en SEAL, niet van de omvang. Capaciteit vangt het model op met gunningscriteria in plaats van eisen voor de zware varianten, en met de vraag naar samen inkopen.
 - **GIBIT:** waar een artikel de bouwsteen deels regelt, noemt het advies dat artikel ("verklaar van toepassing en vul aan"). De GIBIT is van de VNG, voor gemeenten; bij de rijksdienst staat het artikel er alleen ter vergelijking, en neem je de tekst op in de eigen inkoopvoorwaarden.
 - **Vraagvolgorde:** de wizard vraagt de eerste vraag in [`vragen.yaml`](vragen.yaml) die nog een onbesliste bouwsteen verandert. Inrichting staat vóór vervangbaarheid: zo vervalt de vraag naar vervangbaarheid vaker (gevonden met de test "vraag voor vraag").
+
+## Omgeving per organisatie ([`server/`](server/))
+
+De losse pagina onthoudt alles in één browser. Om hem aan gemeenten en andere overheden aan te bieden is er een kleine server onder gezet. **Dit is een demo**: de inlog is een keuzelijst zonder wachtwoord, de gebruikers zijn verzonnen en de server luistert alleen op je eigen computer.
+
+```bash
+python server/gemma_bouw.py     # één keer: haalt het GEMMA-model op en maakt server/data/gemma.json
+python server/app.py            # http://127.0.0.1:8770
+```
+
+Zonder server werkt `ui/index.html` precies zoals voorheen. Onder de server komt erbij:
+
+- **Een eigen omgeving per organisatie.** Demo-organisaties ([`server/demo.yaml`](server/demo.yaml)): de vier grote gemeenten en de organisaties uit de casussen. Een organisatie ziet nooit een sessie van een andere; de database vraagt altijd op organisatie ([`server/db.py`](server/db.py)).
+- **Rollen** ([`rollen.yaml`](rollen.yaml)): inkoop, privacy officer, CISO, proceseigenaar, architect, jurist. Elke vraag in `vragen.yaml` heeft een veld `wie`: de rol bij wie het antwoord meestal ligt.
+- **Eén verantwoordelijke, die vragen toewijst.** Wie de sessie start, is verantwoordelijk en wijst een vraag met één klik toe aan een andere rol. Voor hem telt die vraag voorlopig als "weet ik niet": hij kan door, en het advies toont het open punt met "ligt bij ...". De toegewezen rol ziet alleen zijn eigen vragen. De server dwingt af wie wat mag ([`server/rechten.py`](server/rechten.py)).
+- **Sessies bewaren en terugzien.** Elk antwoord wordt meteen bewaard, met wie het gaf en wanneer.
+- **Een logboek** per sessie: wie, wanneer, wat, de oude en de nieuwe waarde. Het wordt alleen aangevuld.
+
+### Toets op procesniveau
+
+Een aanbesteding gaat over een toepassing die een of meer processen ondersteunt. Onder "Processen" kies je die processen en doe je per proces de classificatietoets (kritikaliteit en BIV, `data/toets.yaml`). De berekening is de bestaande `tooling/inkooptafel/toets.py`; die is niet nagebouwd.
+
+- **GEMMA.** Een "GEMMA procesregister" onder die naam bestaat niet. Het GEMMA-ArchiMate-model van VNG Realisatie koppelt referentiecomponenten via applicatieservices aan bedrijfsfuncties. Je zoekt het soort toepassing (bijvoorbeeld de BAG-beheercomponent) en krijgt de bedrijfsfuncties erbij (BAG Beheer), met de standaard-BIV uit GEMMA als referentie naast je eigen toets.
+- **Verwerkingsregister.** Waar een organisatie een openbaar register heeft, zoek je daarin: Purmerend, Amsterdam en Utrecht op registervanverwerkingen.nl, Den Haag via eigen open data. Voor Rotterdam en de GGD's is geen openbaar register gevonden.
+- **Zelf toevoegen** kan altijd.
+- **Van toets naar vragen** ([`toets-koppeling.yaml`](toets-koppeling.yaml)). Over de gekozen processen telt het zwaarste profiel. Dat geeft een voorstel bij vier vragen: kritiek proces, gevolgen van een dag uitval, persoonsgegevens en basisregistratie. Het voorstel verschijnt bij de vraag met de herkomst ("toets op BAG Beheer: B4, bepaald door B2"); de gebruiker bevestigt of wijzigt het. De toets beantwoordt nooit zelf een vraag.
+
+### Wat dit nog niet is
+
+- **Geen echte inlog en niet veilig voor echte gegevens.** Vóór gebruik door een gemeente: inlog via de inlogdienst van de organisatie, een databaseserver met back-ups, HTTPS en hosting, en afspraken over de persoonsgegevens die de app dan bewaart (namen en handelingen van medewerkers).
+- **Een bedrijfsfunctie is geen proces.** GEMMA koppelt componenten aan bedrijfsfuncties en bijna nooit aan processen. Of de toets op dat niveau zinvol is, is niet afgestemd met de auteur van de toets.
+- **De koppelregels zijn keuzes van het team**, net als de rol per vraag. Ze zijn niet door een inkoper of CISO beoordeeld.
+- **registervanverwerkingen.nl is geen officiële bron** (een initiatief van een bedrijf, zonder licentie, met een ongedocumenteerde zoek-URL). Valt het weg, dan werkt de rest door. Een verwerking noemt geen applicatie: de koppeling met de aanbesteding legt de gebruiker.
+- **Het GEMMA-uittreksel staat niet in de repository.** Het model is EUPL; de repository vraagt CC BY of CC0 voor gegevens. Je bouwt het lokaal.
+- **Gelijktijdig werken:** opslaan gaat per antwoord en de laatste wint; beide wijzigingen staan in het logboek. De pagina haalt de sessie opnieuw op als je terugkomt op het tabblad.
 
 ## Beperkingen (eerlijk)
 
