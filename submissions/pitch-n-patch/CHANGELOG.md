@@ -5,6 +5,7 @@ Notable changes to the team submission. Format: [Keep a Changelog](https://keepa
 ## [Unreleased]
 
 ### Added
+- Pilot 2 case law: `rechtspraak.yaml` holds rulings on similar requirements, each with what it means for the buyer and linked to building blocks: CJEU Kolin (C-652/22) and CRRC (C-266/22) on bidders from third countries, Rb. Den Haag ECLI:NL:RBDHA:2025:241 on disproportionate data requirements for a reseller, and CvAE advies 492 on a motivated location requirement. Marked as summarised via commentary until the team has read the rulings. At runtime every clause also links to a search on uitspraken.rechtspraak.nl. Help has a case-law section, and the explanation on supplier origin now reflects Kolin. `test_rechtspraak.py` checks fields, building blocks and sources.
 - Pilot 2 advice: a headline figure, "11 van 21 teksten in je advies vragen andere overheden ook in hun aanbestedingen", counting only real tenders (not model conditions), with the number of contracting authorities. Each clause shows "ook bij n opdrachtgevers".
 - Pilot 2 advice: "Zo vragen anderen het" now sits under the selected clause in the document, full width and in readable type (client, tender, year, link, the text, and the caveat), instead of a small box in the margin.
 - Pilot 2 advice: "Vóór publicatie" is a list of action items instead of a document: tick off, fill in who and by when (kept in the browser, included when copying and printing), with a suggested owner and moment from `bouwstenen.yaml` (`wie`, `wanneer`). A test requires both for every preparation variant.

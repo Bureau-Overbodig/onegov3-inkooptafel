@@ -88,6 +88,7 @@ def build_data() -> dict:
         "seal": seal,
         "casussen": casussen,
         "begrippen": begrippen(srcs),
+        "rechtspraak": A.load_yaml(A.HERE / "rechtspraak.yaml"),
         "bronnen": {
             i: {"name": srcs[i]["name"], "url": srcs[i].get("url")}
             for i in sorted(gebruikt | set(register))

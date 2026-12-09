@@ -387,6 +387,23 @@
       <ul class="passages">${ps.map(rij).join("")}</ul></details></section>`;
   }
 
+  // ---------------------------------------------------------------- rechtspraak (rechtspraak.yaml)
+  // Vast: de uitspraken die het team heeft verzameld, met wat ze voor jou betekenen. Tijdens gebruik: een zoekopdracht op
+  // rechtspraak.nl voor wat er sindsdien bij kwam.
+  const uitsprakenBij = (sleutel) => Object.entries(D.rechtspraak.uitspraken).filter(([, u]) => u.bouwstenen.includes(sleutel));
+  const zoekRechtspraak = (bid) => `https://uitspraken.rechtspraak.nl/resultaat?zoekterm=${encodeURIComponent(D.rechtspraak.zoeken[bid] || `aanbesteding ${kortTitel(D.bouwstenen[bid].titel)}`)}`;
+  const datumNL = (d) => (d ? new Date(`${d}T12:00`).toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" }) : "");
+  function uitspraakHTML(u) {
+    return `<li><p class="wie"><b>${esc(u.instantie)}</b> <span class="muted">${u.datum ? `${datumNL(u.datum)}, ` : ""}${esc(u.kenmerk)}</span></p>
+      <p>${esc(u.kern)}</p><p><b>Voor jou:</b> ${esc(u.betekenis)}</p>
+      <p class="small muted"><a href="${esc(u.url)}" target="_blank" rel="noopener">De uitspraak</a>. ${u.nagelezen ? "Nagelezen door het team." : `Samengevat via ${u.gelezen_via.map((x, i) => `<a href="${esc(x)}" target="_blank" rel="noopener">${i ? "commentaar" : "dit commentaar"}</a>`).join(" en ")}; de uitspraak zelf is nog niet nagelezen.`}</p></li>`;
+  }
+  function rechtspraakHTML(bid) {
+    const us = uitsprakenBij(bid);
+    return `<section><b>Rechtspraak</b>${us.length ? `<details><summary>${meervoud(us.length, "uitspraak", "uitspraken")} over soortgelijke eisen</summary><ul class="uitspraken">${us.map(([, u]) => uitspraakHTML(u)).join("")}</ul></details>` : ""}
+      <a href="${zoekRechtspraak(bid)}" target="_blank" rel="noopener">Zoek actuele uitspraken op rechtspraak.nl</a> <span class="small muted">(niet door ons beoordeeld)</span></section>`;
+  }
+
   function gibitHTML(b, v, antw) {
     if (!b.gibit || v.vorm !== "contract") return "";
     const tekst = antw.organisatie === "rijk"
@@ -409,6 +426,7 @@
       ${gibitHTML(b, v, antw)}
       <section><b>Bronnen</b>${passagesHTML(b)}</section>
       ${(b.praktijk || []).length ? `<section><b>Zo vragen anderen het</b>${(() => { const og = opdrachtgevers(echtePraktijk(b)); return og.length ? `Ook gevraagd door ${esc(og.slice(0, 3).join(", "))}${og.length > 3 ? ` en ${og.length - 3} ${og.length - 3 === 1 ? "andere" : "anderen"}` : ""}.` : "Staat in modelvoorwaarden."; })()} ${v.vorm === "voorbereiding" ? "" : "De voorbeelden staan onder de tekst."}</section>` : ""}
+      ${rechtspraakHTML(bid)}
       <section><b>Wanneer komt dit erin?</b>${beslistabel(b, bes)}</section>`;
   }
 
@@ -577,7 +595,7 @@
     return `<h2 id="uitleg-kop">Wat betekent wat?</h2>
       <h3 id="u-top">Hoe werkt deze tool?</h3>
       <p>Je beantwoordt alleen de vragen die bij jouw inkoop iets uitmaken. Elk antwoord zet <b>bouwstenen</b> aan of uit: onderdelen die een aanbesteding over soevereiniteit kan bevatten, zoals datalocatie of een exitplan. Per bouwsteen beslist een <b>beslistabel</b> of hij erin komt, en in welke <b>variant</b>. Het resultaat is een lijst met teksten per aanbestedingsstuk, elk met waarom, op basis van welke antwoorden, en uit welke bronnen. Er zit geen taalmodel in: dezelfde antwoorden geven altijd hetzelfde advies. <button class="link" data-view="hoe">Bekijk de diagrammen</button></p>
-      <p class="small">Snel naar de <a href="#u-begrippen">begrippenlijst</a>, <a href="#u-seal">SEAL</a>, <a href="#u-v">V1 tot V5</a> of <a href="#u-open">open punten</a>.</p>
+      <p class="small">Snel naar de <a href="#u-begrippen">begrippenlijst</a>, <a href="#u-rechtspraak">rechtspraak</a>, <a href="#u-seal">SEAL</a>, <a href="#u-v">V1 tot V5</a> of <a href="#u-open">open punten</a>.</p>
       <h3 id="u-seal">SEAL-niveau</h3>
       <p>Sovereignty Effective Assurance Level, uit het ${bronNaam(D.seal.bron.source)}. Het ligt vooraf vast en bepaalt hoe zwaar de eisen zijn.</p>
       <dl>${Object.entries(D.seal.niveaus).map(([s, n]) => `<dt>${s}</dt><dd><b>${esc(n.titel)}</b>: ${esc(n.uitleg)}${n.ook ? `<br><span class="muted small">Vergelijkbaar: ${esc(n.ook)}</span>` : ""}</dd>`).join("")}</dl>
@@ -605,7 +623,11 @@
       <dl class="begrippen">${Object.entries(D.begrippen).sort((a, b) => a[1].term.localeCompare(b[1].term, "nl")).map(([id, b]) =>
         `<dt id="u-b-${id}">${esc(b.term)}${b.ook.length ? ` <span class="muted small">(ook: ${b.ook.map(esc).join(", ")})</span>` : ""}</dt><dd>${esc(b.uitleg)} ${bronVanBegrip(b)}</dd>`).join("")}</dl>
       <h3 id="u-herkomst">Waarom staat er nergens "Europese leverancier"?</h3>
-      <p>Eisen aan de herkomst van een leverancier (vestiging, nationaliteit, eigendom) zijn bij aanbesteden niet toegestaan als knock-out. Het advies vraagt daarom functionele maatregelen: meld en vecht buitenlandse verzoeken aan, beheer vanuit de EER onder EU-recht, en een gunningscriterium op afscherming.</p>`;
+      <p>Ondernemingen uit landen die met de EU een verdrag hebben over gelijke toegang tot overheidsopdrachten (zoals de WTO-overeenkomst inzake overheidsopdrachten), moet je gelijk behandelen; een harde eis aan vestiging, nationaliteit of eigendom past daar niet bij. Alleen voor landen zonder zo'n verdrag mag je per aanbesteding anders kiezen, transparant in de stukken (Kolin). Het advies vraagt daarom functionele maatregelen die voor iedereen gelden: meld en vecht buitenlandse verzoeken aan, beheer vanuit de EER onder EU-recht, en een gunningscriterium op afscherming.</p>
+      <h3 id="u-rechtspraak">Rechtspraak</h3>
+      <p>Wat rechters en de Commissie van Aanbestedingsexperts zeggen over soortgelijke eisen. Bij elke tekst in het advies staat de bijbehorende uitspraak, en een zoekopdracht op rechtspraak.nl voor wat er sindsdien bij kwam. Ter toelichting: het advies rust er niet op.</p>
+      <ul class="uitspraken">${Object.values(D.rechtspraak.uitspraken).map(uitspraakHTML).join("")}</ul>
+      <p><a href="https://uitspraken.rechtspraak.nl/resultaat?zoekterm=${encodeURIComponent("aanbesteding soevereiniteit cloud")}" target="_blank" rel="noopener">Zoek actuele uitspraken over soevereiniteit en cloud op rechtspraak.nl</a></p>`;
   }
 
   function openUitleg(sleutel) {

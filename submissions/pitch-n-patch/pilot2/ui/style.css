@@ -160,6 +160,10 @@ table.tabel th { color: var(--muted); font-weight: 700; }
 table.tabel tr.hier td { background: var(--accent-soft); font-weight: 700; }
 .passages { padding-left: 18px; }
 .passages li { margin-bottom: 6px; }
+ul.uitspraken { list-style: none; margin: 8px 0 0; padding: 0; }
+ul.uitspraken li { margin: 0 0 16px; padding-left: 12px; border-left: 3px solid var(--line); }
+ul.uitspraken p { margin: 4px 0; }
+ul.uitspraken .wie { display: flex; flex-wrap: wrap; gap: 2px 8px; }
 .praktijkgetal { display: flex; align-items: center; gap: 16px; flex-basis: 100%; margin: 4px 0 6px; max-width: 760px; font-size: 15.5px; color: var(--muted); }
 .praktijkgetal .getal { flex: none; font-family: var(--tekst); font-size: 40px; font-weight: 600; line-height: 1; color: var(--ok); }
 .praktijkgetal .getal span { font-size: 20px; color: var(--muted); font-weight: 400; }
