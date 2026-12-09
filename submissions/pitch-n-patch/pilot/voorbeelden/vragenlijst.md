@@ -30,6 +30,7 @@ Bepaalt welke eisen technisch zinvol zijn. Een SaaS-leverancier vraag je geen In
 - `KEY-01` Gunningscriterium: wie beheert de sleutels: _Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU), 5.2.2 Technische toegangsbeveiliging_
 - `ABRO-01` Gerubriceerde gegevens blijven in Nederland of de EER: _Algemene Beveiligingseisen voor Rijksoverheidsopdrachten (ABRO 2026), H5, 5.1.4 en 5.1.5_
 - `ABRO-02` Sleutelbeheer door de gemeente of een derde partij: _Algemene Beveiligingseisen voor Rijksoverheidsopdrachten (ABRO 2026), H5, 5.4.1_
+- `FUNC-01` Nieuwe functies met gegevensdeling staan standaard uit: _VNG position paper Digitale autonomie, Position paper digitale autonomie (okt 2025), §5 'Strategische keuzes'_
 - `DICTU-5.1.1` Vestiging (juridisch): _Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU), H5, criterium 5.1.1_
 - `DICTU-5.1.2` Zeggen- en eigenaarschap (juridisch): _Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU), H5, criterium 5.1.2_
 - `DICTU-5.1.3` Toepasselijk recht (juridisch): _Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU), H5, criterium 5.1.3_
@@ -258,6 +259,8 @@ Voor een basisregistratie schrijft de wet voor hoe en hoe snel gegevens naar de 
 Een reseller draait niets. Eisen over data, locatie en continuïteit moet je dan bij de softwaremaker of de hoster neerleggen.
 
 - `RES-01` Bij een reseller liggen de eisen bij de softwaremaker en de hoster: _Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Classificatieproces PLC, §2.2 Ketenpositie_
+- `BIO-EXIT` Exitstrategie in elk contract: _Baseline Informatiebeveiliging Overheid 2 (BIO2), BIO2 v1.3, overheidsmaatregel 5.20.06_
+- `AUDIT-01` Periodiek auditrecht, ook zonder aanleiding: _Baseline Informatiebeveiliging Overheid 2 (BIO2), BIO2 v1.3, overheidsmaatregel 5.20.04; vgl. GIBIT 2025 art. 28.3 en IBD GIBIT-activeringstemplates PLC v1.0, brief D_
 - `IBD-B01` Schriftelijke beveiligingsafspraken en GIBIT van toepassing: _Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Contractuele basis_
 - `IBD-B02` SBOM bijgehouden en kosteloos beschikbaar: _Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Contracteisen PLC v1.0 (28-09-2026), §4.1, domein SBOM_
 - `IBD-B06` Beleid voor het melden van kwetsbaarheden (CVD): _Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Contracteisen PLC v1.0 (28-09-2026), §4.1, domein Kwetsbaarhedenmelding (CVD)_
@@ -311,6 +314,7 @@ Veel contractafspraken (exit, verwerkersovereenkomst, SBOM, overname) staan al i
 - `GIBIT-39` Continuïteit bij faillissement van de leverancier (activeren via GIBIT): _GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), art. 39 (Waarborgen continuïteit)_
 - `GIBIT-25` Software Bill of Materials (SBOM) (activeren via GIBIT): _GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), art. 25 (Software Bill of Materials)_
 - `GIBIT-26` Overname van de leverancier (activeren via GIBIT): _GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), art. 26 (Overname van onderneming)_
+- `GIBIT-NORM` Verklaar de beveiligingsnormen van toepassing: _GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), GIBIT 2025 art. 8.1 en 32.1; Toelichting per artikel bij art. 8_
 - `AUT-01` Uitgewerkt exitplan met datamigratie en export van configuratie (activeren via GIBIT): _GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), art. 29 (Exit-plan, overstap, beperkte voortzetting)_
 - `IBD-B01` Schriftelijke beveiligingsafspraken en GIBIT van toepassing (activeren via GIBIT): _GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), art. 2 (toepasselijkheid), art. 31 en art. 32_
 - `IBD-B02` SBOM bijgehouden en kosteloos beschikbaar (activeren via GIBIT): _GIBIT (Gemeentelijke Inkoopvoorwaarden bij IT), art. 25 (SBOM)_
@@ -410,6 +414,7 @@ Dan kan een buitenlandse autoriteit de leverancier verplichten gegevens te geven
 
 Bij lage vervangbaarheid heb je extra borging nodig: escrow ook van configuraties en sleutels.
 
+- `LOOP-01` Korte looptijd bij weinig alternatieven: _Quick scan soevereiniteit (Gemeente Venlo / VNG), VNG, 'Digitale autonomie: wat kunnen gemeenten nu al doen?' (8 juli 2026), onder 'Gebruik inkoop als strategisch instrument'_
 - `AUT-02` Escrow ook van configuraties en sleutels: _Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Contracteisen PLC, §6.3 borgingsniveau 3; Introductie PLC, §9.4.2 en tabel 7_
 
 ## Kun je gegevens en configuratie eenvoudig meenemen naar een andere leverancier?
@@ -419,6 +424,14 @@ Bij lage vervangbaarheid heb je extra borging nodig: escrow ook van configuratie
 Bij lage portabiliteit wil je een uitgewerkt exitplan met datamigratie en export van de configuratie.
 
 - `AUT-01` Uitgewerkt exitplan met datamigratie en export van configuratie: _Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Contracteisen PLC, §6.3 borgingsniveau 3; Introductie PLC, §9.4.1 en tabel 6_
+
+## Krijgt de leverancier directe toegang tot een bronsysteem (zoals een basisregistratie) of tot het BSN, of wordt de dienst een single point of failure?
+
+`bronsysteem_toegang` · ja_nee
+
+Een leverancier met zo'n positie in de keten hoort zwaarder geborgd te worden, met vaker een onafhankelijke controle.
+
+- `AUDIT-02` Auditrecht per kwartaal bij toegang tot een bronsysteem of het BSN: _Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Register leveranciersclassificatie PLC v1.0, legenda (ketenpositie, borgingsniveau 3); GIBIT-activeringstemplates PLC v1.0, brief D_
 
 ## Welk basisbeveiligingsniveau (BBN) heeft het proces?
 

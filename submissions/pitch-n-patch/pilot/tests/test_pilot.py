@@ -217,3 +217,40 @@ def test_bronnen_van_advies_telt_onderliggende_bronnen():
     assert tel["handreiking-cloud"]["kern"] > 0
     assert tel["gibit"]["gibit"] > 0
     assert tel["bio2"]["onderliggend"] > 0
+
+
+# ---------------------------------------------------------------- uit de bronnen van 9 dec 2026
+
+
+def test_bio2_exit_op_elk_niveau_maar_niet_bij_een_reseller():
+    # BIO2 5.20.06: een exitstrategie hoort in elk contract, ook op SEAL-1.
+    assert "BIO-EXIT" in ids(run("SEAL-1").eisen)
+    redenen = {e["id"]: reden for e, reden in run("SEAL-1", rol_leverancier="reseller").weggelaten}
+    assert "rol_leverancier" in redenen["BIO-EXIT"]
+
+
+def test_auditrecht_gaat_verder_dan_de_gibit():
+    # GIBIT art. 28.3 vraagt gerede twijfel; de BIO2 niet. Dus geen 'gibit' op AUDIT-01: het blijft een eis.
+    r = run(gibit=True)
+    assert "AUDIT-01" in ids(r.eisen) and "AUDIT-01" not in ids(r.via_gibit)
+
+
+def test_toegang_tot_een_bronsysteem_zwaarder_geborgd():
+    assert "AUDIT-02" in ids(run(bronsysteem_toegang=True).eisen)
+    assert "AUDIT-02" not in ids(run(bronsysteem_toegang=False).eisen)
+    assert "AUDIT-02" not in ids(run("SEAL-1", bronsysteem_toegang=True).eisen)
+
+
+def test_gibit_vraagt_om_een_keuze_voor_beveiligingsnormen():
+    assert "GIBIT-NORM" in ids(run(gibit=True).aandacht)
+    assert "GIBIT-NORM" not in ids(run(gibit=False).aandacht)
+
+
+def test_korte_looptijd_bij_weinig_alternatieven():
+    assert "LOOP-01" in ids(run(vervangbaarheid="laag").aandacht)
+    assert "LOOP-01" not in ids(run(vervangbaarheid="hoog").aandacht)
+
+
+def test_nieuwe_functies_standaard_uit_alleen_bij_saas():
+    assert "FUNC-01" in ids(run().eisen)
+    assert "FUNC-01" not in ids(run(dienstmodel="licentie").eisen)

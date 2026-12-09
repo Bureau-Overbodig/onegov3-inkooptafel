@@ -146,8 +146,8 @@ bronnen:
     rol: [niet]
     hoe: "Algemene inkoopkennis (sector ICT gelezen); geen eisen of regels over soevereiniteit."
   quickscan-soevereiniteit:
-    rol: [niet]
-    hoe: "Alleen na aanmelding (soevereiniteit@venlo.nl); de VNG-pagina die hem beschrijft, is gelezen."
+    rol: [passages]
+    hoe: "De quickscan zelf alleen na aanmelding (soevereiniteit@venlo.nl). De VNG-pagina die hem beschrijft, is gelezen: de tip voor een korte looptijd als passage (LOOP-01)."
   ams-inkooptool-lijst:
     rol: [niet]
     hoe: "Niet met teams gedeeld (strategisch gevoelig; de jury gebruikt hem als checklist)."
@@ -180,7 +180,7 @@ bronnen:
     hoe: "De aanbevelingen (concrete eisen, geteste exit, lock-in meewegen, gezamenlijk inkopen, back-ups buiten de cloud) als passages."
   vng-position-paper-digitale-autonomie:
     rol: [passages]
-    hoe: "Open source en open standaarden gezamenlijk inkopen; exitprocedures."
+    hoe: "Open source en open standaarden gezamenlijk inkopen; exitprocedures; nieuwe functies voor gegevensdeling of AI standaard uit (FUNC-01)."
   eurostack-buy-european:
     rol: [passages]
     hoe: "Industrie-initiatief, geen overheidsbeleid. De vijf dimensies als passages."
