@@ -145,6 +145,38 @@ documents:
     url: "https://eurostack.eu/wp-content/uploads/2025/09/buy-european-a-framework-for-strategic-procurement-29-september-25.pdf"
     version: "29 sep 2025"
     sha256: fa12e58ddb39ac99130c2120689b7c68d9b33ac0c10f23b252f41248278fba1b
+  - file: model-dpia-rijksdienst-2026-08.pdf
+    source_id: dpia-framework
+    kind: url
+    url: "https://www.kcbr.nl/sites/default/files/2026-08/088_T1_20260818%20Model%20DPIA%20Rijksdienst.pdf"
+    version: "18 aug 2026"
+  # Webpagina's: geen vaste versie, dus geen hash; de tekst is gelezen op de datum hierboven.
+  - file: pianoo-aanbesteden-en-derde-landen.html
+    source_id: pianoo-derde-landen
+    kind: page
+    url: "https://www.pianoo.nl/nl/inkoopproces/fase-1-voorbereiden/inkoopstrategie/aanbesteden-en-derde-landen"
+  - file: pianoo-sector-ict.html
+    source_id: pianoo
+    kind: page
+    url: "https://www.pianoo.nl/nl/sectoren/ict"
+  - file: vng-digitale-autonomie-nu-al-doen.html
+    source_id: quickscan-soevereiniteit
+    kind: page
+    url: "https://vng.nl/artikelen/digitale-autonomie-wat-kunnen-gemeenten-nu-al-doen"
+    note: "de quickscan zelf vraagt aanmelding per e-mail; deze pagina beschrijft hem"
+  - file: vng-nieuws-volwassenheidsmodel.html
+    source_id: dacc-volwassenheidsmodel
+    kind: page
+    url: "https://vng.nl/nieuws/nieuw-model-geeft-gemeenten-meer-grip-op-digitale-autonomie"
+    note: "het model zelf (volwassenheidsmodel.digitaal-autonoom.nl) vraagt inloggen"
+  - file: nora-architectuurprincipes.html
+    source_id: nora
+    kind: page
+    url: "https://www.noraonline.nl/wiki/Alle_Architectuurprincipes"
+  - file: tenderned-391737-hent.json
+    source_id: hent-amsterdam
+    kind: page
+    url: "https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties/391737"
 
 # Nederlandse wet- en regelgeving: BWB-repository (KOOP open data). fetch.py pakt de nieuwste geldende versie via manifest.xml.
 laws_nl:
