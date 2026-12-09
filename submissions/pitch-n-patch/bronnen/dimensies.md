@@ -60,7 +60,7 @@ De families gaan over **wat de voorziening doet**, niet over het dienstmodel. Ee
 
 ### A4. Rol van de leverancier in de keten
 - **IBD PLC, ketenpositie:** toegang, afhankelijkheden, subverwerkers, single points of failure. *"Beheeraccess tot productieomgeving verhoogt de ketenpositie automatisch naar Kritiek, ongeacht de omvang van de leverancier."*
-- **Adressaat** (ons eigen begrip, zie 02-uitwerking §10): dienstverlener, softwaremaker, reseller, hoster of de eigen organisatie. Een eis aan "de leverancier" is zinloos als de reseller de data niet zelf host.
+- **Adressaat** (ons eigen begrip: aan wie een eis gericht is): dienstverlener, softwaremaker, reseller, hoster of de eigen organisatie. Een eis aan "de leverancier" is zinloos als de reseller de data niet zelf host.
 
 ### A5. Kenmerken die eisen aan- of uitzetten
 | Kenmerk | Zet aan |
