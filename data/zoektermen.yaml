@@ -1,0 +1,331 @@
+# Search terms used to find candidate passages on digital sovereignty in tender documents
+# and model conditions (python -m inkooptafel.voorwaarden scan / model).
+# A hit is only a candidate: a person decides whether it goes into voorwaarden.yaml.
+#
+# Every term is traceable to at least one of two sources:
+#   svb   the measures in data/svb-maatregelen.yaml in whose title or text the term occurs
+#         literally. This list is complete and checked by the tests (source: svb-maatregelenbibliotheek).
+#   ecsf  the contributing factor(s) of the EU Cloud Sovereignty Framework v1.2.1 that the term
+#         expresses (source: ecsf). The factors are quoted under ecsf_factoren; the numbering
+#         (SOV-2.3 = third factor under SOV-2) is ours. "ECSF" refers to the framework as a whole.
+#         The framework is in English: which Dutch term expresses which factor is this team's reading.
+#
+# The sov of a theme is the set of ECSF objectives of the factors its terms refer to. Together the
+# themes cover SOV-1 to SOV-8.
+#
+# Matching: case-insensitive, spaces and hyphens interchangeable ("exit-strategie" also finds
+# "exitstrategie"), and a term also matches at the start of a longer word ("onderaannem" finds
+# "onderaannemers"). So "exit-plan" also covers "exitplan" and "sub-verwerker" covers "subverwerkers".
+# A term fully in capitals is matched case-sensitively as a whole word.
+
+ecsf_factoren:
+  - id: SOV-1.1
+    sov: SOV-1
+    tekst: "Ensuring that bodies having decisive authority over your services are located within EU jurisdiction"
+  - id: SOV-1.2
+    sov: SOV-1
+    tekst: "Evaluating the assurances against change of control."
+  - id: SOV-1.3
+    sov: SOV-1
+    tekst: "Degree to which the provider relies on financing coming from EU sources."
+  - id: SOV-1.4
+    sov: SOV-1
+    tekst: "Extent of investment, jobs, and value creation within EU."
+  - id: SOV-1.5
+    sov: SOV-1
+    tekst: "Involvement in EU initiatives, Consistency with digital, green, and industrial sovereignty objectives defined at EU level."
+  - id: SOV-1.6
+    sov: SOV-1
+    tekst: "Ability to sustain secure operations against requests to cease or suspend the service, or if vendor support is withdrawn or disrupted."
+  - id: SOV-2.1
+    sov: SOV-2
+    tekst: "The national legal system governing the provider's operations and contracts."
+  - id: SOV-2.2
+    sov: SOV-2
+    tekst: "Degree of exposure to non-EU laws with cross-border reach (e.g., US CLOUD Act, Chinese Cybersecurity Law)."
+  - id: SOV-2.3
+    sov: SOV-2
+    tekst: "Existence of legal, contractual, or technical channels through which non-EU authorities could compel access to data or systems."
+  - id: SOV-2.4
+    sov: SOV-2
+    tekst: "Applicability of international regimes, which may restrict usage or transfer."
+  - id: SOV-2.5
+    sov: SOV-2
+    tekst: "Location of intellectual property creation, registration, and development (EU vs. third countries), legal jurisdiction where IP is created and developed."
+  - id: SOV-3.1
+    sov: SOV-3
+    tekst: "Ensuring that only the customer, not the provider, has effective control over cryptographic access to their data."
+  - id: SOV-3.2
+    sov: SOV-3
+    tekst: "Visibility into when, where, and by whom data is accessed, including auditability of AI model usage, mechanisms guaranteeing irreversible removal of data, with verifiable evidence."
+  - id: SOV-3.3
+    sov: SOV-3
+    tekst: "Strict confinement of storage and processing to European jurisdictions, with no fallback to third countries."
+  - id: SOV-3.4
+    sov: SOV-3
+    tekst: "Extent to which AI models and data pipelines are developed, trained, hosted, and governed under EU control, minimizing dependency on non-EU technology stacks."
+  - id: SOV-4.1
+    sov: SOV-4
+    tekst: "Ease of migrating workloads or integrating with alternative EU-controlled solutions without vendor lock-in."
+  - id: SOV-4.2
+    sov: SOV-4
+    tekst: "Capacity for EU operators to manage, maintain, and support the technology without requiring non-EU vendor involvement"
+  - id: SOV-4.3
+    sov: SOV-4
+    tekst: "Existence of an EU-based talent pool with the expertise to operate and sustain the service."
+  - id: SOV-4.4
+    sov: SOV-4
+    tekst: "Assurance that operational support is delivered from within the EU and subject exclusively to EU legal frameworks"
+  - id: SOV-4.5
+    sov: SOV-4
+    tekst: "Availability of full technical documentation, source code, and operational know-how enabling long-term autonomy."
+  - id: SOV-4.6
+    sov: SOV-4
+    tekst: "Location and legal control of critical suppliers or subcontractors involved in service delivery."
+  - id: SOV-5.1
+    sov: SOV-5
+    tekst: "Geographic source of key physical parts, manufacturing location - countries where hardware is manufactured or assembled"
+  - id: SOV-5.2
+    sov: SOV-5
+    tekst: "Jurisdiction and provenance of embedded code controlling hardware, firmware"
+  - id: SOV-5.3
+    sov: SOV-5
+    tekst: "Origin of Software: where and by whom software is architected and programmed, location and jurisdiction governing software packaging, distribution, and updates."
+  - id: SOV-5.4
+    sov: SOV-5
+    tekst: "Degree of reliance on non-EU vendors, facilities, or proprietary technologies"
+  - id: SOV-5.5
+    sov: SOV-5
+    tekst: "Visibility into the entire supplier and sub-supplier chain, including audit rights."
+  - id: SOV-6.1
+    sov: SOV-6
+    tekst: "Ability to integrate with other technologies through well-documented and non-proprietary APIs or protocols, extent to which the solution adheres to publicly governed and widely adopted standards, reducing dependency on single vendors"
+  - id: SOV-6.2
+    sov: SOV-6
+    tekst: "Whether software is accessible under open licenses, with rights to audit, modify, and redistribute, ensuring transparency and adaptability"
+  - id: SOV-6.3
+    sov: SOV-6
+    tekst: "Visibility into the design and functioning of the service, including architectural documentation, data flows, and dependencies"
+  - id: SOV-6.4
+    sov: SOV-6
+    tekst: "Degree of EU independence in high-performance computing capabilities, including processors, accelerators, and software ecosystems."
+  - id: SOV-7.1
+    sov: SOV-7
+    tekst: "Attainment of EU and internationally recognized certifications (e.g., ISO, ENISA schemes)"
+  - id: SOV-7.2
+    sov: SOV-7
+    tekst: "Adherence to GDPR, NIS2, DORA, and other EU frameworks"
+  - id: SOV-7.3
+    sov: SOV-7
+    tekst: "Security Operations Centres and response teams operating exclusively under EU jurisdiction, control over security monitoring/logging - customer or EU authority ability to oversee logs, alerts, and monitoring functions directly."
+  - id: SOV-7.4
+    sov: SOV-7
+    tekst: "Transparent, timely, and EU-compliant reporting of breaches or vulnerabilities, maintenance Autonomy - ability to develop, test, and apply security patches independently of non-EU vendors"
+  - id: SOV-7.5
+    sov: SOV-7
+    tekst: "Capacity for EU entities to perform independent security and compliance audits with full access."
+  - id: SOV-8.1
+    sov: SOV-8
+    tekst: "Adoption of energy-efficient infrastructure (e.g., low PUE) and measurable improvement targets."
+  - id: SOV-8.2
+    sov: SOV-8
+    tekst: "Circular economy practices ensuring reuse, refurbishment, and responsible end-of-life treatment of hardware."
+  - id: SOV-8.3
+    sov: SOV-8
+    tekst: "Transparent measurement and disclosure of carbon emissions, water usage, and other sustainability indicators."
+  - id: SOV-8.4
+    sov: SOV-8
+    tekst: "Sourcing of renewable or low-carbon energy to power infrastructure and operations"
+
+themas:
+  - id: algemeen
+    label: "Soevereiniteit en autonomie in het algemeen"
+    sov: []
+    termen:
+      - {term: "soevereiniteit", svb: [SVB-A-OS-08, SVB-B-OS-10, SVB-B-OS-13, SVB-C-TS-01, SVB-C-TS-06], ecsf: [ECSF]}
+      - {term: "soevereine", svb: [SVB-C-OS-01], ecsf: [ECSF]}
+      - {term: "datasoevereiniteit", ecsf: [ECSF]}
+      - {term: "digitale autonomie", ecsf: [ECSF]}
+      - {term: "sovereign", svb: [SVB-C-DS-07, SVB-C-TS-05], ecsf: [ECSF]}
+  - id: zeggenschap
+    label: "Eigendom en zeggenschap over de leverancier"
+    sov: [SOV-1]
+    termen:
+      - {term: "zeggenschap", svb: [SVB-A-OS-06, SVB-B-OS-10, SVB-B-TS-05, SVB-C-OS-04, SVB-C-OS-07], ecsf: [SOV-1.1, SOV-1.2]}
+      - {term: "change of control", svb: [SVB-A-OS-06, SVB-B-TS-05, SVB-C-OS-07], ecsf: [SOV-1.2]}
+      - {term: "moedermaatschappij", svb: [SVB-A-OS-06], ecsf: [SOV-1.1]}
+      - {term: "ultimate parent", svb: [SVB-C-OS-10], ecsf: [SOV-1.1]}
+      - {term: "uiteindelijk belanghebbende", ecsf: [SOV-1.1]}
+      - {term: "fusie", svb: [SVB-C-OS-07], ecsf: [SOV-1.2]}
+      - {term: "overname", svb: [SVB-C-OS-12], ecsf: [SOV-1.2]}
+  - id: continuiteit
+    label: "Continuïteit bij uitval of terugtrekking van de leverancier"
+    sov: [SOV-1, SOV-4]
+    termen:
+      - {term: "escrow", ecsf: [SOV-1.6, SOV-4.5]}
+      - {term: "uitwijk", svb: [SVB-A-TS-07, SVB-B-TS-12, SVB-C-TS-12], ecsf: [SOV-1.6]}
+      - {term: "doorstart", svb: [SVB-B-TS-12, SVB-C-TS-12, SVB-C-TS-13], ecsf: [SOV-1.6]}
+      - {term: "second source", svb: [SVB-C-TS-04], ecsf: [SOV-1.6]}
+      - {term: "continuïteitsregeling", ecsf: [SOV-1.6]}
+  - id: jurisdictie
+    label: "Jurisdictie en buitenlandse wetgeving"
+    sov: [SOV-2]
+    termen:
+      - {term: "jurisdictie", svb: [SVB-A-OS-05, SVB-B-OS-09, SVB-C-OS-17], ecsf: [SOV-2.1]}
+      - {term: "toepasselijk recht", svb: [SVB-B-OS-10], ecsf: [SOV-2.1]}
+      - {term: "Nederlands recht", ecsf: [SOV-2.1]}
+      - {term: "CLOUD Act", ecsf: [SOV-2.2]}
+      - {term: "FISA", ecsf: [SOV-2.2]}
+      - {term: "extraterritoria", ecsf: [SOV-2.2]}
+      - {term: "niet-Europese wetgeving", ecsf: [SOV-2.2]}
+      - {term: "buitenlandse overheden", svb: [SVB-B-DS-05], ecsf: [SOV-2.3]}
+      - {term: "buitenlandse overheid", ecsf: [SOV-2.3]}
+      - {term: "informatieverzoek", svb: [SVB-B-DS-05, SVB-C-DS-04], ecsf: [SOV-2.3]}
+      - {term: "sanctiepositie", svb: [SVB-B-OS-10], ecsf: [SOV-2.4]}
+      - {term: "exportcontrole", ecsf: [SOV-2.4]}
+  - id: datalocatie
+    label: "Locatie van opslag en verwerking"
+    sov: [SOV-3]
+    termen:
+      - {term: "datalocatie", svb: [SVB-A-DS-03, SVB-C-DS-07], ecsf: [SOV-3.3]}
+      - {term: "binnen de EER", svb: [SVB-B-DS-01, SVB-C-DS-01], ecsf: [SOV-3.3]}
+      - {term: "buiten de EER", svb: [SVB-C-DS-01], ecsf: [SOV-3.3]}
+      - {term: "Europese Economische Ruimte", ecsf: [SOV-3.3]}
+      - {term: "binnen de EU", svb: [SVB-B-DS-08], ecsf: [SOV-3.3]}
+      - {term: "binnen de Europese Unie", ecsf: [SOV-3.3]}
+      - {term: "doorgifte", ecsf: [SOV-3.3]}
+      - {term: "derde landen", ecsf: [SOV-3.3]}
+      - {term: "locatie van de data", ecsf: [SOV-3.3]}
+  - id: sleutelbeheer
+    label: "Versleuteling en sleutelbeheer"
+    sov: [SOV-3]
+    termen:
+      - {term: "sleutelbeheer", svb: [SVB-B-DS-02, SVB-B-DS-04, SVB-C-DS-01, SVB-C-DS-02, SVB-C-DS-03, SVB-C-DS-06, SVB-C-TS-01], ecsf: [SOV-3.1]}
+      - {term: "sleutelregie", svb: [SVB-C-OS-01], ecsf: [SOV-3.1]}
+      - {term: "encryptiesleutel", ecsf: [SOV-3.1]}
+      - {term: "cryptografische sleutel", ecsf: [SOV-3.1]}
+      - {term: "BYOK", svb: [SVB-C-DS-02], ecsf: [SOV-3.1]}
+      - {term: "HYOK", svb: [SVB-C-DS-02], ecsf: [SOV-3.1]}
+      - {term: "HSM", svb: [SVB-C-DS-02], ecsf: [SOV-3.1]}
+      - {term: "bring your own key", ecsf: [SOV-3.1]}
+      - {term: "onversleutelde", svb: [SVB-B-DS-08, SVB-C-DS-07], ecsf: [SOV-3.1]}
+  - id: toegang-en-verwijdering
+    label: "Inzicht in toegang tot data en aantoonbare verwijdering"
+    sov: [SOV-3]
+    termen:
+      - {term: "privileged access", svb: [SVB-A-DS-06, SVB-B-OS-03, SVB-C-OS-17, SVB-C-TS-11], ecsf: [SOV-3.2]}
+      - {term: "beheerdersaccounts", svb: [SVB-B-OS-03], ecsf: [SOV-3.2]}
+      - {term: "vernietiging", svb: [SVB-A-DS-05], ecsf: [SOV-3.2]}
+      - {term: "verwijderbaarheid", svb: [SVB-B-DS-07, SVB-C-DS-06], ecsf: [SOV-3.2]}
+  - id: ai
+    label: "AI-diensten en gebruik van data voor modellen"
+    sov: [SOV-3]
+    termen:
+      - {term: "no-training", svb: [SVB-B-DS-07], ecsf: [SOV-3.4]}
+      - {term: "modelverbetering", svb: [SVB-B-DS-07, SVB-C-DS-06], ecsf: [SOV-3.4]}
+      - {term: "fine-tuning", svb: [SVB-B-DS-07], ecsf: [SOV-3.4]}
+      - {term: "embeddings", svb: [SVB-B-DS-07, SVB-C-DS-06], ecsf: [SOV-3.4]}
+      - {term: "inferentie", svb: [SVB-B-DS-07, SVB-C-DS-06], ecsf: [SOV-3.4]}
+      - {term: "AI-model", ecsf: [SOV-3.2, SOV-3.4]}
+      - {term: "taalmodel", ecsf: [SOV-3.4]}
+  - id: exit
+    label: "Exit, overdracht en dataportabiliteit"
+    sov: [SOV-4]
+    termen:
+      - {term: "exit-strategie", svb: [SVB-A-TS-01], ecsf: [SOV-4.1]}
+      - {term: "exit-plan", svb: [SVB-A-TS-04, SVB-A-TS-07, SVB-C-TS-07, SVB-C-TS-12], ecsf: [SOV-4.1]}
+      - {term: "exitclausule", ecsf: [SOV-4.1]}
+      - {term: "exit-regeling", ecsf: [SOV-4.1]}
+      - {term: "portabiliteit", svb: [SVB-B-TS-09, SVB-C-TS-03], ecsf: [SOV-4.1]}
+      - {term: "dataportabiliteit", ecsf: [SOV-4.1]}
+      - {term: "overdraagbaarheid", svb: [SVB-A-TS-06, SVB-B-TS-09], ecsf: [SOV-4.1]}
+      - {term: "re-transitie", svb: [SVB-B-TS-02, SVB-B-TS-09], ecsf: [SOV-4.1]}
+      - {term: "reversibility", svb: [SVB-B-TS-07, SVB-C-TS-05], ecsf: [SOV-4.1]}
+      - {term: "landingpad", svb: [SVB-B-TS-06, SVB-C-TS-04], ecsf: [SOV-4.1]}
+      - {term: "export van data", ecsf: [SOV-4.1]}
+  - id: lock-in
+    label: "Leveranciersafhankelijkheid"
+    sov: [SOV-4, SOV-5, SOV-6]
+    termen:
+      - {term: "lock-in", svb: [SVB-B-TS-07, SVB-B-TS-09], ecsf: [SOV-4.1]}
+      - {term: "leveranciersafhankelijk", svb: [SVB-A-TS-01, SVB-C-TS-03], ecsf: [SOV-4.1, SOV-5.4]}
+      - {term: "leveranciersonafhankelijk", ecsf: [SOV-4.1]}
+      - {term: "leveranciersspecifieke afhankelijkheden", svb: [SVB-A-TS-05, SVB-C-TS-03], ecsf: [SOV-5.4]}
+      - {term: "multi-leverancier", svb: [SVB-B-TS-08], ecsf: [SOV-5.4]}
+      - {term: "propriëtaire", svb: [SVB-C-TS-05], ecsf: [SOV-5.4, SOV-6.1]}
+  - id: beheer
+    label: "Beheer en support vanuit de EU"
+    sov: [SOV-4]
+    termen:
+      - {term: "beheer op afstand", svb: [SVB-C-OS-02], ecsf: [SOV-4.2]}
+      - {term: "Europees grondgebied", svb: [SVB-B-OS-12], ecsf: [SOV-4.4]}
+      - {term: "control plane", svb: [SVB-B-OS-10, SVB-B-OS-12, SVB-C-TS-01], ecsf: [SOV-4.2]}
+      - {term: "supportketen", svb: [SVB-A-OS-05], ecsf: [SOV-4.4]}
+      - {term: "supportmodel", svb: [SVB-A-OS-06, SVB-B-OS-10], ecsf: [SOV-4.4]}
+  - id: keten
+    label: "Onderaannemers, subverwerkers en toeleveringsketen"
+    sov: [SOV-4, SOV-5]
+    termen:
+      - {term: "onderaannem", svb: [SVB-A-OS-05, SVB-A-OS-06, SVB-B-DS-09, SVB-B-OS-09, SVB-B-OS-10, SVB-C-DS-08, SVB-C-OS-03], ecsf: [SOV-4.6, SOV-5.5]}
+      - {term: "sub-verwerker", svb: [SVB-B-TS-01, SVB-C-DS-01, SVB-C-TS-01], ecsf: [SOV-4.6, SOV-5.5]}
+      - {term: "toeleverancier", svb: [SVB-B-OS-05, SVB-B-OS-17, SVB-C-OS-02], ecsf: [SOV-5.5]}
+      - {term: "ketentransparantie", svb: [SVB-B-OS-05], ecsf: [SOV-5.5]}
+      - {term: "service delivery chain", svb: [SVB-B-OS-09, SVB-B-OS-12], ecsf: [SOV-5.5]}
+      - {term: "supply chain", svb: [SVB-B-OS-05], ecsf: [SOV-5.5]}
+  - id: open-standaarden
+    label: "Open standaarden en interoperabiliteit"
+    sov: [SOV-6]
+    termen:
+      - {term: "open standaard", svb: [SVB-B-TS-07], ecsf: [SOV-6.1]}
+      - {term: "interoperabiliteit", svb: [SVB-A-TS-06, SVB-B-TS-07, SVB-B-TS-09], ecsf: [SOV-6.1]}
+      - {term: "pas toe of leg uit", ecsf: [SOV-6.1]}
+      - {term: "Forum Standaardisatie", ecsf: [SOV-6.1]}
+      - {term: "open API", ecsf: [SOV-6.1]}
+  - id: open-source
+    label: "Open source en broncode"
+    sov: [SOV-4, SOV-6]
+    termen:
+      - {term: "open source", svb: [SVB-B-TS-07], ecsf: [SOV-6.2]}
+      - {term: "broncode", ecsf: [SOV-4.5, SOV-6.2]}
+  - id: architectuur
+    label: "Inzicht in architectuur en datastromen"
+    sov: [SOV-6]
+    termen:
+      - {term: "architectuurtransparantie", svb: [SVB-C-TS-01], ecsf: [SOV-6.3]}
+      - {term: "opdrachtspecifieke architectuur", svb: [SVB-B-TS-01], ecsf: [SOV-6.3]}
+      - {term: "datastromen", ecsf: [SOV-6.3]}
+  - id: beveiliging-en-compliance
+    label: "Certificering, security operations en compliance"
+    sov: [SOV-7]
+    termen:
+      - {term: "SOC 2", svb: [SVB-B-OS-02], ecsf: [SOV-7.1]}
+      - {term: "ISO 27001", ecsf: [SOV-7.1]}
+      - {term: "NIS2", ecsf: [SOV-7.2]}
+      - {term: "DORA", ecsf: [SOV-7.2]}
+      - {term: "Cyberbeveiligingswet", ecsf: [SOV-7.2]}
+      - {term: "security operations", svb: [SVB-B-OS-11, SVB-C-OS-09], ecsf: [SOV-7.3]}
+      - {term: "forensisch", svb: [SVB-B-OS-16, SVB-C-OS-09, SVB-C-OS-13], ecsf: [SOV-7.3]}
+      - {term: "kwetsbaarhedenbeheer", svb: [SVB-B-OS-11, SVB-C-OS-09], ecsf: [SOV-7.4]}
+      - {term: "CSIRT", svb: [SVB-C-OS-06], ecsf: [SOV-7.4]}
+      - {term: "Coordinated Vulnerability Disclosure", svb: [SVB-C-OS-06], ecsf: [SOV-7.4]}
+  - id: audit
+    label: "Audit en toezicht"
+    sov: [SOV-5, SOV-7]
+    termen:
+      - {term: "een audit", ecsf: [SOV-7.5]}
+      - {term: "audits", svb: [SVB-B-OS-11, SVB-C-OS-09], ecsf: [SOV-7.5]}
+      - {term: "auditrecht", svb: [SVB-A-OS-01, SVB-B-DS-09, SVB-B-OS-09, SVB-C-DS-08], ecsf: [SOV-5.5, SOV-7.5]}
+      - {term: "auditor", ecsf: [SOV-7.5]}
+      - {term: "externe audit", svb: [SVB-A-OS-01], ecsf: [SOV-7.5]}
+  - id: duurzaamheid
+    label: "Energie, grondstoffen en duurzaamheid"
+    sov: [SOV-8]
+    termen:
+      - {term: "PUE", ecsf: [SOV-8.1]}
+      - {term: "energie-efficiënt", ecsf: [SOV-8.1]}
+      - {term: "circulair", ecsf: [SOV-8.2]}
+      - {term: "refurbish", ecsf: [SOV-8.2]}
+      - {term: "CO2", ecsf: [SOV-8.3]}
+      - {term: "waterverbruik", ecsf: [SOV-8.3]}
+      - {term: "hernieuwbare energie", ecsf: [SOV-8.4]}
+      - {term: "groene stroom", ecsf: [SOV-8.4]}

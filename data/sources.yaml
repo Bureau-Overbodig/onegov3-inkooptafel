@@ -240,3 +240,119 @@ sources:
     origin: challenge-brief
     url: https://www.dictu.nl/sites/default/files/bestanden/website/DICTU%20Toetsingsinstrument%20Soevereiniteit%20Clouddiensten%20v1.0.1.pdf
     notes: Instrument to score cloud services on digital sovereignty, for use in tenders.
+
+  # Sources behind data/voorwaarden.yaml (added by the team)
+  - id: arbit
+    name: "ARBIT-2022 (Algemene Rijksvoorwaarden bij IT-overeenkomsten)"
+    category: procurement
+    origin: team
+    url: https://wetten.overheid.nl/BWBR0047124/2022-09-10
+    notes: "Central government model conditions for IT contracts. Machine-readable text: https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0047124/2022-09-10_0/xml/BWBR0047124_2022-09-10_0.xml"
+  - id: arvodi
+    name: "ARVODI-2025 (Algemene Rijksvoorwaarden voor het verstrekken van opdrachten tot het verrichten van diensten)"
+    category: procurement
+    origin: team
+    url: https://wetten.overheid.nl/BWBR0050901/2025-03-29
+    notes: "Central government model conditions for services. Machine-readable text: https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0050901/2025-03-29_0/xml/BWBR0050901_2025-03-29_0.xml"
+  - id: tenderned
+    name: TenderNed (announcements and tender documents)
+    category: dataset
+    origin: team
+    url: https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties
+    notes: "Public JSON web service, no login. Undocumented and may change without notice. Each tender used in voorwaarden.yaml gets its own source id (tn-<publicatieId>)."
+  - id: ted
+    name: TED (Tenders Electronic Daily), EU procurement notices
+    category: dataset
+    origin: team
+    url: https://api.ted.europa.eu/v3/notices/search
+    notes: "Search API, no account needed. Notices only: tender documents sit on the buyer's platform. Site: https://ted.europa.eu"
+  - id: boamp
+    name: BOAMP (Bulletin officiel des annonces des marchés publics), France
+    category: dataset
+    origin: team
+    url: https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/records
+    notes: "Open data API, no account needed; also published on data.gouv.fr. Notices only. Site: https://www.boamp.fr"
+  - id: oeffentlichevergabe
+    name: Bekanntmachungsservice (oeffentlichevergabe.de), Germany
+    category: dataset
+    origin: team
+    url: https://oeffentlichevergabe.de/api/notice-exports
+    notes: "One open export per publication day, no keyword search and no account needed. Notices only."
+  - id: service-bund
+    name: service.bund.de, tenders of German federal bodies
+    category: dataset
+    origin: team
+    url: https://service.bund.de/ausschreibungen
+    notes: "Freely searchable site without an API; the tooling reads the result page, which may change without notice."
+  - id: vergabeblog
+    name: Vergabeblog (German procurement law blog)
+    category: practice
+    origin: team
+    url: https://www.vergabeblog.de/
+    notes: "Background articles on procurement practice, not a tender register. Searched through its RSS feed."
+  - id: tn-410389
+    name: "SaaS BAG applicatie gemeente Purmerend, Gemeente Purmerend (TenderNed)"
+    category: practice
+    origin: team
+    url: https://www.tenderned.nl/aankondigingen/overzicht/410389
+    notes: "TenderNed kenmerk TN-569372, publicatie 410389. Added by inkooptafel.voorwaarden."
+  - id: tn-339749
+    name: "Datacenter, Koning Willem I College (TenderNed)"
+    category: practice
+    origin: team
+    url: https://www.tenderned.nl/aankondigingen/overzicht/339749
+    notes: "TenderNed kenmerk TN-472412, publicatie 339749. Added by inkooptafel.voorwaarden."
+  - id: tn-343710
+    name: "Hosting, storage en kantoorinfrastructuur voor Belastingsamenwerking Gemeenten en Waterschappen (BsGW), Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW) (TenderNed)"
+    category: practice
+    origin: team
+    url: https://www.tenderned.nl/aankondigingen/overzicht/343710
+    notes: "TenderNed kenmerk TN-399247, publicatie 343710. Added by inkooptafel.voorwaarden."
+  - id: tn-372209
+    name: "Zaak- en VTH applicatie op basis van open source software, Omgevingsdienst Noord-Holland Noord (TenderNed)"
+    category: practice
+    origin: team
+    url: https://www.tenderned.nl/aankondigingen/overzicht/372209
+    notes: "TenderNed kenmerk TN-509454, publicatie 372209. Added by inkooptafel.voorwaarden."
+  - id: tn-412980
+    name: "Applicatie Schuldhulpverlening  , Gemeente Zevenaar (TenderNed)"
+    category: practice
+    origin: team
+    url: https://www.tenderned.nl/aankondigingen/overzicht/412980
+    notes: "TenderNed kenmerk TN-572100, publicatie 412980. Added by inkooptafel.voorwaarden."
+  - id: tn-415883
+    name: "Raads en Bestuursinformatiesysteem (RIS/BIS), Gemeente Noordwijk (TenderNed)"
+    category: practice
+    origin: team
+    url: https://www.tenderned.nl/aankondigingen/overzicht/415883
+    notes: "TenderNed kenmerk TN-576524, publicatie 415883. Added by inkooptafel.voorwaarden."
+  - id: tn-426720
+    name: "Levering Standaardprogrammatuur t.b.v. GGD HN, Gemeenschappelijke Gezondheidsdienst Hollands Noorden (TenderNed)"
+    category: practice
+    origin: team
+    url: https://www.tenderned.nl/aankondigingen/overzicht/426720
+    notes: "TenderNed kenmerk TN-580905, publicatie 426720. Added by inkooptafel.voorwaarden."
+  - id: tn-427069
+    name: "Beeldmateriaal  Sabewa Zeeland en deelnemende gemeenten, Gemeenschappelijke Regeling Belastingsamenwerking SaBeWa Zeeland (TenderNed)"
+    category: practice
+    origin: team
+    url: https://www.tenderned.nl/aankondigingen/overzicht/427069
+    notes: "TenderNed kenmerk TN-589864, publicatie 427069. Added by inkooptafel.voorwaarden."
+  - id: tn-440652
+    name: "Datafundament gemeente Den Helder, Gemeente Den Helder (TenderNed)"
+    category: practice
+    origin: team
+    url: https://www.tenderned.nl/aankondigingen/overzicht/440652
+    notes: "TenderNed kenmerk TN-613005, publicatie 440652. Added by inkooptafel.voorwaarden."
+  - id: tn-451800
+    name: "Gemeente Montfoort - Financieel Systeem, Gemeente Montfoort (TenderNed)"
+    category: practice
+    origin: team
+    url: https://www.tenderned.nl/aankondigingen/overzicht/451800
+    notes: "TenderNed kenmerk TN-628475, publicatie 451800. Added by inkooptafel.voorwaarden."
+  - id: tn-342423
+    name: "Control- en Procesmodelleringsapplicatie, Gemeente Hoeksche Waard (TenderNed)"
+    category: practice
+    origin: team
+    url: https://www.tenderned.nl/aankondigingen/overzicht/342423
+    notes: "TenderNed kenmerk TN-437943, publicatie 342423. Added by inkooptafel.voorwaarden."

@@ -50,3 +50,6 @@ htmlcov/
 
 # Local scratch
 *.tmp
+
+# Downloaded tender documents and candidate lists (inkooptafel.voorwaarden)
+tooling/.cache/

@@ -1,0 +1,1870 @@
+# Databank of procurement conditions on digital sovereignty.
+# Written by `python -m inkooptafel.voorwaarden keur`; edit by hand only with care.
+# Every record carries its source (data/sources.yaml) and where the text was found.
+voorwaarden:
+- id: VW-ARBIT-5-2
+  herkomst: modelvoorwaarde
+  soort: contractclausule
+  documentsoort: modelvoorwaarden
+  thema: audit
+  sov: &id001
+  - SOV-5
+  - SOV-7
+  title: Kwaliteitsborging, informatieverstrekking en audits
+  text: Wederpartij stelt op verzoek van Opdrachtgever alle informatie ter beschikking die nodig is om
+    aan te tonen dat de verplichtingen uit de Overeenkomst zijn en worden nagekomen.
+  source: arbit
+  vindplaats:
+    document: ARBIT-2022
+    artikel: '5.2'
+    url: https://wetten.overheid.nl/BWBR0047124/2022-09-10
+    datum: '2022-09-10'
+  zoekterm: audits
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-ARBIT-5-3
+  herkomst: modelvoorwaarde
+  soort: contractclausule
+  documentsoort: modelvoorwaarden
+  thema: audit
+  sov: *id001
+  title: Kwaliteitsborging, informatieverstrekking en audits
+  text: Opdrachtgever kan een audit (laten) uitvoeren als concrete omstandigheden daartoe aanleiding geven.
+    Wederpartij verleent alle medewerking aan audits, waaronder begrepen audits bij personeel van Wederpartij,
+    tenzij dit redelijkerwijs niet van haar kan worden verwacht.
+  source: arbit
+  vindplaats:
+    document: ARBIT-2022
+    artikel: '5.3'
+    url: https://wetten.overheid.nl/BWBR0047124/2022-09-10
+    datum: '2022-09-10'
+  zoekterm: audits
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-ARBIT-5-5
+  herkomst: modelvoorwaarde
+  soort: contractclausule
+  documentsoort: modelvoorwaarden
+  thema: audit
+  sov: *id001
+  title: Kwaliteitsborging, informatieverstrekking en audits
+  text: Opdrachtgever is steeds bevoegd om naar aanleiding van op grond van dit artikel verkregen informatie
+    maatregelen voor te stellen. Wederpartij is gehouden aan die maatregelen in redelijkheid uitvoering
+    te geven.
+  source: arbit
+  vindplaats:
+    document: ARBIT-2022
+    artikel: '5.5'
+    url: https://wetten.overheid.nl/BWBR0047124/2022-09-10
+    datum: '2022-09-10'
+  zoekterm: audits
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-ARBIT-23-1
+  herkomst: modelvoorwaarde
+  soort: contractclausule
+  documentsoort: modelvoorwaarden
+  thema: keten
+  sov: &id002
+  - SOV-4
+  - SOV-5
+  title: Onderaanneming
+  text: Bij het uitvoeren van de Overeenkomst mag Wederpartij alleen met voorafgaande toestemming van
+    Opdrachtgever gebruik maken van de diensten van derden. Deze toestemming, waaraan door Opdrachtgever
+    nadere voorwaarden kunnen worden verbonden, wordt niet zonder redelijke grond geweigerd.
+  source: arbit
+  vindplaats:
+    document: ARBIT-2022
+    artikel: '23.1'
+    url: https://wetten.overheid.nl/BWBR0047124/2022-09-10
+    datum: '2022-09-10'
+  zoekterm: onderaannem
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-ARBIT-23-2
+  herkomst: modelvoorwaarde
+  soort: contractclausule
+  documentsoort: modelvoorwaarden
+  thema: keten
+  sov: *id002
+  title: Onderaanneming
+  text: Toestemming van Opdrachtgever laat de eigen verantwoordelijkheid en aansprakelijkheid van Wederpartij
+    voor de nakoming van de krachtens de Overeenkomst op hem rustende verplichtingen en de krachtens de
+    belasting-, zorgverzekerings- en sociale verzekeringswetgeving op hem als werkgever rustende verplichtingen,
+    onverlet.
+  source: arbit
+  vindplaats:
+    document: ARBIT-2022
+    artikel: '23.2'
+    url: https://wetten.overheid.nl/BWBR0047124/2022-09-10
+    datum: '2022-09-10'
+  zoekterm: onderaannem
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-ARBIT-30-3
+  herkomst: modelvoorwaarde
+  soort: contractclausule
+  documentsoort: modelvoorwaarden
+  thema: zeggenschap
+  sov: &id005
+  - SOV-1
+  title: Ontbinding en opzegging
+  text: Opdrachtgever kan zonder voorafgaande aanmaning of ingebrekestelling met onmiddellijke ingang
+    buiten rechte de Overeenkomst schriftelijk ontbinden, indien Wederpartij (voorlopige) surseance van
+    betaling aanvraagt, Wederpartij zijn faillissement aanvraagt of in staat van faillissement wordt verklaard,
+    de onderneming van Wederpartij wordt ontbonden, Wederpartij zijn onderneming staakt, sprake is van
+    een ingrijpende wijziging in de zeggenschap over de activiteiten van de onderneming van Wederpartij,
+    op een aanmerkelijk deel van het vermogen van Wederpartij beslag wordt gelegd of Wederpartij anderszins
+    niet langer in staat moet worden geacht de verplichtingen uit de Overeenkomst na te komen. Deze bevoegdheid
+    geldt ook indien zich gedurende de looptijd van de Overeenkomst ten aanzien van Wederpartij uitsluitingsgronden
+    voordoen als bedoeld in artikel 2.86 van de Aanbestedingswet 2012.
+  source: arbit
+  vindplaats:
+    document: ARBIT-2022
+    artikel: '30.3'
+    url: https://wetten.overheid.nl/BWBR0047124/2022-09-10
+    datum: '2022-09-10'
+  zoekterm: zeggenschap
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-ARBIT-32-1
+  herkomst: modelvoorwaarde
+  soort: contractclausule
+  documentsoort: modelvoorwaarden
+  thema: exit
+  sov: &id003
+  - SOV-4
+  title: Exitclausule
+  text: Indien de Overeenkomst om welke reden ook (tussentijds) eindigt, doet Wederpartij op eerste verzoek
+    van Opdrachtgever datgene wat redelijkerwijs nodig is om er voor te zorgen dat een nieuwe wederpartij
+    (transitie), of Opdrachtgever zelf (re-transitie), zonder belemmeringen het uitvoeren van de Overeenkomst
+    kan overnemen en/of een soortgelijke Prestatie ten behoeve van Opdrachtgever kan verrichten. Zo nodig
+    neemt Wederpartij op verzoek van Opdrachtgever deel aan overleg met een opvolgende wederpartij.
+  source: arbit
+  vindplaats:
+    document: ARBIT-2022
+    artikel: '32.1'
+    url: https://wetten.overheid.nl/BWBR0047124/2022-09-10
+    datum: '2022-09-10'
+  zoekterm: exitclausule
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-ARBIT-32-2
+  herkomst: modelvoorwaarde
+  soort: contractclausule
+  documentsoort: modelvoorwaarden
+  thema: exit
+  sov: *id003
+  title: Exitclausule
+  text: Anders dan in geval van ontbinding van de Overeenkomst krachtens het bepaalde in artikel 30 leden
+    1 of 3, verricht Wederpartij de in artikel 32.1 bedoelde diensten tegen de in de Overeenkomst bepaalde
+    tarieven en condities of, bij gebreke daarvan, tegen de in het algemeen door Wederpartij gehanteerde
+    tarieven en nader overeen te komen condities. De kosten van de in artikel 32.1 bedoelde diensten zijn
+    voor rekening van Wederpartij indien sprake is van een toerekenbaar tekortschieten door Wederpartij,
+    waaronder begrepen de situatie bedoeld in de laatste volzin van artikel 30.4.
+  source: arbit
+  vindplaats:
+    document: ARBIT-2022
+    artikel: '32.2'
+    url: https://wetten.overheid.nl/BWBR0047124/2022-09-10
+    datum: '2022-09-10'
+  zoekterm: exitclausule
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-ARBIT-32-3
+  herkomst: modelvoorwaarde
+  soort: contractclausule
+  documentsoort: modelvoorwaarden
+  thema: exit
+  sov: *id003
+  title: Exitclausule
+  text: Na afloop van de Overeenkomst retourneert of vernietigt Wederpartij, dit naar keuze van Opdrachtgever,
+    onverwijld alle haar door Opdrachtgever ter hand gestelde documenten, boeken, bescheiden en andere
+    zaken (waaronder begrepen gegevensdragers). Wederpartij informeert Opdrachtgever indien wettelijke
+    voorschriften het onverwijld vernietigen naar haar mening verhinderen.
+  source: arbit
+  vindplaats:
+    document: ARBIT-2022
+    artikel: '32.3'
+    url: https://wetten.overheid.nl/BWBR0047124/2022-09-10
+    datum: '2022-09-10'
+  zoekterm: exitclausule
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-ARBIT-32-4
+  herkomst: modelvoorwaarde
+  soort: contractclausule
+  documentsoort: modelvoorwaarden
+  thema: exit
+  sov: *id003
+  title: Exitclausule
+  text: Na afloop van de Overeenkomst retourneert of wist Wederpartij, dit naar keuze van Opdrachtgever,
+    onverwijld alle haar door Opdrachtgever verstrekte, en op basis daarvan in opdracht van Opdrachtgever,
+    gegenereerde gegevens, inclusief persoonsgegevens. Wederpartij zorgt ervoor dat, vanaf het door Opdrachtgever
+    bepaalde moment en, indien toepasselijk, niet eerder dan na retournering, deze gegevens van haar systemen
+    en systemen van haar onderaannemers worden gewist (inclusief verwijderen van kopieën). Wederpartij
+    informeert Opdrachtgever indien wettelijke voorschriften het onverwijld wissen naar haar mening verhinderen.
+  source: arbit
+  vindplaats:
+    document: ARBIT-2022
+    artikel: '32.4'
+    url: https://wetten.overheid.nl/BWBR0047124/2022-09-10
+    datum: '2022-09-10'
+  zoekterm: exitclausule
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-ARBIT-32-5
+  herkomst: modelvoorwaarde
+  soort: contractclausule
+  documentsoort: modelvoorwaarden
+  thema: exit
+  sov: *id003
+  title: Exitclausule
+  text: Gedurende de transitie of re-transitie garandeert Wederpartij de in lid 4 bedoelde gegevens beschikbaar
+    te houden voor een onbelemmerde inzage door Opdrachtgever tot het moment dat deze gegevens zijn geretourneerd
+    aan Opdrachtgever, dan wel na afstemming met Opdrachtgever zijn gewist.
+  source: arbit
+  vindplaats:
+    document: ARBIT-2022
+    artikel: '32.5'
+    url: https://wetten.overheid.nl/BWBR0047124/2022-09-10
+    datum: '2022-09-10'
+  zoekterm: exitclausule
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-ARBIT-37-2
+  herkomst: modelvoorwaarde
+  soort: contractclausule
+  documentsoort: modelvoorwaarden
+  thema: jurisdictie
+  sov: &id006
+  - SOV-2
+  title: Geschillen en toepasselijk recht
+  text: Op de Overeenkomst is Nederlands recht van toepassing met uitdrukkelijke uitsluiting van regels
+    van internationaal privaatrecht waaronder het Weens Koopverdrag.
+  source: arbit
+  vindplaats:
+    document: ARBIT-2022
+    artikel: '37.2'
+    url: https://wetten.overheid.nl/BWBR0047124/2022-09-10
+    datum: '2022-09-10'
+  zoekterm: toepasselijk recht
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-ARBIT-47-1
+  herkomst: modelvoorwaarde
+  soort: contractclausule
+  documentsoort: modelvoorwaarden
+  thema: continuiteit
+  sov: &id004
+  - SOV-1
+  - SOV-4
+  title: Escrow
+  text: Opdrachtgever heeft er te allen tijde aanspraak op dat Leverancier in Escrow voorziet, ook indien
+    dat aanvankelijk niet is overeengekomen.
+  source: arbit
+  vindplaats:
+    document: ARBIT-2022
+    artikel: '47.1'
+    url: https://wetten.overheid.nl/BWBR0047124/2022-09-10
+    datum: '2022-09-10'
+  zoekterm: escrow
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-ARBIT-47-2
+  herkomst: modelvoorwaarde
+  soort: contractclausule
+  documentsoort: modelvoorwaarden
+  thema: continuiteit
+  sov: *id004
+  title: Escrow
+  text: Escrow omvat alle niet openbaargemaakte informatie die Opdrachtgever redelijkerwijs nodig heeft
+    voor foutherstel, onderhoud en beheer van de Standaardprogrammatuur zodat hij daarvan het Overeengekomen
+    gebruik kan blijven maken. Escrow voldoet aan hetgeen dienaangaande ten tijde van het afsluiten daarvan
+    op de Nederlandse markt gebruikelijk is.
+  source: arbit
+  vindplaats:
+    document: ARBIT-2022
+    artikel: '47.2'
+    url: https://wetten.overheid.nl/BWBR0047124/2022-09-10
+    datum: '2022-09-10'
+  zoekterm: escrow
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-ARBIT-47-3
+  herkomst: modelvoorwaarde
+  soort: contractclausule
+  documentsoort: modelvoorwaarden
+  thema: continuiteit
+  sov: *id004
+  title: Escrow
+  text: Indien Escrow onderdeel van de Overeenkomst uitmaakt legt Leverancier aan Opdrachtgever bewijs
+    over waaruit blijkt dat de Escrow voldoet aan hetgeen dienaangaande in de Overeenkomst is bepaald
+    of zorgt Leverancier met bekwame spoed voor het treffen van een dergelijke voorziening.
+  source: arbit
+  vindplaats:
+    document: ARBIT-2022
+    artikel: '47.3'
+    url: https://wetten.overheid.nl/BWBR0047124/2022-09-10
+    datum: '2022-09-10'
+  zoekterm: escrow
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-ARBIT-47-4
+  herkomst: modelvoorwaarde
+  soort: contractclausule
+  documentsoort: modelvoorwaarden
+  thema: continuiteit
+  sov: *id004
+  title: Escrow
+  text: Indien Escrow geen onderdeel uitmaakt van de Overeenkomst heeft Opdrachtgever ook nadien het recht
+    te verlangen dat een dergelijke regeling alsnog wordt aangegaan c.q. mag hij te allen tijde aansluiten
+    bij een overeenkomst van Escrow als bedoeld in artikel 47.2. Daaraan verbonden redelijke kosten, zijn
+    voor rekening van Opdrachtgever.
+  source: arbit
+  vindplaats:
+    document: ARBIT-2022
+    artikel: '47.4'
+    url: https://wetten.overheid.nl/BWBR0047124/2022-09-10
+    datum: '2022-09-10'
+  zoekterm: escrow
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-ARVODI-6-1
+  herkomst: modelvoorwaarde
+  soort: contractclausule
+  documentsoort: modelvoorwaarden
+  thema: keten
+  sov: *id002
+  title: Onderaanneming
+  text: Opdrachtnemer kan voor het uitvoeren van de Diensten alleen na toestemming van Opdrachtgever onderaannemers
+    inschakelen of vervangen. Opdrachtgever weigert deze toestemming niet op onredelijke gronden. Opdrachtgever
+    kan hieraan voorwaarden verbinden.
+  source: arvodi
+  vindplaats:
+    document: ARVODI-2025
+    artikel: '6.1'
+    url: https://wetten.overheid.nl/BWBR0050901/2025-03-29
+    datum: '2025-03-29'
+  zoekterm: onderaannem
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-ARVODI-6-2
+  herkomst: modelvoorwaarde
+  soort: contractclausule
+  documentsoort: modelvoorwaarden
+  thema: keten
+  sov: *id002
+  title: Onderaanneming
+  text: Als Opdrachtgever toestemming geeft voor het inschakelen of vervangen van onderaannemers is en
+    blijft Opdrachtnemer verantwoordelijk en aansprakelijk voor het nakomen van verplichtingen uit de
+    Overeenkomst en verplichtingen uit belasting- en socialeverzekeringswetgeving.
+  source: arvodi
+  vindplaats:
+    document: ARVODI-2025
+    artikel: '6.2'
+    url: https://wetten.overheid.nl/BWBR0050901/2025-03-29
+    datum: '2025-03-29'
+  zoekterm: onderaannem
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-ARVODI-21-3
+  herkomst: modelvoorwaarde
+  soort: contractclausule
+  documentsoort: modelvoorwaarden
+  thema: zeggenschap
+  sov: *id005
+  title: Ontbinding en opzegging
+  text: 'Opdrachtgever kan zonder voorafgaande aanmaning of ingebrekestelling met onmiddellijke ingang
+    buiten rechte de Overeenkomst schriftelijk of per e-mail ontbinden, als: a. Opdrachtnemer (voorlopige)
+    surseance van betaling aanvraagt of Opdrachtnemer (voorlopige) surseance van betaling wordt verleend,
+    b. Opdrachtnemer faillissement aanvraagt of in staat van faillissement wordt verklaard, c. de onderneming
+    van Opdrachtnemer wordt ontbonden, Opdrachtnemer diens onderneming staakt, of sprake is van een ingrijpende
+    wijziging in de zeggenschap over de activiteiten van de onderneming van Opdrachtnemer, waaronder een
+    fusie of splitsing, d. op een aanmerkelijk deel van het vermogen van Opdrachtnemer beslag wordt gelegd,
+    of e. Opdrachtnemer door andere omstandigheden niet langer in staat wordt geacht de verplichtingen
+    uit de Overeenkomst na te kunnen komen. Opdrachtgever hoeft in al die gevallen geen schadevergoeding
+    te betalen. Deze bevoegdheid geldt ook als zich gedurende de looptijd van de Overeenkomst verplichte
+    uitsluitingsgronden voordoen als bedoeld in de aanbestedingswet- en regelgeving. Dit geldt ook als
+    er facultatieve uitsluitingsgronden in de aanbestedingsstukken van toepassing zijn verklaard.'
+  source: arvodi
+  vindplaats:
+    document: ARVODI-2025
+    artikel: '21.3'
+    url: https://wetten.overheid.nl/BWBR0050901/2025-03-29
+    datum: '2025-03-29'
+  zoekterm: zeggenschap
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-ARVODI-32-2
+  herkomst: modelvoorwaarde
+  soort: contractclausule
+  documentsoort: modelvoorwaarden
+  thema: jurisdictie
+  sov: *id006
+  title: Geschillen en toepasselijk recht
+  text: Op de Overeenkomst is uitsluitend Nederlands recht van toepassing.
+  source: arvodi
+  vindplaats:
+    document: ARVODI-2025
+    artikel: '32.2'
+    url: https://wetten.overheid.nl/BWBR0050901/2025-03-29
+    datum: '2025-03-29'
+  zoekterm: toepasselijk recht
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-TN-410389-01
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: open-standaarden
+  sov: &id008
+  - SOV-6
+  text: Oplossing voldoet aan de vereisten van forum standaardisatie gedurende de looptijd van het contract.
+    Daarbij geldt dat opdrachtgever behoort tot een overheidsorganisatie en daardoor alle normen gezien
+    moeten worden als 'pas toe'
+  source: tn-410389
+  vindplaats:
+    opdrachtgever: Gemeente Purmerend
+    aanbesteding: SaaS BAG applicatie gemeente Purmerend
+    document: Bijlage 1B BAG voorziening - ICT inkoopvereisten 921380.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/410389
+    datum: '2026-02-01'
+  zoekterm: Forum Standaardisatie
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-TN-410389-02
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: exit
+  sov: *id003
+  text: Het exitplan is een projectplan voor het overdragen van de relevante diensten en data. De opdrachtnemer
+    is verantwoordelijk voor het opstellen van het exitplan en dient door opdrachtgever geaccodeerd te
+    worden.
+  source: tn-410389
+  vindplaats:
+    opdrachtgever: Gemeente Purmerend
+    aanbesteding: SaaS BAG applicatie gemeente Purmerend
+    document: Bijlage 1B BAG voorziening - ICT inkoopvereisten 921380.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/410389
+    datum: '2026-02-01'
+  zoekterm: exitplan
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-TN-410389-03
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: exit
+  sov: *id003
+  text: Het exitplan bevat onder andere complete en actuele overzichten van alle componenten (o.a. data,
+    scripts, documentatie en kennis) die benodigd zijn voor het leveren van de betreffende diensten en
+    overgedragen moeten zijn voor de (EO*).
+  source: tn-410389
+  vindplaats:
+    opdrachtgever: Gemeente Purmerend
+    aanbesteding: SaaS BAG applicatie gemeente Purmerend
+    document: Bijlage 1B BAG voorziening - ICT inkoopvereisten 921380.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/410389
+    datum: '2026-02-01'
+  zoekterm: exitplan
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-TN-410389-04
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: exit
+  sov: *id003
+  text: Het exitplan omvat een lijst van alle specifiek ontwikkelde scripts en koppelingen die in gebruik
+    zijn ten behoeve van de levering van de betreffende diensten. Aangegeven zijn het eigenaarschap en
+    de licentiesituatie waarbij de opdrachtgever, indien mogelijk, het recht krijgt licenties te vervreemden
+    (verwerven en aan een opvolgend opdrachtnemer ter beschikking te stellen).
+  source: tn-410389
+  vindplaats:
+    opdrachtgever: Gemeente Purmerend
+    aanbesteding: SaaS BAG applicatie gemeente Purmerend
+    document: Bijlage 1B BAG voorziening - ICT inkoopvereisten 921380.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/410389
+    datum: '2026-02-01'
+  zoekterm: exitplan
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-TN-410389-05
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: exit
+  sov: *id003
+  text: De exitstrategie en het exitplan maken onderdeel uit van de dienstverlening en daarom is er geen
+    aanvullende vergoeding verschuldigd en opdrachtnemer mag geen extra kosten in rekening brengen voor
+    alle werkzaamheden die hierop betrekking hebben.
+  source: tn-410389
+  vindplaats:
+    opdrachtgever: Gemeente Purmerend
+    aanbesteding: SaaS BAG applicatie gemeente Purmerend
+    document: Bijlage 1B BAG voorziening - ICT inkoopvereisten 921380.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/410389
+    datum: '2026-02-01'
+  zoekterm: exit-strategie
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-TN-410389-06
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: exit
+  sov: *id003
+  text: De opdrachtnemer is verantwoordelijk voor een ongestoorde dienstverlening. Deze eindigt op het
+    moment dat de opdrachtgever expliciet aangeeft dat de dienstverlening overgenomen en geaccepteerd
+    is volgens de opgestelde acceptatiecriteria in het exitplan.
+  source: tn-410389
+  vindplaats:
+    opdrachtgever: Gemeente Purmerend
+    aanbesteding: SaaS BAG applicatie gemeente Purmerend
+    document: Bijlage 1B BAG voorziening - ICT inkoopvereisten 921380.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/410389
+    datum: '2026-02-01'
+  zoekterm: exitplan
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-TN-410389-07
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: exit
+  sov: *id003
+  text: Gedurende de looptijd van de overeenkomst heeft de opdrachtgever de bevoegdheid om de nakoming
+    van de in dit document genoemde vereisten en het gestelde in het door partijen geaccordeerde exitplan
+    te toetsen op basis van een audit.
+  source: tn-410389
+  vindplaats:
+    opdrachtgever: Gemeente Purmerend
+    aanbesteding: SaaS BAG applicatie gemeente Purmerend
+    document: Bijlage 1B BAG voorziening - ICT inkoopvereisten 921380.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/410389
+    datum: '2026-02-01'
+  zoekterm: exitplan
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-TN-410389-08
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: audit
+  sov: *id001
+  text: 'Na afsluiting van de overdracht zal door de opdrachtnemer worden aangetoond dat de databases
+    geheel zijn geschoond (inclusief documentatie en dergelijke). De opdrachtnemer zal op geen enkele
+    wijze gegevens of informatie achterhouden. Tot minimaal 12 (twaalf) maanden na afronding van de overdracht
+    zal de opdrachtnemer de mogelijkheid geven aan de opdrachtgever, óf aan een door de opdrachtgever
+    aangestelde externe auditor, een audit uit te voeren gericht op het volledig en juist overdragen en
+    schonen van voornoemde informatie en documentatie. LET OP: deze audit betreft betreft uitsluitend
+    een controle op het schonen/verwijderen van data en is een uitzondering op de reguliere auditbehoefte,
+    die alleen tijdens de looptijd mag worden uitgevoerd.'
+  source: tn-410389
+  vindplaats:
+    opdrachtgever: Gemeente Purmerend
+    aanbesteding: SaaS BAG applicatie gemeente Purmerend
+    document: Bijlage 1B BAG voorziening - ICT inkoopvereisten 921380.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/410389
+    datum: '2026-02-01'
+  zoekterm: auditor
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (eerste selectie; nog te bevestigen door een inkoper)
+- id: VW-TN-339749-01
+  herkomst: aanbesteding
+  soort: gunningscriterium
+  documentsoort: leidraad
+  thema: exit
+  sov: *id003
+  title: Exitstrategie als gunningscriterium
+  text: Beschrijf op maximaal 1 pagina A4 uw Exit strategie in geval beide partijen in de toekomst besluiten
+    uit elkaar te gaan. (5%)
+  source: tn-339749
+  vindplaats:
+    opdrachtgever: Koning Willem I College
+    aanbesteding: Datacenter
+    document: Aanbestedingsleidraad Datacenter.docx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/339749
+    datum: '2024-06-19'
+  zoekterm: exit-strategie
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-339749-02
+  herkomst: aanbesteding
+  soort: contractclausule
+  documentsoort: verwerkersovereenkomst
+  thema: datalocatie
+  sov: &id007
+  - SOV-3
+  title: Doorgifte buiten de EER alleen met toestemming
+  text: Verwerker is uitsluitend gerechtigd tot doorgifte van Persoonsgegevens aan een derde land buiten
+    de Europese Economische Ruimte (EER) of aan een internationale organisatie indien Onderwijsinstelling
+    daarvoor specifieke schriftelijke toestemming heeft gegeven, tenzij een op Verwerker van toepassing
+    zijnde Unierechtelijke of lidstaatrechtelijke bepaling Verwerker tot doorgifte verplicht. In dat geval
+    stelt Verwerker Onderwijsinstelling voorafgaand aan de doorgifte schriftelijk op de hoogte van deze
+    bepaling, tenzij de betreffende wetgeving deze kennisgeving om gewichtige redenen van algemeen belang
+    verbiedt.
+  source: tn-339749
+  vindplaats:
+    opdrachtgever: Koning Willem I College
+    aanbesteding: Datacenter
+    document: Bijlage 5 Standaard verwerkersovereenkomst-4.0 met KW1C info.docx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/339749
+    datum: '2024-06-19'
+  zoekterm: doorgifte
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-339749-03
+  herkomst: aanbesteding
+  soort: contractclausule
+  documentsoort: verwerkersovereenkomst
+  thema: datalocatie
+  sov: *id007
+  title: Doorgifte conform AVG met opgave van derde landen
+  text: Indien na toestemming van Onderwijsinstelling Persoonsgegevens worden doorgegeven aan derde landen
+    buiten de EER of aan een internationale organisatie zoals bedoeld in artikel 4 sub 26 AVG, dan zien
+    Partijen erop toe dat dit alleen plaatsvindt conform wettelijke voorschriften en eventuele verplichtingen
+    die in dit verband op Onderwijsinstelling rusten. Indien van toepassing staat in Bijlage 1 bij deze
+    Verwerkersovereenkomst een opgave van de derde landen waar, of internationale organisaties door wie,
+    de Persoonsgegevens worden Verwerkt. Daarbij wordt tevens aangegeven op welke wijze is voldaan aan
+    de voorwaarden op basis van de AVG voor doorgifte van Persoonsgegevens aan derde landen of internationale
+    organisaties.
+  source: tn-339749
+  vindplaats:
+    opdrachtgever: Koning Willem I College
+    aanbesteding: Datacenter
+    document: Bijlage 5 Standaard verwerkersovereenkomst-4.0 met KW1C info.docx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/339749
+    datum: '2024-06-19'
+  zoekterm: derde landen
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-339749-04
+  herkomst: aanbesteding
+  soort: contractclausule
+  documentsoort: verwerkersovereenkomst
+  thema: datalocatie
+  sov: *id007
+  title: Aanvullende maatregelen bij modelcontract
+  text: Als voor de doorgifte naar een derde land buiten de EER gebruik wordt gemaakt van een door de
+    Europese Commissie goedgekeurd modelcontract (standard contractual clauses), dan moeten er indien
+    nodig voldoende aanvullende maatregelen worden genomen om te waarborgen dat het niveau van bescherming
+    van de Persoonsgegevens tijdens en na de doorgifte gelijkwaardig is aan het beschermingsniveau binnen
+    de EER. Deze maatregelen moeten worden beschreven in Bijlage 1.
+  source: tn-339749
+  vindplaats:
+    opdrachtgever: Koning Willem I College
+    aanbesteding: Datacenter
+    document: Bijlage 5 Standaard verwerkersovereenkomst-4.0 met KW1C info.docx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/339749
+    datum: '2024-06-19'
+  zoekterm: doorgifte
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-339749-05
+  herkomst: aanbesteding
+  soort: contractclausule
+  documentsoort: verwerkersovereenkomst
+  thema: keten
+  sov: *id002
+  title: Melding van en bezwaar tegen nieuwe subverwerkers
+  text: Tijdens de duur van de Verwerkersovereenkomst licht Verwerker Onderwijsinstelling in over een
+    voorgenomen toevoeging van een nieuwe Subverwerker of wijziging in de samenstelling van de bestaande
+    Subverwerkers, waarbij Onderwijsinstelling de mogelijkheid wordt geboden tegen deze veranderingen
+    bezwaar te maken. De bezwaartermijn bedraagt 6 weken volgend op schriftelijke inlichting aan Onderwijsinstelling
+    over de voorgenomen toevoeging of wijziging.
+  source: tn-339749
+  vindplaats:
+    opdrachtgever: Koning Willem I College
+    aanbesteding: Datacenter
+    document: Bijlage 5 Standaard verwerkersovereenkomst-4.0 met KW1C info.docx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/339749
+    datum: '2024-06-19'
+  zoekterm: subverwerker
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-339749-06
+  herkomst: aanbesteding
+  soort: contractclausule
+  documentsoort: verwerkersovereenkomst
+  thema: keten
+  sov: *id002
+  title: Zelfde verplichtingen voor subverwerkers
+  text: Verwerker is verplicht iedere Subverwerker via een overeenkomst of andere rechtshandeling minimaal
+    dezelfde verplichtingen inzake gegevensbescherming op te leggen als in deze Verwerkersovereenkomst
+    aan Verwerker zijn opgelegd. Verwerker zal op verzoek van Onderwijsinstelling afschriften verstrekken
+    van deze Subverwerkersovereenkomsten, of van de relevante passages uit de Subverwerkersovereenkomst
+    of een andere overeenkomst of een andere bindende rechtshandeling tussen Verwerker en de door deze
+    overeenkomstig artikel 11 lid 1 van deze Verwerkersovereenkomst ingeschakelde Subverwerker.
+  source: tn-339749
+  vindplaats:
+    opdrachtgever: Koning Willem I College
+    aanbesteding: Datacenter
+    document: Bijlage 5 Standaard verwerkersovereenkomst-4.0 met KW1C info.docx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/339749
+    datum: '2024-06-19'
+  zoekterm: subverwerker
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-339749-07
+  herkomst: aanbesteding
+  soort: contractclausule
+  documentsoort: verwerkersovereenkomst
+  thema: keten
+  sov: *id002
+  title: Teruglevering en vernietiging door subverwerkers
+  text: Verwerker ziet erop toe en waarborgt dat ook alle Subverwerkers die betrokken zijn bij de Verwerking
+    van de Persoonsgegevens, de Persoonsgegevens (laten) terugleveren en/of vernietigen na het verstrijken
+    van bewaartermijnen dan wel de termijn voor het terugleveren en/of vernietigen zoals bedoeld in lid
+    2.
+  source: tn-339749
+  vindplaats:
+    opdrachtgever: Koning Willem I College
+    aanbesteding: Datacenter
+    document: Bijlage 5 Standaard verwerkersovereenkomst-4.0 met KW1C info.docx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/339749
+    datum: '2024-06-19'
+  zoekterm: subverwerker
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-343710-01
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: exit
+  sov: *id003
+  title: Exitstrategie in de overeenkomst
+  text: In de overeenkomst tussen Dienstverlener en Opdrachtgever behoort een exit strategie te zijn opgenomen
+    waarbij zowel een aantal bepalingen over exit zijn opgenomen, als een aantal condities die aanleiding
+    kunnen geven tot een exit.
+  source: tn-343710
+  vindplaats:
+    opdrachtgever: Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW)
+    aanbesteding: Hosting, storage en kantoorinfrastructuur voor Belastingsamenwerking Gemeenten en Waterschappen
+      (BsGW)
+    document: Bijlage D1 - Programma van Eisen en Wensen - Onderdeel 1 Hosting en Storage.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/343710
+    datum: '2024-07-18'
+  zoekterm: exit-strategie
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-343710-02
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: open-standaarden
+  sov: *id008
+  title: Interoperabiliteit en portabiliteit
+  text: De diensten van Dienstverlener zijn bruikbaar (interoperabiliteit) op verschillende IT platforms
+    en kunnen met standaarden verschillende IT-platforms met elkaar verbinden en data overdragen (portabiliteit)
+    naar andere Dienstverleners/cloud service providers.
+  source: tn-343710
+  vindplaats:
+    opdrachtgever: Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW)
+    aanbesteding: Hosting, storage en kantoorinfrastructuur voor Belastingsamenwerking Gemeenten en Waterschappen
+      (BsGW)
+    document: Bijlage D1 - Programma van Eisen en Wensen - Onderdeel 1 Hosting en Storage.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/343710
+    datum: '2024-07-18'
+  zoekterm: interoperabiliteit
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-343710-03
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: jurisdictie
+  sov: *id006
+  title: Risicoanalyse bij wetgeving van buiten de EER
+  text: Wanneer bedrijfsonderdelen onderhevig zijn aan wet- en regelgeving uit landen buiten de EER c.q.
+    landen waarover de Europese Commissie geen positief adequaatheidsbesluit heeft genomen, heeft Dienstverlener
+    daarvoor een risicoanalyse uitgevoerd t.a.v. de risico's voor de rechten en vrijheden van betrokkenen
+    waarvan gegevens worden verwerkt in de voorziening en neemt Dienstverlener in overleg met de opdrachtgever
+    passende maatregelen getroffen om deze risico's te mitigeren.
+  source: tn-343710
+  vindplaats:
+    opdrachtgever: Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW)
+    aanbesteding: Hosting, storage en kantoorinfrastructuur voor Belastingsamenwerking Gemeenten en Waterschappen
+      (BsGW)
+    document: Bijlage D1 - Programma van Eisen en Wensen - Onderdeel 1 Hosting en Storage.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/343710
+    datum: '2024-07-18'
+  zoekterm: buiten de EER
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-343710-04
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: datalocatie
+  sov: *id007
+  title: Datacenters en opslag binnen de EER
+  text: De Dienstverlener dient gebruik te maken van binnen de EER (Europese Econonische Ruimte) gesitueerde
+    datacenters, waarbij de data van Opdrachtgever binnen de EER is opgeslagen.
+  source: tn-343710
+  vindplaats:
+    opdrachtgever: Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW)
+    aanbesteding: Hosting, storage en kantoorinfrastructuur voor Belastingsamenwerking Gemeenten en Waterschappen
+      (BsGW)
+    document: Bijlage D1 - Programma van Eisen en Wensen - Onderdeel 1 Hosting en Storage.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/343710
+    datum: '2024-07-18'
+  zoekterm: binnen de EER
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-343710-05
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: continuiteit
+  sov: *id004
+  title: Escrow van data en systemen
+  text: Dienstverlener stelt data en systemen op een gestructureerde wijze veilig zodat in geval van onvermogen
+    van de Dienstverlener (zoals faillissement) Opdrachtgever deze zonder tussenkomst van derden ter beschikking
+    heeft (Escrow)
+  source: tn-343710
+  vindplaats:
+    opdrachtgever: Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW)
+    aanbesteding: Hosting, storage en kantoorinfrastructuur voor Belastingsamenwerking Gemeenten en Waterschappen
+      (BsGW)
+    document: Bijlage D3 -Programma van Eisen en Wensen - Onderdeel 3 Servicemanagement.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/343710
+    datum: '2024-07-18'
+  zoekterm: escrow
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-343710-06
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: exit
+  sov: *id003
+  title: Medewerking aan de exitstrategie
+  text: De leverancier verklaart algehele medewerking te verlenen aan de uitvoering van noodzakelijke
+    en door de opdrachtgever gewenste werkzaamheden en maatregelen in het kader van de exitstrategie.
+  source: tn-343710
+  vindplaats:
+    opdrachtgever: Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW)
+    aanbesteding: Hosting, storage en kantoorinfrastructuur voor Belastingsamenwerking Gemeenten en Waterschappen
+      (BsGW)
+    document: Bijlage D3 -Programma van Eisen en Wensen - Onderdeel 3 Servicemanagement.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/343710
+    datum: '2024-07-18'
+  zoekterm: exit-strategie
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-343710-4-3
+  herkomst: aanbesteding
+  soort: contractclausule
+  documentsoort: verwerkersovereenkomst
+  thema: datalocatie
+  sov: *id007
+  title: Verwerking buiten de EER
+  text: Verwerker of diens subverwerkers verwerken Persoonsgegevens alleen buiten de Europese Economische
+    Ruimte als Verwerker daarvoor uitdrukkelijk schriftelijk toestemming heeft gekregen van Verwerkingsverantwoordelijke.
+    Voorafgaand aan een toestemmingsverzoek voert de Verwerker een gegevensbeschermingseffectbeoordeling
+    uit teneinde in toereikende waarborgen te voorzien ter bescherming van de rechten en vrijheden van
+    betrokkenen tijdens de verwerking buiten de Europese Economische Ruimte. Uit de gegevensbeschermingseffectbeoordeling
+    voortkomende aanvullende waarborgen maken integraal onderdeel uit van de normen in Bijlage 2 van deze
+    Verwerkersovereenkomst waaraan Verwerker zich committeert.
+  source: tn-343710
+  vindplaats:
+    opdrachtgever: Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW)
+    aanbesteding: Hosting, storage en kantoorinfrastructuur voor Belastingsamenwerking Gemeenten en Waterschappen
+      (BsGW)
+    document: Bijlage H - Standaard verwerkersovereenkomst.pdf
+    pagina: 2
+    artikel: '4.3'
+    url: https://www.tenderned.nl/aankondigingen/overzicht/343710
+    datum: '2024-07-18'
+  zoekterm: buiten de EER
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-343710-4-5
+  herkomst: aanbesteding
+  soort: contractclausule
+  documentsoort: verwerkersovereenkomst
+  thema: keten
+  sov: *id002
+  title: Subverwerkers
+  text: De ten tijde van het afsluiten van deze Verwerkersovereenkomst bekende subverwerkers vermeldt
+    Verwerker in tabel 3 van Bijlage 1. Verwerkingsverantwoordelijke verleent hierbij algemene toestemming
+    voor de inschakeling van subverwerkers. Verwerker houdt na de start van de werkzaamheden Verwerkingsverantwoordelijke
+    op de hoogte van de beoogde inschakeling van nieuwe subverwerkers. Bij de inschakeling van subverwerkers
+    blijven artikel 28.2 en 28.4 AVG onverkort van kracht.
+  source: tn-343710
+  vindplaats:
+    opdrachtgever: Belastingsamenwerking voor Gemeenten en Waterschappen (BsGW)
+    aanbesteding: Hosting, storage en kantoorinfrastructuur voor Belastingsamenwerking Gemeenten en Waterschappen
+      (BsGW)
+    document: Bijlage H - Standaard verwerkersovereenkomst.pdf
+    pagina: 2
+    artikel: '4.5'
+    url: https://www.tenderned.nl/aankondigingen/overzicht/343710
+    datum: '2024-07-18'
+  zoekterm: subverwerker
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-372209-01
+  herkomst: aanbesteding
+  soort: contractclausule
+  documentsoort: conceptovereenkomst
+  thema: exit
+  sov: *id003
+  title: Exit-plan binnen acht weken
+  text: Opdrachtnemer verplicht zich om binnen 8 weken na ondertekening een exit-plan als bedoeld in artikel
+    26 GIBIT op te stellen. De overstap van Opdrachtgever naar een ander systeem, afschaling en/of overdracht
+    wordt nader uitgewerkt in dat Exit-plan.
+  source: tn-372209
+  vindplaats:
+    opdrachtgever: Omgevingsdienst Noord-Holland Noord
+    aanbesteding: Zaak- en VTH applicatie op basis van open source software
+    document: Bijlage 03 - UPDATE nav 1e NvI - Zaak- en VTH applicatie - Conceptovereenkomst.pdf
+    pagina: 6
+    url: https://www.tenderned.nl/aankondigingen/overzicht/372209
+    datum: '2025-03-27'
+  zoekterm: exit-plan
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-372209-02
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: datalocatie
+  sov: *id007
+  title: Opslag binnen de EER
+  text: De data moet worden opgeslagen in een land binnen de EER (Europese Economische Regio).
+  source: tn-372209
+  vindplaats:
+    opdrachtgever: Omgevingsdienst Noord-Holland Noord
+    aanbesteding: Zaak- en VTH applicatie op basis van open source software
+    document: Bijlage 06 - UPDATE nav 1e NvI - Zaak- en VTH applicatie - Programma van Eisen.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/372209
+    datum: '2025-03-27'
+  zoekterm: binnen de EER
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-372209-03
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: open-source
+  sov: &id009
+  - SOV-4
+  - SOV-6
+  title: Applicatie als open source software
+  text: De applicatie dient als Open Source Software aangeboden te worden. Dit betekent minimaal dat de
+    bron- en objectcode zowel praktisch als juridisch zodanig beschikbaar is, in ieder geval na beëindiging
+    van de Overeenkomst, dat zowel Aanbestedende diens, als ook derden in opdracht van Aanbestedende dienst,
+    praktisch in staat zijn en juridisch gerechtigd om gebruik te maken van de bron- en objectcode, om
+    hier wijzigingen in aan te brengen en om deze in gebruik te nemen op een eigen hosting omgeving. Dit
+    alles zonder dat Aanbestedende dienst hiervoor een vergoeding verschuldigd is. De oplossing mag gebruik
+    maken van standaard softwarecomponenten of modules/services, mits die voor iedereen op de markt vrij
+    verkrijgbaar zijn en dus effectief geen belemmering vormen voor het doel van deze eis.
+  source: tn-372209
+  vindplaats:
+    opdrachtgever: Omgevingsdienst Noord-Holland Noord
+    aanbesteding: Zaak- en VTH applicatie op basis van open source software
+    document: Bijlage 06 - UPDATE nav 1e NvI - Zaak- en VTH applicatie - Programma van Eisen.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/372209
+    datum: '2025-03-27'
+  zoekterm: open source
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-372209-15-4
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: exit
+  sov: *id003
+  title: Exitstrategie in de overeenkomst
+  text: In de overeenkomst met de Leverancier moet een exit-strategie te zijn opgenomen waarbij zowel
+    een aantal bepalingen over exit zijn opgenomen, als condities die aanleiding kunnen geven tot een
+    exit.
+  source: tn-372209
+  vindplaats:
+    opdrachtgever: Omgevingsdienst Noord-Holland Noord
+    aanbesteding: Zaak- en VTH applicatie op basis van open source software
+    document: Bijlage 16 - Zaak- en VTH applicatie - Security vereisten.pdf
+    pagina: 5
+    artikel: '15.4'
+    url: https://www.tenderned.nl/aankondigingen/overzicht/372209
+    datum: '2025-03-27'
+  zoekterm: exit-strategie
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-412980-01
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: open-standaarden
+  sov: *id008
+  title: Open standaarden van de 'pas toe of leg uit'-lijst
+  text: De applicatie moet voldoen aan de relevante open standaarden zoals opgenomen op de 'pas toe of
+    leg uit'-lijst van het Forum Standaardisatie (https://www.forumstandaardisatie.nl/).
+  source: tn-412980
+  vindplaats:
+    opdrachtgever: Gemeente Zevenaar
+    aanbesteding: Applicatie Schuldhulpverlening  
+    document: Bijlage A - Programma van eisen en wensen schuldhulpverleningsapplicatie_definitief.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/412980
+    datum: '2026-02-21'
+  zoekterm: open standaard
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-412980-02
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: exit
+  sov: *id003
+  title: Exit-plan volgens GIBIT
+  text: De leverancier conformeert zich met het aangaan van de opdracht met de GIBIT voorwaarden. Een
+    exit-plan is hiervan onderdeel en wordt op verzoek van de opdrachtgever opgesteld. Deze voorziet in
+    de afspraken rondom het beëindigen van de overeenkomst. De GIBIT Inkoopvoorwaarden 2023 artikel 26
+    is hierbij van toepassing.
+  source: tn-412980
+  vindplaats:
+    opdrachtgever: Gemeente Zevenaar
+    aanbesteding: Applicatie Schuldhulpverlening  
+    document: Bijlage A - Programma van eisen en wensen schuldhulpverleningsapplicatie_definitief.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/412980
+    datum: '2026-02-21'
+  zoekterm: exit-plan
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-412980-03
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: exit
+  sov: *id003
+  title: Kosten van de exit in de prijs
+  text: 'Uitvoering van het Exitplan: De kosten van de uitvoering van het Exitplan (de eigenlijke Exit)
+    zijn onderdeel van de prijsopgave van de inschrijver in de aanbieding, of zij daar nu wel of niet
+    expliciet als separate kostenpost zijn opgevoerd.'
+  source: tn-412980
+  vindplaats:
+    opdrachtgever: Gemeente Zevenaar
+    aanbesteding: Applicatie Schuldhulpverlening  
+    document: Bijlage A - Programma van eisen en wensen schuldhulpverleningsapplicatie_definitief.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/412980
+    datum: '2026-02-21'
+  zoekterm: exitplan
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-412980-04
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: exit
+  sov: *id003
+  title: Exitstrategie in de clouddienstenovereenkomst
+  text: In de clouddienstenovereenkomst tussen de CSP en Cloud Service Consument (CSC, ook wel 'afnemer')
+    behoort een exitstrategie te zijn opgenomen waarbij zowel een aantal bepalingen6 over exit zijn opgenomen,
+    als een aantal condities6 die aanleiding kunnen geven tot een exit.
+  source: tn-412980
+  vindplaats:
+    opdrachtgever: Gemeente Zevenaar
+    aanbesteding: Applicatie Schuldhulpverlening  
+    document: Bijlage A - Programma van eisen en wensen schuldhulpverleningsapplicatie_definitief.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/412980
+    datum: '2026-02-21'
+  zoekterm: exit-strategie
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-412980-05
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: open-standaarden
+  sov: *id008
+  title: Interoperabiliteit en portabiliteit van clouddiensten
+  text: Cloud-services zijn bruikbaar (interoperabiliteit) op verschillende ITplatforms en kunnen met
+    standaarden verschillende IT-platforms met elkaar verbinden en data overdragen (portabiliteit) naar
+    andere CSP’s.
+  source: tn-412980
+  vindplaats:
+    opdrachtgever: Gemeente Zevenaar
+    aanbesteding: Applicatie Schuldhulpverlening  
+    document: Bijlage A - Programma van eisen en wensen schuldhulpverleningsapplicatie_definitief.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/412980
+    datum: '2026-02-21'
+  zoekterm: interoperabiliteit
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-412980-10-1
+  herkomst: aanbesteding
+  soort: contractclausule
+  documentsoort: conceptovereenkomst
+  thema: exit
+  sov: *id003
+  title: Exit-plan
+  text: Leverancier verplicht zich reeds nu uiterlijk vóór 1 maart 2027 een exit-plan als bedoeld in artikel
+    26 GIBIT 2023 op te stellen. Het exit-plan wordt nader uitgewerkt in een service level agreement.
+  source: tn-412980
+  vindplaats:
+    opdrachtgever: Gemeente Zevenaar
+    aanbesteding: Applicatie Schuldhulpverlening  
+    document: Bijlage E - Concept Overeenkomst.pdf
+    pagina: 4
+    artikel: '10.1'
+    url: https://www.tenderned.nl/aankondigingen/overzicht/412980
+    datum: '2026-02-21'
+  zoekterm: exit-plan
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-415883-01
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: datalocatie
+  sov: *id007
+  title: Datacenter, opslag en subverwerkers binnen de EU
+  text: Het RIS/BIS dient te worden geleverd vanuit een datacenter dat is ondergebracht binnen de (West)-
+    Europese Unie. Ook de opslag en het (data) transport van gegevens vindt plaats binnen de(West)-Europese
+    Unie.Tevens alle subverwerkers, subleveranciers of ketenpartners die toegang hebben tot persoonsgegevens
+    of bedrijfsdata in het kader van deze opdracht, eveneens binnen de Europese Unie zijn gevestigd én
+    de gegevens uitsluitend binnen de EU verwerken.
+  source: tn-415883
+  vindplaats:
+    opdrachtgever: Gemeente Noordwijk
+    aanbesteding: Raads en Bestuursinformatiesysteem (RIS/BIS)
+    document: Bijlage_A_Programma_van_Eisen_en_Wensen.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/415883
+    datum: '2026-03-15'
+  zoekterm: subverwerker
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-415883-02
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: datalocatie
+  sov: *id007
+  title: Melding van andere opslaglocatie
+  text: Als data, bijvoorbeeld om back-up-redenen, op een andere geografische locatie (maar wel altijd
+    binnen de Europese Unie) wordt opgeslagen dan de locatie van waaruit het RIS/BIS wordt aangeboden,
+    dan dient dit expliciet te worden gemeld.
+  source: tn-415883
+  vindplaats:
+    opdrachtgever: Gemeente Noordwijk
+    aanbesteding: Raads en Bestuursinformatiesysteem (RIS/BIS)
+    document: Bijlage_A_Programma_van_Eisen_en_Wensen.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/415883
+    datum: '2026-03-15'
+  zoekterm: binnen de Europese Unie
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-426720-01
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: exit
+  sov: *id003
+  title: Exitstrategie in het contract
+  text: Voor het systeem is een exit-strategie uitgewerkt in het contract met de leverancier
+  source: tn-426720
+  vindplaats:
+    opdrachtgever: Gemeenschappelijke Gezondheidsdienst Hollands Noorden
+    aanbesteding: Levering Standaardprogrammatuur t.b.v. GGD HN
+    document: Bijlage 7.3 Requirements informatiesystemen GGD HN 20260519-1.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/426720
+    datum: '2026-05-29'
+  zoekterm: exit-strategie
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-426720-6-1
+  herkomst: aanbesteding
+  soort: contractclausule
+  documentsoort: conceptovereenkomst
+  thema: open-standaarden
+  sov: *id008
+  title: Blijvende interoperabiliteit
+  text: 'Leverancier draagt gedurende de looptijd van deze Tripartite-overeenkomst zorg dat: 1. de Standaardprogrammatuur
+    steeds tijdig geschikt zal blijven voor gegevensuitwisseling met de overige relevante onderdelen van
+    het Applicatielandschap (voor zover bekend bij Leverancier) en in dat kader aan de overeengekomen
+    Interoperabiliteitseisen zal blijven voldoen; 2. bij het uitbrengen van Updates en/of Upgrades de
+    performance van de Standaardprogrammatuur ten minste gelijk blijft en dat de Standaardprogrammatuur
+    blijft voldoen aan het Overeengekomen gebruik.'
+  source: tn-426720
+  vindplaats:
+    opdrachtgever: Gemeenschappelijke Gezondheidsdienst Hollands Noorden
+    aanbesteding: Levering Standaardprogrammatuur t.b.v. GGD HN
+    document: Bijlage 7.5.3 Concept Tripartite-overeenkomst 20260422-1.pdf
+    pagina: 8
+    artikel: '6.1'
+    url: https://www.tenderned.nl/aankondigingen/overzicht/426720
+    datum: '2026-05-29'
+  zoekterm: interoperabiliteit
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-427069-01
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: continuiteit
+  sov: *id004
+  title: Continuïteitsregeling of escrow
+  text: Opdrachtnemer beschikt over een continuïteitsregeling, waaronder escrow of een gelijkwaardige
+    voorziening, zodat Opdrachtgever bij uitval of beëindiging toegang behoudt tot data, documentatie
+    en noodzakelijke overdrachtsmiddelen.
+  source: tn-427069
+  vindplaats:
+    opdrachtgever: Gemeenschappelijke Regeling Belastingsamenwerking SaBeWa Zeeland
+    aanbesteding: Beeldmateriaal  Sabewa Zeeland en deelnemende gemeenten
+    document: Bijlage 06 Programma van Eisen.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/427069
+    datum: '2026-05-31'
+  zoekterm: escrow
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-427069-02
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: jurisdictie
+  sov: *id006
+  title: Subverwerkers, hostinglocaties en EU/EER-jurisdictie
+  text: Opdrachtnemer verstrekt en actualiseert een overzicht van alle subverwerkers, hun rol en de gebruikte
+    hostinglocaties. Data wordt uitsluitend opgeslagen en verwerkt binnen de EU/EER en valt niet onder
+    jurisdictie buiten de EU/EER, tenzij Opdrachtgever vooraf schriftelijk anders instemt.
+  source: tn-427069
+  vindplaats:
+    opdrachtgever: Gemeenschappelijke Regeling Belastingsamenwerking SaBeWa Zeeland
+    aanbesteding: Beeldmateriaal  Sabewa Zeeland en deelnemende gemeenten
+    document: Bijlage 06 Programma van Eisen.xlsx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/427069
+    datum: '2026-05-31'
+  zoekterm: subverwerker
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-427069-10-1
+  herkomst: aanbesteding
+  soort: contractclausule
+  documentsoort: conceptovereenkomst
+  thema: exit
+  sov: *id003
+  title: Exit-plan onderdeel van de overeenkomst
+  text: Het door Leverancier bij inschrijving ingediende exit-plan vormt een integraal onderdeel van de
+    Overeenkomst. Leverancier houdt het exit-plan gedurende de looptijd van de Overeenkomst actueel en
+    actualiseert het op verzoek van Opdrachtgever indien wijzigingen in de ICT Prestatie, dienstverlening
+    of organisatie daartoe aanleiding geven.
+  source: tn-427069
+  vindplaats:
+    opdrachtgever: Gemeenschappelijke Regeling Belastingsamenwerking SaBeWa Zeeland
+    aanbesteding: Beeldmateriaal  Sabewa Zeeland en deelnemende gemeenten
+    document: Bijlage 07 Conceptovereenkomst.pdf
+    pagina: 7
+    artikel: '10.1'
+    url: https://www.tenderned.nl/aankondigingen/overzicht/427069
+    datum: '2026-05-31'
+  zoekterm: exit-plan
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-427069-10-2
+  herkomst: aanbesteding
+  soort: contractclausule
+  documentsoort: conceptovereenkomst
+  thema: exit
+  sov: *id003
+  title: Inhoud van het exit-plan
+  text: Leverancier werkt het bij inschrijving ingediende exit-plan gedurende de looptijd van de Overeenkomst
+    nader uit en actualiseert dit waar nodig. Het exit-plan bevat in ieder geval de condities voor beperkte
+    voortzetting van de ICT Prestatie als bedoeld in artikel 29 lid 8 GIBIT, waaronder de raadpleegbaarheid
+    van historische data, de overdracht van data en metadata, de benodigde documentatie en de ondersteuning
+    bij migratie naar een opvolgende leverancier.
+  source: tn-427069
+  vindplaats:
+    opdrachtgever: Gemeenschappelijke Regeling Belastingsamenwerking SaBeWa Zeeland
+    aanbesteding: Beeldmateriaal  Sabewa Zeeland en deelnemende gemeenten
+    document: Bijlage 07 Conceptovereenkomst.pdf
+    pagina: 7
+    artikel: '10.2'
+    url: https://www.tenderned.nl/aankondigingen/overzicht/427069
+    datum: '2026-05-31'
+  zoekterm: exit-plan
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-440652-01
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: open-standaarden
+  sov: *id008
+  title: Ontsluiting via standaard API's
+  text: Gegevens worden ontsloten via standaard API’s of andere gangbare uitwisselstandaarden zoals benoemd
+    op Forum Standaardisatie.
+  source: tn-440652
+  vindplaats:
+    opdrachtgever: Gemeente Den Helder
+    aanbesteding: Datafundament gemeente Den Helder
+    document: Bijlage 6 Programma van Eisen Datafundament.pdf
+    pagina: 1
+    url: https://www.tenderned.nl/aankondigingen/overzicht/440652
+    datum: '2026-09-20'
+  zoekterm: Forum Standaardisatie
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-440652-E44
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: open-standaarden
+  sov: *id008
+  title: Open standaarden van Forum Standaardisatie
+  text: De Opdrachtnemer past de relevante open standaarden van Forum Standaardisatie toe volgens het
+    geldende ‘’pas toe of leg uit’’-regime.
+  source: tn-440652
+  vindplaats:
+    opdrachtgever: Gemeente Den Helder
+    aanbesteding: Datafundament gemeente Den Helder
+    document: Bijlage 6 Programma van Eisen Datafundament.pdf
+    pagina: 4
+    artikel: E44
+    url: https://www.tenderned.nl/aankondigingen/overzicht/440652
+    datum: '2026-09-20'
+  zoekterm: open standaard
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-440652-E58
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: datalocatie
+  sov: *id007
+  title: 'Datasoevereiniteit: opslag en verwerking binnen de EER'
+  text: De Opdrachtnemer waarborgt datasoevereiniteit. Alle gegevens binnen het datafundament, inclusief
+    ruwe, gevalideerde en gebruiksklare data, back-ups, logbestanden en tijdelijke verwerkingsdata, worden
+    fysiek opgeslagen binnen de Europese Economische Ruimte (EER). Verwerking van gegevens vindt eveneens
+    plaats binnen de EER, tenzij de Opdrachtgever hiervoor vooraf schriftelijk toestemming heeft gegeven.
+    De Opdrachtnemer maakt aantoonbaar (bijvoorbeeld via een verwerkersregister of leverancierenoverzicht)
+    dat onderaannemers en subverwerkers aan dezelfde eis voldoen, en toont aan dat geen data buiten de
+    EER kan worden gerepliceerd, gecached of gebackupt via diensten van cloudleveranciers die buiten deze
+    eis vallen.
+  source: tn-440652
+  vindplaats:
+    opdrachtgever: Gemeente Den Helder
+    aanbesteding: Datafundament gemeente Den Helder
+    document: Bijlage 6 Programma van Eisen Datafundament.pdf
+    pagina: 5
+    artikel: E58
+    url: https://www.tenderned.nl/aankondigingen/overzicht/440652
+    datum: '2026-09-20'
+  zoekterm: binnen de EER
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-427069-03
+  herkomst: aanbesteding
+  soort: gunningscriterium
+  documentsoort: leidraad
+  thema: exit
+  sov: *id003
+  title: Exitstrategie en beëindiging dienstverlening
+  text: 'Kwaliteit en uitvoerbaarheid van de organisatorische en technische aanpak bij beëindiging van
+    de overeenkomst en overgang naar een opvolgende leverancier. Hogere scores worden toegekend naarmate:
+    • De exitstrategie concreter en uitvoerbaarder is uitgewerkt; • Kennisoverdracht, documentatie en
+    ondersteuning beter zijn geborgd; • En de afhankelijkheid van medewerking van de zittende leverancier
+    beperkter is.'
+  source: tn-427069
+  vindplaats:
+    opdrachtgever: Gemeenschappelijke Regeling Belastingsamenwerking SaBeWa Zeeland
+    aanbesteding: Beeldmateriaal  Sabewa Zeeland en deelnemende gemeenten
+    document: Beschrijvend document aanbesteding beeldmateriaal def.pdf
+    pagina: 26
+    url: https://www.tenderned.nl/aankondigingen/overzicht/427069
+    datum: '2026-05-31'
+  zoekterm: exit-strategie
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-440652-E77
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: continuiteit
+  sov: *id004
+  title: SaaS-escrow
+  text: Opdrachtnemer beschikt, uiterlijk bij Acceptatie, over een voorziening voor SaaS‐ escrow ten behoeve
+    van de componenten die gehost worden aangeboden en sluit hiertoe een driepartijenovereenkomst met
+    de hostingpartij en een onafhankelijke escrow-agent die zorgdraagt voor continuïteit van de beschikbaarheid
+    van en toegang tot de Oplossing in geval van faillissement van de softwareleverancier.
+  source: tn-440652
+  vindplaats:
+    opdrachtgever: Gemeente Den Helder
+    aanbesteding: Datafundament gemeente Den Helder
+    document: Bijlage 6 Programma van Eisen Datafundament.pdf
+    pagina: 7
+    artikel: E77
+    url: https://www.tenderned.nl/aankondigingen/overzicht/440652
+    datum: '2026-09-20'
+  zoekterm: escrow
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-440652-6-3
+  herkomst: aanbesteding
+  soort: contractclausule
+  documentsoort: conceptovereenkomst
+  thema: continuiteit
+  sov: *id004
+  title: SaaS-escrow
+  text: Opdrachtnemer beschikt uiterlijk bij Acceptatie over een werkende SaaS-escrow (driepartijenovereenkomst)
+    voor minimaal de IaC, de opgeslagen data en de ETL-pipelines, ter borging van de continuïteit bij
+    faillissement.
+  source: tn-440652
+  vindplaats:
+    opdrachtgever: Gemeente Den Helder
+    aanbesteding: Datafundament gemeente Den Helder
+    document: Bijlage 8 Concept Overeenkomst.docx
+    artikel: '6.3'
+    url: https://www.tenderned.nl/aankondigingen/overzicht/440652
+    datum: '2026-09-20'
+  zoekterm: escrow
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-440652-8-3
+  herkomst: aanbesteding
+  soort: contractclausule
+  documentsoort: conceptovereenkomst
+  thema: jurisdictie
+  sov: *id006
+  title: Opslag, verwerking en beheer onder EU-jurisdictie
+  text: Alle gegevens (inclusief back-ups en logs) worden uitsluitend binnen de EER opgeslagen en verwerkt.
+    Beheer vindt uitsluitend plaats onder EU-jurisdictie; toegang of doorgifte van buiten de EER is niet
+    toegestaan.
+  source: tn-440652
+  vindplaats:
+    opdrachtgever: Gemeente Den Helder
+    aanbesteding: Datafundament gemeente Den Helder
+    document: Bijlage 8 Concept Overeenkomst.docx
+    artikel: '8.3'
+    url: https://www.tenderned.nl/aankondigingen/overzicht/440652
+    datum: '2026-09-20'
+  zoekterm: binnen de EER
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-440652-14-1
+  herkomst: aanbesteding
+  soort: contractclausule
+  documentsoort: conceptovereenkomst
+  thema: exit
+  sov: *id003
+  title: Exit-plan binnen acht weken
+  text: Uiterlijk 8 weken na inwerkingtreding van de Overeenkomst stelt Opdrachtnemer een eerste versie
+    van het Exit-plan op conform artikel 29 GIBIT 2025.
+  source: tn-440652
+  vindplaats:
+    opdrachtgever: Gemeente Den Helder
+    aanbesteding: Datafundament gemeente Den Helder
+    document: Bijlage 8 Concept Overeenkomst.docx
+    artikel: '14.1'
+    url: https://www.tenderned.nl/aankondigingen/overzicht/440652
+    datum: '2026-09-20'
+  zoekterm: exit-plan
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-440652-02
+  herkomst: aanbesteding
+  soort: gunningscriterium
+  documentsoort: leidraad
+  thema: jurisdictie
+  sov: *id006
+  title: Groeipad naar een autonome oplossing
+  text: A. Beschrijf uw mogelijkheden en groeipad om een geheel autonome oplossing te creëren (hieronder
+    verstaan wij bijvoorbeeld een oplossing die diensten van die volledig onder Europese jurisdictie opereren,
+    ook al zijn die aangeboden in de vorm van een 'soevereine' cloud). B. Beschrijf op welke wijze beheerrechten
+    binnen uw organisatie zijn ingericht voor de aangeboden ICT-prestatie. C. Beschrijf op welke wijze
+    uw organisatie Opdrachtgever vooraf informeert over wijzigingen in de keten van subverwerkers en ketenpartijen.
+  source: tn-440652
+  vindplaats:
+    opdrachtgever: Gemeente Den Helder
+    aanbesteding: Datafundament gemeente Den Helder
+    document: Offerteaanvraag Datafundament Den Helder.pdf
+    pagina: 28
+    url: https://www.tenderned.nl/aankondigingen/overzicht/440652
+    datum: '2026-09-20'
+  zoekterm: Europese jurisdictie
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-451800-4-1
+  herkomst: aanbesteding
+  soort: contractclausule
+  documentsoort: conceptovereenkomst
+  thema: exit
+  sov: *id003
+  title: Definitief exitplan binnen drie maanden
+  text: Opdrachtnemer stelt uiterlijk binnen drie (3) maanden na inwerkingtreding van de Overeenkomst,
+    in overleg met Opdrachtgever, een definitief exitplan op. Het exitplan wordt opgesteld met inachtneming
+    van Bijlage L – Exitplan en artikel 29 van de GIBIT 2025.
+  source: tn-451800
+  vindplaats:
+    opdrachtgever: Gemeente Montfoort
+    aanbesteding: Gemeente Montfoort - Financieel Systeem
+    document: Aanbestedingsdocument Finanieel systeem.docx
+    artikel: '4.1'
+    url: https://www.tenderned.nl/aankondigingen/overzicht/451800
+    datum: '2026-12-02'
+  zoekterm: exitplan
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-451800-4-2
+  herkomst: aanbesteding
+  soort: contractclausule
+  documentsoort: conceptovereenkomst
+  thema: exit
+  sov: *id003
+  title: Exitplan actueel houden
+  text: Opdrachtnemer draagt er zorg voor dat het exitplan gedurende de volledige looptijd van de Overeenkomst
+    actueel blijft. Op eerste verzoek van Opdrachtgever wordt het exitplan geëvalueerd en, indien noodzakelijk,
+    geactualiseerd.
+  source: tn-451800
+  vindplaats:
+    opdrachtgever: Gemeente Montfoort
+    aanbesteding: Gemeente Montfoort - Financieel Systeem
+    document: Aanbestedingsdocument Finanieel systeem.docx
+    artikel: '4.2'
+    url: https://www.tenderned.nl/aankondigingen/overzicht/451800
+    datum: '2026-12-02'
+  zoekterm: exitplan
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-451800-4-3
+  herkomst: aanbesteding
+  soort: contractclausule
+  documentsoort: conceptovereenkomst
+  thema: exit
+  sov: *id003
+  title: Inhoud van het exitplan
+  text: Het exitplan voorziet in ieder geval in een beheerste beëindiging en overdracht van de dienstverlening,
+    waaronder de overdracht van data, documentatie, systeemspecificaties en overige voor continuering
+    van de dienstverlening noodzakelijke informatie aan Opdrachtgever en/of een door Opdrachtgever aangewezen
+    opvolgende leverancier.
+  source: tn-451800
+  vindplaats:
+    opdrachtgever: Gemeente Montfoort
+    aanbesteding: Gemeente Montfoort - Financieel Systeem
+    document: Aanbestedingsdocument Finanieel systeem.docx
+    artikel: '4.3'
+    url: https://www.tenderned.nl/aankondigingen/overzicht/451800
+    datum: '2026-12-02'
+  zoekterm: exitplan
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-451800-4-4
+  herkomst: aanbesteding
+  soort: contractclausule
+  documentsoort: conceptovereenkomst
+  thema: exit
+  sov: *id003
+  title: Medewerking bij beëindiging
+  text: Bij beëindiging van de Overeenkomst verleent Opdrachtnemer alle redelijkerwijs noodzakelijke medewerking
+    aan de uitvoering van het exitplan en aan een ordelijke overgang naar Opdrachtgever en/of een opvolgende
+    leverancier.
+  source: tn-451800
+  vindplaats:
+    opdrachtgever: Gemeente Montfoort
+    aanbesteding: Gemeente Montfoort - Financieel Systeem
+    document: Aanbestedingsdocument Finanieel systeem.docx
+    artikel: '4.4'
+    url: https://www.tenderned.nl/aankondigingen/overzicht/451800
+    datum: '2026-12-02'
+  zoekterm: exitplan
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-451800-01
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: datalocatie
+  sov: *id007
+  title: Opslag binnen de EER zonder vestiging in de VS
+  text: De opslag van data vindt plaats binnen de Europese Economische Ruimte en bij een hostingpartij/datacenter
+    die geen vestiging heeft in de Verenigde Staten, dit in verband met de USA Freedom Act.
+  source: tn-451800
+  vindplaats:
+    opdrachtgever: Gemeente Montfoort
+    aanbesteding: Gemeente Montfoort - Financieel Systeem
+    document: Bijlage A - Programma van Eisen.docx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/451800
+    datum: '2026-12-02'
+  zoekterm: Europese Economische Ruimte
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-451800-02
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: jurisdictie
+  sov: *id006
+  title: Volledig soeverein functioneren
+  text: De applicatie en de bijbehorende data moeten volledig soeverein kunnen functioneren. Dit houdt
+    in dat de opdrachtgever te allen tijde de volledige juridische, organisatorische en technische controle
+    behoudt over alle data, metadata en de software. De oplossing dient vrij te zijn van extraterritoriale
+    claims en mag geen technische of operationele barrières bevatten (vendor lock-in) die een migratie
+    naar een andere infrastructuur of leverancier belemmeren.
+  source: tn-451800
+  vindplaats:
+    opdrachtgever: Gemeente Montfoort
+    aanbesteding: Gemeente Montfoort - Financieel Systeem
+    document: Bijlage A - Programma van Eisen.docx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/451800
+    datum: '2026-12-02'
+  zoekterm: extraterritoria
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-451800-03
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: open-source
+  sov: *id009
+  title: Ondersteuning van open source kantoorsoftware
+  text: De SaaS-applicatie moet de meest recente versie inclusief de 3 daaraan voorafgaande versies van
+    Microsoft Office én vergelijkbare Opensource alternatieven als LibreOffice of MijnBureau_Nextcloud,
+    ondersteunen.
+  source: tn-451800
+  vindplaats:
+    opdrachtgever: Gemeente Montfoort
+    aanbesteding: Gemeente Montfoort - Financieel Systeem
+    document: Bijlage A - Programma van Eisen.docx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/451800
+    datum: '2026-12-02'
+  zoekterm: open source
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-451800-04
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: exit
+  sov: *id003
+  title: Geautomatiseerde data-export via open standaarden
+  text: Opdrachtnemer moet de opdrachtgever de mogelijkheid bieden alle gegevens die worden bewaard in
+    de SaaS-applicatie geautomatiseerd, middels standaard functionaliteit (dus geen aanvullend maatwerk)
+    en zonder tussenkomst van de aanbieder te kunnen ophalen gebruikmakend van open standaarden. (zie
+    https://www.forumstandaardisatie.nl/open-standaarden) De actualiteit van deze beschikbaar gestelde
+    gegevens komt overeen met de actualiteit van de gegevens in de brondatabase van de leverancier.
+  source: tn-451800
+  vindplaats:
+    opdrachtgever: Gemeente Montfoort
+    aanbesteding: Gemeente Montfoort - Financieel Systeem
+    document: Bijlage A - Programma van Eisen.docx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/451800
+    datum: '2026-12-02'
+  zoekterm: open standaard
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-451800-05
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: open-standaarden
+  sov: *id008
+  title: '''Pas toe of leg uit''-lijst'
+  text: Binnen de architectuur van opdrachtgever wordt gebruik gemaakt van de 'Pas toe of leg uit'-lijst
+    van het forum standaardisatie (zie https://www.forumstandaardisatie.nl/open-standaarden/verplicht).
+    Voor zover voor de SaaS-applicatie van toepassing is, dient te worden voldaan aan deze standaarden.
+  source: tn-451800
+  vindplaats:
+    opdrachtgever: Gemeente Montfoort
+    aanbesteding: Gemeente Montfoort - Financieel Systeem
+    document: Bijlage A - Programma van Eisen.docx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/451800
+    datum: '2026-12-02'
+  zoekterm: pas toe of leg uit
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-451800-06
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: open-standaarden
+  sov: *id008
+  title: Koppelingen blijven voldoen aan nieuwe versies
+  text: Opdrachtnemer garandeert dat de geïmplementeerde koppelingen ook in de toekomst blijven voldoen
+    aan nieuwe versies van de “pas toe of leg uit”-lijst van forum standaardisatie.
+  source: tn-451800
+  vindplaats:
+    opdrachtgever: Gemeente Montfoort
+    aanbesteding: Gemeente Montfoort - Financieel Systeem
+    document: Bijlage A - Programma van Eisen.docx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/451800
+    datum: '2026-12-02'
+  zoekterm: pas toe of leg uit
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-451800-07
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: overig
+  thema: exit
+  sov: *id003
+  title: Opzet van het exitplan
+  text: Het exitplan voorziet in doelstelling, scope, reikwijdte, risicomanagement, governance en leiding,
+    projectaanpak tot exit.
+  source: tn-451800
+  vindplaats:
+    opdrachtgever: Gemeente Montfoort
+    aanbesteding: Gemeente Montfoort - Financieel Systeem
+    document: Bijlage L- Exitplan.docx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/451800
+    datum: '2026-12-02'
+  zoekterm: exitplan
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-451800-08
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: overig
+  thema: exit
+  sov: *id003
+  title: Beëindigingsscenario's in het exitplan
+  text: Het exitplan voorziet in verschillende beëindigingsscenario’s, waaronder reguliere afloop, voortijdige
+    beëindiging en ontbinding bij wanprestatie. Per scenario worden passende exitverplichtingen en termijnen
+    vastgesteld.
+  source: tn-451800
+  vindplaats:
+    opdrachtgever: Gemeente Montfoort
+    aanbesteding: Gemeente Montfoort - Financieel Systeem
+    document: Bijlage L- Exitplan.docx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/451800
+    datum: '2026-12-02'
+  zoekterm: exitplan
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-451800-09
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: overig
+  thema: exit
+  sov: *id003
+  title: Terugvalscenario bij mislukte migratie
+  text: Het exitplan bevat een terugvalscenario voor het geval de migratie mislukt of onvolledig is. Hierbij
+    worden tijdelijke voortzetting of hergebruik van de bestaande dienst geborgd.
+  source: tn-451800
+  vindplaats:
+    opdrachtgever: Gemeente Montfoort
+    aanbesteding: Gemeente Montfoort - Financieel Systeem
+    document: Bijlage L- Exitplan.docx
+    url: https://www.tenderned.nl/aankondigingen/overzicht/451800
+    datum: '2026-12-02'
+  zoekterm: exitplan
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-342423-T-E11
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: open-standaarden
+  sov: *id008
+  title: Gegevensuitwisseling via open standaarden
+  text: Data uitwisseling voor onder andere koppelingen, integraties, import/export vindt plaats via bestanden
+    en protocollen die voorkomen op de lijst van open standaarden (zoals onder andere StUF, API's; zie
+    https://www.forumstandaardisatie.nl).
+  source: tn-342423
+  vindplaats:
+    opdrachtgever: Gemeente Hoeksche Waard
+    aanbesteding: Control- en Procesmodelleringsapplicatie
+    document: Bijlage 3- Programma van eisen en wensen Control- en Procesmodelleringsapplicatie d.d. 7-11-23
+      versie definitief.pdf
+    pagina: 7
+    artikel: T-E11
+    url: https://www.tenderned.nl/aankondigingen/overzicht/342423
+    datum: '2024-07-09'
+  zoekterm: open standaard
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-342423-T-E40
+  herkomst: aanbesteding
+  soort: eis
+  documentsoort: programma-van-eisen
+  thema: exit
+  sov: *id003
+  title: Exitplan als voorwaarde voor acceptatie
+  text: 'Als onderdeel van de Implementatie stelt Leverancier een exitplan op. Het aanleveren van dit
+    exitplan is een voorwaarde voor Acceptatie. In dit plan wordt ten minste beschreven: • Op welke wijze,
+    bij (reguliere of onverwachte) beëindiging van het contract, de (meta)data wordt overdragen aan een
+    andere partij (bijvoorbeeld de eerstvolgende partij bij de aanbesteding); • Op welke wijze de betreffende
+    (meta)data vervolgens wordt verwijderd en vernietigd.'
+  source: tn-342423
+  vindplaats:
+    opdrachtgever: Gemeente Hoeksche Waard
+    aanbesteding: Control- en Procesmodelleringsapplicatie
+    document: Bijlage 3- Programma van eisen en wensen Control- en Procesmodelleringsapplicatie d.d. 7-11-23
+      versie definitief.pdf
+    pagina: 10
+    artikel: T-E40
+    url: https://www.tenderned.nl/aankondigingen/overzicht/342423
+    datum: '2024-07-09'
+  zoekterm: exitplan
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-342423-9-1
+  herkomst: aanbesteding
+  soort: contractclausule
+  documentsoort: conceptovereenkomst
+  thema: exit
+  sov: *id003
+  title: Exit-plan
+  text: Leverancier verplicht zich een exit-plan als bedoeld in bijlage 3- Programma van eisen en wensen
+    en artikel 22 GIBIT 2020 op te stellen. Het exit-plan is nader uitgewerkt in het implementatieplan
+    van Leverancier.
+  source: tn-342423
+  vindplaats:
+    opdrachtgever: Gemeente Hoeksche Waard
+    aanbesteding: Control- en Procesmodelleringsapplicatie
+    document: Bijlage 4- Conceptovereenkomst Control- en Procesmodelleringsapplicatie d.d. 7-11-23 versie
+      definitief.pdf
+    pagina: 5
+    artikel: '9.1'
+    url: https://www.tenderned.nl/aankondigingen/overzicht/342423
+    datum: '2024-07-09'
+  zoekterm: exit-plan
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-342423-10-4
+  herkomst: aanbesteding
+  soort: contractclausule
+  documentsoort: conceptovereenkomst
+  thema: keten
+  sov: *id002
+  title: Subverwerkers bij beëindiging
+  text: De Leverancier zal alle subverwerkers die betrokken zijn bij de verwerking van de persoonsgegevens
+    op de hoogte stellen van de beëindiging van de overeenkomst en zal waarborgen dat alle subverwerkers
+    de persoonsgegevens retourneren, verwijderen danwel (laten) vernietigen, zoals in het vorige lid bepaald.
+  source: tn-342423
+  vindplaats:
+    opdrachtgever: Gemeente Hoeksche Waard
+    aanbesteding: Control- en Procesmodelleringsapplicatie
+    document: Bijlage 4- Conceptovereenkomst Control- en Procesmodelleringsapplicatie d.d. 7-11-23 versie
+      definitief.pdf
+    pagina: 5
+    artikel: '10.4'
+    url: https://www.tenderned.nl/aankondigingen/overzicht/342423
+    datum: '2024-07-09'
+  zoekterm: subverwerker
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)
+- id: VW-TN-342423-11-5
+  herkomst: aanbesteding
+  soort: contractclausule
+  documentsoort: conceptovereenkomst
+  thema: exit
+  sov: *id003
+  title: Exit-plan zonder aanvullende vergoeding
+  text: Het exit-plan maakt onderdeel uit van het implementatieplan en daardoor van de dienstverlening,
+    daarom is er geen aanvullende vergoeding verschuldigd.
+  source: tn-342423
+  vindplaats:
+    opdrachtgever: Gemeente Hoeksche Waard
+    aanbesteding: Control- en Procesmodelleringsapplicatie
+    document: Bijlage 4- Conceptovereenkomst Control- en Procesmodelleringsapplicatie d.d. 7-11-23 versie
+      definitief.pdf
+    pagina: 6
+    artikel: '11.5'
+    url: https://www.tenderned.nl/aankondigingen/overzicht/342423
+    datum: '2024-07-09'
+  zoekterm: exit-plan
+  gekeurd_op: '2026-12-09'
+  gekeurd_door: Claude (selectie uit aanbestedingsstukken; nog te bevestigen door een inkoper)

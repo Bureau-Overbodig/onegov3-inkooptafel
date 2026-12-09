@@ -38,3 +38,4 @@ jobs:
           python -m inkooptafel.advies examples/assessment-example.yaml --rules examples/example-rules.yaml
           python -m inkooptafel.selectie examples/scope-example.yaml --library examples/example-requirements.yaml
           python -m inkooptafel.selectie examples/scope-example.yaml --library ../data/svb-maatregelen.yaml > /dev/null
+          python -m inkooptafel.voorwaarden valideer
