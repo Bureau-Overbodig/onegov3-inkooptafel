@@ -79,9 +79,10 @@
    <div class="hulpblad">
     <nav class="inhoud" id="hoe-inhoud" aria-label="Inhoud van de uitleg"></nav>
     <div class="hulptekst">
-    <div id="hoe-terug"></div>
     <h2 id="hoe-kop">Zo werkt het</h2>
+    <!-- Blijft bovenaan staan bij het scrollen: de weg terug en het zoekvak zijn altijd binnen bereik. -->
     <form class="zoekbalk" id="hoe-zoekbalk" role="search">
+      <span id="hoe-terug"></span>
       <label class="verborgen" for="hoe-zoek">Zoek op deze pagina</label>
       <input type="search" id="hoe-zoek" placeholder="Zoek op deze pagina: een bron, een regel, een begrip" autocomplete="off">
       <button class="ghost" type="submit">Volgende</button>

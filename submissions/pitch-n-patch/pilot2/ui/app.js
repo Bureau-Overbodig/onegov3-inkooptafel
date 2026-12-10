@@ -1197,21 +1197,22 @@
   function renderTerug() {
     const t = state.terug;
     $("#hoe-terug").innerHTML = t && TERUG[t.view]
-      ? `<button class="ghost terug" data-terug>${ic("terug")}<span>Terug naar ${TERUG[t.view]}</span></button>` : "";
+      ? `<button type="button" class="ghost terug" data-terug data-tip="Of druk op Escape">${ic("terug")}<span>Terug naar ${TERUG[t.view]}</span></button>` : "";
   }
 
   // Waar ben je in de uitleg? Markeer dat onderdeel in de inhoudsopgave, en in de zijbalk Begrippen of Bronnen.
   function volgUitleg() {
     if (state.view !== "hoe") return;
     const koppen = [...document.querySelectorAll("#v-hoe .hulptekst h2[id], #v-hoe .hulptekst h3[id]")];
+    const grens = ($("#wizard").offsetHeight || 0) + 140; // onder de vaste wizardbalk en zoekbalk
     let hier = koppen[0];
-    for (const h of koppen) if (h.getBoundingClientRect().top < 140) hier = h;
+    for (const h of koppen) if (h.getBoundingClientRect().top < grens) hier = h;
     document.querySelectorAll("#hoe-inhoud a").forEach((a) => {
       const aan = a.dataset.toc === hier.id;
       a.classList.toggle("hier", aan);
       if (aan) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
     });
-    const voor = (id) => { const k = document.getElementById(id); return k && k.getBoundingClientRect().top < 140; };
+    const voor = (id) => { const k = document.getElementById(id); return k && k.getBoundingClientRect().top < grens; };
     const naar = voor("u-begrippen") && !voor("u-herkomst") ? "u-begrippen" : voor("bronnen-kop") && !voor("uitleg-kop") ? "bronnen-kop" : "hoe-kop";
     document.querySelectorAll(".zb-onder button[data-view]").forEach((b) => {
       const aan = (b.dataset.naar || "hoe-kop") === naar;
@@ -1378,6 +1379,8 @@
   document.addEventListener("focusin", (ev) => { const bg = ev.target.closest(TIP); if (bg) toonBegrip(bg); else if (!ev.target.closest("#begrip-pop")) verbergBegrip(); });
   document.addEventListener("keydown", (ev) => {
     if (ev.key === "Escape" && !$("#begrip-pop").hidden) { verbergBegrip(); ev.stopPropagation(); }
+    // Escape op de uitlegpagina: terug naar waar je was (als je ergens vandaan kwam).
+    else if (ev.key === "Escape" && state.view === "hoe" && state.terug && !$("#anderen").open && ev.target.id !== "hoe-zoek") { ev.preventDefault(); $("#hoe-terug .terug").click(); }
     else if ((ev.key === "Enter" || ev.key === " ") && ev.target.dataset && "begrip" in ev.target.dataset) { ev.preventDefault(); ev.stopPropagation(); toonBegrip(ev.target); }
   }, true);
 
@@ -1611,6 +1614,10 @@
     },
   };
 
+  // De wizardbalk staat vast bovenaan; wat eronder vast staat (zoekbalk, kantlijn, inhoudsopgave) begint onder de balk.
+  // Zijn hoogte hangt af van de schermbreedte, dus meten we hem in plaats van een vast getal.
+  const meetKop = () => document.documentElement.style.setProperty("--kop", `${$("#wizard").offsetHeight || 0}px`);
+  if (window.ResizeObserver) new ResizeObserver(meetKop).observe($("#wizard"));
   renderBronnen();
   renderKeten();
   renderUitleg();
