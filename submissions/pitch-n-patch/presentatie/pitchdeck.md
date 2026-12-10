@@ -6,6 +6,7 @@ OneGov #3 · Challenge 2 · Van beleid naar inkooptafel · 10 december 2026
 > Dit is de presentatie als tekst: 10 dia's, 3 minuten.
 > Per dia staat wat erop staat, en daaronder de spreektekst.
 > De cijfers zijn gemeten op commit `aee6d65`.
+> De opgemaakte versie is [`pitchdeck.pdf`](pitchdeck.pdf).
 
 | Dia | Titel | Tijd |
 |---|---|---|
