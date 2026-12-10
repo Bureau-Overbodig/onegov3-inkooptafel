@@ -652,12 +652,13 @@
   window.addEventListener("pagehide", () => { stuur(); });
 
   // ---------------------------------------------------------------- start: is er een server?
-  api("/api/ik").then((d) => {
+  // Het eerste scherm vervangt de plek van het laden, zodat de eerste keer "terug" niet op een leeg begin uitkomt.
+  api("/api/ik").then((d) => P.zonderNieuweStap(async () => {
     window.Omgeving = haken;
     document.body.classList.add("met-omgeving");
     if (d.ik) return naInlog(d);
     O.orgs = d.organisaties;
     balk();
     P.ga("omgeving");
-  }).catch(() => { /* geen server: de pagina werkt los, zoals voorheen */ });
+  })).catch(() => { /* geen server: de pagina werkt los, zoals voorheen */ });
 })();

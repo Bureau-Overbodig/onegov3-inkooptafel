@@ -251,6 +251,10 @@
   const GESCH = window.history && typeof window.history.pushState === "function" ? window.history : null;
   if (GESCH && "scrollRestoration" in GESCH) GESCH.scrollRestoration = "manual";
   let herstellend = false;
+  // Hoe ver je op de huidige plek gescrold bent. ga() scrolt naar boven vóór merk(), dus window.scrollY is dan al 0;
+  // het scroll-event komt pas later, zodat deze waarde dan nog die van de vorige plek is.
+  let laatsteY = 0;
+  document.addEventListener("scroll", () => { laatsteY = window.scrollY; }, { passive: true });
   function plek() {
     const p = { view: state.view };
     if (state.view === "start") p.stap = state.startStap;
@@ -272,12 +276,13 @@
     // Weigert de browser (sommige omgevingen staan geen adreswijziging toe), dan werkt alles verder zonder geschiedenis.
     try {
       if (herstellend || !nu) return GESCH.replaceState({ plek: p, y: 0 }, "", adres(p));
-      GESCH.replaceState({ ...GESCH.state, y: window.scrollY }, ""); // waar je was op de vorige plek, voor als je terugkomt
+      GESCH.replaceState({ ...GESCH.state, y: laatsteY }, ""); // waar je was op de vorige plek, voor als je terugkomt
       GESCH.pushState({ plek: p, y: 0 }, "", adres(p));
     } catch { /* geen geschiedenis */ }
   }
   async function naarPlek(p, y) {
     herstellend = true;
+    if ($("#anderen").open) $("#anderen").close();
     try {
       if (window.Omgeving && !(await window.Omgeving.naarPlek(p))) return;
       if (p.view === "start") state.startStap = p.stap || 0;
@@ -292,7 +297,13 @@
       }
       if (p.view !== "omgeving") ga(p.view);
       window.scrollTo({ top: y || 0 });
+      laatsteY = y || 0;
     } finally { herstellend = false; merk(); }
+  }
+  // Voor omgeving.js: schermwissels die geen eigen stap in de geschiedenis horen te zijn (het eerste scherm na laden).
+  async function zonderNieuweStap(f) {
+    herstellend = true;
+    try { await f(); } finally { herstellend = false; merk(); }
   }
   if (GESCH) window.addEventListener("popstate", (ev) => { if (ev.state && ev.state.plek) naarPlek(ev.state.plek, ev.state.y); });
   // Zonder server: een adres als #/vragen/dienstmodel opent die plek na het verversen (als die nog bestaat).
@@ -1671,7 +1682,7 @@
 
   // Wat omgeving.js nodig heeft om een sessie van de server in deze pagina te zetten. Geen inhoud, geen beslisregels.
   window.Pilot = {
-    D, state, ga, merk, toast, renderVraag, beantwoord, extraActies, kbiv, kaderHTML, profielReden, antwoordTekst, metBegrippen, verantwoording, antwoordenHTML, aantalAntwoorden, dossierTekst, pveTekst, legSealVast, herzieSeal, sealStapHTML, bepaaldDoor, renderWizard, voortgang, uitgangspunten,
+    D, state, ga, merk, zonderNieuweStap, toast, renderVraag, beantwoord, extraActies, kbiv, kaderHTML, profielReden, antwoordTekst, metBegrippen, verantwoording, antwoordenHTML, aantalAntwoorden, dossierTekst, pveTekst, legSealVast, herzieSeal, sealStapHTML, bepaaldDoor, renderWizard, voortgang, uitgangspunten,
     laad(d) {
       Object.assign(state, { startStap: 0, sealNee: false, bereikt: 0, laatste: "start", documenten: [], archiefOpen: null, seal: null, sealPerProces: null, sealBron: null, sealReden: "", sealVoorstel: null, casus: null, toets: [], antwoorden: {}, bevestigd: {}, acties: {}, huidig: null, effect: null, wijziging: null, sealKeuze: null, sealHerzien: false, tab: null, sel: {} }, d);
       if (state.casus && !CASUS[state.casus]) state.casus = null;
@@ -1688,5 +1699,5 @@
   herstel();
   const vanAdres = plekUitAdres(); // lezen vóór ga("start"), want dat zet het adres op het begin
   ga("start");
-  if (vanAdres && (vanAdres.view !== "start" || vanAdres.stap)) naarPlek(vanAdres, 0);
+  if (vanAdres && (vanAdres.view !== "start" || vanAdres.stap) && window.location.protocol === "file:") naarPlek(vanAdres, 0);
 })();
