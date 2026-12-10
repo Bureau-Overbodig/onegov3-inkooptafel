@@ -325,3 +325,23 @@ OneGov #3 · Challenge 2 · Van beleid naar inkooptafel · 10 december 2026
 - Nieuwe eis: een regel in YAML, geen code; de tests laten zien wat verandert.
 - Alleen openbare stukken gingen naar een LLM.
 - Code Apache-2.0, data CC BY 4.0, publieke repo.
+
+---
+
+## Appendix F. Hoe de tool is opgebouwd
+
+| Laag | Waar | Wat erin zit |
+|---|---|---|
+| Kennis | bronnen/, data/, pilot/bibliotheek/ | Bronnen: 66 wetten, kaders en handreikingen. Bibliotheek: 370 bronpassages met vindplaats. Voorwaardendatabank: 88 voorwaarden uit echte aanbestedingen. Onderbouwing, beslist niets |
+| Regels in YAML | pilot2/*.yaml, de enige bron | Bouwstenen: 44, elk met een beslistabel. Vragen: 20, elk met een rol. SEAL-afleiding: 6 stelknoppen van de SVB. Toetskoppeling: kritikaliteit en BIV als voorstel |
+| Beslismotor | zonder taalmodel | advies.py: Python, voor de terminal en de server. engine.js: dezelfde regels in de browser. Pariteitstest: 7 gouden casussen en 400 willekeurige antwoordsets. build.py maakt data.js uit de YAML |
+| Eisenwijzer in gebruik | pilot2/ui/, pilot2/server/ | De pagina: wizard, werkt offline, bewaart in de browser. Optioneel een server (demo): sessies, rollen, toewijzen en een logboek, met SQLite per organisatie, de classificatietoets (toets.py uit de tooling) en de registers (GEMMA en het verwerkingsregister) |
+- Python en de browser rekenen met dezelfde YAML en geven hetzelfde advies. De server heeft geen eigen beslisregels.
+
+**Sprekersnotities**
+
+*Vraag: hoe zit de tool technisch in elkaar?*
+- Vier lagen: kennis, regels in YAML, de beslismotor en de tool in gebruik.
+- De regels staan in YAML, niet in code. Dat is de enige bron.
+- Twee motoren lezen dezelfde regels: Python en JavaScript. De pariteitstest bewaakt dat ze hetzelfde advies geven.
+- De pagina werkt los en offline. De server is een demo voor samenwerken en heeft geen eigen beslisregels.
