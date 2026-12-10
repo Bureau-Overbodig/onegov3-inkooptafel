@@ -998,21 +998,21 @@ window.DATA = {
      "titel": "Support buiten de EU traceerbaar; vanaf niveau 2 alleen binnen de EU",
      "source": "cada",
      "locator": "bijlage II, 1.1 (d); 2.1 (h)",
-     "nagelezen": false
+     "nagelezen": true
     },
     {
      "id": "ECSF-SOV4-BEHEER",
      "titel": "Beheer en support vanuit de EU, onder EU-recht",
      "source": "ecsf",
-     "locator": "§2, SOV-4",
-     "nagelezen": false
+     "locator": "§4, SOV-4",
+     "nagelezen": true
     },
     {
      "id": "GEMMA-S1-CONTROLE",
      "titel": "S1: volledige operationele controle, geen externe control planes",
      "source": "gemma",
      "locator": "S1 Hoog geclassificeerd (VNG Handreiking cloud, bijlage 8)",
-     "nagelezen": false
+     "nagelezen": true
     },
     {
      "id": "ES-III-OPERATIONEEL",
@@ -1666,7 +1666,7 @@ window.DATA = {
      "titel": "Maatregelen tegen zeggenschap van een derde land: toegang, continuïteit, sancties",
      "source": "cada",
      "locator": "bijlage II, 2.1 (g) i-iv",
-     "nagelezen": false
+     "nagelezen": true
     },
     {
      "id": "ECSF-SOV2-EXTRATERRITORIAAL",
@@ -1928,7 +1928,7 @@ window.DATA = {
      "titel": "Support buiten de EU traceerbaar; vanaf niveau 2 alleen binnen de EU",
      "source": "cada",
      "locator": "bijlage II, 1.1 (d); 2.1 (h)",
-     "nagelezen": false
+     "nagelezen": true
     },
     {
      "id": "CADA-PERSONEEL",
@@ -1941,8 +1941,8 @@ window.DATA = {
      "id": "ECSF-SOV4-BEHEER",
      "titel": "Beheer en support vanuit de EU, onder EU-recht",
      "source": "ecsf",
-     "locator": "§2, SOV-4",
-     "nagelezen": false
+     "locator": "§4, SOV-4",
+     "nagelezen": true
     },
     {
      "id": "ECSF-SOV7-SOC",
@@ -2695,7 +2695,7 @@ window.DATA = {
      "titel": "Maatregelen tegen zeggenschap van een derde land: toegang, continuïteit, sancties",
      "source": "cada",
      "locator": "bijlage II, 2.1 (g) i-iv",
-     "nagelezen": false
+     "nagelezen": true
     },
     {
      "id": "CADA-SCHEIDING",
@@ -2803,8 +2803,8 @@ window.DATA = {
      "id": "ECSF-SOV2-RECHT",
      "titel": "Recht dat geldt voor de aanbieder en het contract",
      "source": "ecsf",
-     "locator": "§2, SOV-2",
-     "nagelezen": false
+     "locator": "§4, SOV-2",
+     "nagelezen": true
     },
     {
      "id": "BIO-5.20.02",
@@ -3517,15 +3517,15 @@ window.DATA = {
      "id": "ECSF-SOV6-STANDAARDEN",
      "titel": "Gedocumenteerde, niet-propriëtaire API's en protocollen, open standaarden",
      "source": "ecsf",
-     "locator": "§2, SOV-6",
-     "nagelezen": false
+     "locator": "§4, SOV-6",
+     "nagelezen": true
     },
     {
      "id": "GEMMA-S3-STANDAARDEN",
      "titel": "S3: open standaarden aanbevolen",
      "source": "gemma",
      "locator": "S3 EU/NL cloud met eisen (VNG Handreiking cloud, bijlage 8)",
-     "nagelezen": false
+     "nagelezen": true
     },
     {
      "id": "NORA-NAP07",
@@ -3952,7 +3952,7 @@ window.DATA = {
      "titel": "Getoetst exitplan met twee scenario's",
      "source": "rijks-cloudbeleid",
      "locator": "§3.2 Exit-plan",
-     "nagelezen": false
+     "nagelezen": true
     },
     {
      "id": "TZ-AANBESTEDING",
@@ -4691,7 +4691,7 @@ window.DATA = {
      "titel": "Functies op afstand blokkeren; broncode-audit en migratieplan bij software van buiten de EU",
      "source": "cada",
      "locator": "bijlage II, 2.1 (i) ii en (j)",
-     "nagelezen": false
+     "nagelezen": true
     },
     {
      "id": "ECSF-SOV4-DOCUMENTATIE",
@@ -5061,7 +5061,7 @@ window.DATA = {
      "titel": "S3: spreiding verplicht (R1)",
      "source": "gemma",
      "locator": "S3 EU/NL cloud met eisen (VNG Handreiking cloud, bijlage 8)",
-     "nagelezen": false
+     "nagelezen": true
     },
     {
      "id": "TZ-OVERSTAP",
@@ -5130,14 +5130,14 @@ window.DATA = {
      "titel": "Ondersteuningsperiode van ten minste vijf jaar",
      "source": "cra",
      "locator": "art. 13 lid 8",
-     "nagelezen": false
+     "nagelezen": true
     },
     {
      "id": "WET-CRA-UPDATES",
      "titel": "Beveiligingsupdates onverwijld en kosteloos",
      "source": "cra",
      "locator": "bijlage I, deel II, punt 8",
-     "nagelezen": false
+     "nagelezen": true
     }
    ],
    "praktijk": []
@@ -5217,14 +5217,14 @@ window.DATA = {
      "titel": "Functies op afstand blokkeren; broncode-audit en migratieplan bij software van buiten de EU",
      "source": "cada",
      "locator": "bijlage II, 2.1 (i) ii en (j)",
-     "nagelezen": false
+     "nagelezen": true
     },
     {
      "id": "ECSF-SOV1-DOORDRAAIEN",
      "titel": "Doordraaien bij een verzoek tot staken of opschorten, of als de leverancier de support intrekt",
      "source": "ecsf",
-     "locator": "§2, SOV-1",
-     "nagelezen": false
+     "locator": "§4, SOV-1",
+     "nagelezen": true
     }
    ],
    "praktijk": []
@@ -5634,14 +5634,14 @@ window.DATA = {
      "titel": "Maatregelen tegen zeggenschap van een derde land: toegang, continuïteit, sancties",
      "source": "cada",
      "locator": "bijlage II, 2.1 (g) i-iv",
-     "nagelezen": false
+     "nagelezen": true
     },
     {
      "id": "ECSF-SOV1-DOORDRAAIEN",
      "titel": "Doordraaien bij een verzoek tot staken of opschorten, of als de leverancier de support intrekt",
      "source": "ecsf",
-     "locator": "§2, SOV-1",
-     "nagelezen": false
+     "locator": "§4, SOV-1",
+     "nagelezen": true
     },
     {
      "id": "ECSF-SOV2-EXPORTCONTROLE",
@@ -5655,7 +5655,7 @@ window.DATA = {
      "titel": "Getoetst exitplan met twee scenario's",
      "source": "rijks-cloudbeleid",
      "locator": "§3.2 Exit-plan",
-     "nagelezen": false
+     "nagelezen": true
     },
     {
      "id": "",
@@ -5858,7 +5858,7 @@ window.DATA = {
      "titel": "Brondata van basisregistraties niet in een publieke cloud",
      "source": "rijks-cloudbeleid",
      "locator": "§5.4 Basisregistraties",
-     "nagelezen": false
+     "nagelezen": true
     }
    ],
    "praktijk": []
@@ -5896,7 +5896,7 @@ window.DATA = {
      "titel": "E-mail en documenten alleen onder drie voorwaarden in de publieke cloud (rijksdienst)",
      "source": "rijks-cloudbeleid",
      "locator": "§4.5 Email en bestandsopslag",
-     "nagelezen": false
+     "nagelezen": true
     }
    ],
    "praktijk": []

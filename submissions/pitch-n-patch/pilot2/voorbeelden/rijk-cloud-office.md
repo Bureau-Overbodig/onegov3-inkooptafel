@@ -30,7 +30,7 @@ _Wat je zelf vastlegt voordat de aanbesteding de markt op gaat._
 
 **Waarom:** Rijksdienst, e-mail of documenten als clouddienst: dat mag alleen onder de drie voorwaarden van het rijksbrede cloudbeleid (§4.5).
 
-**Bronnen:** Rijksbreed cloudbeleid (revision of 3 July 2026): 1 passage(s), nog niet nagelezen
+**Bronnen:** Rijksbreed cloudbeleid (revision of 3 July 2026), §4.5 Email en bestandsopslag
 
 ## Programma van Eisen
 
@@ -58,7 +58,7 @@ _Eisen waaraan de oplossing moet voldoen (knock-out)._
 
 **Waarom:** Bij SaaS hoort de beheeromgeving bij de dienst; bij een hoog risico vraag je hem toch expliciet.
 
-**Bronnen:** Cloud and AI Development Act (CADA, EU proposal): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen; EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement: 1 passage(s), nog niet nagelezen; GEMMA (Gemeentelijke Model Architectuur): 1 passage(s), nog niet nagelezen; Handreiking Cloud: 2 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 1 passage(s), nog niet nagelezen
+**Bronnen:** Cloud and AI Development Act (CADA, EU proposal), bijlage II, 1.1 (d); 2.1 (h); European Cloud Sovereignty Framework (SEAL levels), §4, SOV-4; GEMMA (Gemeentelijke Model Architectuur), S1 Hoog geclassificeerd (VNG Handreiking cloud, bijlage 8); Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement: 1 passage(s), nog niet nagelezen; Handreiking Cloud: 2 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 1 passage(s), nog niet nagelezen
 
 ### Subverwerkers en keten inzichtelijk, wijzigingen melden  `B-SUBVERWERKERS` · V1 Wie kan erbij?
 
@@ -98,7 +98,7 @@ _Eisen waaraan de oplossing moet voldoen (knock-out)._
 
 **Waarom:** Bij een hoog risico (SEAL-3+, kritiek proces of bijzondere persoonsgegevens) bepaalt wie beheert wie erbij kan. Functioneel geformuleerd, niet als nationaliteit (DICTU 5.4.2, geherformuleerd).
 
-**Bronnen:** Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU), 5.4.2, functioneel geherformuleerd (zie bronnen/regels-informatie-naar-eis.md, herkomstladder, trede 1); Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU), 5.4.2 Exclusief Europees personeel (niveau 3 tot 5); Cloud and AI Development Act (CADA, EU proposal): 2 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 2 passage(s), nog niet nagelezen; EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement: 1 passage(s), nog niet nagelezen; GEMMA (Gemeentelijke Model Architectuur): 1 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 4 passage(s), nog niet nagelezen
+**Bronnen:** Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU), 5.4.2, functioneel geherformuleerd (zie bronnen/regels-informatie-naar-eis.md, herkomstladder, trede 1); Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU), 5.4.2 Exclusief Europees personeel (niveau 3 tot 5); Cloud and AI Development Act (CADA, EU proposal), bijlage II, 1.1 (d); 2.1 (h); European Cloud Sovereignty Framework (SEAL levels), §4, SOV-4; Cloud and AI Development Act (CADA, EU proposal): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen; EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement: 1 passage(s), nog niet nagelezen; GEMMA (Gemeentelijke Model Architectuur): 1 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 4 passage(s), nog niet nagelezen
 
 **Zo vragen anderen het** (1 voorbeeld uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
 
@@ -146,7 +146,7 @@ _Eisen waaraan de oplossing moet voldoen (knock-out)._
 
 **Waarom:** Open standaarden maken overstappen en koppelen mogelijk; ze verminderen lock-in.
 
-**Bronnen:** European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen; EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement: 1 passage(s), nog niet nagelezen; GEMMA (Gemeentelijke Model Architectuur): 1 passage(s), nog niet nagelezen; Handreiking Cloud: 2 passage(s), nog niet nagelezen; NORA (Nederlandse Overheid Referentie Architectuur): 2 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 2 passage(s), nog niet nagelezen; De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI): 1 passage(s), nog niet nagelezen; VNG position paper Digitale autonomie: 1 passage(s), nog niet nagelezen
+**Bronnen:** European Cloud Sovereignty Framework (SEAL levels), §4, SOV-6; GEMMA (Gemeentelijke Model Architectuur), S3 EU/NL cloud met eisen (VNG Handreiking cloud, bijlage 8); EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement: 1 passage(s), nog niet nagelezen; Handreiking Cloud: 2 passage(s), nog niet nagelezen; NORA (Nederlandse Overheid Referentie Architectuur): 2 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 2 passage(s), nog niet nagelezen; De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI): 1 passage(s), nog niet nagelezen; VNG position paper Digitale autonomie: 1 passage(s), nog niet nagelezen
 
 **Zo vragen anderen het** (11 voorbeelden uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
 
@@ -189,7 +189,7 @@ _Waarop je inschrijvingen onderscheidt; geen knock-out._
 
 **Waarom:** Bij een hoog risico weeg je het jurisdictierisico mee. Als eis zou het herkomst zijn (poort 7; PIANOo derde landen); als gunningscriterium op functionele maatregelen mag het (DICTU 5.1.x; VNG G11).
 
-**Bronnen:** Handreiking Cloud, bijlage 10, G11; Cloud and AI Development Act (CADA, EU proposal): 3 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen; EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement: 1 passage(s), nog niet nagelezen; GEMMA (Gemeentelijke Model Architectuur): 1 passage(s), nog niet nagelezen; Handreiking Cloud: 1 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 3 passage(s), nog niet nagelezen
+**Bronnen:** Handreiking Cloud, bijlage 10, G11; Cloud and AI Development Act (CADA, EU proposal), bijlage II, 2.1 (g) i-iv; Cloud and AI Development Act (CADA, EU proposal): 2 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen; EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement: 1 passage(s), nog niet nagelezen; GEMMA (Gemeentelijke Model Architectuur): 1 passage(s), nog niet nagelezen; Handreiking Cloud: 1 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 3 passage(s), nog niet nagelezen
 
 **Zo vragen anderen het** (2 voorbeelden uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
 
@@ -234,7 +234,7 @@ _Bepalingen in de (concept)overeenkomst._
 
 **Waarom:** Geldt voor elke leverancier, ook een Europese (trede 2 van de herkomstladder): het is functioneel en dus geen herkomsteis. Voor clouddiensten is het een wettelijke plicht (Data Act art. 32).
 
-**Bronnen:** Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU), 5.2.3 Juridische toegangsbeveiliging (niveau 3 en 4); Cloud and AI Development Act (CADA, EU proposal): 1 passage(s), nog niet nagelezen; Data Act (EU): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen; GEMMA (Gemeentelijke Model Architectuur): 1 passage(s), nog niet nagelezen; Handreiking Cloud: 1 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 1 passage(s), nog niet nagelezen
+**Bronnen:** Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU), 5.2.3 Juridische toegangsbeveiliging (niveau 3 en 4); Cloud and AI Development Act (CADA, EU proposal), bijlage II, 2.1 (g) i-iv; Data Act (EU): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen; GEMMA (Gemeentelijke Model Architectuur): 1 passage(s), nog niet nagelezen; Handreiking Cloud: 1 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 1 passage(s), nog niet nagelezen
 
 ### Auditrecht, ook door een onafhankelijke derde  `B-AUDIT` · V1 Wie kan erbij?
 
@@ -272,7 +272,7 @@ _Bepalingen in de (concept)overeenkomst._
 
 **Waarom:** Het recht van het contract bepaalt waar je je recht haalt (DICTU 5.1.3). Standaard bij iedere aanbesteding, maar bij leveranciersvoorwaarden van buiten de EER geen vanzelfsprekendheid.
 
-**Bronnen:** Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen
+**Bronnen:** European Cloud Sovereignty Framework (SEAL levels), §4, SOV-2; Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen
 
 **Zo vragen anderen het** (2 voorbeelden uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
 
@@ -295,7 +295,7 @@ _Bepalingen in de (concept)overeenkomst._
 
 **GIBIT:** De GIBIT is opgesteld voor gemeenten; de rijksdienst werkt met de ARBIT-2022 (IT) of de ARVODI-2025 (diensten). Neem deze tekst op en kijk of je rijksvoorwaarden het al (deels) regelen. Ter vergelijking: de GIBIT noemt art. 29 (Exit-plan, overstap, beperkte voortzetting).
 
-**Bronnen:** Handreiking Cloud, bijlage 10, G09; Baseline Informatiebeveiliging Overheid 2 (BIO2), BIO2 v1.3, overheidsmaatregel 5.20.06; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Contracteisen PLC, §6.3 borgingsniveau 3; Introductie PLC, §9.4.1 en tabel 6; Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; Digital Operational Resilience Act (DORA): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 2 passage(s), nog niet nagelezen; GEMMA (Gemeentelijke Model Architectuur): 3 passage(s), nog niet nagelezen; Handreiking Cloud: 3 passage(s), nog niet nagelezen; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD: 2 passage(s), nog niet nagelezen; Rijksbreed cloudbeleid (revision of 3 July 2026): 1 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 10 passage(s), nog niet nagelezen; De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI): 2 passage(s), nog niet nagelezen; VNG position paper Digitale autonomie: 1 passage(s), nog niet nagelezen
+**Bronnen:** Handreiking Cloud, bijlage 10, G09; Baseline Informatiebeveiliging Overheid 2 (BIO2), BIO2 v1.3, overheidsmaatregel 5.20.06; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD, Contracteisen PLC, §6.3 borgingsniveau 3; Introductie PLC, §9.4.1 en tabel 6; Rijksbreed cloudbeleid (revision of 3 July 2026), §3.2 Exit-plan; Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; Digital Operational Resilience Act (DORA): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 2 passage(s), nog niet nagelezen; GEMMA (Gemeentelijke Model Architectuur): 3 passage(s), nog niet nagelezen; Handreiking Cloud: 3 passage(s), nog niet nagelezen; Proportioneel Leveranciers- en Contractmanagement (PLC), IBD: 2 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 10 passage(s), nog niet nagelezen; De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI): 2 passage(s), nog niet nagelezen; VNG position paper Digitale autonomie: 1 passage(s), nog niet nagelezen
 
 **Zo vragen anderen het** (31 voorbeelden uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
 
@@ -331,7 +331,7 @@ _Bepalingen in de (concept)overeenkomst._
 
 **Waarom:** Kritiek proces met mogelijke aanbieders onder niet-EU-recht.
 
-**Bronnen:** Rijksbreed cloudbeleid (revision of 3 July 2026), §3.2 Exitplan: geplande exit en disruptieve onderbreking; Cloud and AI Development Act (CADA, EU proposal): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 2 passage(s), nog niet nagelezen; Rijksbreed cloudbeleid (revision of 3 July 2026): 1 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 1 passage(s), nog niet nagelezen
+**Bronnen:** Cloud and AI Development Act (CADA, EU proposal), bijlage II, 2.1 (g) i-iv; European Cloud Sovereignty Framework (SEAL levels), §4, SOV-1; Rijksbreed cloudbeleid (revision of 3 July 2026), §3.2 Exit-plan; Rijksbreed cloudbeleid (revision of 3 July 2026), §3.2 Exitplan: geplande exit en disruptieve onderbreking; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 1 passage(s), nog niet nagelezen
 
 ### Continuïteit bij faillissement of stoppen van de leverancier  `B-FAILLISSEMENT` · V5 Kun je doordraaien?
 

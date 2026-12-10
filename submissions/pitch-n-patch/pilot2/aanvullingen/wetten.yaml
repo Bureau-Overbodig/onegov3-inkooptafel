@@ -5,10 +5,10 @@ eisen:
 - {id: WET-CRA-SBOM, source: cra, locator: "bijlage I, deel II, punt 1; bijlage II, punt 9", kandidaat: true, basis: wet,
    titel: "Softwarestuklijst (SBOM)",
    tekst: "De fabrikant stelt een softwarestuklijst op in een gangbaar machineleesbaar formaat. Hij hoeft die niet aan de gebruiker te geven: bijlage II noemt het alleen 'indien de fabrikant besluit' hem beschikbaar te stellen. Wie hem wil hebben, moet hem dus vragen."}
-- {id: WET-CRA-ONDERSTEUNING, source: cra, locator: "art. 13 lid 8", kandidaat: true, basis: wet,
+- {id: WET-CRA-ONDERSTEUNING, source: cra, locator: "art. 13 lid 8", verified: true, basis: wet,
    titel: "Ondersteuningsperiode van ten minste vijf jaar",
    tekst: "De fabrikant behandelt kwetsbaarheden gedurende een ondersteuningsperiode die hij vooraf vaststelt; die is ten minste vijf jaar, tenzij het product korter meegaat."}
-- {id: WET-CRA-UPDATES, source: cra, locator: "bijlage I, deel II, punt 8", kandidaat: true, basis: wet,
+- {id: WET-CRA-UPDATES, source: cra, locator: "bijlage I, deel II, punt 8", verified: true, basis: wet,
    titel: "Beveiligingsupdates onverwijld en kosteloos",
    tekst: "Beveiligingsupdates worden onverwijld verspreid en, tenzij met een zakelijke gebruiker anders afgesproken, kosteloos."}
 - {id: WET-CRA-CONFORMITEIT, source: cra, locator: "art. 6, art. 13 lid 1-2, art. 28-30", kandidaat: true, basis: wet,

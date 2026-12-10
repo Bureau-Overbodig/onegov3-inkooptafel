@@ -3,7 +3,7 @@
 # Samenvatting in eigen woorden. Labels en redenen: soevereiniteit.yaml.
 eisen:
 # ---------------------------------------------------------------- GEMMA S1-S4 (VNG Handreiking cloud, bijlage 8)
-- {id: GEMMA-S1-CONTROLE, source: gemma, locator: "S1 Hoog geclassificeerd (VNG Handreiking cloud, bijlage 8)", kandidaat: true, basis: kader,
+- {id: GEMMA-S1-CONTROLE, source: gemma, locator: "S1 Hoog geclassificeerd (VNG Handreiking cloud, bijlage 8)", verified: true, basis: kader,
    titel: "S1: volledige operationele controle, geen externe control planes",
    tekst: "Volledige operationele controle bij de overheid, geen afhankelijkheid van een externe beheeromgeving."}
 - {id: GEMMA-S1-EU, source: gemma, locator: "S1 Hoog geclassificeerd (VNG Handreiking cloud, bijlage 8)", kandidaat: true, basis: kader,
@@ -28,9 +28,9 @@ eisen:
    titel: "S3: contractuele bescherming via de GIBIT", tekst: "De GIBIT is van toepassing."}
 - {id: GEMMA-S3-EXIT, source: gemma, locator: "S3 EU/NL cloud met eisen (VNG Handreiking cloud, bijlage 8)", kandidaat: true, basis: kader,
    titel: "S3: exitstrategie verplicht", tekst: "Er is een exitstrategie."}
-- {id: GEMMA-S3-STANDAARDEN, source: gemma, locator: "S3 EU/NL cloud met eisen (VNG Handreiking cloud, bijlage 8)", kandidaat: true, basis: kader,
+- {id: GEMMA-S3-STANDAARDEN, source: gemma, locator: "S3 EU/NL cloud met eisen (VNG Handreiking cloud, bijlage 8)", verified: true, basis: kader,
    titel: "S3: open standaarden aanbevolen", tekst: "Open standaarden worden aanbevolen."}
-- {id: GEMMA-S3-SPREIDING, source: gemma, locator: "S3 EU/NL cloud met eisen (VNG Handreiking cloud, bijlage 8)", kandidaat: true, basis: kader,
+- {id: GEMMA-S3-SPREIDING, source: gemma, locator: "S3 EU/NL cloud met eisen (VNG Handreiking cloud, bijlage 8)", verified: true, basis: kader,
    titel: "S3: spreiding verplicht (R1)", tekst: "Spreiding over leveranciers is verplicht om het concentratierisico (R1) te beperken."}
 - {id: GEMMA-S4-TRANSPARANTIE, source: gemma, locator: "S4 Marktcloud (VNG Handreiking cloud, bijlage 8)", kandidaat: true, basis: kader,
    titel: "S4: transparantie van de leverancier", tekst: "De leverancier is transparant over zijn dienst en keten."}
@@ -114,7 +114,7 @@ eisen:
 - {id: RCB-3.1, source: rijks-cloudbeleid, locator: "§3.1 Risicoafweging", kandidaat: true, basis: referentie,
    titel: "Risicoanalyse vooraf; restrisico formeel accepteren",
    tekst: "Vóór cloudgebruik een risicoanalyse, met aandacht voor toegang door de leverancier; het restrisico wordt vastgelegd en formeel geaccepteerd."}
-- {id: RCB-3.2, source: rijks-cloudbeleid, locator: "§3.2 Exit-plan", kandidaat: true, basis: referentie,
+- {id: RCB-3.2, source: rijks-cloudbeleid, locator: "§3.2 Exit-plan", verified: true, basis: referentie,
    titel: "Getoetst exitplan met twee scenario's",
    tekst: "Een getoetst exitplan voor een geplande exit en voor een plotselinge onderbreking."}
 - {id: RCB-DTIA, source: rijks-cloudbeleid, locator: "§3.1 Risicoafweging (DPIA en DTIA)", kandidaat: true, basis: referentie,
@@ -123,10 +123,10 @@ eisen:
 - {id: RCB-2.1-AFWIJKEN, source: rijks-cloudbeleid, locator: "§2.1 Eigen beleid", kandidaat: true, basis: referentie,
    titel: "Afwijken van het cloudbeleid vooraf melden aan CIO Rijk (rijksdienst)",
    tekst: "Wijkt een rijksorganisatie af van het cloudbeleid, dan meldt zij dat vooraf, in overleg met het kerndepartement, aan CIO Rijk; dat kan leiden tot aanwijzingen van de CISO Rijk."}
-- {id: RCB-4.5-WERKPLEK, source: rijks-cloudbeleid, locator: "§4.5 Email en bestandsopslag", kandidaat: true, basis: referentie,
+- {id: RCB-4.5-WERKPLEK, source: rijks-cloudbeleid, locator: "§4.5 Email en bestandsopslag", verified: true, basis: referentie,
    titel: "E-mail en documenten alleen onder drie voorwaarden in de publieke cloud (rijksdienst)",
    tekst: "E-mail en documenten worden niet in de publieke cloud verwerkt, tenzij onafhankelijk is vastgesteld dat de continuïteit anders in gevaar komt, risicoanalyse en exitplan zijn gemaakt en getoetst, en de minister het besluit met de bewindspersoon voor digitalisering heeft geaccordeerd."}
-- {id: RCB-5.4-BASISREGISTRATIES, source: rijks-cloudbeleid, locator: "§5.4 Basisregistraties", kandidaat: true, basis: referentie,
+- {id: RCB-5.4-BASISREGISTRATIES, source: rijks-cloudbeleid, locator: "§5.4 Basisregistraties", verified: true, basis: referentie,
    titel: "Brondata van basisregistraties niet in een publieke cloud",
    tekst: "Basisregistraties worden niet (alleen) in een publieke cloud ondergebracht; publieke cloud kan voor capaciteit of prestaties, maar de brondata worden niet in een publieke cloud beheerd."}
 - {id: RCB-4.3-ESSENTIEEL, source: rijks-cloudbeleid, locator: "§4.3 Kritieke of essentiële entiteiten", kandidaat: true, basis: referentie,

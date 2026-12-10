@@ -48,7 +48,7 @@ _Eisen waaraan de oplossing moet voldoen (knock-out)._
 
 **Waarom:** Open standaarden maken overstappen en koppelen mogelijk; ze verminderen lock-in.
 
-**Bronnen:** European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen; EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement: 1 passage(s), nog niet nagelezen; GEMMA (Gemeentelijke Model Architectuur): 1 passage(s), nog niet nagelezen; Handreiking Cloud: 2 passage(s), nog niet nagelezen; NORA (Nederlandse Overheid Referentie Architectuur): 2 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 2 passage(s), nog niet nagelezen; De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI): 1 passage(s), nog niet nagelezen; VNG position paper Digitale autonomie: 1 passage(s), nog niet nagelezen
+**Bronnen:** European Cloud Sovereignty Framework (SEAL levels), §4, SOV-6; GEMMA (Gemeentelijke Model Architectuur), S3 EU/NL cloud met eisen (VNG Handreiking cloud, bijlage 8); EuroStack: A Proposed Framework for a 'Buy European' Regulation of Strategic Digital Procurement: 1 passage(s), nog niet nagelezen; Handreiking Cloud: 2 passage(s), nog niet nagelezen; NORA (Nederlandse Overheid Referentie Architectuur): 2 passage(s), nog niet nagelezen; Handreiking Maatregelen- en bewijsvoering Digitale Soevereiniteit (SVB, hackathonversie): 2 passage(s), nog niet nagelezen; De route naar digitale autonomie (position paper ACM, AFM, AP, DNB and RDI): 1 passage(s), nog niet nagelezen; VNG position paper Digitale autonomie: 1 passage(s), nog niet nagelezen
 
 **Zo vragen anderen het** (11 voorbeelden uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
 
@@ -63,7 +63,7 @@ _Eisen waaraan de oplossing moet voldoen (knock-out)._
 
 **Waarom:** Software die bij jou draait, is zo lang bruikbaar als de leverancier hem bijwerkt. De CRA legt de termijn op aan de fabrikant; in het contract maak je hem afdwingbaar en voorkom je dat je vastzit aan onveilige software (VNG EMVI4: roadmap en levenscyclus).
 
-**Bronnen:** Cyber Resilience Act (EU): 2 passage(s), nog niet nagelezen; Handreiking Cloud: 1 passage(s), nog niet nagelezen
+**Bronnen:** Cyber Resilience Act (EU), art. 13 lid 8; Cyber Resilience Act (EU), bijlage I, deel II, punt 8; Handreiking Cloud: 1 passage(s), nog niet nagelezen
 
 ### Geen uitschakeling op afstand  `B-OP-AFSTAND` · V5 Kun je doordraaien?
 
@@ -71,7 +71,7 @@ _Eisen waaraan de oplossing moet voldoen (knock-out)._
 
 **Waarom:** Hoog risico bij licenties: vrijwel alle standaardsoftware controleert de licentie en haalt updates op, dus een verbod sluit de markt uit. Wel wil je weten wat er op afstand kan en het kunnen blokkeren of uitstellen (ECSF SOV-1: doordraaien bij een verzoek tot staken; CADA bijlage II 2.1 (i) en (j)).
 
-**Bronnen:** Cloud and AI Development Act (CADA, EU proposal): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen
+**Bronnen:** Cloud and AI Development Act (CADA, EU proposal), bijlage II, 2.1 (i) ii en (j); European Cloud Sovereignty Framework (SEAL levels), §4, SOV-1
 
 ## Overeenkomst
 
@@ -106,7 +106,7 @@ _Bepalingen in de (concept)overeenkomst._
 
 **Waarom:** Het recht van het contract bepaalt waar je je recht haalt (DICTU 5.1.3). Standaard bij iedere aanbesteding, maar bij leveranciersvoorwaarden van buiten de EER geen vanzelfsprekendheid.
 
-**Bronnen:** Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen; European Cloud Sovereignty Framework (SEAL levels): 1 passage(s), nog niet nagelezen
+**Bronnen:** European Cloud Sovereignty Framework (SEAL levels), §4, SOV-2; Baseline Informatiebeveiliging Overheid 2 (BIO2): 1 passage(s), nog niet nagelezen; Toetsingsinstrument Soevereiniteit Clouddiensten (DICTU): 1 passage(s), nog niet nagelezen
 
 **Zo vragen anderen het** (2 voorbeelden uit echte aanbestedingen en modelvoorwaarden; ter inspiratie, geen norm):
 

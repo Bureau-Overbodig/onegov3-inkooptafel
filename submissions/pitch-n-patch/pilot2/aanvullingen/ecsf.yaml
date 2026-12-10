@@ -9,10 +9,10 @@ eisen:
 - {id: ECSF-SOV1-ECONOMIE, source: ecsf, locator: "§2, SOV-1", kandidaat: true, basis: kader,
    titel: "EU-financiering, investeringen en banen in de EU, aansluiting bij EU-initiatieven",
    tekst: "Economische bijdrage van de aanbieder aan de EU."}
-- {id: ECSF-SOV1-DOORDRAAIEN, source: ecsf, locator: "§2, SOV-1", kandidaat: true, basis: kader,
+- {id: ECSF-SOV1-DOORDRAAIEN, source: ecsf, locator: "§4, SOV-1", verified: true, basis: kader,
    titel: "Doordraaien bij een verzoek tot staken of opschorten, of als de leverancier de support intrekt",
    tekst: "Kan de klant doorwerken als de dienst op last van een (buitenlandse) overheid wordt gestaakt, of als de leverancier de ondersteuning intrekt?"}
-- {id: ECSF-SOV2-RECHT, source: ecsf, locator: "§2, SOV-2", kandidaat: true, basis: kader,
+- {id: ECSF-SOV2-RECHT, source: ecsf, locator: "§4, SOV-2", verified: true, basis: kader,
    titel: "Recht dat geldt voor de aanbieder en het contract",
    tekst: "Onder welk recht vallen de aanbieder en de overeenkomst?"}
 - {id: ECSF-SOV2-EXTRATERRITORIAAL, source: ecsf, locator: "§2, SOV-2", kandidaat: true, basis: kader,
@@ -42,7 +42,7 @@ eisen:
 - {id: ECSF-SOV4-MIGRATIE, source: ecsf, locator: "§2, SOV-4", kandidaat: true, basis: kader,
    titel: "Migreren of integreren met EU-alternatieven zonder lock-in",
    tekst: "De klant kan overstappen naar een alternatief zonder onevenredige drempels."}
-- {id: ECSF-SOV4-BEHEER, source: ecsf, locator: "§2, SOV-4", kandidaat: true, basis: kader,
+- {id: ECSF-SOV4-BEHEER, source: ecsf, locator: "§4, SOV-4", verified: true, basis: kader,
    titel: "Beheer en support vanuit de EU, onder EU-recht",
    tekst: "Operators in de EU kunnen de dienst beheren zonder een leverancier van buiten de EU; support komt uit de EU en valt alleen onder EU-recht."}
 - {id: ECSF-SOV4-TALENT, source: ecsf, locator: "§2, SOV-4", kandidaat: true, basis: kader,
@@ -63,7 +63,7 @@ eisen:
 - {id: ECSF-SOV5-KETEN, source: ecsf, locator: "§2, SOV-5", kandidaat: true, basis: kader,
    titel: "Zicht op de hele keten van (sub)leveranciers, met auditrecht",
    tekst: "De klant ziet de hele keten van toeleveranciers en kan die laten auditen."}
-- {id: ECSF-SOV6-STANDAARDEN, source: ecsf, locator: "§2, SOV-6", kandidaat: true, basis: kader,
+- {id: ECSF-SOV6-STANDAARDEN, source: ecsf, locator: "§4, SOV-6", verified: true, basis: kader,
    titel: "Gedocumenteerde, niet-propriëtaire API's en protocollen, open standaarden",
    tekst: "De dienst gebruikt open standaarden en gedocumenteerde koppelvlakken."}
 - {id: ECSF-SOV6-LICENTIES, source: ecsf, locator: "§2, SOV-6", kandidaat: true, basis: kader,
