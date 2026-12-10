@@ -261,7 +261,7 @@ return { zonder, gelijk, bevestigd, staat: P.state.bevestigd };
     assert "bevestigd" not in r["zonder"]
     assert "door jou bevestigd" not in r["gelijk"] and "Gelijk aan het voorstel uit" in r["gelijk"]
     assert "door jou bevestigd" in r["bevestigd"]
-    assert r["staat"] == {"dienstmodel": "het voorbeeld"}
+    assert r["staat"] == {"dienstmodel": "de bestaande aanbesteding"}
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="node niet beschikbaar")
@@ -275,7 +275,9 @@ def test_seal_in_de_kantlijn_noemt_de_echte_herkomst():
 
 # Een omgeving (omgeving.js) zoals de pagina die onder de server ziet, voor zover app.js ernaar vraagt.
 OMGEVING = """
-window.Omgeving = { magNaar: () => true, render() {}, bewaar() {}, balk() {}, eigenCasus: () => true, bijStart() {},
+window.Omgeving = { magNaar: () => true, render() {}, bewaar() {}, balk() {}, eigenCasus: () => true,
+  orgNaam: () => "Demo",
+  heeftSessie: () => true, scherm: () => "", procesStand: () => ({ n: 0, getoetst: 0 }), processen() {},
   thuis() {}, voorstel: () => null, bijVraag: () => "", wie: () => "", ligtBij: () => "",
   ligtBijNaam: (q) => (invoer.ligt_bij || {})[q] || "", magWijzigen: () => invoer.melding || "" };
 let gemeld = "";
@@ -351,6 +353,53 @@ def test_geen_seal_voorstel_zolang_een_toegewezen_vraag_een_stelknop_raakt():
     # Zonder toewijzing is hetzelfde open antwoord een gewone waarschuwing, en vastleggen kan.
     zelf = pagina(scenario, antw)
     assert "Voorgesteld:" in zelf["html"] and "Het kan hoger uitkomen" in zelf["html"] and zelf["gelukt"] is True
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node niet beschikbaar")
+def test_de_wizard_toont_vier_onderdelen_met_voortgang():
+    """Eén doorlopende wizard: Uitgangspunten, Processen, Vragen, Advies. Per onderdeel de stand en hoe ver het is."""
+    r = pagina("""
+P.laad({});
+P.ga("start");
+const begin = P.voortgang();
+P.state.startStap = 1; P.ga("start");
+const stap2 = P.voortgang();
+const documenten = [{ naam: "strategie.pdf", grootte: 1000, soort: "" }];
+P.laad({ casus: "bag-purmerend", documenten, toets: [{ naam: "BAG" }] });
+P.ga("vragen");
+P.beantwoord(P.state.huidig, "onbekend");
+const bezig = P.voortgang();
+for (let i = 0; i < 60 && P.state.huidig; i++) { P.beantwoord(P.state.huidig, "onbekend"); }
+P.legSealVast();
+P.ga("advies");
+return { begin, stap2, bezig, klaar: P.voortgang(), basis: P.uitgangspunten(), dossier: P.dossierTekst() };
+""")
+    assert [d["tekst"] for d in r["begin"]][0] == "Stap 1 van 2" and r["begin"][0]["deel"] == 0
+    assert (r["stap2"][0]["tekst"], r["stap2"][0]["deel"]) == ("Stap 2 van 2", 0.5)
+    assert not any(d["klaar"] for d in r["begin"]) and len(r["begin"]) == 4
+    # Bij de vragen zijn de eerdere onderdelen klaar, met in één regel wat je meegaf.
+    uitgangspunten, processen, vragen, advies = r["bezig"]
+    assert uitgangspunten == {"klaar": True, "deel": 1, "tekst": "bestaande aanbesteding · 1 document"}
+    assert (processen["klaar"], processen["tekst"]) == (True, "1 proces")
+    assert not vragen["klaar"] and 0 < vragen["deel"] < 1 and vragen["tekst"].startswith("Vraag 2 van ")
+    assert not advies["klaar"] and advies["deel"] == 0
+    # Alles beantwoord en het SEAL-niveau vastgelegd: de vragen zijn klaar en het advies is compleet.
+    assert r["klaar"][2]["klaar"] and r["klaar"][2]["deel"] == 1 and r["klaar"][3]["tekst"].endswith(", compleet")
+    # Wat je bij de uitgangspunten meegaf, staat in het dossier; de tool zegt erbij dat hij het document niet las.
+    assert len(r["basis"]) == 2 and "strategie.pdf" in r["basis"][1] and "niet door de tool gelezen" in r["basis"][1]
+    assert "UITGANGSPUNTEN" in r["dossier"] and all(regel in r["dossier"] for regel in r["basis"])
+
+
+def test_eerst_overnemen_uit_gemma_dan_pas_zelf_toetsen():
+    """In de toets per proces staat de keuze voor de BIV vooraan, met GEMMA als eerste; het archief heet Archief."""
+    js = (HERE / "ui" / "omgeving.js").read_text(encoding="utf-8")
+    assert js.index("<b>Overnemen uit GEMMA.</b>") < js.index("<b>Zelf toetsen.</b>")
+    assert js.index('["bron", "BIV: GEMMA of zelf"]') < js.index('["k", "Kritikaliteit"]')
+    assert js.index('<fieldset data-stap="bron">') < js.index('<fieldset data-stap="k">')
+    for bestand in ("omgeving.js", "app.js", "index.html"):
+        tekst = (HERE / "ui" / bestand).read_text(encoding="utf-8")
+        assert ">Voorbeelden<" not in tekst and '"Voorbeelden"' not in tekst, bestand
+    assert "<span>Archief</span>" in js and "<span>Archief</span>" in (HERE / "ui" / "index.html").read_text("utf-8")
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="node niet beschikbaar")
