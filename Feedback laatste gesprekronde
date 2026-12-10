@@ -1,4 +1,3 @@
-```markdown
 # Feedback op de Eisenwijzer
 
 ## Gebruiker en begeleiding
@@ -20,10 +19,25 @@
 - Laat realisatiekracht zien: hoe de tool twee vragen beantwoordt, en welke vragen nog open staan.
 - Uiteindelijk een filmpje dat het proces uitlegt.
 
+## Input voor de pitch
+- **Wat we gebouwd hebben:**
+  - Databronnen vertaald naar regels die makkelijk leesbaar en aanpasbaar zijn.
+  - Een module die aanbestedingen uit openbare bronnen analyseert. Werkt voor TenderNed.
+  - Gezocht naar de processen waar de aanbesteding over gaat.
+- **Hoe:** de bronnen zijn geanalyseerd met een LLM.
+- **Deterministisch model:** bij het invullen komt geen AI kijken. AI doet alleen voorstellen, de regels beslissen en de mens kiest.
+- **Belangrijkste conclusie:** dit is geen tool of proces voor één persoon. Verschillende mensen weten verschillende dingen en zijn voor verschillende dingen verantwoordelijk.
+- **Eerlijk over onze rol:** wij zijn geen inkoopjuristen. De tool ondersteunt, de professional beslist.
+- **Breder dan soevereiniteit:** hoe langer we bouwen, hoe algemener het platform wordt. Gisteren en vandaag was het soevereiniteit. Morgen zijn het misschien AI-cyberaanvallen of quantum. Nieuwe eisen zijn nieuwe regels, niet een nieuwe tool.
+
+### De NDS-gedachte in een paar zinnen (voorstellen)
+- Grip op digitaal begint bij wat je inkoopt.
+- Eén overheid, één manier van vragen.
+- Zelf blijven beslissen, ook als de leverancier of zijn land dat niet wil.
+- Van strategie op papier naar een eis in het bestek.
+- Samen inkopen, samen sterker.
+
 ## Doorontwikkeling
 - Neem lessons learned mee.
 - Neem de factor tijd mee, maar laat die niet zwaar wegen.
-- Iteratieve doorontwikkeling.
-```
-
-Wil je dat ik punten hiervan in het prototype laat verwerken, zoals "eerdere" en het scherm voor een lopende aanbesteding?
+- Het platform groeit iteratief, dus het wordt ook iteratief doorontwikkeld.
