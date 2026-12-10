@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 import urllib.parse
 import urllib.request
@@ -30,17 +31,46 @@ def gemma() -> dict:
     return json.loads(GEMMA.read_text(encoding="utf-8"))
 
 
+def _rang(naam: str, naald: str) -> int:
+    """Hoe goed een naam bij de zoektekst past: 0 gelijk, 1 begint ermee of heeft het als los woord, 2 bevat het."""
+    naam = naam.lower()
+    if naam == naald:
+        return 0
+    if naam.startswith(naald) or naald in re.split(r"[^0-9a-zà-ÿ]+", naam):
+        return 1
+    return 2 if naald in naam else 3
+
+
 def zoek_gemma(zoek: str, model: dict | None = None) -> list[dict]:
-    """Referentiecomponenten waarvan de naam de zoektekst bevat, met hun bedrijfsfuncties en standaard-BIV."""
+    """Processen uit GEMMA als platte lijst, de beste treffer bovenaan.
+
+    Een treffer is een bedrijfsfunctie waarvan de naam de zoektekst bevat, of die hoort bij een referentiecomponent
+    (soort toepassing) waarvan de naam de zoektekst bevat. Koppelt GEMMA geen bedrijfsfunctie aan zo'n component, dan
+    is de component zelf de treffer. Elke treffer draagt de standaard-BIV van zijn component.
+    """
     model = model or gemma()
     naald = zoek.strip().lower()
-    uit = []
+    if len(naald) < 2:
+        return []
+    beste: dict[str, tuple[tuple, dict]] = {}
     for c in model["componenten"]:
-        if naald and naald not in c["naam"].lower():
-            continue
-        processen = [{"id": p, **model["processen"][p]} for p in c["processen"]]
-        uit.append({**c, "processen": processen})
-    return uit[:40]
+        rang_c = _rang(c["naam"], naald)
+        gemeen = {"bron": "gemma", "component": c["naam"], "biv": c.get("biv")}
+        if not c["processen"] and rang_c < 3:
+            beste[c["id"]] = (
+                (rang_c, 3, c["naam"].lower()),
+                {**gemeen, "verwijzing": c["id"], "naam": c["naam"], "soort": "toepassing", "uitleg": c["uitleg"]},
+            )
+        for pid in c["processen"]:
+            proces = model["processen"][pid]
+            rang_p = _rang(proces["naam"], naald)
+            if min(rang_p, rang_c) == 3:
+                continue
+            # De naam van het proces telt het zwaarst; daarna de naam van het soort toepassing.
+            sleutel = (min(rang_p, rang_c), rang_p, proces["naam"].lower())
+            if pid not in beste or sleutel < beste[pid][0]:
+                beste[pid] = (sleutel, {**gemeen, "verwijzing": pid, **proces})
+    return [treffer for _, treffer in sorted(beste.values(), key=lambda paar: paar[0])][:25]
 
 
 def haal(url: str) -> bytes:
@@ -105,3 +135,37 @@ def zoek_verwerkingen(register: dict | None, zoek: str) -> dict:
         else "open data van de gemeente"
     )
     return {"bron": bron, "resultaten": _onthouden[sleutel][:50]}
+
+
+def zoek(zoek: str, register: dict | None = None, model: dict | None = None) -> dict:
+    """Eén ranglijst voor het zoekveld: wat in GEMMA staat komt bovenaan, daaronder het verwerkingsregister.
+
+    GEMMA staat boven omdat het de standaard-BIV meegeeft: zo'n proces is meteen voor een deel gescoord. Zonder
+    register (None) zoeken we alleen in GEMMA; dat gebeurt terwijl je typt, omdat het register een externe bron is.
+    Valt een van de twee uit, dan blijft de ander werken; wat er misging staat in "meldingen".
+    """
+    uit: dict = {"resultaten": [], "meldingen": []}
+    try:
+        uit["resultaten"] += zoek_gemma(zoek, model)
+    except NietBeschikbaar as fout:
+        uit["meldingen"].append(str(fout))
+    if register:
+        try:
+            gevonden = zoek_verwerkingen(register, zoek)
+            naald = zoek.strip().lower()
+            rijen = sorted(gevonden["resultaten"], key=lambda r: _rang(r["naam"], naald))
+            uit["resultaten"] += [
+                {
+                    "bron": "verwerking",
+                    "verwijzing": r["id"],
+                    "naam": r["naam"],
+                    "soort": "verwerking",
+                    "uitleg": r.get("uitleg", ""),
+                    "url": r.get("url", ""),
+                    "register": gevonden["bron"],
+                }
+                for r in rijen[:25]
+            ]
+        except NietBeschikbaar as fout:
+            uit["meldingen"].append(str(fout))
+    return uit

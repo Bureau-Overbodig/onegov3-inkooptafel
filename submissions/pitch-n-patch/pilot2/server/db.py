@@ -261,7 +261,7 @@ def sessies(con, org: str, rol: str) -> list[dict]:
         s["seal"] = json.loads(s.pop("stand")).get("seal")
         s["voor_mij"] = len(open_voor_rol(con, s["id"], rol))
         s["toetsen_voor_mij"] = con.execute(
-            "SELECT COUNT(*) FROM proces WHERE sessie = ? AND rol = ? AND profiel IS NULL", (s["id"], rol)
+            "SELECT COUNT(*) FROM proces WHERE sessie = ? AND rol = ? AND op IS NULL", (s["id"], rol)
         ).fetchone()[0]
         uit.append(s)
     return uit
@@ -333,7 +333,7 @@ def verwijder_sessie(con, org: str, gebruiker: str, s: dict) -> None:
 
 
 def begin_opnieuw(con, org: str, gebruiker: str, s: dict) -> None:
-    """Wis de antwoorden, de toewijzingen en het SEAL-niveau. De naam, de bestaande aanbesteding uit het archief,
+    """Wis de antwoorden, de toewijzingen en het SEAL-niveau. De naam, de eerdere aanbesteding uit het archief,
     de documentatie en de processen met hun toets blijven; het logboek ook."""
     con.execute("DELETE FROM antwoord WHERE sessie = ?", (s["id"],))
     con.execute("DELETE FROM toewijzing WHERE sessie = ?", (s["id"],))
@@ -458,10 +458,29 @@ def proces(con, org: str, sid: int, pid: int) -> dict | None:
     return next((p for p in processen(con, org, sid) if p["id"] == pid), None)
 
 
-def voeg_proces_toe(con, org: str, gebruiker: str, sid: int, bron: str, verwijzing: str, naam: str, extra: dict) -> int:
+def voeg_proces_toe(
+    con,
+    org: str,
+    gebruiker: str,
+    sid: int,
+    bron: str,
+    verwijzing: str,
+    naam: str,
+    extra: dict,
+    toets: dict | None = None,
+    profiel: dict | None = None,
+) -> int:
+    """Met toets en profiel: de BIV is bij het toevoegen overgenomen uit GEMMA. "door" en "op" blijven dan leeg, want
+    niemand heeft de toets ingevuld."""
     pid = con.execute(
-        "INSERT INTO proces (sessie, bron, verwijzing, naam, extra) VALUES (?,?,?,?,?)",
-        (sid, bron, verwijzing, naam, json.dumps(extra, ensure_ascii=False)),
+        "INSERT INTO proces (sessie, bron, verwijzing, naam, extra, toets, profiel) VALUES (?,?,?,?,?,?,?)",
+        (
+            sid,
+            bron,
+            verwijzing,
+            naam,
+            *(None if x is None else json.dumps(x, ensure_ascii=False) for x in (extra, toets, profiel)),
+        ),
     ).lastrowid
     log(
         con,
@@ -470,7 +489,7 @@ def voeg_proces_toe(con, org: str, gebruiker: str, sid: int, bron: str, verwijzi
         "proces toegevoegd",
         sessie=sid,
         onderwerp=naam,
-        nieuw={"bron": bron, "verwijzing": verwijzing},
+        nieuw={"bron": bron, "verwijzing": verwijzing, **({"BIV uit GEMMA": _kort(profiel)} if profiel else {})},
     )
     con.commit()
     return pid

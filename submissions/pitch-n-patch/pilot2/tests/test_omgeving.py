@@ -84,7 +84,7 @@ def test_verwijderen_en_opnieuw_beginnen_kan_alleen_de_verantwoordelijke(con):
     geweigerd(403, lambda: app.sessie_weg(con, priya, {"id": sid}))
     geweigerd(404, lambda: app.sessie_weg(con, als(con, "utrecht-inkoop"), {"id": sid}))
 
-    # Opnieuw beginnen wist antwoorden, toewijzingen en SEAL; naam, de bestaande aanbesteding en processen blijven.
+    # Opnieuw beginnen wist antwoorden, toewijzingen en SEAL; naam, de eerdere aanbesteding en processen blijven.
     voor = app.sessies_lijst(con, sanne)[0]["voortgang"]
     na = app.sessie_opnieuw(con, sanne, {"id": sid})
     assert [x["antwoorden"] for x in na] == [0] and 0 == na[0]["voortgang"] < voor < 100
@@ -291,18 +291,40 @@ def test_de_biv_uit_gemma_overnemen_is_een_omrekening_uit_gemma_biv_yaml():
     assert set(regels["V"].values()) <= {"openbaar", "vertrouwelijk", "geheim", "onbekend"}
     assert regels["V"][1] != "openbaar", "een lage standaardwaarde zegt niet dat er geen persoonsgegevens zijn"
 
-    gemma = {**TOETS, "biv_bron": "gemma"}  # de BIV-antwoorden in TOETS tellen dan niet mee
-    pr = koppeling.profiel("BAG Beheer", gemma, {"B": 2, "I": 3, "V": 1})
-    assert (pr["proceskritikaliteit"], pr["B"], pr["I"], pr["V"], pr["biv_bron"]) == ("kern", 3, 4, "onbekend", "gemma")
-    assert pr["B_bepaald_door"] == ["GEMMA B2"]
-    u = koppeling.uitslag({"naam": "BAG Beheer", "profiel": pr, "toets": gemma})
-    assert (u["b"], u["b3"], u["v"], u["V5"], u["basisregistratie"]) == (3, None, "onbekend", None, "ja")
-    v = koppeling.voorstellen(M, [{"naam": "BAG Beheer", "profiel": pr, "toets": gemma, "extra": {}}], IK)
-    assert v["continuiteit"]["waarde"] == "midden" and "persoonsgegevens" not in v and "burgerimpact" not in v
+    # Wat GEMMA geeft, komt uit GEMMA: de antwoorden op de vragen over B, I en V in TOETS tellen dan niet mee.
+    gemma = {**TOETS, "biv_bron": "gemma"}
+    pr = koppeling.profiel("Zaken", gemma, {"B": 2, "I": 3, "V": 2})
+    assert (pr["proceskritikaliteit"], pr["B"], pr["I"], pr["V"]) == ("kern", 3, 4, "vertrouwelijk")
+    assert pr["B_bepaald_door"] == ["GEMMA B2"] and (pr["biv_bron"], pr["uit_gemma"]) == ("gemma", ["B", "I", "V"])
+    assert koppeling.open_delen(pr) == []
+    u = koppeling.uitslag({"naam": "Zaken", "profiel": pr, "toets": gemma})
+    assert (u["b"], u["b3"], u["v"], u["V5"], u["basisregistratie"]) == (3, None, "vertrouwelijk", None, "ja")
+    v = koppeling.voorstellen(M, [{"naam": "Zaken", "profiel": pr, "toets": gemma, "extra": {}}], IK)
+    assert v["continuiteit"]["waarde"] == "midden" and "burgerimpact" not in v
     with pytest.raises(ValueError):
         koppeling.profiel("Eigen proces", gemma, None)  # zonder standaard in GEMMA valt er niets over te nemen
     with pytest.raises(ValueError):
         koppeling.profiel("X", {"biv_bron": "elders"}, {"B": 2})
+
+
+def test_wat_gemma_niet_geeft_blijft_open_tot_de_toets_is_gedaan():
+    """Bij het toevoegen nemen we de BIV uit GEMMA over. De kritikaliteit geeft GEMMA nooit, en een lage
+    standaardwaarde zegt niets over de vertrouwelijkheid: die twee staan dan nog open."""
+    assert koppeling.open_delen(None) == ["K", "B", "I", "V"]
+    pr = koppeling.profiel("BAG Beheer", {"biv_bron": "gemma"}, {"B": 2, "I": 3, "V": 1})
+    assert (pr["B"], pr["I"], pr["V"], pr["uit_gemma"]) == (3, 4, "onbekend", ["B", "I"])
+    assert koppeling.open_delen(pr) == ["K", "V"]
+    # De vragen over de vertrouwelijkheid tellen dan wel mee, die over B en I niet.
+    gemma = {**TOETS, "biv_bron": "gemma", "formeel_kritiek": "nee"}
+    pr = koppeling.profiel("BAG Beheer", gemma, {"B": 2, "I": 3, "V": 1})
+    assert (pr["proceskritikaliteit"], pr["B"], pr["I"], pr["V"]) == ("kern", 3, 4, "vertrouwelijk")
+    assert pr["V_bepaald_door"] != ["GEMMA V1"] and koppeling.open_delen(pr) == []
+    u = koppeling.uitslag({"naam": "BAG Beheer", "profiel": pr, "toets": gemma})
+    assert (u["b3"], u["v"], u["V5"]) == (None, "vertrouwelijk", "ja")
+    # Een profiel van vóór deze regel nam B, I en V alle drie over.
+    assert koppeling.uit_gemma_delen({"biv_bron": "gemma"}) == ["B", "I", "V"] and koppeling.uit_gemma_delen({}) == []
+    with pytest.raises(ValueError):
+        koppeling.profiel("X", {"formeel_kritiek": "misschien"})
 
 
 def test_de_toets_stelt_antwoorden_voor_met_herkomst():
@@ -333,7 +355,14 @@ def test_een_toegewezen_toets_vult_alleen_die_rol_in(con):
         },
     )
     pid = s["processen"][0]["id"]
-    assert s["processen"][0]["extra"]["biv"] == {"B": 2, "I": 3, "V": 1} and s["toets"] == []
+    # De standaard-BIV van GEMMA is meteen overgenomen; niemand deed de toets, dus K en V staan nog open.
+    p = s["processen"][0]
+    assert p["extra"]["biv"] == {"B": 2, "I": 3, "V": 1} and p["toets"] == {"biv_bron": "gemma"}
+    assert (p["profiel"]["B"], p["profiel"]["I"], p["open"], p["op"]) == (3, 4, ["K", "V"], None)
+    assert [(u["b"], u["proceskritikaliteit"]) for u in s["toets"]] == [(3, "onbekend")]
+    eigen = app.proces_erbij(con, sanne, {"id": sid, "bron": "eigen", "naam": "Eigen proces", "biv": {"B": 3}})
+    assert (eigen["processen"][1]["profiel"], eigen["processen"][1]["open"]) == (None, ["K", "B", "I", "V"])
+    app.proces_weg(con, sanne, {"id": sid, "proces": eigen["processen"][1]["id"]})
     invullen = {"id": sid, "proces": pid, "toets": TOETS}
 
     geweigerd(403, lambda: app.toets_invullen(con, petra, invullen))
@@ -343,8 +372,13 @@ def test_een_toegewezen_toets_vult_alleen_die_rol_in(con):
     geweigerd(403, lambda: app.toets_invullen(con, karim, invullen))
     na = app.toets_invullen(con, petra, invullen)
     assert na["processen"][0]["profiel"]["B"] == 4 and na["voorstellen"]["continuiteit"]["waarde"] == "hoog"
+    assert (
+        na["processen"][0]["open"] == [] and db.sessies(con, "purmerend", "proceseigenaar")[0]["toetsen_voor_mij"] == 0
+    )
     geweigerd(400, lambda: app.toets_invullen(con, petra, {**invullen, "toets": {"integriteit": {"I1": 9}}}))
     assert [r["actie"] for r in db.logboek(con, "purmerend", sid)][:2] == ["toets ingevuld", "toets toegewezen"]
+    erbij = [r for r in db.logboek(con, "purmerend", sid) if r["actie"] == "proces toegevoegd"]
+    assert "BIV uit GEMMA" in erbij[-1]["nieuw"] and "BIV uit GEMMA" not in erbij[0]["nieuw"]
 
 
 # ---------------------------------------------------------------- registers
@@ -386,7 +420,56 @@ def test_gemma_uittreksel_leest_de_keten_component_naar_bedrijfsfunctie():
         "onderdeel_van": "Beheren leefomgeving",
     }
     gevonden = registers.zoek_gemma("voorbeeld", g)
-    assert gevonden[0]["processen"][0]["naam"] == "Iets beheren" and registers.zoek_gemma("bestaat niet", g) == []
+    assert gevonden == [
+        {
+            "bron": "gemma",
+            "verwijzing": "f1",
+            "component": "Voorbeeldcomponent",
+            "biv": {"B": 2, "I": 3},
+            **g["processen"]["f1"],
+        }
+    ]
+    assert registers.zoek_gemma("bestaat niet", g) == [] and registers.zoek_gemma("v", g) == []
+
+
+MODEL = {
+    "componenten": [
+        {"id": "c1", "naam": "Subsidiecomponent", "uitleg": "", "biv": {"B": 1, "I": 1, "V": 1}, "processen": ["p1"]},
+        {"id": "c2", "naam": "BAG-beheercomponent", "uitleg": "", "biv": {"B": 2, "I": 3, "V": 1}, "processen": ["p2"]},
+        {"id": "c3", "naam": "Baggerdepotcomponent", "uitleg": "Zonder functie.", "biv": {"B": 1}, "processen": []},
+    ],
+    "processen": {
+        "p1": {"naam": "Subsidie aanbag", "uitleg": "", "soort": "bedrijfsfunctie", "onderdeel_van": ""},
+        "p2": {"naam": "BAG Beheer", "uitleg": "", "soort": "bedrijfsfunctie", "onderdeel_van": ""},
+    },
+}
+
+
+def test_zoek_op_bag_zet_de_treffer_uit_gemma_bovenaan(monkeypatch):
+    """Eén ranglijst voor het zoekveld: wat in GEMMA staat komt boven het verwerkingsregister, en binnen GEMMA
+    staat de naam die met de zoektekst begint boven de naam die hem alleen bevat."""
+    assert [r["naam"] for r in registers.zoek_gemma("BAG", MODEL)] == [
+        "BAG Beheer",
+        "Baggerdepotcomponent",
+        "Subsidie aanbag",
+    ]
+    toepassing = registers.zoek_gemma("bagger", MODEL)[0]
+    assert (toepassing["soort"], toepassing["verwijzing"], toepassing["component"]) == (
+        "toepassing", "c3", "Baggerdepotcomponent")  # fmt: skip
+
+    register = {"soort": "publiosa", "url": "https://bag.example"}
+    monkeypatch.setattr(registers, "haal", lambda url: b'{"data": [{"uuid": "u1", "title": "BAG"}]}')
+    z = registers.zoek("BAG", register, MODEL)
+    assert [(r["bron"], r["naam"]) for r in z["resultaten"]][:2] == [
+        ("gemma", "BAG Beheer"),
+        ("gemma", "Baggerdepotcomponent"),
+    ]
+    assert (z["resultaten"][-1]["bron"], z["resultaten"][-1]["naam"], z["meldingen"]) == ("verwerking", "BAG", [])
+    assert z["resultaten"][0]["biv"] == {"B": 2, "I": 3, "V": 1}, "de standaard-BIV gaat mee met de treffer"
+    # Terwijl je typt (zonder register) alleen GEMMA; en zonder GEMMA-treffer staat het register bovenaan.
+    assert {r["bron"] for r in registers.zoek("BAG", None, MODEL)["resultaten"]} == {"gemma"}
+    monkeypatch.setattr(registers, "haal", lambda url: b'{"data": [{"uuid": "u2", "title": "Grof vuil"}]}')
+    assert [r["bron"] for r in registers.zoek("grof vuil", register, MODEL)["resultaten"]] == ["verwerking"]
 
 
 def test_verwerkingsregisters_worden_gelezen_en_ontbreken_netjes(monkeypatch):
@@ -403,10 +486,9 @@ def test_verwerkingsregisters_worden_gelezen_en_ontbreken_netjes(monkeypatch):
         raise OSError("geen netwerk")
 
     monkeypatch.setattr(registers, "haal", kapot)
-    antwoord = app.register(
-        lambda: registers.zoek_verwerkingen({"soort": "publiosa", "url": "https://x.example"}, "bag")
-    )
-    assert antwoord["resultaten"] == [] and "geen antwoord" in antwoord["melding"]
+    # Valt het register uit, dan blijft GEMMA werken; wat er misging staat in de meldingen.
+    antwoord = registers.zoek("bag", {"soort": "publiosa", "url": "https://x.example"}, MODEL)
+    assert [r["bron"] for r in antwoord["resultaten"]] == ["gemma"] * 3 and "geen antwoord" in antwoord["meldingen"][0]
 
 
 # ---------------------------------------------------------------- over HTTP

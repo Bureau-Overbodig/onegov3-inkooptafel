@@ -89,6 +89,9 @@ def sessie_voor_pagina(con, ik: dict, sid) -> dict:
     # Toegewezen vragen die nog bij de rol liggen: de pagina toont "ligt bij ..." in plaats van "weet ik niet".
     namen = {r["id"]: r["naam"] for r in db.rollen(con, ik["org"])}
     s["ligt_bij"] = {q: namen.get(rol, rol) for q, rol in db.open_toegewezen(con, s["id"]).items()}
+    # Per proces: wat van K, B, I en V nog open staat. Daarvoor moet de toets nog gedaan worden.
+    for p in s["processen"]:
+        p["open"] = koppeling.open_delen(p["profiel"])
     s["toets"] = koppeling.uitslagen(s["processen"])
     s["voorstellen"] = koppeling.voorstellen(MODEL, s["processen"], ik)
     return s
@@ -266,9 +269,16 @@ def proces_erbij(con, ik: dict, body: dict) -> dict:
     if not naam or bron not in {"gemma", "verwerking", "eigen"}:
         raise Probleem("Geef een proces met een naam en een bron.")
     extra = {k: str(body[k])[:300] for k in ("component", "url", "uitleg") if body.get(k)}
-    if isinstance(body.get("biv"), dict):
-        extra["biv"] = {k: int(v) for k, v in body["biv"].items() if k in "BIV" and str(v).isdigit()}
-    db.voeg_proces_toe(con, ik["org"], ik["id"], s["id"], bron, str(body.get("verwijzing", ""))[:200], naam, extra)
+    toets = profiel = None
+    if bron == "gemma" and isinstance(body.get("biv"), dict):
+        extra["biv"] = {k: int(v) for k, v in body["biv"].items() if k in ("B", "I", "V") and v in (1, 2, 3)}
+    if extra.get("biv"):
+        # GEMMA geeft dit soort toepassing een standaard-BIV: die nemen we meteen over. De kritikaliteit, en wat GEMMA
+        # verder niet geeft, blijft open tot iemand de toets doet.
+        toets = {"biv_bron": "gemma"}
+        profiel = koppeling.profiel(naam, toets, extra["biv"])
+    verwijzing = str(body.get("verwijzing", ""))[:200]
+    db.voeg_proces_toe(con, ik["org"], ik["id"], s["id"], bron, verwijzing, naam, extra, toets, profiel)
     return sessie_voor_pagina(con, ik, s["id"])
 
 
@@ -306,11 +316,10 @@ def toets_invullen(con, ik: dict, body: dict) -> dict:
     return sessie_voor_pagina(con, ik, s["id"])
 
 
-def register(doe) -> dict:
-    try:
-        return doe()
-    except registers.NietBeschikbaar as fout:
-        return {"melding": str(fout), "resultaten": []}
+def zoek_processen(con, ik: dict, q: dict) -> dict:
+    """Het zoekveld bij "Processen". Met register=nee alleen GEMMA: dat is lokaal en kan dus terwijl je typt."""
+    register = ik["instellingen"].get("verwerkingen") if q.get("register") != "nee" else None
+    return registers.zoek(q.get("zoek", ""), register)
 
 
 GET = {
@@ -319,10 +328,7 @@ GET = {
     "/api/logboek": lambda con, ik, q: db.logboek(con, ik["org"], _sessie(con, ik, q.get("id"))["id"]),
     "/api/organisatie": organisatie,
     "/api/toets": lambda con, ik, q: koppeling.toets_definitie(),
-    "/api/gemma": lambda con, ik, q: register(lambda: {"resultaten": registers.zoek_gemma(q.get("zoek", ""))}),
-    "/api/verwerkingen": lambda con, ik, q: register(
-        lambda: registers.zoek_verwerkingen(ik["instellingen"].get("verwerkingen"), q.get("zoek", ""))
-    ),
+    "/api/zoek": zoek_processen,
 }
 POST = {
     "/api/sessies": nieuwe_sessie,

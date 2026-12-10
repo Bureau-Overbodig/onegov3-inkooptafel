@@ -3,7 +3,7 @@
 //
 // Wat hier staat: inloggen (demo: kies organisatie en persoon), het overzicht van sessies, de instellingen van de
 // organisatie (mensen en rollen), vragen toewijzen aan een rol, vragen voor jouw rol, het onderdeel Processen van de
-// wizard (kiezen, toetsen, voorstellen) en het logboek. Het archief en de wizardbalk staan in app.js. Hier staat geen beslisregel: het advies komt uit engine.js,
+// wizard (zoeken, toevoegen en toetsen op één scherm) en het logboek. Het archief en de wizardbalk staan in app.js. Hier staat geen beslisregel: het advies komt uit engine.js,
 // de toets wordt op de server berekend (tooling/inkooptafel/toets.py) en de koppeling staat in toets-naar-vragen.yaml.
 //
 // Indeling: hulpjes · wat app.js aan ons vraagt · bewaren · de zijbalk · schermen · gebeurtenissen · start.
@@ -24,7 +24,7 @@
   // sessie: de laatst van de server gelezen sessie. bekend: wat de server van ons weet, om alleen wijzigingen te sturen.
   const O = { ik: null, orgs: [], rollen: [], casussen: [], heeftRegister: false, sessie: null, lijst: [], scherm: "inlog", org: null,
     bekend: { antwoorden: {}, stand: "" }, timer: null, wachtrij: Promise.resolve(), toets: null, open: null, logboek: [],
-    gemma: null, verwerkingen: null, zoek: "", inst: null, tab: 0, pstap: 0 };
+    inst: null, tab: "k", zoek: "", vondst: null, zoekt: false, lijstOpen: false, actief: -1, nieuw: false, melding: null, uit: new Set() };
 
   async function api(pad, body) {
     const r = await fetch(pad, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
@@ -66,14 +66,15 @@
     eigenCasus: (id) => O.casussen.includes(id),
     orgNaam: () => (O.ik ? O.ik.org_naam : ""),
     // Voor de wizardbalk (app.js): is er een open sessie, welk scherm van de omgeving staat er, en hoe ver zijn de toetsen.
+    // Een proces telt als getoetst wanneer K, B, I en V alle vier bepaald zijn.
     heeftSessie: () => Boolean(O.sessie),
     scherm: () => O.scherm,
-    procesStand: () => ({ n: O.sessie ? O.sessie.processen.length : 0, getoetst: O.sessie ? O.sessie.processen.filter((p) => p.profiel).length : 0 }),
+    procesStand: () => ({ n: O.sessie ? O.sessie.processen.length : 0, getoetst: O.sessie ? O.sessie.processen.filter((p) => !p.open.length).length : 0 }),
     // Het onderdeel Processen van de wizard.
     processen: () => probeer(() => toon(O.sessie ? "processen" : "sessies")),
     thuis: () => probeer(() => (O.ik ? toon("sessies") : P.ga("omgeving"))),
     // Terug en vooruit in de browser (app.js): welke sessie en welk scherm hier bij de plek horen.
-    plek: () => ({ sessie: O.sessie ? O.sessie.id : null, scherm: P.state.view === "omgeving" ? O.scherm : null, pstap: P.state.view === "omgeving" && O.scherm === "processen" ? O.pstap : null }),
+    plek: () => ({ sessie: O.sessie ? O.sessie.id : null, scherm: P.state.view === "omgeving" ? O.scherm : null }),
     // Zet de sessie en het scherm van een plek terug. true: app.js toont verder zelf het scherm (start, vragen, advies).
     async naarPlek(p) {
       const o = p.omg || {};
@@ -84,10 +85,9 @@
           const s = await api(`/api/sessie?id=${o.sessie}`);
           neem(s);
           inPagina(s);
-          O.open = null; O.gemma = null; O.verwerkingen = null; O.zoek = ""; O.pstap = 0;
+          O.open = null; O.nieuw = false; O.melding = null; O.uit.clear(); sluitZoek();
         }
         if (p.view !== "omgeving") return true;
-        if (o.scherm === "processen") O.pstap = o.pstap || 0;
         await toon(o.scherm || "sessies");
       } catch {
         P.toast("Die plek is er niet meer, of je hebt er geen toegang meer toe");
@@ -105,10 +105,9 @@
       const wie = D.vragen[q].wie;
       const gegeven = a && a.waarde !== "onbekend" ? `<span class="muted">Beantwoord door ${esc(a.door)} (${esc(a.rol)}), ${esc(moment(a.op))}.</span> ` : "";
       if (!s.mag_alles) return `<p class="omg-toewijzen small">${gegeven}</p>`;
-      const keuze = O.rollen.filter((r) => r.id !== O.ik.rol).map((r) => `<option value="${r.id}" ${(t ? t.rol : wie) === r.id ? "selected" : ""}>${esc(r.naam)}</option>`).join("");
       return `<p class="omg-toewijzen small">${gegeven}${t
         ? `<b>Toegewezen aan ${esc(t.rol_naam)}.</b> Jij kunt door; het antwoord komt hier vanzelf te staan. <button class="link" data-omg="intrekken" data-a="${q}">Trek in</button>`
-        : `Ligt dit bij een collega? <label class="verborgen" for="omg-rol">Rol</label><select id="omg-rol">${keuze}</select> <button class="ghost klein" data-omg="toewijzen" data-a="${q}">Wijs toe</button>`}</p>`;
+        : `Ligt dit bij een collega? Wijs toe aan ${rolKnoppen("toewijzen", q, wie)}`}</p>`;
     },
     // In "Je antwoorden en bronnen": wie het antwoord gaf.
     wie(q) {
@@ -128,6 +127,12 @@
     // Leeg als je mag wijzigen; anders de melding waarom niet.
     magWijzigen: () => (!O.sessie || O.sessie.mag_alles ? "" : `Alleen ${O.sessie.door} kan dit wijzigen; jouw vragen staan onder "Vragen voor mij".`),
   };
+
+  // Een vraag toewijzen met één klik: elke rol is een knop. De rol die de vraag meestal beantwoordt, staat voorop en
+  // is gemarkeerd.
+  const rolKnoppen = (actie, a, voorkeur) => `<span class="rolknoppen">${O.rollen.filter((r) => r.id !== O.ik.rol)
+    .sort((x, y) => (y.id === voorkeur) - (x.id === voorkeur))
+    .map((r) => `<button class="optieknop ${r.id === voorkeur ? "voorkeur" : ""}" data-omg="${actie}" data-a="${a}" data-b="${r.id}" ${r.id === voorkeur ? 'data-tip="Beantwoordt deze vraag meestal"' : ""}>${esc(r.naam)}</button>`).join("")}</span>`;
 
   // ---------------------------------------------------------------- bewaren: alleen wat veranderde, per antwoord
   // app.js roept dit na elke wijziging aan. Alleen de verantwoordelijke bewaart de hele sessie; een ander beantwoordt
@@ -159,8 +164,8 @@
     Object.assign(O.bekend.antwoorden, antwoorden);
     wissen.forEach((q) => delete O.bekend.antwoorden[q]);
     O.bekend.stand = stand;
-    O.wachtrij = O.wachtrij.then(() => api("/api/sessie/bewaar", body)).then((nieuw) => { if (O.sessie && O.sessie.id === nieuw.id) { O.sessie = nieuw; balk(); } })
-      .catch((e) => P.toast(`Niet opgeslagen: ${e.message}`));
+    O.wachtrij = O.wachtrij.then(() => api("/api/sessie/bewaar", body)).then((nieuw) => { if (O.sessie && O.sessie.id === nieuw.id) { O.sessie = nieuw; balk(); } P.bewaardMelding("klaar"); })
+      .catch((e) => { P.bewaardMelding("fout"); P.toast(`Niet opgeslagen: ${e.message}`); });
     return O.wachtrij;
   }
 
@@ -170,8 +175,16 @@
     await stuur();
     const s = await api(`/api/sessie?id=${O.sessie.id}`);
     const anders = JSON.stringify(metOpen(s)) !== JSON.stringify(O.bekend.antwoorden);
+    const voor = new Set(P.openVragen());
     neem(s);
-    if (anders && s.mag_alles) { Object.assign(P.state.antwoorden, metOpen(s)); if (P.state.view !== "omgeving") P.ga(P.state.view); }
+    if (anders && s.mag_alles) {
+      Object.assign(P.state.antwoorden, metOpen(s));
+      // Een collega beantwoordde een toegewezen vraag, en daardoor zijn er nieuwe vragen: zeg het, zodat je weet waarom
+      // er weer iets openstaat. Bij de vraag kun je hem toewijzen; de rol die hem meestal beantwoordt, staat voorop.
+      const nieuw = P.openVragen().filter((x) => !voor.has(x));
+      if (nieuw.length) P.toast(`Een collega antwoordde; daardoor ${nieuw.length === 1 ? "is er 1 nieuwe vraag" : `zijn er ${nieuw.length} nieuwe vragen`}: ${nieuw.map((x) => D.vragen[x].kort).join(", ")}.`, 6000);
+      if (P.state.view !== "omgeving") P.ga(P.state.view);
+    }
     if (P.state.view === "omgeving") render();
   }
 
@@ -214,16 +227,17 @@
   function render() {
     const el = $("#v-omgeving");
     el.innerHTML = ({ inlog, sessies, organisatie, mijn, processen, logboek })[O.scherm]();
+    tekenLijst();
     toonStap();
   }
 
   function inlog() {
     const org = O.orgs.find((o) => o.id === O.org);
     return `<h2>Voor welke organisatie werk je?</h2>
-      <p class="lead">Elke organisatie heeft een eigen omgeving met eigen sessies. <span class="muted">Dit is een demo: je kiest een verzonnen persoon, zonder wachtwoord.</span></p>
+      <p class="lead">Elke organisatie heeft een eigen omgeving met eigen sessies. <span class="muted">Dit is een demo: je kiest een rol met een verzonnen persoon, zonder wachtwoord.</span></p>
       <div class="lijstkeuze">${O.orgs.map((o) => `<button class="${o.id === O.org ? "on" : ""}" data-omg="org" data-a="${o.id}" aria-pressed="${o.id === O.org}">${avatar(o.naam, "org")}${esc(o.naam)}</button>`).join("")}</div>
-      ${org ? `<h3 class="stap">Wie ben je bij ${esc(org.naam)}?</h3>
-        <div class="lijstkeuze">${org.gebruikers.map((g) => `<button data-omg="inlog" data-a="${g.id}">${avatar(g.naam)}${esc(g.naam)}<span>${esc(g.rol_naam)}</span></button>`).join("")}</div>` : ""}`;
+      ${org ? `<h3 class="stap">Welke rol heb je bij ${esc(org.naam)}?</h3>
+        <div class="lijstkeuze">${org.gebruikers.map((g) => `<button data-omg="inlog" data-a="${g.id}">${avatar(g.naam)}${esc(g.rol_naam)}<span>${esc(g.naam)}</span></button>`).join("")}</div>` : ""}`;
   }
 
   // Het startscherm van de organisatie: bovenaan een nieuwe sessie, daaronder de lopende.
@@ -280,7 +294,12 @@
     const s = O.sessie;
     const qs = Object.keys(D.vragen).filter((q) => s.toewijzingen[q] && s.toewijzingen[q].rol === O.ik.rol);
     if (!qs.length) return `<h2>Vragen voor mij</h2><p class="muted">In deze sessie is geen vraag aan ${esc(O.ik.rol_naam)} toegewezen.</p>`;
-    return `<h2>Vragen voor ${esc(O.ik.rol_naam)}</h2>
+    // Maakte je antwoord nieuwe vragen nodig, dan zie je welke en bij wie ze komen.
+    const m = O.melding;
+    const melding = m ? `<div class="vervolg" role="status"><b>Je antwoord bij "${esc(D.vragen[m.q].kort.toLowerCase())}" maakt ${meervoud(m.nieuw.length, "nieuwe vraag", "nieuwe vragen")} nodig.</b>
+        ${m.nieuw.map((x) => esc(D.vragen[x].kort)).join(", ")}. ${m.nieuw.length === 1 ? "Die komt" : "Die komen"} bij ${esc(s.door)} (${esc(s.door_rol)}), die ${m.nieuw.length === 1 ? "hem" : "ze"} beantwoordt of aan een rol toewijst.
+        ${m.nieuw.some((x) => D.vragen[x].wie === O.ik.rol) ? `Hoort er een bij jouw rol, dan staat hij hier zodra hij aan je is toegewezen.` : ""}</div>` : "";
+    return `${melding}<h2>Vragen voor ${esc(O.ik.rol_naam)}</h2>
       <p class="lead">${esc(s.door)} (${esc(s.door_rol)}) vraagt jou deze ${meervoud(qs.length, "vraag", "vragen")} te beantwoorden voor "${esc(s.titel)}". Je antwoord wordt meteen bewaard.</p>
       <div class="omg-vragen">${qs.map((q) => {
         const d = D.vragen[q], a = s.antwoorden[q], v = s.voorstellen[q];
@@ -300,10 +319,25 @@
   }
 
   const BRON = { gemma: "GEMMA", verwerking: "verwerkingsregister", eigen: "zelf toegevoegd" };
+  const DEEL = { K: "kritikaliteit", B: "beschikbaarheid", I: "integriteit", V: "vertrouwelijkheid" };
+  const K_STAPPEN = ["ondersteunend", "kern", "kritiek"], V_STAPPEN = ["openbaar", "vertrouwelijk", "geheim"];
   const bivTekst = (b) => ["B", "I", "V"].filter((k) => b[k]).map((k) => `${k}${b[k]}`).join(" ");
+  const opsomming = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} en ${xs[xs.length - 1]}` : xs[0] || "");
+  const hoofd = (x) => { const t = String(x).replace(/-/g, " "); return t[0].toUpperCase() + t.slice(1); };
+  // Een keuze uit toets.yaml in gewone taal.
+  const KEUZE = { onbekend: "Weet ik niet", "weet-ik-niet": "Weet ik niet", "dag-deel": "Dagdeel" };
+  const keuzeTekst = (w) => KEUZE[w] || hoofd(w);
+  // De standaard-BIV van GEMMA op de schaal van de toets (gemma-biv.yaml). Wat GEMMA niet geeft, ontbreekt hier.
+  function omgerekend(ref) {
+    const g = O.toets.gemma_biv;
+    return Object.fromEntries(["B", "I", "V"].map((k) => [k, g[k][ref[k]]]).filter(([, w]) => w && w !== "onbekend"));
+  }
+  const omTekst = (om) => [...["B", "I"].filter((k) => om[k]).map((k) => `${k}${om[k]}`), ...(om.V ? [om.V] : [])].join(" · ");
+  // Welke van B, I en V uit GEMMA komen. Een profiel van vóór "uit_gemma" nam ze alle drie over.
+  const uitGemma = (pr) => (pr && pr.biv_bron === "gemma" ? pr.uit_gemma || ["B", "I", "V"] : []);
 
-  // De uitkomst van de toets in één oogopslag: kritikaliteit, B, I en V als meters. Een meter is nooit alleen kleur:
-  // de waarde staat er in woorden bij, met de vraag die hem bepaalde.
+  // De scores van een proces in één oogopslag: kritikaliteit, B, I en V als meters. Een meter is nooit alleen kleur:
+  // de waarde staat er in woorden bij, met de vraag die hem bepaalde. Een lege meter is een score die nog open staat.
   function meter(titel, stappen, waarde, tekst, door) {
     const i = stappen.indexOf(waarde);
     return `<div class="meter ${i < 0 ? "leeg" : ""}"><span class="mtitel">${titel}</span>
@@ -311,189 +345,267 @@
       <b>${esc(tekst)}</b>${door ? `<small>${esc(door)}</small>` : ""}</div>`;
   }
   function profielHTML(p) {
-    const pr = p.profiel, ref = p.extra.biv, T = O.toets;
-    if (!pr) return `<p class="muted">De toets is nog niet gedaan${p.rol ? `; hij ligt bij ${esc(rolNaam(p.rol))}` : ""}.</p>`;
+    const pr = p.profiel || {}, ref = p.extra.biv, T = O.toets;
     const schaal = (n) => (T.schaal.find((x) => x.score === n) || {}).label || "";
     const door = (xs) => (xs && xs.length ? `bepaald door ${xs.join(", ")}` : "");
-    const k = pr.proceskritikaliteit;
-    const uitGemma = pr.biv_bron === "gemma";
-    const om = ref ? Object.fromEntries(["B", "I"].map((x) => [x, T.gemma_biv[x][ref[x]]])) : {};
-    const anders = ref && !uitGemma ? ["B", "I"].filter((x) => pr[x] && om[x] && pr[x] !== om[x]).map((x) => `${x}${pr[x]} in jullie toets, ${x}${om[x]} volgens de standaard van GEMMA (${x}${ref[x]} op de schaal van GEMMA)`) : [];
-    return `<div class="kbiv" role="group" aria-label="Uitkomst van de toets">
-        ${meter("Kritikaliteit", ["ondersteunend", "kern", "kritiek"], k, k === "beoordeling-nodig" ? "Nog te beoordelen" : k[0].toUpperCase() + k.slice(1), k === "beoordeling-nodig" ? "kern of ondersteunend: oordeel van de proceseigenaar" : pr.proceskritikaliteit_reden)}
-        ${meter("Beschikbaarheid", [1, 2, 3, 4, 5], pr.B, pr.B ? `B${pr.B} · ${schaal(pr.B)}` : "Nog niet gescoord", door(pr.B_bepaald_door))}
-        ${meter("Integriteit", [1, 2, 3, 4, 5], pr.I, pr.I ? `I${pr.I} · ${schaal(pr.I)}` : "Nog niet gescoord", door(pr.I_bepaald_door))}
-        ${meter("Vertrouwelijkheid", ["openbaar", "vertrouwelijk", "geheim"], pr.V, ["openbaar", "vertrouwelijk", "geheim"].includes(pr.V) ? pr.V[0].toUpperCase() + pr.V.slice(1) : "Nog niet bepaald", door(pr.V_bepaald_door))}</div>
-      ${uitGemma ? `<p class="small muted">De BIV is overgenomen uit de standaard van GEMMA en omgerekend naar de schaal van de toets (gemma-biv.yaml). Alleen de kritikaliteit is voor jullie proces getoetst.</p>` : ""}
+    const k = pr.proceskritikaliteit, kBekend = K_STAPPEN.includes(k), vBekend = V_STAPPEN.includes(pr.V);
+    // Waarom een score na de toets nog open staat, zeggen we alleen als iemand de toets heeft ingevuld.
+    const kOpen = !p.op ? "" : k === "beoordeling-nodig" ? "kern of ondersteunend: oordeel van de proceseigenaar" : pr.proceskritikaliteit_reden;
+    const gemma = uitGemma(pr), om = ref ? omgerekend(ref) : {};
+    const anders = ref ? ["B", "I"].filter((x) => !gemma.includes(x) && pr[x] && om[x] && pr[x] !== om[x]).map((x) => `${x}${pr[x]} in jullie toets, ${x}${om[x]} volgens de standaard van GEMMA (${x}${ref[x]} op de schaal van GEMMA)`) : [];
+    return `<div class="kbiv" role="group" aria-label="Scores van dit proces">
+        ${meter("Kritikaliteit", K_STAPPEN, k, kBekend ? hoofd(k) : "Nog open", kBekend ? pr.proceskritikaliteit_reden : kOpen)}
+        ${meter("Beschikbaarheid", [1, 2, 3, 4, 5], pr.B, pr.B ? `B${pr.B} · ${schaal(pr.B)}` : "Nog open", door(pr.B_bepaald_door))}
+        ${meter("Integriteit", [1, 2, 3, 4, 5], pr.I, pr.I ? `I${pr.I} · ${schaal(pr.I)}` : "Nog open", door(pr.I_bepaald_door))}
+        ${meter("Vertrouwelijkheid", V_STAPPEN, pr.V, vBekend ? hoofd(pr.V) : "Nog open", vBekend ? door(pr.V_bepaald_door) : p.op ? (pr.V_bepaald_door || []).join(", ") : "")}</div>
+      ${gemma.length ? `<p class="small muted">${esc(hoofd(opsomming(gemma.map((x) => DEEL[x]))))} ${gemma.length > 1 ? "zijn" : "is"} overgenomen uit de standaard van GEMMA voor dit soort toepassing (${esc(bivTekst(ref))} op de schaal van GEMMA, omgerekend met gemma-biv.yaml).</p>` : ""}
       ${anders.length ? `<p class="small letop">Wijkt af van de standaard in GEMMA: ${esc(anders.join("; "))}. Dat mag: jullie toets gaat over jullie proces.</p>` : ""}`;
   }
 
-  function keuzeveld(naam, keuzes, huidig, leeg = "nog niet beantwoord") {
-    return `<select name="${naam}"><option value="">${leeg}</option>${keuzes.map(([w, t]) => `<option value="${esc(w)}" ${String(huidig) === String(w) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>`;
+  // ---------------------------------------------------------------- de toets: gewone vragen, één onderdeel per stap
+  // De antwoorden van één vraag als knoppen naast elkaar: alles is in één blik te zien en kost één klik. Een
+  // keuzelijst verstopt de antwoorden; bij hoogstens vijf korte antwoorden is dat niet nodig. Met soort "kaarten"
+  // staat bij elk antwoord een regel uitleg. opties: [waarde, tekst (HTML), titel].
+  function keuzes(naam, opties, huidig, soort, id) {
+    return `<span class="keuzes ${soort}" role="radiogroup" aria-labelledby="${id}">${opties.map(([w, t, titel]) => {
+      const aan = String(huidig ?? "") === String(w);
+      return `<label class="keus"><input type="radio" name="${naam}" value="${esc(w)}"${titel ? ` aria-label="${esc(titel)}"` : ""} ${aan ? 'checked data-aan="1"' : ""}><span>${t}</span></label>`;
+    }).join("")}</span>`;
+  }
+  function tvraag(naam, tekst, opties, huidig, { hint = "", kop = "", soort = "", als = "" } = {}) {
+    const id = `tv-${naam.replace(".", "-")}`;
+    return `<div class="tvraag ${soort.includes("kaarten") ? "breed" : ""}"${als ? ` data-als="${als}"` : ""}>
+      <p class="tv-tekst" id="${id}">${kop ? `<span class="tv-kop">${esc(kop)}</span>` : ""}${esc(tekst)}${hint ? `<small>${esc(hint)}</small>` : ""}</p>
+      ${keuzes(naam, opties, huidig, soort, id)}</div>`;
   }
 
-  // De toets in stappen: één onderdeel per scherm. Alle velden blijven in hetzelfde formulier staan, zodat wisselen
-  // tussen de stappen niets wist. Heeft GEMMA een standaard-BIV, dan is de eerste stap de keuze: overnemen uit GEMMA
-  // (eerste keuze, staat voor een nieuwe toets al aan) of zelf toetsen. Met de BIV uit GEMMA vervallen de drie
-  // BIV-stappen en blijft alleen de kritikaliteit over.
+  // Alle vragen staan in één formulier, zodat wisselen tussen de stappen niets wist. De stappen: eerst de
+  // kritikaliteit (die geeft GEMMA nooit), dan de BIV. Heeft GEMMA een standaard-BIV, dan is die bij het toevoegen al
+  // overgenomen en is de keuze: overnemen uit GEMMA (eerste keuze, staat aan) of zelf toetsen. Pas bij zelf toetsen
+  // komen de vragen over B, I en V erbij. Wat GEMMA niet geeft (vaak de vertrouwelijkheid), vraagt de toets altijd.
   function toetsFormulier(p) {
     const T = O.toets, a = p.toets || {};
     const k = a.proceskritikaliteit || {}, b = a.beschikbaarheid || {}, i = a.integriteit || {}, v = a.vertrouwelijkheid || {};
-    const zelf = (xs) => xs.map((x) => [x, x.replace(/-/g, " ")]);
-    const schaal = T.schaal.map((s) => [s.score, `${s.score}: ${s.label}`]);
-    const vraag = (q, veld) => `<label><span><b>${q.id}</b> ${esc(q.topic)}. ${esc(q.text)}</span>${veld}</label>`;
-    const ref = p.extra.biv, gemma = Boolean(ref) && (p.toets ? a.biv_bron === "gemma" : true);
-    const om = ref ? { B: T.gemma_biv.B[ref.B], I: T.gemma_biv.I[ref.I], V: T.gemma_biv.V[ref.V] } : null;
-    const stappen = [...(ref ? [["bron", "BIV: GEMMA of zelf"]] : []), ["k", "Kritikaliteit"], ["b", "Beschikbaarheid"], ["i", "Integriteit"], ["v", "Vertrouwelijkheid"]];
-    return `<form class="omg-toets" data-omg-form="toets" data-a="${p.id}" data-biv="${gemma ? "gemma" : "toets"}">
-      <div class="tabs" role="tablist">${stappen.map(([id, titel], n) => `<button type="button" role="tab" data-omg="toets-tab" data-a="${n}" data-stap="${id}"><span class="n">${n + 1}</span> ${titel}</button>`).join("")}</div>
-      ${ref ? `<fieldset data-stap="bron"><legend>Waar komt de BIV vandaan?</legend>
-        <p class="small muted">GEMMA heeft voor dit soort toepassing een standaard. Begin daarmee; toets pas zelf als jullie proces afwijkt.</p>
-        <label class="vink"><input type="radio" name="x.biv_bron" value="gemma" ${gemma ? "checked" : ""}> <span><b>Overnemen uit GEMMA.</b> De standaard voor dit soort toepassing is ${esc(bivTekst(ref))} op de schaal van GEMMA (1 tot 3). Omgerekend naar de toets: B${om.B}, I${om.I}, vertrouwelijkheid ${esc(om.V)}. Je bepaalt dan alleen nog de kritikaliteit.</span></label>
-        <label class="vink"><input type="radio" name="x.biv_bron" value="toets" ${gemma ? "" : "checked"}> <span><b>Zelf toetsen.</b> Je beantwoordt de vragen over beschikbaarheid, integriteit en vertrouwelijkheid voor jullie proces. Dat geeft ook voorstellen voor burgerimpact en persoonsgegevens.</span></label>
-        <p class="small muted">De omrekening is een keuze van het team (gemma-biv.yaml). Een standaardwaarde kent jullie proces niet: het is een startpunt.</p></fieldset>` : ""}
-      <fieldset data-stap="k"><legend>Hoe kritiek is dit proces?</legend>
-        <label class="vink"><input type="checkbox" name="k.formeel_kritiek" ${k.formeel_kritiek ? "checked" : ""}> Formeel als kritiek aangewezen</label>
-        <label><span>Gevolg als het proces 72 uur uitvalt</span>${keuzeveld("k.gevolg_72u", zelf(T.kritikaliteit.invoer.gevolg_72u), k.gevolg_72u)}</label>
-        <label><span>Is er een betrouwbare noodoplossing?</span>${keuzeveld("k.noodoplossing", zelf(T.kritikaliteit.invoer.noodoplossing), k.noodoplossing)}</label>
-        <label><span>Oordeel van de proceseigenaar <span class="muted">(kern of ondersteunend volgt niet uit een regel)</span></span>${keuzeveld("k.oordeel", T.kritikaliteit.waarden.map((w) => [w.id, `${w.label}: ${w.when}`]), k.oordeel, "nog geen oordeel")}</label>
-        <label><span>Gebruikt het proces data uit basis- of kernregistraties? <span class="muted">(stap 2 van de toets)</span></span>${keuzeveld("x.basisregistratie", [["ja", "ja"], ["nee", "nee"], ["weet-ik-niet", "weet ik niet"]], a.basisregistratie)}</label></fieldset>
-      <fieldset data-stap="b"><legend>Beschikbaarheid</legend><p class="small muted">${esc(T.beschikbaarheid.question)} ${esc(T.beschikbaarheid.note)} De hoogste score telt.</p>
-        ${T.beschikbaarheid.questions.map((q) => vraag(q, keuzeveld(`b.${q.id}`, Object.entries(q.choices).map(([w, s]) => [w, `${w.replace(/-/g, " ")} (score ${s})`]), b[q.id]))).join("")}</fieldset>
-      <fieldset data-stap="i"><legend>Integriteit</legend><p class="small muted">${esc(T.integriteit.question)} De hoogste score telt.</p>
-        ${T.integriteit.questions.map((q) => vraag(q, keuzeveld(`i.${q.id}`, schaal, i[q.id]))).join("")}</fieldset>
-      <fieldset data-stap="v"><legend>Vertrouwelijkheid</legend>
-        ${T.vertrouwelijkheid.questions.map((q) => vraag(q, keuzeveld(`v.${q.id}`, T.vertrouwelijkheid.answers.map((x) => [x, x.replace(/-/g, " ")]), v[q.id]))).join("")}</fieldset>
+    const jnw = [["ja", "Ja"], ["nee", "Nee"], ["weet-ik-niet", "Weet ik niet"]];
+    const uit = (xs) => xs.map((x) => [x, esc(keuzeTekst(x))]);
+    const ref = p.extra.biv, om = ref ? omgerekend(ref) : {};
+    const gemma = Boolean(ref) && (p.toets ? a.biv_bron === "gemma" : true);
+    const bij = (x) => (om[x] ? "zelf" : "altijd");
+    const formeel = a.formeel_kritiek || (k.formeel_kritiek ? "ja" : "");
+    const stap = (id, titel, wanneer, inhoud) => `<section class="tstap" data-stap="${id}" data-titel="${titel}" data-bij="${wanneer}">${inhoud}</section>`;
+    const zelfV = ref && !om.V ? "GEMMA zegt voor dit soort toepassing niets over de vertrouwelijkheid: die bepaal je hier zelf. " : "";
+    return `<form class="omg-toets" data-omg-form="toets" data-a="${p.id}">
+      <p class="ts-kop"><b class="ts-titel"></b><span class="ts-n muted"></span></p>
+      <div class="ts-balk" aria-hidden="true"><i></i></div>
+      ${stap("k", "Kritikaliteit", "altijd", `
+        ${tvraag("x.formeel_kritiek", "Is het proces formeel als kritiek aangewezen?", jnw, formeel, { hint: "Zo ja, dan is het proces kritiek en vervallen de volgende drie vragen." })}
+        ${tvraag("k.gevolg_72u", "Hoe ernstig zijn de gevolgen als het proces 72 uur uitvalt?", uit(T.kritikaliteit.invoer.gevolg_72u), k.gevolg_72u, { als: "niet-formeel" })}
+        ${tvraag("k.noodoplossing", "Is er een betrouwbare noodoplossing als het proces uitvalt?", uit(T.kritikaliteit.invoer.noodoplossing), k.noodoplossing, { als: "niet-formeel" })}
+        ${tvraag("k.oordeel", "Hoe zwaar weegt het proces volgens de proceseigenaar?", T.kritikaliteit.waarden.map((w) => [w.id, `<b>${esc(keuzeTekst(w.id))}.</b> ${esc(w.when)}`]), k.oordeel,
+          { als: "niet-formeel", soort: "kaarten", hint: "Kern of ondersteunend volgt niet uit een regel: het is een oordeel. Dit oordeel gaat voor op de twee vragen hierboven." })}
+        ${tvraag("x.basisregistratie", "Gebruikt het proces gegevens uit een basis- of kernregistratie?", jnw, a.basisregistratie)}`)}
+      ${ref ? stap("bron", "BIV", "altijd", `<div class="tvraag breed">
+          <p class="tv-tekst" id="tv-bron">Welke BIV geldt voor dit proces?<small>GEMMA heeft voor dit soort toepassing een standaard. Begin daarmee; toets pas zelf als jullie proces afwijkt.</small></p>
+          ${keuzes("x.biv_bron", [
+            ["gemma", `<b>Overnemen uit GEMMA.</b> ${esc(omTekst(om))}, omgerekend uit ${esc(bivTekst(ref))} op de schaal van GEMMA (1 tot 3).${om.V ? "" : " De vertrouwelijkheid bepaal je zelf, in de volgende stap."}`],
+            ["toets", `<b>Zelf toetsen.</b> Je beantwoordt de vragen over beschikbaarheid, integriteit en vertrouwelijkheid voor jullie proces. Dat geeft ook voorstellen voor burgerimpact en persoonsgegevens.`],
+          ], gemma ? "gemma" : "toets", "kaarten vast", "tv-bron")}</div>
+        <p class="small muted">De omrekening is een keuze van het team (gemma-biv.yaml). Een standaardwaarde kent jullie proces niet: het is een startpunt.</p>`) : ""}
+      ${stap("b", "Beschikbaarheid", bij("B"), `<p class="ts-intro">${esc(T.beschikbaarheid.question)} Het strengste antwoord bepaalt de score; sla over wat niet speelt.</p>
+        ${T.beschikbaarheid.questions.map((q) => tvraag(`b.${q.id}`, q.text, Object.entries(q.choices).map(([w, s]) => [w, esc(keuzeTekst(w)), `${keuzeTekst(w)} (score ${s})`]), b[q.id], { kop: q.topic })).join("")}`)}
+      ${stap("i", "Integriteit", bij("I"), `<p class="ts-intro">${esc(T.integriteit.question)} Het zwaarste antwoord bepaalt de score; sla over wat niet speelt.</p>
+        <p class="ts-schaal small muted">${T.schaal.map((s) => `<span><b>${s.score}</b> ${esc(s.label.toLowerCase())}</span>`).join("")}</p>
+        ${T.integriteit.questions.map((q) => tvraag(`i.${q.id}`, q.text, T.schaal.map((s) => [s.score, s.score, `${s.score}: ${s.label}`]), i[q.id], { kop: q.topic, soort: "cijfers" })).join("")}`)}
+      ${stap("v", "Vertrouwelijkheid", bij("V"), `<p class="ts-intro">${zelfV}Beantwoord wat je weet; uit de antwoorden volgt openbaar, vertrouwelijk of geheim.</p>
+        ${T.vertrouwelijkheid.questions.map((q) => tvraag(`v.${q.id}`, q.text, uit(T.vertrouwelijkheid.answers), v[q.id], { kop: q.topic })).join("")}`)}
       <p class="nav"><span><button type="button" class="ghost" data-omg="toets-dicht">Annuleer</button></span>
         <span class="omg-rijknoppen"><button type="button" class="ghost" data-omg="toets-stap" data-a="-1">Vorige</button><button type="button" class="primary" data-omg="toets-stap" data-a="1">Volgende</button><button class="primary" data-bewaar>Bewaar de toets</button></span></p></form>`;
   }
-  // Toon de gekozen stap, zonder het formulier opnieuw te tekenen (dan zou wat je invulde verdwijnen).
+  // Toon de gekozen stap, zonder het formulier opnieuw te tekenen (dan zou wat je invulde verdwijnen). Welke stappen
+  // er zijn, hangt af van de antwoorden: zelf toetsen geeft de BIV-stappen erbij, "formeel kritiek" laat de rest van
+  // de kritikaliteit vervallen.
   function toonStap(delta = 0) {
     const f = $(".omg-toets");
     if (!f) return;
-    f.dataset.biv = (f.elements["x.biv_bron"] && f.elements["x.biv_bron"].value) || "toets";
-    const tabs = [...f.querySelectorAll("[data-omg=toets-tab]")].filter((t) => f.dataset.biv !== "gemma" || !"biv".includes(t.dataset.stap));
-    let n = tabs.findIndex((t) => +t.dataset.a === O.tab);
-    n = Math.min(tabs.length - 1, Math.max(0, (n < 0 ? 0 : n) + delta));
-    O.tab = +tabs[n].dataset.a;
-    f.querySelectorAll("[data-omg=toets-tab]").forEach((t) => { t.classList.toggle("on", t === tabs[n]); t.setAttribute("aria-selected", String(t === tabs[n])); t.hidden = !tabs.includes(t); });
-    f.querySelectorAll("fieldset").forEach((fs) => { fs.hidden = fs.dataset.stap !== tabs[n].dataset.stap; });
+    const bron = f.elements["x.biv_bron"];
+    const zelf = !bron || bron.value === "toets";
+    const formeel = f.elements["x.formeel_kritiek"].value === "ja";
+    f.querySelectorAll('[data-als="niet-formeel"]').forEach((el) => { el.hidden = formeel; });
+    const alle = [...f.querySelectorAll(".tstap")];
+    const stappen = alle.filter((s) => zelf || s.dataset.bij === "altijd");
+    let n = stappen.findIndex((s) => s.dataset.stap === O.tab);
+    n = Math.min(stappen.length - 1, Math.max(0, (n < 0 ? 0 : n) + delta));
+    O.tab = stappen[n].dataset.stap;
+    alle.forEach((s) => { s.hidden = s !== stappen[n]; });
+    $(".ts-titel", f).textContent = stappen[n].dataset.titel;
+    $(".ts-n", f).textContent = `Stap ${n + 1} van ${stappen.length}`;
+    $(".ts-balk i", f).style.width = `${((n + 1) / stappen.length) * 100}%`;
     // Eén knop om door te gaan: "Volgende" tot de laatste stap, daar "Bewaar de toets".
     f.querySelector('[data-omg=toets-stap][data-a="-1"]').disabled = n === 0;
-    f.querySelector('[data-omg=toets-stap][data-a="1"]').hidden = n === tabs.length - 1;
-    f.querySelector("[data-bewaar]").hidden = n !== tabs.length - 1;
-  }
-
-  // Zoeken naar processen, in het verwerkingsregister en in GEMMA tegelijk (stap 1 van het onderdeel Processen).
-  function zoekblok() {
-    const s = O.sessie;
-    const gekozen = new Set(s.processen.map((p) => `${p.bron}|${p.verwijzing}`));
-    const erbij = (soort, a, b) => `<button class="ghost klein" data-omg="${soort}-erbij" data-a="${a}" ${b == null ? "" : `data-b="${b}"`}>Voeg toe</button>`;
-    const gekozenLabel = `<span class="b nagelezen">gekozen</span>`;
-    // Eerst het verwerkingsregister van de eigen organisatie (dat gaat over jullie eigen werk), dan GEMMA.
-    const verw = !O.heeftRegister ? `<p class="small muted">Van ${esc(O.ik.org_naam)} is geen openbaar verwerkingsregister gevonden; je ziet alleen GEMMA.</p>`
-      : O.verwerkingen && `<h4>Uit het verwerkingsregister van ${esc(O.ik.org_naam)} <span class="muted">(${O.verwerkingen.resultaten.length})</span></h4>
-        ${O.verwerkingen.melding ? `<p class="waarschuwing">${esc(O.verwerkingen.melding)}</p>` : !O.verwerkingen.resultaten.length ? `<p class="small muted">Geen verwerking gevonden met "${esc(O.zoek)}".</p>`
-        : `<p class="small muted">Bron: ${esc(O.verwerkingen.bron)}.</p><ul class="omg-kies">${O.verwerkingen.resultaten.map((r, ri) => `<li>${gekozen.has(`verwerking|${r.id}`) ? gekozenLabel : erbij("verw", ri)}
-          <span><b>${esc(r.naam)}</b>${r.uitleg ? ` <span class="muted">${esc(r.uitleg)}</span>` : ""}${r.url ? ` <a class="small" href="${esc(r.url)}" target="_blank" rel="noopener">bekijk</a>` : ""}</span></li>`).join("")}</ul>`}`;
-    const gemma = O.gemma && `<h4>Uit GEMMA <span class="muted">(${O.gemma.resultaten.reduce((n, c) => n + c.processen.length, 0)} bij ${meervoud(O.gemma.resultaten.length, "soort toepassing", "soorten toepassing")})</span></h4>
-      ${O.gemma.melding ? `<p class="waarschuwing">${esc(O.gemma.melding)}</p>` : !O.gemma.resultaten.length ? `<p class="small muted">Geen toepassing gevonden met "${esc(O.zoek)}".</p>`
-      : O.gemma.resultaten.map((c, ci) => `<div class="omg-component"><b>${esc(c.naam)}</b> ${c.biv ? `<span class="b id">GEMMA ${esc(bivTekst(c.biv))}</span>` : ""}
-          <p class="small muted">${esc(c.uitleg)}</p>
-          ${c.processen.length ? `<ul class="omg-kies">${c.processen.map((pr, pi) => `<li>${gekozen.has(`gemma|${pr.id}`) ? gekozenLabel : erbij("gemma", ci, pi)}
-              <span><b>${esc(pr.naam)}</b> <span class="muted">${esc(pr.soort)}${pr.onderdeel_van ? `, onderdeel van ${esc(pr.onderdeel_van)}` : ""}</span><br><span class="small muted">${esc(pr.uitleg)}</span></span></li>`).join("")}</ul>`
-            : `<ul class="omg-kies"><li>${gekozen.has(`gemma|${c.id}`) ? gekozenLabel : erbij("gemma-toepassing", ci)}
-              <span class="small muted">GEMMA koppelt hier geen bedrijfsfunctie aan. Voeg de toepassing zelf toe als proces${c.biv ? "; de standaard-BIV gaat mee" : ""}.</span></li></ul>`}</div>`).join("")}`;
-    return `<form data-omg-form="zoek"><label>Zoek het proces of het soort toepassing <span class="muted">We zoeken tegelijk in het verwerkingsregister van je organisatie en in GEMMA.</span>
-          <span class="rij"><input type="search" name="zoek" value="${esc(O.zoek)}" placeholder="Bijvoorbeeld: BAG, zaaksysteem, belastingen"><button class="ghost">Zoek</button></span></label></form>
-        ${O.gemma || O.verwerkingen ? `${verw || ""}${gemma || ""}` : !O.heeftRegister ? verw : ""}
-        <form data-omg-form="eigen"><label>Staat het proces in geen register? Voeg het zelf toe
-          <span class="rij"><input type="text" name="naam" maxlength="200" placeholder="Naam van het proces"><button class="ghost">Voeg toe</button></span></label></form>`;
+    f.querySelector('[data-omg=toets-stap][data-a="1"]').hidden = n === stappen.length - 1;
+    f.querySelector("[data-bewaar]").hidden = n !== stappen.length - 1;
+    if (delta) f.closest(".pkaart").scrollIntoView({ block: "start", behavior: "smooth" });
   }
 
   // ---------------------------------------------------------------- het onderdeel Processen van de wizard
-  // Drie stappen, van links naar rechts: (1) processen kiezen, (2) per proces de toets, (3) wat de toets voorstelt bij
-  // de vragen. Zonder processen sla je het onderdeel over. Een rol aan wie alleen een toets is toegewezen, ziet
-  // alleen de processen met hun toets.
-  const PSTAPPEN = ["Processen kiezen", "Toets per proces", "Voorstellen bij de vragen"];
+  // Eén scherm: bovenaan een breed zoekveld met ernaast "Nieuw proces", daaronder de gekozen processen, elk op één regel.
+  // Wat je vindt, staat in een lijst aan het zoekveld, niet in de pagina; een klik voegt het proces toe. De server
+  // zet GEMMA bovenaan (registers.zoek) en neemt bij het toevoegen de standaard-BIV van GEMMA meteen over. Wat van
+  // K, B, I en V dan nog open staat (p.open), bepaal je met de toets. Een rol aan wie alleen een toets is
+  // toegewezen, ziet de kaarten zonder zoekveld.
+  function zoekbalk() {
+    return `<div class="pzoek">
+      <form class="pzoek-veld" data-omg-form="zoek" role="search">${ic("zoek")}
+        <input type="search" id="pzoek" name="zoek" value="${esc(O.zoek)}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="pzoek-lijst" aria-autocomplete="list"
+          aria-label="Zoek een proces of een soort toepassing" placeholder="Zoek een proces of een soort toepassing, bijvoorbeeld BAG, zaaksysteem of belastingen">
+        <div class="pzoek-lijst" id="pzoek-lijst" role="listbox" aria-label="Gevonden processen" hidden></div></form>
+      <button class="ghost" data-omg="nieuw-open">${ic("plus")} Nieuw proces</button></div>
+      ${O.nieuw ? `<form class="kaart pnieuw" data-omg-form="eigen"><label for="pnieuw-naam">Hoe heet het nieuwe proces?</label>
+        <span class="rij"><input type="text" id="pnieuw-naam" name="naam" required maxlength="200" value="${esc(O.zoek)}" placeholder="Bijvoorbeeld: Vergunningverlening evenementen">
+          <button class="primary">Voeg toe</button><button type="button" class="ghost" data-omg="nieuw-dicht">Annuleer</button></span>
+        <p class="small muted">Een eigen proces staat in geen register en heeft dus nog geen scores: die bepaal je met de toets.</p></form>` : ""}`;
+  }
 
+  // De lijst aan het zoekveld. Die tekenen we los van de pagina, zodat het zoekveld de cursor houdt terwijl je typt.
+  function tekenLijst() {
+    const lijst = $("#pzoek-lijst"), veld = $("#pzoek");
+    if (!lijst) return;
+    const Z = O.vondst;
+    const toon = O.lijstOpen && Boolean(Z) && O.zoek.length >= 2;
+    lijst.hidden = !toon;
+    veld.setAttribute("aria-expanded", String(toon));
+    veld.removeAttribute("aria-activedescendant");
+    if (!toon) return;
+    const gekozen = new Set(O.sessie.processen.map((p) => `${p.bron}|${p.verwijzing}`));
+    const rij = (r, n) => {
+      const al = gekozen.has(`${r.bron}|${r.verwijzing}`);
+      const om = r.biv ? omTekst(omgerekend(r.biv)) : "";
+      const waar = r.bron !== "gemma" ? r.uitleg || "verwerking" : r.soort === "toepassing" ? "soort toepassing" : `${r.soort} bij ${r.component}`;
+      return `<button type="button" tabindex="-1" class="pz-item ${n === O.actief ? "actief" : ""}" id="pz-${n}" role="option" aria-selected="${n === O.actief}" data-omg="kies" data-a="${n}" ${al ? "disabled" : ""}>
+        <span class="pz-naam"><b>${esc(r.naam)}</b><span class="muted">${esc(waar)}</span></span>
+        <span class="pz-meta">${al ? `<span class="b nagelezen">toegevoegd</span>` : om ? `<span class="b">BIV ${esc(om)}</span>` : `<span class="b kandidaat">nog geen scores</span>`}</span></button>`;
+    };
+    const groep = (bron, kop) => {
+      const rijen = Z.resultaten.map((r, n) => [r, n]).filter(([r]) => r.bron === bron);
+      return rijen.length ? `<p class="pz-kop" role="presentation">${kop}</p>${rijen.map(([r, n]) => rij(r, n)).join("")}` : "";
+    };
+    lijst.innerHTML = `${groep("gemma", "Uit GEMMA")}${groep("verwerking", `Uit het verwerkingsregister van ${esc(O.ik.org_naam)}`)}
+      ${Z.resultaten.length ? "" : `<p class="pz-status muted">Niets gevonden met "${esc(O.zoek)}"${O.zoekt ? " in GEMMA" : ""}.</p>`}
+      ${O.zoekt ? `<p class="pz-status muted small">We zoeken ook in het verwerkingsregister van ${esc(O.ik.org_naam)}…</p>` : ""}
+      ${O.heeftRegister ? "" : `<p class="pz-status muted small">Van ${esc(O.ik.org_naam)} is geen openbaar verwerkingsregister gevonden; je ziet alleen GEMMA.</p>`}
+      ${Z.meldingen.map((m) => `<p class="pz-status muted small">${esc(m)}</p>`).join("")}
+      <button type="button" tabindex="-1" class="pz-item pz-nieuw" data-omg="nieuw-open">${ic("plus")}<span>Staat het er niet bij? Voeg "${esc(O.zoek)}" toe als nieuw proces</span></button>`;
+    if (O.actief >= 0 && $(`#pz-${O.actief}`)) { veld.setAttribute("aria-activedescendant", `pz-${O.actief}`); $(`#pz-${O.actief}`).scrollIntoView({ block: "nearest" }); }
+  }
+
+  // Zoeken terwijl je typt. GEMMA staat lokaal bij de server en antwoordt meteen; het verwerkingsregister is een
+  // externe bron en vragen we pas als je even stopt met typen (of op Enter drukt).
+  let zoekTimer = null, registerTimer = null, zoekNr = 0;
+  async function zoekNu(metRegister) {
+    const tekst = O.zoek, nr = ++zoekNr;
+    if (tekst.length < 2) { O.vondst = null; O.zoekt = false; return tekenLijst(); }
+    const d = await api(`/api/zoek?zoek=${encodeURIComponent(tekst)}${metRegister ? "" : "&register=nee"}`).catch((e) => ({ resultaten: [], meldingen: [e.message] }));
+    if (nr !== zoekNr) return;
+    O.vondst = d;
+    O.zoekt = O.heeftRegister && !metRegister;
+    if (O.actief >= d.resultaten.length) O.actief = -1;
+    tekenLijst();
+  }
+  function zoekTyp(tekst) {
+    O.zoek = tekst.trim();
+    O.lijstOpen = true;
+    O.actief = -1;
+    clearTimeout(zoekTimer);
+    clearTimeout(registerTimer);
+    zoekTimer = setTimeout(() => zoekNu(false), 150);
+    if (O.heeftRegister && O.zoek.length >= 2) registerTimer = setTimeout(() => zoekNu(true), 800);
+  }
+  function sluitZoek(wis = true) {
+    clearTimeout(zoekTimer);
+    clearTimeout(registerTimer);
+    zoekNr += 1;
+    if (wis) { O.zoek = ""; O.vondst = null; O.zoekt = false; }
+    O.lijstOpen = false;
+    O.actief = -1;
+  }
+  // Pijltjes lopen door de lijst, Enter kiest, Escape sluit. Zonder gekozen rij zoekt Enter in beide registers.
+  function zoekToets(ev) {
+    if (ev.target.id !== "pzoek") return;
+    const n = O.vondst ? O.vondst.resultaten.length : 0;
+    if ((ev.key === "ArrowDown" || ev.key === "ArrowUp") && n) {
+      ev.preventDefault();
+      const d = ev.key === "ArrowDown" ? 1 : -1;
+      O.actief = O.lijstOpen && O.actief >= 0 ? (O.actief + d + n) % n : d > 0 ? 0 : n - 1;
+      O.lijstOpen = true;
+      tekenLijst();
+    } else if (ev.key === "Enter" && O.lijstOpen && O.actief >= 0) {
+      ev.preventDefault();
+      probeer(() => ACTIES.kies(O.actief));
+    } else if (ev.key === "Escape" && O.lijstOpen) {
+      ev.preventDefault();
+      O.lijstOpen = false;
+      tekenLijst();
+    } else if (ev.key === "Tab" && O.lijstOpen) {
+      O.lijstOpen = false;
+      tekenLijst();
+    }
+  }
+
+  // De vier scores als kleine blokjes op één regel: de letter met de waarde. Een score die nog open staat is oker met
+  // een vraagteken (nooit alleen kleur); de hele naam en waarde staan in de titel.
+  function blokjes(p) {
+    const pr = p.profiel || {}, T = O.toets;
+    const kort = { ondersteunend: "onderst.", openbaar: "openb.", vertrouwelijk: "vertr." };
+    const schaal = (n) => (T.schaal.find((x) => x.score === n) || {}).label || "";
+    const woord = { K: K_STAPPEN.includes(pr.proceskritikaliteit) && pr.proceskritikaliteit, V: V_STAPPEN.includes(pr.V) && pr.V };
+    return `<span class="scores">${["K", "B", "I", "V"].map((x) => {
+      const cijfer = x === "B" || x === "I";
+      const w = cijfer ? pr[x] : woord[x];
+      const titel = `${hoofd(DEEL[x])}: ${!w ? "nog open" : cijfer ? `${x}${w} · ${schaal(w)}` : w}`;
+      return `<span class="score ${cijfer ? "" : "woord"} ${w ? "" : "open"}" role="img" tabindex="0" aria-label="${esc(titel)}" data-tip="${esc(titel)}"><b>${x}</b>${w ? esc(kort[w] || w) : "?"}</span>`;
+    }).join("")}</span>`;
+  }
+
+  // Een gekozen proces is één regel: naam, de vier scores, de toets, toewijzen en verwijderen. Een klik op de naam
+  // klapt de kaart uit: dan zie je waar het proces vandaan komt en de scores als meters, met wat ze bepaalde.
   function procesKaart(p) {
     const s = O.sessie;
     const mag = s.mag_alles || p.rol === O.ik.rol;
-    const rolKeuze = O.rollen.filter((r) => r.id !== O.ik.rol).map((r) => `<option value="${r.id}" ${(p.rol || "proceseigenaar") === r.id ? "selected" : ""}>${esc(r.naam)}</option>`).join("");
-    return `<article class="omg-kaart"><h3>${esc(p.naam)} <span class="b id">${esc(BRON[p.bron])}</span> <span class="b ${p.profiel ? "nagelezen" : "kandidaat"}">${p.profiel ? "toets gedaan" : "toets nog niet gedaan"}</span></h3>
-      <p class="small muted">${p.extra.component ? (p.extra.component === p.naam ? "Soort toepassing uit GEMMA. " : `Bedrijfsfunctie bij ${esc(p.extra.component)}. `) : ""}${esc(p.extra.uitleg || "")}
-        ${p.extra.url ? `<a href="${esc(p.extra.url)}" target="_blank" rel="noopener">Bekijk in het register</a>` : ""}
-        ${p.extra.biv ? `Standaard in GEMMA voor dit soort toepassing: <b>${esc(bivTekst(p.extra.biv))}</b>.` : ""}</p>
-      ${O.open === p.id ? toetsFormulier(p) : `${profielHTML(p)}
-        <p class="omg-acties">${mag ? `<button class="${p.profiel ? "ghost" : "primary"} klein" data-omg="toets-open" data-a="${p.id}">${p.profiel ? "Pas de toets aan" : "Doe de toets"}</button>` : ""}
-          ${s.mag_alles ? (p.rol ? `<span class="small">Toets ligt bij ${esc(rolNaam(p.rol))}. <button class="link" data-omg="toets-rol" data-a="${p.id}" data-b="">Trek in</button></span>`
-            : `<select id="omg-toetsrol-${p.id}" aria-label="Rol">${rolKeuze}</select><button class="ghost klein" data-omg="toets-rol" data-a="${p.id}">Wijs de toets toe</button>`) : ""}</p>`}
-      ${p.profiel && O.open !== p.id ? `<p class="small muted">Ingevuld ${esc(moment(p.op))}.</p>` : ""}</article>`;
+    const open = p.open.length > 0, uit = O.uit.has(p.id), toetst = O.open === p.id;
+    const rolKeuze = O.rollen.filter((r) => r.id !== O.ik.rol).map((r) => `<option value="${r.id}" ${r.id === "proceseigenaar" ? "selected" : ""}>${esc(r.naam)}</option>`).join("");
+    const herkomst = p.bron !== "gemma" ? hoofd(BRON[p.bron]) : p.extra.component === p.naam ? "GEMMA, soort toepassing" : `GEMMA, bedrijfsfunctie bij ${p.extra.component || "een toepassing"}`;
+    const rol = !s.mag_alles ? "" : `<details class="pop"><summary class="icoon klein ${p.rol ? "gezet" : ""}" data-tip="${esc(p.rol ? `De toets ligt bij ${rolNaam(p.rol)}` : "Wijs de toets toe aan een rol")}" aria-label="${esc(p.rol ? `De toets ligt bij ${rolNaam(p.rol)}` : `Wijs de toets van ${p.naam} toe aan een rol`)}">${ic("persoon")}<span>${p.rol ? esc(rolNaam(p.rol)) : ""}</span></summary>
+        <div class="popvak">${p.rol ? `<p class="small">De toets ligt bij <b>${esc(rolNaam(p.rol))}</b>.</p><button class="ghost klein" data-omg="toets-rol" data-a="${p.id}" data-b="">Trek in</button>`
+          : `<label>Wie doet de toets?<select id="omg-toetsrol-${p.id}">${rolKeuze}</select></label><button class="primary klein" data-omg="toets-rol" data-a="${p.id}">Wijs toe</button>`}</div></details>`;
+    return `<article class="omg-kaart pkaart">
+      <div class="pk-rij">
+        <button class="pk-naam" data-omg="proces-klap" data-a="${p.id}" aria-expanded="${uit || toetst}" data-tip="${uit ? "Klap in" : "Bekijk de scores en de herkomst"}">${ic("pijl")}<b>${esc(p.naam)}</b><span class="muted">${esc(BRON[p.bron])}</span></button>
+        ${blokjes(p)}
+        <span class="pk-knoppen">${mag ? `<button class="${open ? "primary" : "ghost"} klein" data-omg="toets-open" data-a="${p.id}" ${toetst ? "disabled" : ""}>${open ? "Toets uitvoeren" : "Pas toets aan"}</button>`
+            : `<span class="b ${open ? "open" : "nagelezen"}">${open ? "toets open" : "compleet"}</span>`}
+          ${rol}
+          ${s.mag_alles ? `<button class="icoon klein gevaar" data-omg="proces-weg" data-a="${p.id}" data-tip="Verwijder dit proces" aria-label="Verwijder ${esc(p.naam)}">${ic("weg")}</button>` : ""}</span></div>
+      ${toetst ? toetsFormulier(p) : uit ? `<div class="pk-meer"><p class="small muted">${esc(herkomst)}${p.extra.uitleg ? ` · ${esc(p.extra.uitleg)}` : ""}${p.extra.url ? ` <a href="${esc(p.extra.url)}" target="_blank" rel="noopener">Bekijk in het register</a>` : ""}</p>
+        ${profielHTML(p)}${p.op ? `<p class="small muted">Toets ingevuld ${esc(moment(p.op))}.</p>` : ""}</div>` : ""}</article>`;
   }
 
   function processen() {
     const s = O.sessie;
+    const n = s.processen.length, open = s.processen.filter((p) => p.open.length).length;
+    const kaarten = s.processen.map(procesKaart).join("");
     if (!s.mag_alles) return `<h2 class="qtext">Processen onder deze aanbesteding</h2>
       <p class="lead">${esc(s.door)} (${esc(s.door_rol)}) koos deze processen. Is een toets aan jouw rol toegewezen, dan doe je die hier.</p>
-      ${s.processen.length ? s.processen.map(procesKaart).join("") : `<p class="muted">Nog geen processen gekozen.</p>`}`;
-    // Zonder processen valt er niets te toetsen of voor te stellen: dan blijf je bij stap 1.
-    const n = O.pstap = s.processen.length ? O.pstap : 0;
-    return `<p class="qnum">Processen · stap ${n + 1} van ${PSTAPPEN.length}</p>
-      <ol class="substappen" aria-label="Stappen binnen Processen">${PSTAPPEN.map((titel, i) => `<li class="${i === n ? "nu" : i < n ? "klaar" : ""}">
-        <button data-omg="pstap" data-a="${i}" ${i === n ? 'aria-current="step"' : ""} ${i && !s.processen.length ? "disabled" : ""}><span class="wz-n" aria-hidden="true">${i < n ? ic("vink") : i + 1}</span>${titel}</button></li>`).join("")}</ol>
-      ${[processenKiezen, processenToetsen, processenVoorstellen][n](s)}`;
-  }
-
-  // Stap 1: zoeken en toevoegen links, wat je koos rechts.
-  function processenKiezen(s) {
-    const n = s.processen.length;
-    return `<h2 class="qtext">Welke processen ondersteunt de toepassing?</h2>
-      <p class="lead">Een toepassing ondersteunt een of meer processen. Zoek ze op en voeg ze toe; in de volgende stap bepaal je per proces hoe zwaar het is. Optioneel: weet je het nog niet, sla dit dan over.</p>
-      <div class="tweeluik">
-        <section class="kaart"><h3>${ic("plus")} Zoek en voeg toe</h3>${zoekblok()}</section>
-        <section class="kaart"><h3>${ic("processen")} Gekozen <span class="muted">(${n})</span></h3>
-          ${n ? `<ul class="omg-gekozen">${s.processen.map((p) => `<li><span><b>${esc(p.naam)}</b> <span class="b id">${esc(BRON[p.bron])}</span></span>
-            <button class="icoon klein gevaar" data-omg="proces-weg" data-a="${p.id}" data-tip="Verwijder" aria-label="Verwijder ${esc(p.naam)}">${ic("weg")}</button></li>`).join("")}</ul>`
-            : `<p class="muted">Nog geen processen gekozen. Wat je links toevoegt, komt hier te staan.</p>`}</section>
-      </div>
+      ${n ? kaarten : `<p class="muted">Nog geen processen gekozen.</p>`}`;
+    return `<p class="qnum">Processen</p>
+      <h2 class="qtext">Welke processen ondersteunt de toepassing?</h2>
+      <p class="lead">Zoek een proces en klik het aan: het komt hieronder te staan, met de scores die al bekend zijn. Wat nog open staat, bepaal je met de toets. De uitkomst wordt een voorstel bij de vragen. Optioneel: weet je het nog niet, ga dan door.</p>
+      ${zoekbalk()}
+      ${n ? `<h3 class="omg-tussenkop">Gekozen processen <span class="muted">(${n})</span></h3>${kaarten}`
+        : `<p class="pleeg muted">Nog geen processen gekozen. Zoek hierboven, bijvoorbeeld op het soort toepassing dat je inkoopt, of voeg zelf een proces toe.</p>`}
       <div class="nav"><button class="ghost" data-omg="pvorige">Vorige</button>
-        <button class="primary" data-omg="pvolgende">${n ? "Volgende: toets per proces" : "Sla over: naar de vragen"}</button></div>`;
+        <span class="omg-rijknoppen">${open ? `<span class="muted small">bij ${meervoud(open, "proces", "processen")} staat de toets nog open</span>` : ""}
+        <button class="primary" data-omg="pvolgende">${n ? "Volgende: de vragen" : "Sla over: naar de vragen"}</button></span></div>`;
   }
-
-  // Stap 2: per proces de toets. Eerst overnemen uit GEMMA, dan pas zelf toetsen (zie toetsFormulier).
-  function processenToetsen(s) {
-    const open = s.processen.filter((p) => !p.profiel).length;
-    return `<h2 class="qtext">Hoe zwaar is elk proces?</h2>
-      <p class="lead">Per proces bepaal je de kritikaliteit en de BIV. Heeft GEMMA een standaard-BIV, dan neem je die eerst over; je toetst pas zelf als jullie proces afwijkt. De uitkomst wordt een voorstel bij de vragen.</p>
-      ${s.processen.map(procesKaart).join("")}
-      <div class="nav"><button class="ghost" data-omg="pvorige">Vorige</button>
-        <span class="omg-rijknoppen">${open ? `<span class="muted small">${meervoud(open, "proces", "processen")} nog niet getoetst</span>` : ""}
-        <button class="${O.open ? "ghost" : "primary"}" data-omg="pvolgende">Volgende: voorstellen</button></span></div>`;
-  }
-
-  // Stap 3: wat de toets voorstelt bij de vragen. Bij elk voorstel: is de vraag al beantwoord, door wie, en wijkt dat af?
-  function processenVoorstellen(s) {
-    const stand = (q, v) => {
-      const a = s.antwoorden[q];
-      if (a && a.waarde !== "onbekend") {
-        const zelfde = a.waarde === v.waarde;
-        return `<span class="b ${zelfde ? "nagelezen" : "open"}">${zelfde ? "bevestigd" : `anders beantwoord: ${esc(P.antwoordTekst(q, a.waarde))}`} door ${esc(a.door)} (${esc(a.rol)})</span>`;
-      }
-      if (s.ligt_bij[q]) return `<span class="b open">ligt bij ${esc(s.ligt_bij[q])}</span>`;
-      return a ? `<span class="b open">weet ik niet: ${esc(a.door)} (${esc(a.rol)})</span>` : `<span class="b kandidaat">nog niet beantwoord</span>`;
-    };
-    const voorstellen = Object.entries(s.voorstellen).filter(([q, v]) => D.vragen[q] && !v.omgeving);
-    return `<h2 class="qtext">Dit stellen we voor bij de vragen</h2>
-      <p class="lead">Uit de toets van ${meervoud(s.processen.filter((p) => p.profiel).length, "proces", "processen")}. Een voorstel verschijnt bij de vraag; daar bevestig of wijzig je het. Een antwoord dat al is gegeven, blijft staan.</p>
-      ${voorstellen.length ? `<ul class="kaart omg-voorstellen">${voorstellen.map(([q, v]) => `<li><span><b>${esc(D.vragen[q].kort)}: ${esc(P.antwoordTekst(q, v.waarde))}</b> <span class="muted">${esc(v.herkomst)}</span></span> ${stand(q, v)}</li>`).join("")}</ul>`
-        : `<p class="kaart muted">De toets geeft nog geen voorstellen. Doe in de vorige stap de toets per proces, of ga door: je beantwoordt de vragen dan zelf.</p>`}
-      <p class="small muted">De regels hiervoor staan in toets-naar-vragen.yaml. <button class="link" data-view="hoe" data-naar="keten-kop">Hoe werkt de toets door in het advies?</button></p>
-      <div class="nav"><button class="ghost" data-omg="pvorige">Vorige</button>
-        <button class="primary" data-omg="pvolgende">Volgende: de vragen</button></div>`;
-  }
-  // Het eerste proces dat jij nog kunt toetsen: dat klapt open, zodat de volgende handeling klaarstaat.
-  const volgendeToets = () => (O.sessie.processen.find((p) => !p.profiel && !p.rol) || { id: null }).id;
 
   const ACTIE_VRAAG = new Set(["antwoord gegeven", "antwoord gewijzigd", "antwoord gewist", "vraag toegewezen", "toewijzing ingetrokken"]);
   function logTabel(rijen) {
@@ -530,10 +642,10 @@
     const s = await api(`/api/sessie?id=${id}`);
     neem(s);
     inPagina(s);
-    O.open = null; O.gemma = null; O.verwerkingen = null; O.zoek = ""; O.pstap = 0;
+    O.open = null; O.nieuw = false; O.melding = null; O.uit.clear(); sluitZoek();
     if (s.mag_alles) return P.ga(Object.keys(s.antwoorden).length ? "vragen" : "start");
     if (s.voor_mij.length) return toon("mijn");
-    if (s.processen.some((p) => p.rol === O.ik.rol && !p.profiel)) return toon("processen");
+    if (s.processen.some((p) => p.rol === O.ik.rol && !p.op)) return toon("processen");
     P.ga("advies");
   }
 
@@ -562,45 +674,54 @@
     "sessie-opnieuw": async (a) => { if (confirm("Opnieuw beginnen? De antwoorden, de toewijzingen en het SEAL-niveau worden gewist. De processen met hun toets blijven.")) { O.lijst = await api("/api/sessie/opnieuw", { id: +a }); P.toast("Sessie is leeg: je kunt opnieuw beginnen"); render(); } },
     open: (a) => open(a),
     // Toewijzen: de vraag gaat naar de rol; voor jou telt hij voorlopig als "weet ik niet", zodat je door kunt.
-    toewijzen: async (q) => {
+    toewijzen: async (q, b) => {
       await stuur();
-      neem(await api("/api/sessie/toewijzen", { id: O.sessie.id, vraag: q, rol: $("#omg-rol").value }));
+      neem(await api("/api/sessie/toewijzen", { id: O.sessie.id, vraag: q, rol: b }));
       P.toast(`Toegewezen aan ${O.sessie.toewijzingen[q].rol_naam}`);
       if (q in P.state.antwoorden) return P.renderVraag();
       P.beantwoord(q, "onbekend");
     },
     intrekken: async (q) => { await stuur(); neem(await api("/api/sessie/toewijzen", { id: O.sessie.id, vraag: q, rol: null })); if (!(q in O.sessie.antwoorden)) delete P.state.antwoorden[q]; P.renderVraag(); },
-    antwoord: async (q, i) => { neem(await api("/api/sessie/bewaar", { id: O.sessie.id, antwoorden: { [q]: i === "onb" ? "onbekend" : opties(q)[+i][0] } })); P.toast("Antwoord bewaard"); render(); },
-    // Vorige en Volgende binnen het onderdeel Processen; aan de randen ga je naar het onderdeel ervoor of erna.
-    pstap: (a) => { O.pstap = +a; O.open = null; render(); P.renderWizard(); window.scrollTo({ top: 0 }); P.merk(); },
-    pvorige: () => { if (O.pstap === 0) { P.state.startStap = 1; return P.ga("start"); } return ACTIES.pstap(O.pstap - 1); },
-    pvolgende: () => {
-      if (O.pstap === 2 || !O.sessie.processen.length) return toon("vragen");
-      ACTIES.pstap(O.pstap + 1);
-      if (O.pstap === 1) { O.open = volgendeToets(); O.tab = 0; render(); }
+    // Een antwoord van een toegewezen rol kan nieuwe vragen nodig maken. Die gaan naar de verantwoordelijke; wie
+    // antwoordde, ziet welke het zijn en bij wie ze liggen.
+    antwoord: async (q, i) => {
+      const voor = new Set(P.openVragen());
+      neem(await api("/api/sessie/bewaar", { id: O.sessie.id, antwoorden: { [q]: i === "onb" ? "onbekend" : opties(q)[+i][0] } }));
+      P.state.antwoorden = metOpen(O.sessie);
+      const nieuw = P.openVragen().filter((x) => !voor.has(x));
+      O.melding = nieuw.length ? { q, nieuw } : null;
+      P.toast("Antwoord bewaard");
+      render();
     },
-    "toets-open": (a) => { O.open = +a; O.tab = 0; render(); },
-    "toets-tab": (a) => { O.tab = +a; toonStap(); },
+    // Vorige en Volgende van het onderdeel Processen: naar het onderdeel ervoor of erna.
+    pvorige: () => { P.state.startStap = 1; return P.ga("start"); },
+    pvolgende: () => toon("vragen"),
+    "toets-open": (a) => { O.open = +a; O.tab = "k"; render(); $(".omg-toets").closest(".pkaart").scrollIntoView({ block: "nearest", behavior: "smooth" }); },
     "toets-stap": (a) => toonStap(+a),
     "toets-dicht": () => { O.open = null; render(); },
+    "proces-klap": (a) => { if (!O.uit.delete(+a)) O.uit.add(+a); render(); },
     "toets-rol": async (a, b) => { neem(await api("/api/proces/toewijzen", { id: O.sessie.id, proces: +a, rol: b === "" ? null : $(`#omg-toetsrol-${a}`).value })); render(); },
-    "proces-weg": async (a) => { if (confirm("Dit proces en zijn toets verwijderen?")) { neem(await api("/api/proces/verwijder", { id: O.sessie.id, proces: +a })); render(); } },
-    "gemma-erbij": async (ci, pi) => {
-      const c = O.gemma.resultaten[+ci], pr = c.processen[+pi];
-      neem(await api("/api/proces", { id: O.sessie.id, bron: "gemma", verwijzing: pr.id, naam: pr.naam, component: c.naam, uitleg: pr.uitleg, biv: c.biv }));
+    "proces-weg": async (a) => {
+      const p = O.sessie.processen.find((x) => x.id === +a);
+      if (!confirm(`"${p.naam}" verwijderen?${p.op ? " De ingevulde toets verdwijnt mee." : ""}`)) return;
+      neem(await api("/api/proces/verwijder", { id: O.sessie.id, proces: +a }));
+      if (O.open === +a) O.open = null;
+      P.toast(`${p.naam} verwijderd`);
       render();
     },
-    // Heeft GEMMA geen bedrijfsfunctie bij het soort toepassing, dan telt de toepassing zelf als proces.
-    "gemma-toepassing-erbij": async (ci) => {
-      const c = O.gemma.resultaten[+ci];
-      neem(await api("/api/proces", { id: O.sessie.id, bron: "gemma", verwijzing: c.id, naam: c.naam, component: c.naam, uitleg: c.uitleg, biv: c.biv }));
+    // Een klik in de lijst aan het zoekveld voegt het proces toe. De server neemt de standaard-BIV van GEMMA meteen over.
+    kies: async (n) => {
+      const r = O.vondst && O.vondst.resultaten[+n];
+      if (!r || O.sessie.processen.some((p) => p.bron === r.bron && p.verwijzing === r.verwijzing)) return;
+      neem(await api("/api/proces", { id: O.sessie.id, bron: r.bron, verwijzing: r.verwijzing, naam: r.naam, component: r.component, uitleg: r.uitleg, url: r.url, biv: r.biv }));
+      const p = O.sessie.processen[O.sessie.processen.length - 1];
+      sluitZoek();
       render();
+      P.toast(uitGemma(p.profiel).length ? `${r.naam} toegevoegd, met de BIV uit GEMMA` : `${r.naam} toegevoegd; de toets staat nog open`);
+      $("#pzoek").focus();
     },
-    "verw-erbij": async (ri) => {
-      const r = O.verwerkingen.resultaten[+ri];
-      neem(await api("/api/proces", { id: O.sessie.id, bron: "verwerking", verwijzing: r.id, naam: r.naam, url: r.url, uitleg: r.uitleg }));
-      render();
-    },
+    "nieuw-open": () => { O.nieuw = true; sluitZoek(false); render(); $("#pnieuw-naam").select(); },
+    "nieuw-dicht": () => { O.nieuw = false; render(); },
   };
   document.addEventListener("click", (ev) => {
     const el = ev.target.closest("[data-omg]");
@@ -609,15 +730,17 @@
     probeer(() => ACTIES[el.dataset.omg](el.dataset.a, el.dataset.b));
   });
 
+  // De toets zoals de server hem verwacht. Een vraag die verviel (verborgen) telt niet mee. "Formeel kritiek" bewaren
+  // we zoals het is beantwoord (ja, nee, weet ik niet); de toets zelf rekent met ja of nee.
   function leesToets(form) {
     const uit = { proceskritikaliteit: {}, beschikbaarheid: {}, integriteit: {}, vertrouwelijkheid: {} };
     const deel = { k: "proceskritikaliteit", b: "beschikbaarheid", i: "integriteit", v: "vertrouwelijkheid" };
     for (const el of form.elements) {
-      if (!el.name) continue;
+      if (el.type !== "radio" || !el.checked || el.closest(".tvraag[hidden]")) continue;
       const [d, veld] = el.name.split(".");
-      if (el.type === "radio" && !el.checked) continue;
-      if (d === "x") { if (el.value) uit[veld] = el.value; continue; }
-      if (el.type === "checkbox") { if (el.checked) uit[deel[d]][veld] = true; } else if (el.value) uit[deel[d]][veld] = d === "i" ? +el.value : el.value;
+      if (d !== "x") { uit[deel[d]][veld] = d === "i" ? +el.value : el.value; continue; }
+      uit[veld] = el.value;
+      if (veld === "formeel_kritiek" && el.value !== "weet-ik-niet") uit.proceskritikaliteit.formeel_kritiek = el.value === "ja";
     }
     return uit;
   }
@@ -625,18 +748,18 @@
     organisatie: async (f) => { O.inst = await api("/api/organisatie", { naam: f.naam.value, organisatie: f.organisatie.value }); await naWijziging("Organisatie bewaard"); },
     gebruiker: async (f) => { O.inst = await api("/api/organisatie/gebruiker", { id: f.dataset.a || null, naam: f.naam.value, email: f.email.value, rol: f.rol.value }); await naWijziging(f.dataset.a ? "Bewaard" : "Toegevoegd"); },
     nieuw: async (f) => { const d = await api("/api/sessies", { titel: f.titel.value, casus: f.casus ? f.casus.value : "" }); await open(d.id); },
-    // Beide registers tegelijk. Valt het verwerkingsregister uit, dan blijft GEMMA werken (en andersom).
-    zoek: async (f) => {
-      O.zoek = f.zoek.value.trim();
-      if (!O.zoek) return;
-      P.toast("Zoeken…");
-      const vraag = (pad) => api(`${pad}?zoek=${encodeURIComponent(O.zoek)}`).catch((e) => ({ melding: e.message, resultaten: [] }));
-      [O.verwerkingen, O.gemma] = await Promise.all([O.heeftRegister ? vraag("/api/verwerkingen") : null, vraag("/api/gemma")]);
+    // Enter in het zoekveld: meteen in beide registers zoeken, zonder te wachten tot je stopt met typen.
+    zoek: (f) => { clearTimeout(zoekTimer); clearTimeout(registerTimer); O.zoek = f.zoek.value.trim(); O.lijstOpen = true; return zoekNu(true); },
+    eigen: async (f) => {
+      const naam = f.naam.value.trim();
+      if (!naam) return;
+      neem(await api("/api/proces", { id: O.sessie.id, bron: "eigen", naam }));
+      O.nieuw = false;
+      sluitZoek();
+      P.toast(`${naam} toegevoegd; de toets staat nog open`);
       render();
     },
-    eigen: async (f) => { if (f.naam.value.trim()) { neem(await api("/api/proces", { id: O.sessie.id, bron: "eigen", naam: f.naam.value })); render(); } },
-    // Na het bewaren staat de toets van het volgende proces klaar, als er nog een is.
-    toets: async (f) => { neem(await api("/api/proces/toets", { id: O.sessie.id, proces: +f.dataset.a, toets: leesToets(f) })); O.open = O.sessie.mag_alles ? volgendeToets() : null; O.tab = 0; P.toast("Toets bewaard"); render(); },
+    toets: async (f) => { neem(await api("/api/proces/toets", { id: O.sessie.id, proces: +f.dataset.a, toets: leesToets(f) })); O.open = null; P.toast("Toets bewaard"); render(); },
   };
   document.addEventListener("submit", (ev) => {
     const naam = ev.target.dataset.omgForm;
@@ -645,7 +768,27 @@
     probeer(() => FORMULIEREN[naam](ev.target));
   });
 
-  document.addEventListener("change", (ev) => { if (ev.target.name === "x.biv_bron") toonStap(); });
+  // Een antwoord in de toets: een tweede klik op hetzelfde antwoord haalt het weer weg (behalve bij de keuze GEMMA of
+  // zelf toetsen, die altijd een waarde heeft). Daarna kunnen er stappen of vragen bij komen of vervallen.
+  document.addEventListener("click", (ev) => {
+    const r = ev.target;
+    if (!(r instanceof HTMLInputElement) || r.type !== "radio" || !r.closest(".omg-toets")) return;
+    if (r.dataset.aan && !r.closest(".vast")) r.checked = false;
+    const aan = r.checked;
+    r.form.querySelectorAll(`[name="${r.name}"]`).forEach((x) => { delete x.dataset.aan; });
+    if (aan) r.dataset.aan = "1";
+    toonStap();
+  });
+
+  // Het zoekveld bij Processen: zoeken terwijl je typt, de lijst met het toetsenbord, en dicht bij een klik ernaast.
+  document.addEventListener("input", (ev) => { if (ev.target.id === "pzoek") zoekTyp(ev.target.value); });
+  document.addEventListener("focusin", (ev) => { if (ev.target.id === "pzoek" && O.vondst && !O.lijstOpen) { O.lijstOpen = true; tekenLijst(); } });
+  document.addEventListener("keydown", zoekToets);
+  document.addEventListener("pointerdown", (ev) => {
+    if (O.lijstOpen && !ev.target.closest(".pzoek-veld")) { O.lijstOpen = false; tekenLijst(); }
+    // Het vakje "wie doet de toets" sluit bij een klik ernaast.
+    document.querySelectorAll(".pkaart details.pop[open]").forEach((d) => { if (!d.contains(ev.target)) d.open = false; });
+  });
 
   // Kom je terug op het tabblad, dan kan een collega intussen iets hebben beantwoord.
   window.addEventListener("focus", () => { if (O.sessie && P.state.view !== "omgeving") probeer(ververs); });

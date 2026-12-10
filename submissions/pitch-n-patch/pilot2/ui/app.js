@@ -36,7 +36,7 @@
     // De wizard: de stap binnen Uitgangspunten, of "Nee" bij het SEAL-niveau gekozen is, het verste onderdeel dat je
     // bereikte, en het laatste onderdeel waar je was (om naar terug te keren vanuit de uitleg of het archief).
     startStap: 0, sealNee: false, bereikt: 0, laatste: "start",
-    // Documentatie bij deze aanbesteding: alleen naam, grootte en soort. De inhoud wordt niet gelezen of bewaard.
+    // Aanvullende documentatie bij deze aanbesteding: alleen naam, grootte en soort. De inhoud wordt niet gelezen of bewaard.
     documenten: [], archiefOpen: null };
 
   // ---------------------------------------------------------------- teksten en labels
@@ -154,7 +154,7 @@
   // Na een gewijzigd antwoord: welke vragen zijn daardoor nieuw en staan nog open?
   const nogNieuw = () => (state.wijziging ? state.wijziging.nieuw.filter((q) => !(q in state.antwoorden) && openVragen().includes(q)) : []);
 
-  // Voorgestelde antwoorden: eerst uit de classificatietoets (per proces, het zwaarste), dan uit een bestaande
+  // Voorgestelde antwoorden: eerst uit de classificatietoets (per proces, het zwaarste), dan uit een eerdere
   // aanbesteding uit het archief.
   // Onder de server komt state.toets uit de toets die per proces is ingevuld (omgeving.js).
   const toetsVoorstel = () => (state.toets.length ? E.toetsVoorstel(state.toets) : null);
@@ -165,7 +165,7 @@
     const o = window.Omgeving && window.Omgeving.voorstel(q);
     if (o) return o;
     const c = state.casus && CASUS[state.casus];
-    return c && q in c.antwoorden && !isOnbekend(c.antwoorden[q]) ? { waarde: c.antwoorden[q], herkomst: c.herkomst[q] || "", casus: c, bron: "de bestaande aanbesteding" } : null;
+    return c && q in c.antwoorden && !isOnbekend(c.antwoorden[q]) ? { waarde: c.antwoorden[q], herkomst: c.herkomst[q] || "", casus: c, bron: "de eerdere aanbesteding" } : null;
   };
   // Plaatshouders in de teksten: uit de classificatietoets als die is ingevuld, anders vult de inkoper ze in.
   function vulIn(tekst) {
@@ -321,7 +321,7 @@
     const open = openVragen().length, gesteld = s.gesteld.length;
     const nu = deelNu();
     const bereikt = Math.max(state.bereikt, gesteld ? 2 : 0);
-    const basis = [state.casus && "bestaande aanbesteding", state.documenten.length && meervoud(state.documenten.length, "document", "documenten"),
+    const basis = [state.casus && "eerdere aanbesteding", state.documenten.length && meervoud(state.documenten.length, "document", "documenten"),
       state.seal && state.sealBron === "vooraf" && state.seal].filter(Boolean);
     const pr = window.Omgeving ? window.Omgeving.procesStand() : { n: state.toets.length, getoetst: state.toets.length };
     // Het SEAL-voorstel is de laatste stap van de vragen, als het niveau niet vooraf vastligt.
@@ -335,7 +335,7 @@
         tekst: pr.n ? (window.Omgeving ? `${pr.getoetst} van ${pr.n} getoetst` : meervoud(pr.n, "proces", "processen")) : bereikt > 1 ? "Overgeslagen" : "Kritikaliteit en BIV" },
       { klaar: vragenKlaar, deel: vragenKlaar ? 1 : totaal ? gesteld / totaal : 0,
         tekst: nu === 2 && !vragenKlaar ? (state.huidig ? `Vraag ${pos + 1} van ${gesteld + open}` : "SEAL-niveau vastleggen")
-          : gesteld ? `${gesteld} beantwoord${open ? `, ${open} open` : ""}` : "Alleen wat ertoe doet" },
+          : gesteld ? `${gesteld} beantwoord${open ? `, ${open} open` : ""}` : "" },
       { klaar: false, deel: vragenKlaar ? 1 : 0, tekst: state.seal ? `${state.seal}${vragenKlaar ? ", compleet" : ", nog niet compleet"}` : "Teksten met bron en reden" },
     ];
   }
@@ -355,13 +355,13 @@
       const cls = i === nu ? "nu" : v.klaar ? "klaar" : "";
       return `<li class="${cls}"><button data-view="${d.id}" ${i === nu ? 'aria-current="step"' : ""} ${dicht ? "disabled" : ""}>
         <span class="wz-n" aria-hidden="true">${v.klaar && i !== nu ? ic("vink") : i + 1}</span>
-        <span class="wz-t"><b>${d.titel}</b><small>${esc(v.tekst)}</small></span></button>
+        <span class="wz-t"><b>${d.titel}</b>${v.tekst ? `<small>${esc(v.tekst)}</small>` : ""}</span></button>
         <span class="wz-balk" role="progressbar" aria-label="Voortgang ${d.titel}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(v.deel * 100)}"><i style="width:${Math.round(v.deel * 100)}%"></i></span></li>`;
     }).join("")}</ol>`;
   }
 
   // ---------------------------------------------------------------- onderdeel 1: uitgangspunten
-  // Twee stappen, beide optioneel. Stap 1: is er documentatie, of baseer je het op een bestaande aanbesteding uit het
+  // Twee stappen, beide optioneel. Stap 1: is er aanvullende documentatie, of baseer je het op een eerdere aanbesteding uit het
   // archief? Stap 2: is het SEAL-niveau al bepaald (1 tot 4), of nee?
   // Onder de server zie je alleen de aanbestedingen van je eigen organisatie (omgeving.js).
   const archiefLijst = () => (window.Omgeving ? D.casussen.filter((c) => window.Omgeving.eigenCasus(c.id) || c.id === state.casus) : D.casussen);
@@ -395,11 +395,11 @@
     const docs = state.documenten.map((d, i) => `<li>${ic("advies")}<span><b>${esc(d.naam)}</b> <span class="muted">${esc(grootte(d.grootte))}</span></span>
       <button class="icoon klein gevaar" data-docweg="${i}" data-tip="Haal weg" aria-label="Haal ${esc(d.naam)} weg">${ic("weg")}</button></li>`).join("");
     return `<p class="qnum">Uitgangspunten · stap 1 van 2</p>
-      <h2 class="qtext">Is er al documentatie, of wil je het baseren op een bestaande aanbesteding?</h2>
+      <h2 class="qtext">Is er aanvullende documentatie, of wil je het baseren op een eerdere aanbesteding?</h2>
       <p class="lead">Beide zijn optioneel. Heb je geen van beide, ga dan door: je beantwoordt de vragen dan zelf. <button class="link" data-view="hoe">Zo werkt het</button></p>
       <div class="tweeluik">
         <section class="kaart">
-          <h3>${ic("upload")} Documentatie</h3>
+          <h3>${ic("upload")} Aanvullende documentatie</h3>
           <p class="muted small">Bijvoorbeeld een inkoopstrategie, een marktverkenning of een concept van het Programma van Eisen.</p>
           <label class="dropzone" id="dropzone"><input type="file" id="doc-upload" class="verborgen" multiple>
             ${ic("upload")}<span><b>Kies bestanden</b> of sleep ze hierheen</span></label>
@@ -407,10 +407,10 @@
           <p class="small muted">De tool leest de inhoud nog niet: we bewaren alleen de naam, en die komt als bijlage in je dossier. De vragen beantwoord je zelf.</p>
         </section>
         <section class="kaart">
-          <h3>${ic("archief")} Bestaande aanbesteding</h3>
+          <h3>${ic("archief")} Eerdere aanbesteding</h3>
           <p class="muted small">Kies er een uit het archief die op de jouwe lijkt. De antwoorden staan dan als voorstel klaar bij de vragen; jij bevestigt of wijzigt ze.</p>
           ${lijst.length ? `<div class="docrij klein">${lijst.map((c) => docKaart(c, `data-casus="${c.id}"`, state.casus === c.id)).join("")}</div>
-            <p class="small">${state.casus ? `<button class="link" data-casus="">Toch geen bestaande aanbesteding</button> · ` : ""}<button class="link" data-view="archief">Bekijk ze in het archief</button></p>`
+            <p class="small">${state.casus ? `<button class="link" data-casus="">Toch geen eerdere aanbesteding</button> · ` : ""}<button class="link" data-view="archief">Bekijk ze in het archief</button></p>`
             : `<p class="muted">Het archief van je organisatie is nog leeg.</p>`}
         </section>
       </div>
@@ -424,9 +424,9 @@
     return `<p class="qnum">Uitgangspunten · stap 2 van 2</p>
       <h2 class="qtext" id="seal-vraag">Heb je het SEAL-niveau al bepaald? <span class="tip" tabindex="0" data-tip="SEAL zegt hoe zwaar de eisen aan soevereiniteit zijn, van 1 (juridisch) tot 4 (volledig)." data-meer="seal" aria-label="Wat is SEAL?">i</span></h2>
       <p class="lead">Bijvoorbeeld met de DACC-tool. Zo niet, dan stellen we na de vragen een niveau voor en leg jij het vast.</p>
-      <div class="schaal vijf" id="seals" role="group" aria-labelledby="seal-vraag">${Object.entries(D.seal.niveaus).map(([s, d]) =>
-        `<button class="${state.seal === s ? "on" : ""}" data-seal="${s}" aria-pressed="${state.seal === s}"><b>${s}</b><span>${esc(d.titel)}</span></button>`).join("")}
-        <button class="nee ${nee ? "on" : ""}" data-seal="" aria-pressed="${nee}"><b>Nee</b><span>Stel na de vragen een niveau voor</span></button></div>
+      <div class="schaal vijf" id="seals" role="group" aria-labelledby="seal-vraag"><button class="nee ${nee ? "on" : ""}" data-seal="" aria-pressed="${nee}"><b>Nee</b><span>Stel na de vragen een niveau voor</span></button>
+        ${Object.entries(D.seal.niveaus).map(([s, d]) =>
+        `<button class="${state.seal === s ? "on" : ""}" data-seal="${s}" aria-pressed="${state.seal === s}"><b>${s}</b><span>${esc(d.titel)}</span></button>`).join("")}</div>
       <p class="seal-uitleg" id="seal-uitleg">${n ? `<b>${esc(n.titel)}.</b> ${esc(n.uitleg)}` : nee ? "Na de laatste vraag zie je een voorstel uit je antwoorden, met de reden erbij." : ""}</p>
       <div class="nav"><button class="ghost" data-actie="start-vorige">Vorige</button>
         <button class="primary" data-actie="start-volgende">Volgende: processen</button></div>`;
@@ -462,8 +462,8 @@
     const opts = (v) => v.soort === "score" ? [1, 2, 3, 4, 5] : v.soort === "jnw" ? ["ja", "nee", "weet-ik-niet"] : v.opties || [];
     const veld = (i, p, k, v) => v.soort === "tekst"
       ? `<label>${esc(v.label)}<input type="text" data-ti="${i}" data-tveld="${k}" value="${esc(p[k] || "")}" placeholder="bijvoorbeeld Jeugdzorgdossiers"></label>`
-      : `<label>${esc(v.label)}<select data-ti="${i}" data-tveld="${k}"><option value="">niet ingevuld</option>${opts(v).map((o) =>
-        `<option value="${o}" ${String(p[k]) === String(o) ? "selected" : ""}>${esc(String(o).replace(/-/g, " "))}</option>`).join("")}</select></label>`;
+      : `<div class="tveld"><span>${esc(v.label)}</span><span class="keuzes ${v.soort === "score" ? "cijfers" : ""}" role="radiogroup" aria-label="${esc(v.label)}">${opts(v).map((o) =>
+        `<label class="keus"><input type="radio" name="t${i}-${k}" data-ti="${i}" data-tveld="${k}" value="${o}" ${String(p[k]) === String(o) ? 'checked data-aan="1"' : ""}><span>${esc(String(o).replace(/-/g, " "))}</span></label>`).join("")}</span></div>`;
     $("#toets-processen").innerHTML = state.toets.map((p, i) => `<fieldset class="tproces"><legend>Proces ${i + 1}</legend>
         <div class="tvelden">${velden.map(([k, v]) => veld(i, p, k, v)).join("")}</div>
         <button class="link small" data-toetsweg="${i}">Verwijder dit proces</button></fieldset>`).join("") +
@@ -554,9 +554,11 @@
   const wachtOp = (v) => v.onzeker.filter((q) => window.Omgeving && window.Omgeving.ligtBijNaam(q));
   function sealStapHTML(s = stroom()) {
     const sa = D.seal_afleiding;
-    const v = E.sealVoorstel(s.antw);
-    const p = sa.profielen[v.profiel];
     const perProces = procesLijst();
+    // Met meer processen gaat de uitleg over het zwaarste proces: daar komt het niveau van de aanbesteding vandaan.
+    const zwaarst = perProces && perProces.reduce((a, b) => (E.sealVoorstel({ ...s.antw, ...b.antwoorden }).seal > E.sealVoorstel({ ...s.antw, ...a.antwoorden }).seal ? b : a));
+    const v = E.sealVoorstel(zwaarst ? { ...s.antw, ...zwaarst.antwoorden } : s.antw);
+    const p = sa.profielen[v.profiel];
     const keuze = perProces ? hoogste(procesKeuzes(s.antw)) : state.sealKeuze || v.seal;
     const afwijkend = perProces ? Object.entries(procesKeuzes(s.antw)).some(([n, k]) => procesVoorstellen(s.antw)[n] !== k) : keuze !== v.seal;
     const casus = state.casus && CASUS[state.casus];
@@ -571,30 +573,50 @@
         <td>${r ? esc(r.waarom) : '<span class="muted">geen verzwarende factor</span>'}</td></tr>`;
     };
     const tabel = `<table class="stelknoppen"><caption class="verborgen">Stand per stelknop</caption>${Object.entries(sa.stelknoppen).map(rij).join("")}</table>`;
-    if (wacht.length) return `<p class="qnum">Laatste stap</p>
-      <h2 class="qtext" id="vraagtekst">Nog geen voorstel: wacht op ${esc(rollen.join(" en "))}</h2>
-      <p>${wacht.length === 1 ? "Eén toegewezen vraag bepaalt" : "Toegewezen vragen bepalen"} mee welk niveau past: ${vragen(wacht)}. Zodra ${wacht.length === 1 ? "die is" : "die zijn"} beantwoord, staat hier het voorstel en kun je het niveau vastleggen.</p>
-      <p class="small muted">De stand tot nu toe, uit de antwoorden die er al zijn (minstens ${esc(v.seal)}):</p>
-      ${tabel}
-      <div class="nav"><button class="ghost" data-actie="vorige">Vorige</button><button class="primary" disabled>Niveau vastleggen kan nog niet</button></div>`;
+    if (wacht.length) {
+      // Wat ontbreekt, bij wie, en waarom het telt: per vraag de stelknop die erdoor hoger kan uitkomen.
+      const knoppenVan = (q) => Object.entries(v.knoppen).filter(([, k]) => k.onzeker.includes(q)).map(([id]) => sa.stelknoppen[id].titel.toLowerCase());
+      return `<p class="qnum">Laatste stap: het SEAL-niveau</p>
+      <h2 class="qtext" id="vraagtekst">Het voorstel wacht op ${esc(rollen.join(" en "))}</h2>
+      <div class="wachtkaart">
+        <p><b>Wat ontbreekt nog?</b></p>
+        <ul>${wacht.map((q) => { const kn = knoppenVan(q); return `<li><b>${esc(labelVan(q))}</b> <span class="b open">ligt bij ${esc(window.Omgeving.ligtBijNaam(q))}</span>${kn.length ? `<br><span class="small muted">Kan de stelknop ${esc(kn.join(" en "))} hoger zetten, en daarmee het niveau.</span>` : ""}</li>`; }).join("")}</ul>
+        <p><b>Wat kun je nu doen?</b> Niets hoeft te wachten: bekijk het advies tot nu toe. Zodra ${wacht.length === 1 ? "het antwoord binnen is" : "de antwoorden binnen zijn"}, staat hier het voorstel en leg je het niveau vast. Kom je terug op deze pagina, dan ververst hij vanzelf.</p>
+        <p class="small muted">Met de antwoorden die er al zijn, wordt het minstens ${esc(v.seal)}.</p>
+      </div>
+      <details class="waarom"><summary>De stand van de zes stelknoppen tot nu toe</summary>${tabel}</details>
+      <div class="nav"><button class="ghost" data-actie="vorige">Vorige</button><button class="primary" data-actie="advies">Bekijk het advies tot nu toe</button></div>`;
+    }
     return `<p class="qnum">Laatste stap</p>
-      <h2 class="qtext" id="vraagtekst">Voorgesteld: ${esc(v.seal)}</h2>
+      <h2 class="qtext" id="vraagtekst">Voorgesteld: ${esc(v.seal)}${zwaarst ? ` <span class="muted small">(zwaarste proces: ${esc(zwaarst.naam)})</span>` : ""}</h2>
       <p>Uit je antwoorden volgt profiel ${v.profiel} (${esc(p.titel.toLowerCase())}) van de SVB. Dat past bij ${esc(v.seal)}, ${esc(kleineLetter(D.seal.niveaus[v.seal].titel))}. <span class="tip" tabindex="0" data-tip="${esc(`Profiel ${v.profiel}: ${p.uitleg}`)}" aria-label="Wat betekent dit profiel?">i</span></p>
       <p class="reden-profiel"><b>Waarom ${v.profiel}?</b> ${esc(profielReden(v))}</p>
       ${tabel}
       ${zelf.length ? `<p class="vervolg"><b>Het kan hoger uitkomen.</b> Je antwoordde "weet ik niet" bij ${vragen(zelf)}. Zoek dat uit voordat je het niveau vastlegt.</p>` : ""}
       ${perProcesHTML(s)}
       ${!perProces && s.antw.processen_verschillend === true ? `<p class="proceshint">Dit niveau geldt voor het zwaarste proces. De lichtere processen kunnen een lager niveau hebben; in het advies staat hoe je daarmee omgaat.</p>` : ""}
-      ${casus ? `<p class="small muted">In de bestaande aanbesteding ging het team uit van ${esc(casus.seal)}.</p>` : ""}
+      ${casus ? `<p class="small muted">In de eerdere aanbesteding ging het team uit van ${esc(casus.seal)}.</p>` : ""}
       ${perProces ? "" : `<h3 class="stap">Welk niveau leg je vast?</h3>
       <div class="schaal" role="group" aria-label="SEAL-niveau">${Object.entries(D.seal.niveaus).map(([n, d]) =>
         `<button class="${keuze === n ? "on" : ""} ${n === v.seal ? "voorstel" : ""}" data-sealkeuze="${n}" aria-pressed="${keuze === n}"><b>${n}</b><span>${n === v.seal ? "voorstel" : esc(d.titel)}</span></button>`).join("")}</div>`}
-      ${afwijkend ? `<label class="reden">Waarom wijk je af van het voorstel? <span class="muted">(komt in je verantwoording)</span><input type="text" id="seal-reden" value="${esc(state.sealReden)}"></label>` : ""}
-      <div class="nav"><button class="ghost" data-actie="vorige">Vorige</button><button class="primary" data-actie="seal-bevestig">${perProces ? "Leg de niveaus per proces vast en bekijk het advies" : `Leg ${esc(keuze)} vast en bekijk het advies`}</button></div>
+      ${afwijkend ? afwijkingHTML(s, v, keuze) : ""}
+      <div class="nav"><button class="ghost" data-actie="vorige">Vorige</button><button class="primary" data-actie="seal-bevestig" ${afwijkend && !state.sealReden.trim() ? "disabled" : ""}>${perProces ? "Leg de niveaus per proces vast en bekijk het advies" : `Leg ${esc(keuze)} vast en bekijk het advies`}</button></div>
       <details class="waarom"><summary>Hoe komen we hierop?</summary>
         <p>De SVB beoordeelt zes stelknoppen, elk op vier standen. Stand 3 betekent profiel B, stand 4 profiel C; staan ${sa.samenloop} of meer stelknoppen op stand 2, dan is het ook profiel B. Profiel A past bij SEAL-2, B bij SEAL-3, C selectief bij SEAL-4 (${bronNaam(sa.bron.source)}, ${esc(sa.bron.locator)}).</p>
         <p class="small muted">Keuzes van het team, niet van de bron: welke antwoorden een stelknop op welke stand zetten, de drempel voor samenloop, en dat we SEAL-1 nooit voorstellen (de SVB koppelt er geen profiel aan). Het blijft een voorstel: het SEAL-niveau volgt niet automatisch uit een classificatie, het gaat om deze dienst.</p>
       </details>`;
+  }
+
+  // Afwijken van het voorstel: één verantwoording voor de hele aanbesteding, ook als je bij meer processen afwijkt.
+  // Zonder verantwoording kun je niet vastleggen; ze komt in het advies en in de kopie voor het dossier.
+  function afwijkingHTML(s, v, keuze) {
+    const lijst = procesLijst()
+      ? Object.entries(procesKeuzes(s.antw)).filter(([n, k]) => procesVoorstellen(s.antw)[n] !== k).map(([n, k]) => `${esc(n)}: ${esc(k)} in plaats van ${esc(procesVoorstellen(s.antw)[n])}`)
+      : [`${esc(keuze)} in plaats van ${esc(v.seal)}`];
+    return `<div class="afwijking-stap"><p><b>Je wijkt af van het voorstel.</b> ${lijst.join("; ")}.</p>
+      <label class="reden">Waarom? <span class="muted">Eén verantwoording voor de hele aanbesteding${procesLijst() ? ", niet per proces" : ""}. Ze komt in je advies en je dossier.</span>
+        <textarea id="seal-reden" rows="3" required placeholder="Bijvoorbeeld: het bestuur heeft voor alle zaaksystemen SEAL-4 vastgesteld.">${esc(state.sealReden)}</textarea></label>
+      <p class="small muted" id="seal-reden-hint">${state.sealReden.trim() ? "" : "Vul een verantwoording in om het niveau vast te leggen."}</p></div>`;
   }
 
   // Per proces (uit de classificatietoets, minstens twee): een eigen SEAL-voorstel en een eigen vastgelegd niveau.
@@ -681,6 +703,7 @@
     const na = stroom();
     const effect = effectBerekenen(q, oud, E.advies(na.antw));
     bewaar();
+    bewaardMelding(window.Omgeving ? "bezig" : "klaar", q);
     if (!wijzigt) return volgende(effect);
     const volNa = volledigeStroom();
     effect.vervallen = volVoor.beantwoord.filter((x) => !volNa.beantwoord.includes(x));
@@ -691,6 +714,19 @@
     if (!state.huidig) return naarEinde("Antwoord gewijzigd, het advies is bijgewerkt");
     renderVraag();
     window.scrollTo({ top: 0 });
+  }
+
+  // Na elk antwoord: zichtbaar dat het bewaard is. Zonder server meteen (deze browser); onder de server meldt
+  // omgeving.js "bezig" en daarna "klaar" of "fout", als de server het heeft.
+  function bewaardMelding(stand, q = state.laatsteQ) {
+    const el = $("#bewaard");
+    if (!el) return;
+    state.laatsteQ = q;
+    const tijd = new Date().toLocaleTimeString("nl-NL", { hour: "2-digit", minute: "2-digit" });
+    const wat = q && D.vragen[q] ? `Je antwoord bij "${kleineLetter(D.vragen[q].kort)}"` : "Je antwoord";
+    el.className = `bewaard ${stand}`;
+    el.textContent = stand === "bezig" ? `${wat} wordt bewaard…` : stand === "fout" ? `${wat} is niet bewaard. Probeer het opnieuw.`
+      : `${wat} is bewaard${window.Omgeving ? "" : " in deze browser"}, ${tijd}.`;
   }
 
   function volgende(effect = null) {
@@ -880,11 +916,11 @@
     return jij;
   }
 
-  // Wat je bij de uitgangspunten meegaf: de bestaande aanbesteding en de namen van de documenten. Platte tekst.
+  // Wat je bij de uitgangspunten meegaf: de eerdere aanbesteding en de namen van de documenten. Platte tekst.
   function uitgangspunten() {
     return [
-      ...(state.casus && CASUS[state.casus] ? [`Gebaseerd op een bestaande aanbesteding uit het archief: ${CASUS[state.casus].naam}`] : []),
-      ...(state.documenten.length ? [`Documentatie (niet door de tool gelezen): ${state.documenten.map((d) => d.naam).join(", ")}`] : []),
+      ...(state.casus && CASUS[state.casus] ? [`Gebaseerd op een eerdere aanbesteding uit het archief: ${CASUS[state.casus].naam}`] : []),
+      ...(state.documenten.length ? [`Aanvullende documentatie (niet door de tool gelezen): ${state.documenten.map((d) => d.naam).join(", ")}`] : []),
     ];
   }
 
@@ -951,6 +987,7 @@
     } else if (s.volgende || t.open) {
       html += `<div class="waarschuwing"><b>Nog niet compleet.</b> ${meervoud(t.open, "onderdeel is", "onderdelen zijn")} nog niet besloten. <button class="link" data-tab="open">Bekijk wat je moet uitzoeken</button>${s.volgende ? ` of <button class="link" data-actie="verder">beantwoord ${(() => { const n = openVragen().length, nw = nogNieuw().length; return nw ? `de ${meervoud(nw, "nieuwe vraag", "nieuwe vragen")} door je wijziging` : `de ${meervoud(n, "vraag", "vragen")} die nog open ${n === 1 ? "staat" : "staan"}`; })()}</button>` : ""}.</div>`;
     }
+    html += procesInzichtHTML(s);
     html += verschilPerProcesHTML(s);
     html += `<div class="tabs" role="tablist">${tabs.map((x) =>
       `<button role="tab" aria-selected="${state.tab === x.id}" class="${state.tab === x.id ? "on" : ""} ${x.cls || ""}" data-tab="${x.id}">${esc(x.titel)}${x.n != null ? `<span class="n">${x.n}</span>` : ""}</button>`).join("")}</div>`;
@@ -985,13 +1022,13 @@
         <ul class="lijst">${open.map((bid) => {
           const bes = res[bid];
           const b = D.bouwstenen[bid];
-          return `<li><b>${esc(b.titel)}</b><br>Hangt af van: ${bes.ontbreekt.map((q) => q === "seal" ? `SEAL-niveau <button class="link small" data-actie="seal-wijzig">leg vast</button>` : `${esc(D.vragen[q].kort)}${window.Omgeving ? window.Omgeving.ligtBij(q) : ""} <button class="link small" data-ga="${q}">beantwoord</button>`).join(", ")}.
-            Mogelijke uitkomst: ${bes.mogelijk.map((m) => variantHTML(b, m)).join(", ")}${bes.mogelijk.length ? ", of" : ""} niet nodig.${beslistabel(b, bes)}</li>`;
+          return `<li><details class="rij"><summary><b>${esc(b.titel)}</b></summary>Hangt af van: ${bes.ontbreekt.map((q) => q === "seal" ? `SEAL-niveau <button class="link small" data-actie="seal-wijzig">leg vast</button>` : `${esc(D.vragen[q].kort)}${window.Omgeving ? window.Omgeving.ligtBij(q) : ""} <button class="link small" data-ga="${q}">beantwoord</button>`).join(", ")}.
+            Mogelijke uitkomst: ${bes.mogelijk.map((m) => variantHTML(b, m)).join(", ")}${bes.mogelijk.length ? ", of" : ""} niet nodig.${beslistabel(b, bes)}</details></li>`;
         }).join("")}</ul></article></div>`);
     }
     html += paneel("niet", `<div class="blad"><article class="papier" style="grid-column:1/-1"><h3>Overwogen en niet nodig</h3>
       <p class="suitleg">Elk onderdeel is bekeken; dit zijn de onderdelen die bij jouw inkoop niet nodig zijn, met de reden. Zet dit in je aanbestedingsdossier als verantwoording.</p>
-      <ul class="lijst">${niet.map((bid) => `<li><b>${esc(D.bouwstenen[bid].titel)}</b><br><span class="muted">${esc(res[bid].waarom)}</span>${beslistabel(D.bouwstenen[bid], res[bid])}</li>`).join("")}</ul></article></div>`);
+      <ul class="lijst">${niet.map((bid) => `<li><details class="rij"><summary><b>${esc(D.bouwstenen[bid].titel)}</b></summary><span class="muted">${esc(res[bid].waarom)}</span>${beslistabel(D.bouwstenen[bid], res[bid])}</details></li>`).join("")}</ul></article></div>`);
     html += paneel("verantwoording", `<div class="blad"><article class="papier" style="grid-column:1/-1">${antwoordenHTML()}${bronnenHTML(res)}
       <p class="small muted" style="margin-top:28px">Dit advies komt uit vaste beslisregels (bouwstenen.yaml), niet uit een taalmodel: dezelfde antwoorden geven altijd hetzelfde advies. De teksten zijn concepten; laat ze nalezen voor je ze gebruikt.</p></article></div>`);
     $("#v-advies").innerHTML = html;
@@ -1014,6 +1051,40 @@
     return `<details class="perproces-advies"><summary><b>Verschilt per proces</b>: ${meervoud(ids.length, "tekst", "teksten")}. De teksten hieronder volgen het zwaarste proces; met de afbakening beperk je ze tot dat proces.</summary>
       <table class="perproces"><tr><th>Tekst</th>${lijst.map((p) => `<th>${esc(p.naam)} (${esc(state.sealPerProces[p.naam])})</th>`).join("")}</tr>
       ${ids.map((bid) => `<tr><td>${esc(kortTitel(D.bouwstenen[bid].titel))}</td>${lijst.map((p) => `<td>${uitkomst(bid, verschil[bid][p.naam])}</td>`).join("")}</tr>`).join("")}</table></details>`;
+  }
+
+  // Waarom komt elk proces op zijn niveau uit? Per proces de toetsuitslag, de zes stelknoppen en de reden van het
+  // profiel, naast elkaar. Rijen die verschillen, zijn gemarkeerd. Zo zie je ook waarom twee processen met een andere
+  // toets toch hetzelfde niveau krijgen: alleen de zwaarste stelknop telt (of de samenloop van stand 2).
+  function procesInzichtHTML(s) {
+    const lijst = state.sealPerProces && procesLijst();
+    if (!lijst) return "";
+    const sa = D.seal_afleiding;
+    const per = lijst.map((p, i) => ({ naam: p.naam, vast: state.sealPerProces[p.naam], sv: E.sealVoorstel({ ...s.antw, ...p.antwoorden }), t: state.toets[i] || {} }));
+    const groepen = {};
+    per.forEach((p) => (groepen[p.vast] ||= []).push(p));
+    const namen = (ps) => (ps.length > 1 ? `${ps.slice(0, -1).map((p) => p.naam).join(", ")} en ${ps.at(-1).naam}` : ps[0].naam);
+    const zinnen = Object.entries(groepen).filter(([, ps]) => ps.length > 1).map(([niveau, ps]) => {
+      const zelfde = new Set(ps.map((p) => profielReden(p.sv))).size === 1;
+      return `${esc(namen(ps))} komen allebei op ${esc(niveau)} uit, ${zelfde ? "om dezelfde reden" : "maar om een andere reden"}.`;
+    });
+    const rij = (titel, waarden, html = (w) => esc(w)) => {
+      const anders = new Set(waarden.map((w) => JSON.stringify(w))).size > 1;
+      return `<tr class="${anders ? "verschil" : ""}"><th scope="row">${esc(titel)}</th>${waarden.map((w) => `<td>${w == null || w === "" ? '<span class="muted">niet ingevuld</span>' : html(w)}</td>`).join("")}</tr>`;
+    };
+    const stand = (n) => `<span class="stand s${n}" aria-label="stand ${n} van 4">${[1, 2, 3, 4].map((i) => `<i class="${i <= n ? "aan" : ""}"></i>`).join("")}</span> ${n}`;
+    const toetsrij = (titel, veld) => rij(titel, per.map((p) => p.t[veld] ?? null));
+    return `<details class="perproces-advies inzicht"><summary><b>Waarom elk proces op zijn niveau uitkomt.</b> ${zinnen.length ? zinnen.join(" ") : per.map((p) => `${esc(p.naam)}: ${esc(p.vast)}`).join(", ") + "."}</summary>
+      <p class="small muted">Het niveau volgt uit de zwaarste stelknop: één op stand 4 geeft ${esc(sa.profielen.C.seal)}, één op stand 3 geeft ${esc(sa.profielen.B.seal)}, en ${sa.samenloop} of meer op stand 2 samen (samenloop) ook. Lagere stelknoppen tellen dan niet meer mee. Daardoor kunnen processen met een andere toets toch op hetzelfde niveau uitkomen. Gemarkeerde rijen verschillen.</p>
+      <div class="tabelrol"><table class="perproces inzicht-tabel"><thead><tr><th></th>${per.map((p) => `<th>${esc(p.naam)}<br><span class="kc-mini">${esc(p.vast)}</span>${p.vast !== p.sv.seal ? ` <span class="small muted">(voorstel ${esc(p.sv.seal)})</span>` : ""}</th>`).join("")}</tr></thead><tbody>
+        <tr class="kop"><th colspan="${per.length + 1}">Uit de classificatietoets</th></tr>
+        ${toetsrij("Kritikaliteit", "proceskritikaliteit")}${toetsrij("Beschikbaarheid (B)", "b")}${toetsrij("Integriteit (I)", "i")}${toetsrij("Vertrouwelijkheid (V)", "v")}
+        <tr class="kop"><th colspan="${per.length + 1}">De zes stelknoppen van de SVB</th></tr>
+        ${Object.entries(sa.stelknoppen).map(([k, kn]) => rij(kn.titel, per.map((p) => p.sv.knoppen[k].stand), stand)).join("")}
+        <tr class="kop"><th colspan="${per.length + 1}">Uitkomst</th></tr>
+        ${rij("Profiel", per.map((p) => p.sv.profiel))}
+        <tr><th scope="row">Waarom</th>${per.map((p) => `<td class="small">${esc(profielReden(p.sv))}</td>`).join("")}</tr>
+      </tbody></table></div></details>`;
   }
 
   function sealHerkomst() {
@@ -1085,8 +1156,9 @@
     const toetsTip = (titel, x, uitleg) => x
       ? `${titel}: ${x.waarde}${kb.processen.length > 1 ? ` (zwaarste proces: ${x.proces})` : ""}.\n${uitleg}`
       : `${titel}: niet ingevuld in de classificatietoets.\n${uitleg}`;
-    const cijfer = (letter, x, tekst, tip, cls = "") =>
-      `<span class="kc ${x ? "" : "leeg"} ${cls}" tabindex="0" data-tip="${esc(tip)}"><small>${letter}</small><b>${x ? esc(tekst) : "?"}</b></span>`;
+    // Wat nog niet is ingevuld, is geel met een vraagteken: net als de blokjes bij de processen.
+    const cijfer = (letter, x, tekst, tip) =>
+      `<span class="kc ${x ? "" : "leeg let"}" tabindex="0" data-tip="${esc(tip)}"><small>${letter}</small><b>${x ? esc(tekst) : "?"}</b></span>`;
     const kort = (w) => (w ? `${w}`.charAt(0).toUpperCase() + `${w}`.slice(1) : "");
     return `<div class="kader" role="group" aria-label="Uitgangspunten van dit advies">
       <div class="kcijfers">
@@ -1095,7 +1167,7 @@
         ${cijfer("K", kb.k, kort(kb.k && kb.k.waarde), toetsTip("Kritikaliteit", kb.k && { ...kb.k, waarde: kb.k.waarde }, "Hoe erg het is als het proces uitvalt: ondersteunend, kern of kritiek."))}
         ${cijfer("B", kb.b, kb.b && kb.b.waarde, toetsTip("Beschikbaarheid", kb.b, "Score 1 tot 5: hoe snel uitval schade geeft."))}
         ${cijfer("I", kb.i, kb.i && kb.i.waarde, toetsTip("Integriteit", kb.i, "Score 1 tot 5: hoe erg foute of gewijzigde gegevens zijn. Ter informatie: geen beslisregel gebruikt de I-score."))}
-        ${cijfer("V", kb.v, kort(kb.v && kb.v.waarde), toetsTip("Vertrouwelijkheid", kb.v, kb.v ? "Hoe gevoelig de gegevens zijn: openbaar, vertrouwelijk of geheim." : "Ontbreekt: er staat een actiepunt vóór publicatie voor."), kb.v ? "" : "let")}
+        ${cijfer("V", kb.v, kort(kb.v && kb.v.waarde), toetsTip("Vertrouwelijkheid", kb.v, kb.v ? "Hoe gevoelig de gegevens zijn: openbaar, vertrouwelijk of geheim." : "Ontbreekt: er staat een actiepunt vóór publicatie voor."))}
       </div>
       <div class="acties" role="group" aria-label="Acties voor dit advies">${[["kopieer-pve", "kopieer", "Kopieer voor PvE en overeenkomst: alleen de teksten, per stuk genummerd"], ["kopieer-dossier", "map", "Kopieer voor het dossier: met de reden, wat niet nodig is, je antwoorden en de stelknoppen"], ["print", "print", "Afdrukken"], ["vragen", "pen", "Antwoorden aanpassen"]]
         .map(([actie, icoon, tekst]) => `<button class="icoon klein" data-actie="${actie}" data-tip="${esc(tekst)}" aria-label="${esc(tekst)}">${ic(icoon)}</button>`).join("")}</div>
@@ -1166,14 +1238,14 @@
     if (window.innerWidth <= 960) k.scrollIntoView({ block: "start", behavior: "smooth" });
   }
 
-  // ---------------------------------------------------------------- archief: bestaande aanbestedingen
+  // ---------------------------------------------------------------- archief: eerdere aanbestedingen
   // Elke aanbesteding in het archief is een document: een voorblad, en per onderwerp de passage uit het stuk met in de
   // kantlijn het antwoord dat we daaruit voorstellen. Een aanbesteding stelt alleen antwoorden voor; jij bevestigt.
   function renderArchief() {
     const lijst = archiefLijst();
     const c = state.archiefOpen && lijst.find((x) => x.id === state.archiefOpen);
     $("#v-archief").innerHTML = c ? archiefDocumentHTML(c) : `<h2>Archief</h2>
-      <p class="lead">Bestaande aanbestedingen${window.Omgeving ? ` van ${esc(window.Omgeving.orgNaam())}` : ""}. Open er een om te lezen wat erin staat. Baseer je een nieuwe aanbesteding erop, dan staan de antwoorden als voorstel klaar bij de vragen.</p>
+      <p class="lead">Eerdere aanbestedingen${window.Omgeving ? ` van ${esc(window.Omgeving.orgNaam())}` : ""}. Open er een om te lezen wat erin staat. Baseer je een nieuwe aanbesteding erop, dan staan de antwoorden als voorstel klaar bij de vragen.</p>
       ${lijst.length ? `<div class="docrij">${lijst.map((x) => docKaart(x, `data-archief="${x.id}"`, state.casus === x.id)).join("")}</div>`
         : `<p class="kaart muted">Het archief is nog leeg. Je beantwoordt de vragen dan zelf.</p>`}`;
   }
@@ -1234,7 +1306,7 @@
       <dl>${afgeleid}</dl>
       <h3 id="u-open">Open punt en "weet ik niet"</h3>
       <p>"Weet ik niet" mag altijd. De bouwstenen die van dat antwoord afhangen, worden een <span class="b open">open</span> punt: je ziet welke vraag je nog moet uitzoeken en wat de mogelijke uitkomsten zijn. Een open punt hoort opgelost te zijn vóór publicatie.</p>
-      <h3 id="u-voorstel">Voorstel uit een bestaande aanbesteding</h3>
+      <h3 id="u-voorstel">Voorstel uit een eerdere aanbesteding</h3>
       <p>Kies je bij de uitgangspunten een aanbesteding uit het archief, dan stellen we per vraag een antwoord voor, met de zin waarop het is gebaseerd. Het telt pas als jij het bevestigt. Onder "Je antwoorden" zie je per antwoord of het van jou komt of een bevestigd voorstel is. (Later kan een AI deze voorstellen doen; het blijft een voorstel.)</p>
       <h3 id="u-nagelezen">Bronnen: nagelezen en nog niet nagelezen</h3>
       <p>Elke tekst rust op passages uit de bronnen (VNG, SVB, IBD, DICTU, GIBIT, wetten, rijksbeleid). <button class="b nagelezen">nagelezen</button> betekent dat het team de passage heeft gecontroleerd tegen de brontekst. <button class="b kandidaat">nog niet nagelezen</button> betekent dat de passage automatisch is ingelezen en door het team nog moet worden gecontroleerd. Vindplaats en naam staan erbij, zodat je het zelf kunt nakijken.</p>
@@ -1313,11 +1385,12 @@
   }
 
   // ---------------------------------------------------------------- kopiëren
-  function toast(t) {
+  function toast(t, ms = 1800) {
     const el = $("#toast");
     el.textContent = t;
     el.classList.add("aan");
-    setTimeout(() => el.classList.remove("aan"), 1800);
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => el.classList.remove("aan"), ms);
   }
 
   async function kopieer(tekst, melding) {
@@ -1403,14 +1476,17 @@
     const antw = stroom().antw;
     const v = E.sealVoorstel(antw);
     if (sealOpen() && wachtOp(v).length) return false;
-    const reden = $("#seal-reden") ? String($("#seal-reden").value || "").trim() : "";
+    const reden = String(state.sealReden || "").trim();
+    const zonderReden = () => { toast("Schrijf eerst waarom je afwijkt van het voorstel"); return false; };
     if (procesLijst()) {
       const keuzes = procesKeuzes(antw), voorstel = procesVoorstellen(antw);
       const af = Object.entries(keuzes).some(([n, k]) => voorstel[n] !== k);
-      Object.assign(state, { seal: hoogste(keuzes), sealPerProces: keuzes, sealBron: af ? "afwijkend" : "voorstel", sealReden: reden, sealVoorstel: hoogste(voorstel), sealKeuze: null, sealHerzien: false });
+      if (af && !reden) return zonderReden();
+      Object.assign(state, { seal: hoogste(keuzes), sealPerProces: keuzes, sealBron: af ? "afwijkend" : "voorstel", sealReden: af ? reden : "", sealVoorstel: hoogste(voorstel), sealKeuze: null, sealHerzien: false });
     } else {
       const keuze = state.sealKeuze || v.seal;
-      Object.assign(state, { seal: keuze, sealPerProces: null, sealBron: keuze === v.seal ? "voorstel" : "afwijkend", sealReden: reden, sealVoorstel: v.seal, sealKeuze: null, sealHerzien: false });
+      if (keuze !== v.seal && !reden) return zonderReden();
+      Object.assign(state, { seal: keuze, sealPerProces: null, sealBron: keuze === v.seal ? "voorstel" : "afwijkend", sealReden: keuze === v.seal ? "" : reden, sealVoorstel: v.seal, sealKeuze: null, sealHerzien: false });
     }
     bewaar();
     return true;
@@ -1545,10 +1621,15 @@
   // Actiepunten: afvinken, wie en wanneer. Bewaren zonder opnieuw te tekenen, zodat je gewoon door kunt typen.
   document.addEventListener("input", (ev) => {
     const el = ev.target;
-    if (el.id === "seal-reden") state.sealReden = el.value;
+    if (el.id === "seal-reden") {
+      state.sealReden = el.value;
+      const knop = $('[data-actie="seal-bevestig"]');
+      if (knop) knop.disabled = !el.value.trim();
+      $("#seal-reden-hint").textContent = el.value.trim() ? "" : "Vul een verantwoording in om het niveau vast te leggen.";
+    }
     if (el.dataset.tveld) {
       const p = state.toets[Number(el.dataset.ti)], k = el.dataset.tveld;
-      if (el.value === "") delete p[k]; else p[k] = D.toets.velden[k].soort === "score" ? Number(el.value) : el.value;
+      if (el.value === "" || (el.type === "radio" && !el.checked)) delete p[k]; else p[k] = D.toets.velden[k].soort === "score" ? Number(el.value) : el.value;
       bewaar();
       $("#toets-uitkomst").textContent = toetsSamenvatting();
       renderWizard();
@@ -1571,6 +1652,20 @@
     lijst.querySelector(".voortgang").textContent = `${k} van ${n} afgerond`;
     bewaar();
   });
+
+  // De toets zonder server: antwoorden zijn knoppen (radioknoppen). Nog eens klikken op het gekozen antwoord maakt het
+  // veld weer leeg.
+  document.addEventListener("click", (ev) => {
+    const r = ev.target;
+    if (r.tagName !== "INPUT" || r.type !== "radio" || !r.dataset.tveld) return;
+    const was = Boolean(r.dataset.aan);
+    document.querySelectorAll(`input[name="${r.name}"]`).forEach((x) => { delete x.dataset.aan; });
+    if (!was) { r.dataset.aan = "1"; return; }
+    r.checked = false;
+    r.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  // Afdrukken: de ingeklapte redenen (niet nodig, nog uitzoeken) moeten op papier staan.
+  window.addEventListener?.("beforeprint", () => document.querySelectorAll("details.rij").forEach((d) => { d.open = true; }));
 
   // Je antwoorden onder de vraag blijven open of dicht zoals je ze liet.
   document.addEventListener("toggle", (ev) => { if (ev.target.id === "antw-lijst") state.lijstOpen = ev.target.open; }, true);
@@ -1630,7 +1725,7 @@
         <li><b>De I-score (integriteit) wordt nergens gebruikt.</b> Geen regel kijkt ernaar. Hij staat wel in het profiel van het proces.</li>
         <li><b>V "vertrouwelijk" of "geheim" geeft geen voorstel.</b> Alleen V "openbaar" en de losse vragen V3 en V5 doen dat. Of iets gerubriceerd is, vraagt de tool altijd aan jou.</li>
         <li><b>Twee van de zes stelknoppen komen niet uit de toets.</b> Afhankelijkheid van de leverancier en exit hangen aan vragen over de dienst en de markt; die beantwoord je zelf.</li>
-        <li><b>Neem je de BIV over uit GEMMA</b>, dan zijn B3, V3 en V5 niet beantwoord: er komt dan geen voorstel voor burgerimpact en persoonsgegevens. De omrekening van de schaal van GEMMA (1 tot 3) staat in <code>gemma-biv.yaml</code>.</li>
+        <li><b>Neem je de BIV over uit GEMMA</b>, dan zijn de losse vragen daarover niet beantwoord (B3, en V3 en V5 als GEMMA ook de vertrouwelijkheid geeft): er komt dan geen voorstel voor burgerimpact en persoonsgegevens. Geeft GEMMA geen vertrouwelijkheid, dan beantwoord je die vragen wel. De omrekening van de schaal van GEMMA (1 tot 3) staat in <code>gemma-biv.yaml</code>.</li>
       </ul>
       <h4>Een regel aanpassen</h4>
       <p>De regels zijn gewone tekst in YAML: <code>{als: {b: [4, 5]}, dan: hoog, waarom: "..."}</code>. Wil je bijvoorbeeld dat een hoge I-score meetelt, dan voeg je in <code>toets-naar-vragen.yaml</code> een veld en een regel toe. Daarna draai je <code>python ui/build.py</code> en de tests; die controleren dat elke regel naar een bestaande vraag en een geldig antwoord wijst, en dat Python en de pagina hetzelfde uitrekenen. De tabellen hierboven veranderen mee. Welke stand bij welk antwoord hoort, is een keuze van het team en nog niet beoordeeld door een inkoper of CISO.</p>`;
@@ -1682,7 +1777,7 @@
 
   // Wat omgeving.js nodig heeft om een sessie van de server in deze pagina te zetten. Geen inhoud, geen beslisregels.
   window.Pilot = {
-    D, state, ga, merk, zonderNieuweStap, toast, renderVraag, beantwoord, extraActies, kbiv, kaderHTML, profielReden, antwoordTekst, metBegrippen, verantwoording, antwoordenHTML, aantalAntwoorden, dossierTekst, pveTekst, legSealVast, herzieSeal, sealStapHTML, bepaaldDoor, renderWizard, voortgang, uitgangspunten,
+    D, state, ga, merk, zonderNieuweStap, toast, bewaardMelding, procesInzichtHTML, renderVraag, beantwoord, openVragen, extraActies, kbiv, kaderHTML, profielReden, antwoordTekst, metBegrippen, verantwoording, antwoordenHTML, aantalAntwoorden, dossierTekst, pveTekst, legSealVast, herzieSeal, sealStapHTML, bepaaldDoor, renderWizard, voortgang, uitgangspunten,
     laad(d) {
       Object.assign(state, { startStap: 0, sealNee: false, bereikt: 0, laatste: "start", documenten: [], archiefOpen: null, seal: null, sealPerProces: null, sealBron: null, sealReden: "", sealVoorstel: null, casus: null, toets: [], antwoorden: {}, bevestigd: {}, acties: {}, huidig: null, effect: null, wijziging: null, sealKeuze: null, sealHerzien: false, tab: null, sel: {} }, d);
       if (state.casus && !CASUS[state.casus]) state.casus = null;
