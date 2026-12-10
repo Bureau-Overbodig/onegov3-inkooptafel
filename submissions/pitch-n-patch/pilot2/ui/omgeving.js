@@ -72,6 +72,29 @@
     // Het onderdeel Processen van de wizard.
     processen: () => probeer(() => toon(O.sessie ? "processen" : "sessies")),
     thuis: () => probeer(() => (O.ik ? toon("sessies") : P.ga("omgeving"))),
+    // Terug en vooruit in de browser (app.js): welke sessie en welk scherm hier bij de plek horen.
+    plek: () => ({ sessie: O.sessie ? O.sessie.id : null, scherm: P.state.view === "omgeving" ? O.scherm : null, pstap: P.state.view === "omgeving" && O.scherm === "processen" ? O.pstap : null }),
+    // Zet de sessie en het scherm van een plek terug. true: app.js toont verder zelf het scherm (start, vragen, advies).
+    async naarPlek(p) {
+      const o = p.omg || {};
+      if (!O.ik) { P.ga("omgeving"); return false; }
+      try {
+        if (o.sessie && (!O.sessie || O.sessie.id !== o.sessie)) {
+          await stuur();
+          const s = await api(`/api/sessie?id=${o.sessie}`);
+          neem(s);
+          inPagina(s);
+          O.open = null; O.gemma = null; O.verwerkingen = null; O.zoek = ""; O.pstap = 0;
+        }
+        if (p.view !== "omgeving") return true;
+        if (o.scherm === "processen") O.pstap = o.pstap || 0;
+        await toon(o.scherm || "sessies");
+      } catch {
+        P.toast("Die plek is er niet meer, of je hebt er geen toegang meer toe");
+        await toon("sessies");
+      }
+      return false;
+    },
     // Het soort organisatie volgt uit de omgeving. Voorstellen uit de toets doet app.js zelf, met state.toets.
     voorstel: (q) => { const v = O.sessie && O.sessie.voorstellen[q]; return v && v.omgeving ? v : null; },
     // Onder de antwoordknoppen: bij wie ligt deze vraag, en toewijzen.
@@ -549,7 +572,7 @@
     intrekken: async (q) => { await stuur(); neem(await api("/api/sessie/toewijzen", { id: O.sessie.id, vraag: q, rol: null })); if (!(q in O.sessie.antwoorden)) delete P.state.antwoorden[q]; P.renderVraag(); },
     antwoord: async (q, i) => { neem(await api("/api/sessie/bewaar", { id: O.sessie.id, antwoorden: { [q]: i === "onb" ? "onbekend" : opties(q)[+i][0] } })); P.toast("Antwoord bewaard"); render(); },
     // Vorige en Volgende binnen het onderdeel Processen; aan de randen ga je naar het onderdeel ervoor of erna.
-    pstap: (a) => { O.pstap = +a; O.open = null; render(); P.renderWizard(); window.scrollTo({ top: 0 }); },
+    pstap: (a) => { O.pstap = +a; O.open = null; render(); P.renderWizard(); window.scrollTo({ top: 0 }); P.merk(); },
     pvorige: () => { if (O.pstap === 0) { P.state.startStap = 1; return P.ga("start"); } return ACTIES.pstap(O.pstap - 1); },
     pvolgende: () => {
       if (O.pstap === 2 || !O.sessie.processen.length) return toon("vragen");
@@ -629,12 +652,13 @@
   window.addEventListener("pagehide", () => { stuur(); });
 
   // ---------------------------------------------------------------- start: is er een server?
-  api("/api/ik").then((d) => {
+  // Het eerste scherm vervangt de plek van het laden, zodat de eerste keer "terug" niet op een leeg begin uitkomt.
+  api("/api/ik").then((d) => P.zonderNieuweStap(async () => {
     window.Omgeving = haken;
     document.body.classList.add("met-omgeving");
     if (d.ik) return naInlog(d);
     O.orgs = d.organisaties;
     balk();
     P.ga("omgeving");
-  }).catch(() => { /* geen server: de pagina werkt los, zoals voorheen */ });
+  })).catch(() => { /* geen server: de pagina werkt los, zoals voorheen */ });
 })();
