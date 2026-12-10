@@ -1,38 +1,26 @@
-# Soevereiniteit in je aanbesteding
+# Eisenwijzer: pitch van team Pitch-n-Patch
 
-**Pitchdeck van team Pitch-n-Patch · tool: Eisenwijzer**
 OneGov #3 · Challenge 2 · Van beleid naar inkooptafel · 10 december 2026
 
-> Dit is de presentatie als tekst: 10 dia's, 3 minuten.
-> Per dia staat wat erop staat, en daaronder de spreektekst.
-> De cijfers zijn gemeten op commit `aee6d65`.
-> De opgemaakte versie is [`pitchdeck.pdf`](pitchdeck.pdf).
-
-| Dia | Titel | Tijd |
-|---|---|---|
-| 1 | Soevereiniteit in je aanbesteding | 10 s |
-| 2 | Het probleem | 20 s |
-| 3 | Wat we bieden | 20 s |
-| 4 | Hoe het werkt · 1 | 20 s |
-| 5 | Hoe het werkt · 2 | 15 s |
-| 6 | Hoe het werkt · 3 | 15 s |
-| 7 | Demo | 30 s |
-| 8 | Waarom je het advies durft over te nemen | 20 s |
-| 9 | Eerlijk over de grenzen | 15 s |
-| 10 | Vervolg | 15 s |
+> Dit is de pitch als tekst: 9 dia's in 3 minuten, plus een appendix voor vragen van de jury (telt niet mee voor het maximum).
+> Per dia staat wat erop staat, en daaronder de sprekersnotities.
+> De opgemaakte versie is [`pitchdeck.pdf`](pitchdeck.pdf). Op dia 4, 5 en 7 komt in de presentatie een gif; in de PDF staat daar een stilstaand beeld.
 
 ---
 
-## Dia 1. Soevereiniteit in je aanbesteding
+## Dia 1. Eisenwijzer
 
-*OneGov #3 · Challenge 2 · Van beleid naar inkooptafel*
+*OneGov hackathon #3 · Van beleid naar inkooptafel · Team Pitch-n-Patch*
 
-Een handvol vragen. Daarna weet je welke teksten over soevereiniteit in je aanbesteding horen, en waarom.
+- Weet wat je vraagt over soevereiniteit, en houd zelf de regie.
 
-*Onderaan:* Team Pitch-n-Patch · Eisenwijzer · 10 december 2026
+**Sprekersnotities**
 
-**Spreektekst (10 seconden)**
-Wij zijn team Pitch-n-Patch. Onze tool heet Eisenwijzer. Je beantwoordt een handvol vragen. Daarna weet je welke teksten over soevereiniteit in je aanbesteding horen, en waarom.
+*0:00 tot 0:10*
+- Wij zijn team Pitch-n-Patch, challenge 2.
+- Dit is de Eisenwijzer.
+- In één zin: een handvol vragen, en je weet welke soevereiniteitseisen in je aanbesteding horen, en waarom.
+- We laten vooral het product zien.
 
 ---
 
@@ -40,185 +28,300 @@ Wij zijn team Pitch-n-Patch. Onze tool heet Eisenwijzer. Je beantwoordt een hand
 
 *Het probleem*
 
-**De vraag van de inkoper**
 
-> “Ik koop BAG-software als SaaS in, met vier gemeenten. Welke soevereiniteitseisen horen erin, welke niet, en hoe verantwoord ik dat?”
+**66 bronnen, 370 passages**
+- Wetten, kaders en handreikingen. Vaak dubbel, soms tegenstrijdig, nooit geschreven voor één opdracht.
 
-- **66** bronnen: wetten, kaders en handreikingen
-- **370** passages, vaak dubbel en soms tegenstrijdig
+**Weinig tijd, kennis en/of geld**
+- Veel van deze eisen zijn voor inkopers nieuw. Ze kopiëren nu passages uit oude bestekken.
 
-Te veel opnemen is disproportioneel en jaagt leveranciers weg. Te weinig maakt je afhankelijk.
+**Te veel of te weinig**
+- Inkopers krijgen heel veel eisen, waarvan maar een paar relevant zijn. Te veel jaagt leveranciers weg, te weinig maakt je afhankelijk.
 
-*Onderaan:* Van strategie op papier naar een eis in het bestek.
+**Sprekersnotities**
 
-**Spreektekst (20 seconden)**
-Beleid is er genoeg. Wij telden 66 bronnen met 370 passages. Vaak dubbel, soms tegenstrijdig, en nooit geschreven voor één opdracht. Te veel opnemen jaagt leveranciers weg. Te weinig maakt je afhankelijk. De inkoper wil weten: wat hoort er in déze aanbesteding?
-
----
-
-## Dia 3. Een handvol vragen. Een advies dat leest als je aanbestedingsstuk.
-
-*Wat we bieden*
-
-1. **Uitgangspunten.** Optioneel: een aanbesteding uit het archief als voorstel, of een SEAL-niveau dat al vastligt.
-2. **Processen.** De classificatietoets per proces: kritikaliteit en BIV. De uitslag stelt antwoorden voor.
-3. **Vragen.** Hoogstens 20, één tegelijk. Alleen wat ertoe doet. “Weet ik niet” mag. Aan het eind stelt de tool een SEAL-niveau voor; jij legt het vast.
-4. **Advies.** Teksten voor je Programma van Eisen, gunningscriteria en overeenkomst. Plus wat niet nodig is, met de reden.
-
-*Onderaan:* Geen tool voor één persoon: elke vraag hoort bij een rol, zoals inkoop, CISO of proceseigenaar. Werkt offline, zonder server.
-
-**Spreektekst (20 seconden)**
-Dit bieden we, in vier delen: uitgangspunten, processen, hoogstens 20 vragen en het advies als document, met wat niet nodig is en waarom. De tool stelt een SEAL-niveau voor; jij legt het vast. Onze belangrijkste les: dit is geen tool voor één persoon. Elke vraag hoort bij een rol.
+*0:10 tot 0:20 (kort houden)*
+- Beleid over soevereiniteit is er genoeg, maar het vertaalt zich niet naar het bestek.
+- Wij telden 66 bronnen met 370 passages. Vaak dubbel, soms tegenstrijdig.
+- Inkopers hebben weinig tijd, kennis of geld, en deze eisen zijn nieuw.
+- Ze krijgen heel veel eisen, en maar een paar zijn relevant.
+- Door naar het product.
 
 ---
 
-## Dia 4. Begonnen bij het advies, niet bij de bronnen
+## Dia 3. Een handvol vragen, en je weet welke teksten erin horen en waarom
 
-*Hoe het werkt · 1*
+*Onze aanpak: deterministisch*
 
-**66** bronnen → **370** bronpassages → **299** over soevereiniteit → **44** bouwstenen, 57 teksten → **20** vragen
 
-**Les uit pilot 1**
-Beginnen bij de bronnen gaf 246 items. Bij 159 daarvan veranderde geen enkele vraag iets.
+**Bronnen werden regels**
+- 44 bouwstenen, zoals datalocatie, exitplan en escrow. Elk met een beslistabel in YAML, leesbaar en aan te passen.
 
-**Alleen soevereiniteit: vijf vragen**
-Wie kan erbij? Onder welk recht? Waar staan de gegevens? Kun je weg? Kun je doordraaien?
+**AI hielp lezen**
+- Een LLM hielp de bronnen lezen. Een module zoekt voorbeelden in echte aanbestedingen op TenderNed.
 
-*Onderaan:* Dezelfde eis uit verschillende bronnen wordt één bouwsteen. Een vraag bestaat alleen als hij ergens de uitkomst verandert.
+**Deterministisch: regels beslissen, mens kiest**
+- Bij het invullen komt geen AI kijken. Dezelfde antwoorden geven altijd hetzelfde advies, en dat bewijzen de tests.
 
-**Spreektekst (20 seconden)**
-Onze eerste pilot begon bij de bronnen. Dat gaf 246 items, en bij 159 daarvan veranderde geen enkele vraag iets. Dus begonnen we opnieuw, bij het advies. Van de 370 passages gaan er 299 over soevereiniteit. Die bundelden we in 44 bouwstenen. Daaruit volgen 20 vragen.
+**Sprekersnotities**
 
----
-
-## Dia 5. Elke tekst komt uit een beslistabel
-
-*Hoe het werkt · 2 · het exitplan bij de BAG-software (SEAL-2)*
-
-| Als | Dan | Bij deze casus |
-|---|---|---|
-| Gegevens bij leverancier en gevoelig | getest exitplan | klopt niet |
-| Gegevens bij leverancier en weinig alternatieven | getest exitplan | klopt niet |
-| **Gegevens bij leverancier** | **exitplan** | **klopt: dit wordt het** |
-| Anders | niet opnemen | niet meer bekeken |
-
-**In het advies, onder Overeenkomst**
-
-> “Opdrachtnemer levert een exitplan (gegevens, migratie, verwijdering met bewijs) en ondersteunt bij beëindiging de overstap naar opdrachtgever of een opvolger tegen vooraf afgesproken tarieven.”
-
-*Onderaan:* Een LLM hielp de bronnen lezen. Bij het invullen komt geen AI kijken: de regels beslissen, de mens kiest. Dezelfde antwoorden geven altijd hetzelfde advies.
-
-**Spreektekst (15 seconden)**
-Elke bouwsteen heeft een beslistabel, in leesbare regels. Hier het exitplan bij de BAG-software: de eerste regel die klopt, beslist. Een LLM hielp de bronnen lezen. Bij het invullen komt geen AI kijken: de regels beslissen, de mens kiest.
+*0:20 tot 0:35*
+- We hebben de bronnen vertaald naar regels: 44 bouwstenen, elk met een beslistabel.
+- Van 370 passages gaan er 299 over soevereiniteit; die bundelden we in 44 bouwstenen, daaruit volgen 20 vragen.
+- Een LLM hielp de bronnen lezen. Een module zoekt voorbeelden in echte aanbestedingen op TenderNed.
+- Bij het invullen beslist geen AI. De regels beslissen, de mens kiest.
+- Kernzin: het model is deterministisch. Dezelfde antwoorden geven altijd hetzelfde advies.
+- Daardoor is het uitlegbaar en toetsbaar: elke tekst heeft een regel en een bron, en tests leggen de uitkomst per casus vast.
 
 ---
 
-## Dia 6. Het SEAL-niveau volgt uit je antwoorden
+## Dia 4. Van vragen naar advies
 
-*Hoe het werkt · 3*
+*Scenario 1 · Gemeente Purmerend, BAG*
 
-- De tool stelt een niveau voor. Jij legt het vast. Wijk je af, dan noteer je waarom.
-- Zes stelknoppen van de SVB, elk met vier standen. De hoogste stand bepaalt het profiel.
-- Profiel A past bij SEAL-2, B bij SEAL-3, C bij SEAL-4.
+- Start met een eerdere BAG-aanbesteding als voorbeeld.
+- Vragen staan als voorstel klaar. Sanne (inkoper) bevestigt ze één voor één.
+- SEAL-2 vastleggen.
+- Advies met genummerde artikelen. Elk artikel: de regel in de beslistabel en de bron met vindplaats.
+- *Beeld:* Vraagscherm van de Eisenwijzer: voor wat voor organisatie koop je in, met een voorstel uit de eerdere BAG-aanbesteding
 
-**GGD forensische zorg: voorstel SEAL-3**
+**Sprekersnotities**
 
-| Stelknop | Stand | Door dit antwoord |
-|---|---|---|
-| **Gegevensgevoeligheid** | **3 van 4** | **bijzondere persoonsgegevens** |
-| **Continuïteit bij verstoring** | **3 van 4** | **ernstige gevolgen bij uitval** |
-| Directe burgerimpact | 1 van 4 | niet beantwoord in de casus |
-| Bedrijfskritikaliteit | 1 van 4 | geen verzwarende factor |
-| Leveranciersafhankelijkheid | 2 van 4 | gegevens in een keten |
-| Exit en uitwijk | 2 van 4 | weinig alternatieven |
-
-*Onderaan:* Vaste regels, geen taalmodel. Welke antwoorden welke stand geven, is een keuze van het team.
-
-**Spreektekst (15 seconden)**
-Het SEAL-niveau volgt ook uit je antwoorden, via de zes stelknoppen van de SVB. Bij de GGD staan twee knoppen op stand 3. Dat geeft profiel B, dus SEAL-3. De tool stelt voor, de inkoper beslist.
+*0:35 tot 1:05 (GIF loopt 30 s)*
+- Sanne, inkoper bij Purmerend, koopt namens vier gemeenten een BAG-applicatie in.
+- Ze start met een eerdere aanbesteding als voorbeeld; de antwoorden staan als voorstel klaar.
+- Ze bevestigt ze één voor één. Ze houdt de regie.
+- Het SEAL-niveau: SEAL-2, en ze legt het vast. (Staat het vooraf vast, zeg dan: het niveau ligt al vast uit de classificatie.)
+- Het advies: genummerde artikelen per aanbestedingsstuk.
+- Klik op een artikel: je ziet welke regel besliste en de bron met vindplaats. Zo kan ze het verdedigen.
 
 ---
 
-## Dia 7. Twee inkopen, twee adviezen
+## Dia 5. Andere scope, ander advies
 
-*Demo*
+*Scenario 2 · GGD Hollands Noorden, licenties via een reseller*
 
-### BAG-software als SaaS
+- Advies · Standaardprogrammatuur via een reseller · SEAL-2
+- 9opnemen
+- 0nog uit te zoeken
+- 35niet nodig, met reden
+- Datalocatie in de EER De leverancier heeft geen gegevens in handen.
+- Verwerkersovereenkomst Geen persoonsgegevens bij de leverancier.
+- Exitplan Bij licenties zonder toegang heb je de gegevens zelf; de export volstaat.
+- Escrow Geen maatwerk dat verloren gaat, genoeg alternatieven.
+- Weinig teksten: de software draait bij de GGD zelf.
+- Programma van Eisen: maar een paar artikelen.
+- Niet nodig: elk weggelaten onderdeel met een reden, voor het dossier.
 
-SEAL-2 · vier gemeenten samen · geen bijzondere persoonsgegevens
+**Sprekersnotities**
 
-**22** adviespunten na 17 vragen: 3 vooraf, 8 eisen, 1 gunningscriterium, 10 in de overeenkomst
-
-- **Erin:** datalocatie in de EER, de keten inzichtelijk, export in een open formaat, een exitplan.
-- **Niet nodig:** escrow (geen maatwerk, genoeg alternatieven) en eigen sleutelbeheer (geen hoog risico).
-
-### GGD forensische zorg
-
-SEAL-3 · bijzondere persoonsgegevens · uitval is ernstig
-
-**28** adviespunten na 16 vragen: 1 vooraf, 12 eisen, 4 gunningscriteria, 11 in de overeenkomst
-
-- **Komt erbij:** beheeromgeving in de EER, softwarestuklijst, uitwijk, escrow en vier gunningscriteria.
-- **Zwaarder:** beheer vanuit de EER is hier een eis. Bij de BAG is het een gunningscriterium.
-
-*Onderaan:* De volledige adviezen staan in de repository. Een casus stelt antwoorden voor; een mens bevestigt ze.
-
-**Spreektekst (30 seconden)**
-Twee inkopen, twee adviezen. BAG-software voor vier gemeenten: SEAL-2, 22 punten, sober. Escrow is niet nodig, want er is geen maatwerk en er zijn genoeg alternatieven. Forensische zorg bij een GGD: SEAL-3, bijzondere persoonsgegevens, 28 punten. Er komen acht bouwstenen bij, zoals een softwarestuklijst, uitwijk en escrow. En beheer vanuit de EER wordt een eis.
-
-*Is er tijd over?* Open dan Eisenwijzer en kies bij Uitgangspunten een van de twee uit het archief: “SaaS BAG-applicatie” of “Forensische applicatie”.
+*1:05 tot 1:25 (GIF loopt 20 s)*
+- Zelfde tool, heel andere inkoop: licenties via een reseller.
+- De software draait bij de GGD, dus geen datalocatie of exit bij de leverancier.
+- Het advies is kort: maar een paar artikelen.
+- Het tabblad Niet nodig: wat we bewust weglaten, en waarom. Dat is proportioneel, en verdedigbaar.
+- In de PDF staan de echte cijfers uit de tool: 9 opnemen, 35 niet nodig, elk met een reden.
 
 ---
 
-## Dia 8. Wat anderen doen, en wat de rechter zei
+## Dia 6. Twee echte inkoopvragen beantwoord
 
-*Waarom je het advies durft over te nemen*
+*Wat het oplevert*
 
-- **11** van de 19 teksten bij de BAG vragen andere overheden ook
-- **88** voorwaarden uit 11 echte aanbestedingen op TenderNed, als voorbeeld bij je tekst
-- **4** uitspraken bij de teksten, met wat ze voor jou betekenen
-- **268** tests. Python en de browser geven hetzelfde advies
+- 22
+- adviespunten na 17 vragen
 
-Eén klik bij elke tekst toont waarom, welke antwoorden het bepaalden, de beslistabel en de bron met vindplaats.
+**BAG-software als SaaS**
+- Vier gemeenten, openbare gegevens. Locatie in de EER, keten, exit. Geen sleutels bij de gemeente, geen escrow. 0 punten open.
+- 28
+- adviespunten na 16 vragen
 
-*Onderaan:* Een eigen module zoekt de voorwaarden in openbare aanbestedingen; een mens keurt elke treffer. Ook uit ARBIT-2022 en ARVODI-2025.
+**GGD forensische zorg**
+- Bijzondere persoonsgegevens, nichemarkt. Beheer vanuit de EER als eis, getest exitplan, escrow, SBOM.
+- BAG met het niveau vooraf vastgezet op SEAL-2. Zonder vast niveau stelt de tool SEAL-3 voor (appendix C).
 
-**Spreektekst (20 seconden)**
-Waarom durf je dit over te nemen? Bij elke tekst zie je hoe andere overheden het vragen, uit echte aanbestedingen op TenderNed. Bij de BAG vragen anderen 11 van de 19 teksten ook. Je ziet wat de rechter zei. En alles is getest, met 268 tests. Eén klik toont de reden en de bron.
+**Sprekersnotities**
+
+*1:25 tot 1:40 (realisatiekracht)*
+- Twee echte inkopen volledig beantwoord.
+- BAG: 22 punten na 17 vragen, sober: EER, keten, exit, geen escrow.
+- GGD forensisch: 28 punten na 16 vragen, zwaarder: beheer vanuit de EER, getest exitplan, escrow.
+- Zelfde tool, ander advies: proportioneel.
+- Als het SEAL-niveau ter sprake komt: zonder vast niveau stelt de tool voor de BAG SEAL-3 voor (appendix C).
 
 ---
 
-## Dia 9. Wat nog moet
+## Dia 7. Geen tool voor één persoon
+
+*Scenario 3 · Gemeente Amsterdam*
+
+- Sanne, Inkoop
+- Weet niet welke processen kritiek zijn. Wijst de vraag toe: "ligt bij CISO".
+- Karim, CISO
+- Ziet "Vragen voor CISO" en beantwoordt de vraag.
+- Sanne, Inkoop
+- Het open punt is weg, het advies is bijgewerkt.
+- Logboek
+- Wie, wanneer, oud antwoord en nieuw antwoord.
+- Sanne, Inkoop wijst de vraag over kritieke processen met één klik toe aan de CISO.
+- Karim, CISO ziet "Vragen voor CISO" en beantwoordt hem.
+- Terug bij Sanne: het open punt is weg, het advies is bijgewerkt.
+- Logboek: wie, wanneer, oud en nieuw.
+
+**Sprekersnotities**
+
+*1:40 tot 2:05 (GIF loopt 25 s)*
+- Ons belangrijkste inzicht: dit is geen tool voor één persoon.
+- Inkoper, CISO, informatiemanager en jurist weten en beslissen elk iets anders.
+- Sanne weet niet welke processen kritiek zijn, dus ze wijst die vraag toe aan de CISO.
+- Karim beantwoordt hem; bij Sanne is het open punt weg en het advies bijgewerkt.
+- Het logboek laat zien wie wat besliste: dat is je verantwoording.
+- Let op: de omgeving per organisatie is een demo, met fictieve medewerkers.
+
+---
+
+## Dia 8. Wat nog niet af is, en wat we als eerste doen
 
 *Eerlijk over de grenzen*
 
-| | |
-|---|---|
-| **Voorlopig** | Wij zijn geen inkoopjuristen. De regels en de gouden adviezen schreef hetzelfde team, met AI. Een inkoper moet ze nog nalopen. |
-| **Concept** | De teksten zijn concepten. Van de 370 bronpassages zijn er 64 nagelezen. De uitspraken las nog geen jurist. |
-| **Te bespreken** | Het SEAL-voorstel valt bij de BAG-software een niveau hoger uit dan de casus: SEAL-3 in plaats van SEAL-2. De drempels zijn een eerste keuze. |
-| **Bewust anders** | EuroStack en het CADA-voorstel willen herkomst als knock-out. Wij maken er een gunningscriterium van (PIANOo). |
 
-*Onderaan:* De tool ondersteunt, de professional beslist. Herkomst van de leverancier is in dit model nooit een eis.
+**Beperkingen**
+- Wij zijn geen inkoopjuristen. De regels zijn opgesteld met een taalmodel; geen jurist heeft ze beoordeeld.
+- De tests zijn niet onafhankelijk: de gouden adviezen schreef hetzelfde team, met AI.
+- Het SEAL-voorstel valt bij de BAG een niveau hoger uit dan de casus. De drempels zijn een eerste keuze van het team.
 
-**Spreektekst (15 seconden)**
-Wat moet nog? Wij zijn geen inkoopjuristen. De regels en de voorbeeldadviezen schreef hetzelfde team, met AI; een inkoper moet ze nalopen. Bij de BAG-software valt het SEAL-voorstel een niveau hoger uit dan de casus. De tool ondersteunt, de professional beslist.
+**Wat we vragen**
+1. Een inkoper die de adviezen naloopt.
+2. De SVB over de drempels van de stelknoppen.
+3. Een jurist bij de regels en de uitspraken.
+
+**Sprekersnotities**
+
+*2:05 tot 2:35 (stuurt de vragen van de jury)*
+- Wij zijn geen inkoopjuristen. De regels zijn met een taalmodel opgesteld en nog door geen jurist beoordeeld.
+- Ze zijn wel inzichtelijk en aanpasbaar: elke regel is een beslistabel met bron, een expert past hem aan zonder code.
+- De tests zijn niet onafhankelijk: de gouden adviezen schreef hetzelfde team met AI.
+- Bij de BAG valt het SEAL-voorstel een niveau hoger uit dan de casus. De drempels zijn een eerste keuze.
+- Daarom vragen we: een inkoper die de adviezen naloopt, de SVB bij de drempels, een jurist bij de regels en uitspraken.
+- Alles op een rij in LIMITATIONS.md.
 
 ---
 
-## Dia 10. Wat we vragen
+## Dia 9. Nieuwe eisen zijn nieuwe regels, geen nieuwe tool.
 
-*Vervolg*
+*Breder dan vandaag*
 
-1. **Een inkoper die de adviezen naloopt.** De gouden adviezen wachten op een oordeel uit de praktijk.
-2. **De SVB over de drempels.** Welke antwoorden geven welke stand van de stelknoppen?
-3. **Een jurist bij de uitspraken.** De samenvattingen komen nu uit openbare commentaren.
+- Gisteren en vandaag was het soevereiniteit. Morgen misschien AI-cyberaanvallen of quantum. Eén overheid, één manier van vragen: van strategie op papier naar een eis in het bestek.
 
-Probeer het zelf: github.com/Bureau-Overbodig/onegov3-inkooptafel
+**Sprekersnotities**
 
-Open Eisenwijzer (pilot2/ui/index.html): werkt offline. Code Apache-2.0, data CC BY 4.0.
+*2:35 tot 3:00*
+- Hoe langer we bouwden, hoe algemener het platform werd.
+- Vandaag soevereiniteit, morgen misschien AI-cyberaanvallen of quantum.
+- Nieuwe eisen zijn nieuwe regels, geen nieuwe tool.
+- Open source, Apache-2.0, iedereen kan het hergebruiken.
+- Slot: samen inkopen, samen sterker. Dank je wel.
 
-*Onderaan:* Nieuwe eisen zijn nieuwe regels, geen nieuwe tool. Grip op digitaal begint bij wat je inkoopt. · Team Pitch-n-Patch
+---
 
-**Spreektekst (15 seconden)**
-Daarom vragen we drie dingen: een inkoper die de adviezen naloopt, de SVB bij de drempels, en een jurist bij de uitspraken. Vandaag is het soevereiniteit, morgen misschien quantum: nieuwe eisen zijn nieuwe regels, geen nieuwe tool. Alles staat open source op GitHub. Dank je wel.
+## Appendix. Achtergrond voor de vragen
+
+- Hoe het advies ontstaat · het SEAL-voorstel · cijfers en tests · draaien en hergebruik
+
+**Sprekersnotities**
+
+- Niet tonen in de pitch. Alleen voor vragen van de jury.
+- Deze dia's tellen niet mee voor het maximum van 10.
+
+---
+
+## Appendix A. Elke tekst heeft een reden en een bron
+
+- Precies deze tabel staat in het advies bij de tekst, onder "Wanneer komt dit erin?".
+- *Beeld:* Beslistabel voor het exitplan bij de BAG-casus: de derde regel klopt, dus een exitplan komt in de overeenkomst, met als reden VNG G09
+
+**Sprekersnotities**
+
+*Vraag: hoe beslist de tool over één tekst?*
+- Voorbeeld: het exitplan bij de BAG.
+- De regels worden van boven naar beneden bekeken; de eerste die klopt, beslist.
+- Hier: de leverancier heeft je gegevens, dus een exitplan in de overeenkomst, met reden en bron (VNG G09).
+- Dit is wat je in scenario 1 in de kantlijn ziet.
+
+---
+
+## Appendix B. Hoe het advies ontstaat
+
+- *Beeld:* Stroomschema: antwoorden gaan door een beslistabel per bouwsteen en leiden tot opnemen, open of niet nodig met reden
+
+**Sprekersnotities**
+
+*Vraag: hoe komt het advies tot stand?*
+- Antwoorden gaan door een beslistabel per bouwsteen.
+- Drie uitkomsten: opnemen, open (antwoord ontbreekt) of niet nodig met reden.
+- Zolang er iets open is, volgt de vraag die het beslist.
+- Geen vraag meer die iets beslist? Dan is het advies compleet.
+
+---
+
+## Appendix C. Het SEAL-niveau: voorstel, geen besluit
+
+| Stap | Hoe | Van wie |
+|---|---|---|
+| Zes stelknoppen, vier standen | Stand 3 geeft profiel B, stand 4 profiel C | SVB, Handreiking Soevereiniteitsprofielen §2.3-2.4 |
+| Samenloop | Drie of meer stelknoppen op stand 2 geven ook profiel B | Teamkeuze: de drempel van 3 |
+| Profiel naar SEAL | A is SEAL-2, B is SEAL-3, C is SEAL-4 | SVB |
+| Vastleggen | De inkoper legt het niveau vast; afwijken met reden | De inkoper |
+- BAG Purmerend: vier stelknoppen op stand 2, dus de tool stelt SEAL-3 voor. Het team schatte SEAL-2 in. Die spanning hoort bij de drempel; bijstellen staat in docs/wensen.md.
+
+**Sprekersnotities**
+
+*Vraag: waarom SEAL-3 bij de BAG en niet SEAL-2?*
+- Eén zin: vier stelknoppen staan op stand 2, en onze drempel voor samenloop is 3, dus profiel B, dus SEAL-3.
+- Stand 3 of 4 en profiel naar SEAL komen van de SVB; de drempel van 3 is onze keuze.
+- De inkoper legt het niveau altijd zelf vast, en kan met reden afwijken.
+- In de demo is het BAG-niveau vooraf vastgezet op SEAL-2.
+
+---
+
+## Appendix D. Wat er staat
+
+- 44
+- bouwstenen, 57 teksten
+- 20
+- vragen
+- 66
+- bronnen in het register
+- 268
+- tests in pilot 2, alle geslaagd
+- Model in YAML, motor in Python en JavaScript met een test op gelijke uitkomst. Pilot 1 was de voorstudie; pilot 2 is de inzending. Een module zoekt voorwaarden in echte aanbestedingen op TenderNed: 88 voorbeelden, nog niet door een inkoper gekeurd.
+
+**Sprekersnotities**
+
+*Vraag: hoeveel tests, en wat testen ze?*
+- 268 tests in pilot 2, allemaal geslaagd.
+- Ze toetsen het doel: alleen met de antwoorden een compleet en juist advies, per casus.
+- Python en JavaScript geven gegarandeerd hetzelfde advies (pariteitstest).
+- Pilot 1 was de voorstudie, pilot 2 is de inzending.
+- De TenderNed-module: 30 aanbestedingen opgehaald, 11 met voorwaarden over soevereiniteit; 88 voorwaarden als voorbeeld, nog niet gekeurd door een inkoper.
+
+---
+
+## Appendix E. Draaien en hergebruiken
+
+| Wat | Hoe |
+|---|---|
+| Tool openen | pilot2/ui/index.html, dubbelklik, werkt offline |
+| Tests | pytest -q tests in pilot2 |
+| Omgeving per organisatie | python server/app.py, alleen lokaal; fictieve medewerkers, geen echte inlog |
+| Nieuwe eis of bron | Een regel in YAML aanpassen, geen code; de tests laten zien wat verandert |
+| Licentie | Code Apache-2.0, data en documentatie CC BY 4.0, publieke repo |
+| Gegevens naar buiten | Alleen openbare stukken gingen naar een LLM |
+
+**Sprekersnotities**
+
+*Vraag: hoe draai ik het, en kan mijn organisatie het hergebruiken?*
+- Dubbelklik op pilot2/ui/index.html, werkt offline.
+- Nieuwe eis: een regel in YAML, geen code; de tests laten zien wat verandert.
+- Alleen openbare stukken gingen naar een LLM.
+- Code Apache-2.0, data CC BY 4.0, publieke repo.
