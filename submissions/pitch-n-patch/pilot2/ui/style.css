@@ -171,7 +171,7 @@ dl.begrippen dd { margin: 2px 0 0; }
 .kantlijn dl.begrippen dd { font-size: 14px; color: var(--muted); }
 @media print { #begrip-pop, .actie .link { display: none !important; } .actie { break-inside: avoid; } .begrip { text-decoration: none; } }
 .effect { margin: 0 0 22px; font-size: 15px; color: var(--muted); padding-left: 10px; border-left: 3px solid var(--line); }
-.onder { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--schaduw); font-size: 15px; }
+.onder { position: sticky; top: calc(var(--kop, 0px) + 16px); max-height: calc(100vh - var(--kop, 0px) - 32px); overflow: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--schaduw); font-size: 15px; }
 .onder h3 { font-size: 15.5px; margin: 16px 0 4px; }
 .onder ol { margin: 0 0 12px; padding: 0; list-style: none; }
 .onder li { padding: 6px 0; display: flex; gap: 10px; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); }
@@ -207,7 +207,7 @@ ol.artikelen > li { counter-increment: art; }
 .artikel .atitel { display: block; font-weight: 700; font-size: 15.5px; margin-bottom: 4px; }
 .artikel .atitel .var { font-weight: 400; color: var(--muted); }
 .artikel .atekst { display: block; font-family: var(--tekst); font-size: 18px; line-height: 1.6; }
-.kantlijn { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; font-size: 15.5px; padding: 4px 4px 24px; }
+.kantlijn { position: sticky; top: calc(var(--kop, 0px) + 16px); max-height: calc(100vh - var(--kop, 0px) - 32px); overflow: auto; font-size: 15.5px; padding: 4px 4px 24px; }
 .kantlijn h4 { font-size: 17px; margin: 0 0 2px; }
 .papier h4 { font-size: 16.5px; margin: 26px 0 4px; }
 .kantlijn .kmeta { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
@@ -282,7 +282,6 @@ dialog { max-width: min(760px, 92vw); max-height: 86vh; border: 0; border-radius
 dialog::backdrop { background: rgba(20,30,45,.45); }
 dialog h2 { font-size: 24px; }
 dialog h3 { margin-top: 20px; scroll-margin-top: 8px; }
-dialog .markeer { background: #fff1c2; border-radius: 4px; }
 dialog dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; font-size: 15.5px; }
 dialog dd { margin: 0; }
 .sluit { float: right; background: none; border: 0; font-size: 28px; line-height: 1; color: var(--muted); }
@@ -374,21 +373,34 @@ ul.omg-sessies { list-style: none; padding: 0; }
 .omg-gekozen li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; }
 #v-omgeving .kaart h4 { margin: 18px 0 6px; font-size: 15.5px; }
 /* Zoeken op "Zo werkt het". */
-.zoekbalk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 20px; position: sticky; top: 0; z-index: 5; padding: 10px 0; background: var(--desk); }
+.zoekbalk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 20px; position: sticky; top: var(--kop, 0px); z-index: 5; padding: 10px 0; background: var(--desk); }
 .zoekbalk input { flex: 1 1 320px; max-width: 520px; font: inherit; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
 mark.treffer { background: #fff1c2; color: inherit; border-radius: 3px; padding: 0 1px; }
 mark.treffer.hier { background: #f2c94c; }
-/* De hulppagina: inhoudsopgave links, tekst rechts. */
+/* De uitleg: inhoudsopgave links (blijft staan bij het scrollen, markeert waar je bent), tekst rechts. */
 .hulpblad { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: start; }
-.inhoud { position: sticky; top: 16px; font-size: 14.5px; }
-.inhoud ol { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 2px; border-left: 2px solid var(--line); }
+.inhoud { position: sticky; top: calc(var(--kop, 0px) + 16px); max-height: calc(100vh - var(--kop, 0px) - 32px); overflow-y: auto; font-size: 14.5px; }
+.inhoud .inhoud-groep { margin: 16px 0 0; font-weight: 700; }
+.inhoud .inhoud-groep a { padding-left: 0; border: 0; margin: 0; color: var(--ink); }
+.inhoud ol { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; border-left: 2px solid var(--line); }
 .inhoud a { display: block; padding: 4px 12px; margin-left: -2px; border-left: 2px solid transparent; color: var(--muted); text-decoration: none; }
-.inhoud a:hover { color: var(--accent); border-left-color: var(--accent); }
-.hulptekst { max-width: 76ch; }
-.hulptekst h3 { margin-top: 28px; scroll-margin-top: 16px; }
+.inhoud a:hover, .inhoud a.hier { color: var(--accent); border-left-color: var(--accent); }
+.inhoud a.hier { font-weight: 700; }
+.hulptekst { min-width: 0; }
+.hulptekst > p, .hulptekst > dl, .hulptekst > ul, .hulptekst > .zoekbalk { max-width: 80ch; }
+.hulptekst h2, .hulptekst h3 { scroll-margin-top: calc(var(--kop, 0px) + 84px); }
+.hulptekst h2 + .zoekbalk { margin-top: 0; }
+#uitleg-tekst { margin-top: 48px; padding-top: 8px; border-top: 1px solid var(--line); }
+#uitleg-tekst > * { max-width: 80ch; }
+.hulptekst h3 { margin-top: 28px; }
 .hulptekst dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; font-size: 15.5px; }
 .hulptekst dd { margin: 0; }
-@media (max-width: 900px) { .hulpblad { grid-template-columns: 1fr; } .inhoud { position: static; } }
+.markeer { background: #fff1c2; border-radius: 4px; transition: background .4s; }
+.terug { display: inline-flex; align-items: center; gap: 8px; }
+#hoe-terug:empty { display: none; }
+.zoekbalk { border-bottom: 1px solid var(--line); }
+#begrip-pop .meer { display: block; margin-top: 8px; }
+@media (max-width: 900px) { .hulpblad { grid-template-columns: 1fr; } .inhoud { position: static; max-height: none; } }
 /* De uitkomst van de toets als vier meters: kritikaliteit, B, I en V. De waarde staat er altijd in woorden bij. */
 .kbiv { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 12px 0; }
 .meter { display: grid; gap: 4px; align-content: start; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--desk); }
@@ -481,7 +493,7 @@ h2 .tip { vertical-align: 5px; }
 
 /* Advies: SEAL en K-BIV vast rechtsboven, met de acties eronder. Blijft staan als je scrolt. */
 @media screen { .afbakening { display: none; } }
-.kader { float: right; position: sticky; top: 12px; z-index: 6; margin: 0 0 12px 24px; display: grid; gap: 8px; justify-items: end; }
+.kader { float: right; position: sticky; top: calc(var(--kop, 0px) + 12px); z-index: 6; margin: 0 0 12px 24px; display: grid; gap: 8px; justify-items: end; }
 .kcijfers { display: flex; align-items: stretch; gap: 4px; padding: 5px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 4px 16px rgba(24,33,43,.08); }
 .kc { display: grid; justify-items: center; min-width: 40px; padding: 3px 8px; border: 0; border-radius: 8px; background: none; cursor: help; line-height: 1.15; }
 .kc small { font-size: 11px; font-weight: 700; color: var(--faint); letter-spacing: .04em; }
@@ -526,7 +538,7 @@ details.pop > summary span:empty { display: none; }
 /* ================================================================ de wizard ================================== */
 /* De balk boven het werk: vier onderdelen van links naar rechts. Elk onderdeel heeft een nummer (of een vinkje als het
    klaar is), één regel over de stand, en eronder een eigen voortgangsbalk. Tussen de onderdelen een pijltje. */
-.wizard { background: var(--paper); border-bottom: 1px solid var(--line); padding: 10px max(2.5vw, 16px) 0; }
+.wizard { position: sticky; top: 0; z-index: 15; background: var(--paper); border-bottom: 1px solid var(--line); padding: 10px max(2.5vw, 16px) 0; }
 .wizard[hidden] { display: none; }
 .wizard ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 6px; }
 .wizard li { position: relative; display: grid; align-content: space-between; }

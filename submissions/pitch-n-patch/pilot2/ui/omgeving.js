@@ -58,7 +58,7 @@
   // ---------------------------------------------------------------- wat app.js aan ons vraagt (window.Omgeving)
   const haken = {
     // Zonder open sessie is er niets te beantwoorden: dan blijf je in het overzicht. "Zo werkt het" mag altijd.
-    magNaar: (view) => view === "omgeving" || view === "hoe" || view === "hulp" || (view === "archief" && Boolean(O.ik)) || Boolean(O.sessie),
+    magNaar: (view) => view === "omgeving" || view === "hoe" || (view === "archief" && Boolean(O.ik)) || Boolean(O.sessie),
     render,
     bewaar,
     balk,
@@ -154,7 +154,7 @@
 
   // ---------------------------------------------------------------- de zijbalk en de kruimel: waar je bent
   const SCHERM = { sessies: "Sessies", organisatie: "Organisatie", processen: "Processen", mijn: "Vragen voor mij", logboek: "Logboek", inlog: "Inloggen" };
-  const VIEW = { start: "Uitgangspunten", vragen: "Vragen", advies: "Advies", archief: "Archief", hoe: "Zo werkt het", hulp: "Begrippen en hulp" };
+  const VIEW = { start: "Uitgangspunten", vragen: "Vragen", advies: "Advies", archief: "Archief", hoe: "Uitleg" };
   function balk() {
     const s = O.sessie, view = P.state.view;
     const knop = (scherm, icoon, tekst, n) => `<button class="${view === "omgeving" && O.scherm === scherm ? "on" : ""}" ${view === "omgeving" && O.scherm === scherm ? 'aria-current="page"' : ""} data-omg="scherm" data-a="${scherm}">${ic(icoon)}<span>${tekst}</span>${n ? `<span class="tel">${n}</span>` : ""}</button>`;
@@ -170,13 +170,13 @@
       P.renderWizard();
       return;
     }
-    $("#zb-org").innerHTML = `<button class="zb-kaart" data-omg="scherm" data-a="organisatie" title="Instellingen van de organisatie">${avatar(O.ik.org_naam, "org")}<span><b>${esc(O.ik.org_naam)}</b><small>Instellingen en mensen</small></span></button>`;
+    $("#zb-org").innerHTML = `<button class="zb-kaart" data-omg="scherm" data-a="organisatie" data-tip="Instellingen van de organisatie">${avatar(O.ik.org_naam, "org")}<span><b>${esc(O.ik.org_naam)}</b><small>Instellingen en mensen</small></span></button>`;
     $("#zb-werkruimte").innerHTML = `<p class="zb-groep">Werkruimte</p>${knop("sessies", "thuis", "Sessies")}<button class="${view === "archief" ? "on" : ""}" ${view === "archief" ? 'aria-current="page"' : ""} data-archief="">${ic("archief")}<span>Archief</span>${O.casussen.length ? `<span class="tel">${O.casussen.length}</span>` : ""}</button>${knop("organisatie", "instellingen", "Organisatie")}`;
     $("#zb-sessietitel").textContent = s ? s.titel : "";
     $("#zb-sessietitel").title = s ? s.titel : "";
     $("#zb-sessie").innerHTML = s ? `${s.voor_mij.length || !s.mag_alles ? knop("mijn", "mijn", "Vragen voor mij", s.voor_mij.length) : ""}${knop("logboek", "logboek", "Logboek")}` : "";
     $("#zb-gebruiker").innerHTML = `<div class="zb-kaart">${avatar(O.ik.naam)}<span><b>${esc(O.ik.naam)}</b><small>${esc(O.ik.rol_naam)}${O.ik.email ? ` · ${esc(O.ik.email)}` : ""}</small></span>
-      <button class="icoon" data-omg="uitlog" title="Wissel van persoon" aria-label="Wissel van persoon">${ic("wissel")}</button></div>`;
+      <button class="icoon" data-omg="uitlog" data-tip="Wissel van persoon" aria-label="Wissel van persoon">${ic("wissel")}</button></div>`;
     const hier = view === "omgeving" ? SCHERM[O.scherm] : VIEW[view];
     const kruimels = [`<button class="link" data-omg="scherm" data-a="sessies">${esc(O.ik.org_naam)}</button>`,
       ...(s ? [`<span>${esc(s.titel)}</span>`] : []), `<b>${esc(hier || "")}</b>`];
@@ -210,9 +210,9 @@
       const wacht = [s.voor_mij && meervoud(s.voor_mij, "vraag", "vragen"), s.toetsen_voor_mij && meervoud(s.toetsen_voor_mij, "toets", "toetsen")].filter(Boolean);
       return `<li class="omg-sessierij"><div><b>${esc(s.titel)}</b>${wacht.length ? ` <span class="b open">${wacht.join(" en ")} voor jou</span>` : ""}
           <p class="small muted">${avatar(s.door, "mini")} ${esc(s.door)} (${esc(s.door_rol)}) · gewijzigd ${esc(moment(s.bijgewerkt))} · ${meervoud(s.antwoorden, "antwoord", "antwoorden")}${s.seal ? ` · ${esc(s.seal)}` : ""}</p></div>
-        <div class="omg-voortgang" title="Beantwoorde vragen en het vastgelegde SEAL-niveau, van alles wat deze sessie vraagt"><span class="balk" aria-hidden="true"><i style="width:${s.voortgang}%"></i></span><span>${s.voortgang}%<span class="verborgen"> voltooid</span></span></div>
-        <div class="omg-rijknoppen">${mijn ? `<button class="icoon" data-omg="sessie-opnieuw" data-a="${s.id}" title="Begin opnieuw" aria-label="Begin opnieuw met ${esc(s.titel)}">${ic("opnieuw")}</button>
-          <button class="icoon gevaar" data-omg="sessie-weg" data-a="${s.id}" title="Verwijder" aria-label="Verwijder ${esc(s.titel)}">${ic("weg")}</button>` : ""}
+        <div class="omg-voortgang" tabindex="0" data-tip="Beantwoorde vragen en het vastgelegde SEAL-niveau, van alles wat deze sessie vraagt"><span class="balk" aria-hidden="true"><i style="width:${s.voortgang}%"></i></span><span>${s.voortgang}%<span class="verborgen"> voltooid</span></span></div>
+        <div class="omg-rijknoppen">${mijn ? `<button class="icoon" data-omg="sessie-opnieuw" data-a="${s.id}" data-tip="Begin opnieuw" aria-label="Begin opnieuw met ${esc(s.titel)}">${ic("opnieuw")}</button>
+          <button class="icoon gevaar" data-omg="sessie-weg" data-a="${s.id}" data-tip="Verwijder" aria-label="Verwijder ${esc(s.titel)}">${ic("weg")}</button>` : ""}
           <button class="${mijn || wacht.length ? "primary" : "ghost"} klein" data-omg="open" data-a="${s.id}">${mijn ? "Ga verder" : wacht.length ? "Beantwoord" : "Bekijk"}</button></div></li>`;
     };
     return `<h2>Sessies</h2>
@@ -431,7 +431,7 @@
         <section class="kaart"><h3>${ic("plus")} Zoek en voeg toe</h3>${zoekblok()}</section>
         <section class="kaart"><h3>${ic("processen")} Gekozen <span class="muted">(${n})</span></h3>
           ${n ? `<ul class="omg-gekozen">${s.processen.map((p) => `<li><span><b>${esc(p.naam)}</b> <span class="b id">${esc(BRON[p.bron])}</span></span>
-            <button class="icoon klein gevaar" data-omg="proces-weg" data-a="${p.id}" title="Verwijder" aria-label="Verwijder ${esc(p.naam)}">${ic("weg")}</button></li>`).join("")}</ul>`
+            <button class="icoon klein gevaar" data-omg="proces-weg" data-a="${p.id}" data-tip="Verwijder" aria-label="Verwijder ${esc(p.naam)}">${ic("weg")}</button></li>`).join("")}</ul>`
             : `<p class="muted">Nog geen processen gekozen. Wat je links toevoegt, komt hier te staan.</p>`}</section>
       </div>
       <div class="nav"><button class="ghost" data-omg="pvorige">Vorige</button>

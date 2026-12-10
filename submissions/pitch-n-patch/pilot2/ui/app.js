@@ -66,8 +66,8 @@
   }
   const regelTekst = (als) => Object.entries(als).map(([k, w]) => voorwaardeTekst(k, w)).join(" en ");
 
-  const vBadge = (v) => `<button class="b v" data-uitleg="${v}" title="${esc(D.soevereiniteit[v].titel)} Klik voor uitleg.">${v}</button>`;
-  const vormBadge = (vorm) => `<button class="b vorm-${vorm}" data-uitleg="vorm-${vorm}" title="${esc(VORM[vorm].uitleg)} Klik voor uitleg.">${esc(VORM[vorm].titel)}</button>`;
+  const vBadge = (v) => `<button class="b v" data-uitleg="${v}" data-tip="${esc(`${v}: ${D.soevereiniteit[v].titel}`)}">${v}</button>`;
+  const vormBadge = (vorm) => `<button class="b vorm-${vorm}" data-uitleg="vorm-${vorm}" data-tip="${esc(VORM[vorm].uitleg)}">${esc(VORM[vorm].titel)}</button>`;
   // Een variant leesbaar: de soort tekst, plus het label als een bouwsteen twee varianten van die soort heeft.
   const variantHTML = (b, vid) => `${vormBadge(b.varianten[vid].vorm)}${b.varianten[vid].label ? ` ${esc(b.varianten[vid].label)}` : ""}`;
   const bronNaam = (id) => {
@@ -103,10 +103,13 @@
 
   // Hetzelfde venstertje toont ook korte uitleg achter een icoon (data-tip): platte tekst, een regel per alinea.
   const tipHTML = (t) => t.split("\n").map((r, i) => (i ? `<span class="tipregel">${esc(r)}</span>` : esc(r))).join("");
+  // Onderaan staat een weg naar de uitleg: bij een begrip naar de begrippenlijst, bij een tip als die een data-meer heeft.
+  // Een badge die zelf al naar de uitleg leidt (data-uitleg), krijgt die link niet nog eens.
+  const meerHTML = (sleutel) => `<button class="link small meer" data-uitleg="${esc(sleutel)}">Meer uitleg</button>`;
   function toonBegrip(el) {
     const pop = $("#begrip-pop");
-    if (el.dataset.tip) pop.innerHTML = tipHTML(el.dataset.tip);
-    else { const b = D.begrippen[el.dataset.begrip]; pop.innerHTML = `<b>${esc(b.term)}</b> ${esc(b.uitleg)} ${bronVanBegrip(b)}`; }
+    if (el.dataset.tip) pop.innerHTML = tipHTML(el.dataset.tip) + (el.dataset.meer ? meerHTML(el.dataset.meer) : "");
+    else { const b = D.begrippen[el.dataset.begrip]; pop.innerHTML = `<b>${esc(b.term)}</b> ${esc(b.uitleg)} ${bronVanBegrip(b)}${state.view === "hoe" ? "" : meerHTML(`b-${el.dataset.begrip}`)}`; }
     pop.hidden = false;
     const r = el.getBoundingClientRect();
     const breed = Math.min(360, window.innerWidth - 24);
@@ -206,16 +209,21 @@
     // Onder de server kies en toets je de processen in je omgeving; die haalt eerst de laatste stand op.
     if (view === "processen" && window.Omgeving) return window.Omgeving.processen();
     // Met een omgeving per organisatie (omgeving.js) kies je eerst een sessie; tot dan blijf je in het overzicht.
+    if (view === "hulp") view = "hoe"; // de oude hulppagina is nu onderdeel van de uitleg
     if (window.Omgeving && !window.Omgeving.magNaar(view)) view = "omgeving";
+    // Naar de uitleg: onthoud waar je was, voor de knop "Terug naar ...". Elders heen: die knop vervalt.
+    if (view === "hoe" && state.view !== "hoe") state.terug = { view: state.view, y: window.scrollY };
+    if (view !== "hoe") state.terug = null;
     state.view = view;
     verbergBegrip();
     // Het niveau herzien doe je bij de vragen. Ga je weg zonder iets vast te leggen, dan blijft het oude niveau staan.
     if (view !== "vragen") state.sealHerzien = false;
-    for (const v of ["start", "processen", "vragen", "advies", "archief", "hoe", "hulp", "omgeving"]) $(`#v-${v}`).classList.toggle("on", v === view);
+    for (const v of ["start", "processen", "vragen", "advies", "archief", "hoe", "omgeving"]) $(`#v-${v}`).classList.toggle("on", v === view);
     const deel = deelNu();
     if (deel >= 0) { state.bereikt = Math.max(state.bereikt, deel); state.laatste = DELEN[deel].id; }
     document.querySelectorAll(".zijbalk nav button[data-view]").forEach((b) => {
-      // "Je aanbesteding" licht op in elk onderdeel van de wizard; de andere knoppen bij hun eigen scherm.
+      // "Je aanbesteding" licht op in elk onderdeel van de wizard; de andere knoppen bij hun eigen scherm. In de uitleg
+      // licht eerst "Zo werkt het" op; bij het scrollen het onderdeel waar je bent (volgUitleg).
       const hier = "verder" in b.dataset ? deel >= 0 : b.dataset.view === view && !b.dataset.naar;
       b.classList.toggle("on", hier);
       if (hier) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
@@ -226,9 +234,7 @@
     if (view === "vragen") renderVraag();
     if (view === "advies") renderAdvies();
     if (view === "archief") renderArchief();
-    // De hulp bestaat als pagina en als venster (bij een klik op een begrip); nooit allebei, want de ankers zijn gelijk.
-    $("#v-hulp").innerHTML = "";
-    if (view === "hulp") renderHulp();
+    if (view === "hoe") renderTerug();
     if (view === "omgeving") window.Omgeving.render();
     if (window.Omgeving) window.Omgeving.balk();
     renderWizard();
@@ -343,7 +349,7 @@
     const n = state.seal && D.seal.niveaus[state.seal];
     const nee = !state.seal && (state.sealNee || Object.keys(state.antwoorden).length > 0);
     return `<p class="qnum">Uitgangspunten · stap 2 van 2</p>
-      <h2 class="qtext" id="seal-vraag">Heb je het SEAL-niveau al bepaald? <button class="tip" data-uitleg="seal" data-tip="SEAL zegt hoe zwaar de eisen aan soevereiniteit zijn, van 1 (juridisch) tot 4 (volledig). Klik voor de uitleg." aria-label="Wat is SEAL?">?</button></h2>
+      <h2 class="qtext" id="seal-vraag">Heb je het SEAL-niveau al bepaald? <span class="tip" tabindex="0" data-tip="SEAL zegt hoe zwaar de eisen aan soevereiniteit zijn, van 1 (juridisch) tot 4 (volledig)." data-meer="seal" aria-label="Wat is SEAL?">i</span></h2>
       <p class="lead">Bijvoorbeeld met de DACC-tool. Zo niet, dan stellen we na de vragen een niveau voor en leg jij het vast.</p>
       <div class="schaal vijf" id="seals" role="group" aria-labelledby="seal-vraag">${Object.entries(D.seal.niveaus).map(([s, d]) =>
         `<button class="${state.seal === s ? "on" : ""}" data-seal="${s}" aria-pressed="${state.seal === s}"><b>${s}</b><span>${esc(d.titel)}</span></button>`).join("")}
@@ -678,7 +684,7 @@
     const bronnen = new Set(ps.map((p) => p.source));
     const nagelezen = ps.filter((p) => p.nagelezen).length;
     return `<details><summary>${meervoud(ps.length, "passage", "passages")} uit ${meervoud(bronnen.size, "bron", "bronnen")}, ${nagelezen} nagelezen</summary>
-      <ul class="passages">${ps.map((p) => `<li>${p.nagelezen ? '<button class="b nagelezen" data-uitleg="nagelezen">nagelezen</button>' : '<button class="b kandidaat" data-uitleg="nagelezen">nog niet nagelezen</button>'}
+      <ul class="passages">${ps.map((p) => `<li>${p.nagelezen ? '<button class="b nagelezen" data-uitleg="nagelezen" data-tip="Het team heeft deze passage gecontroleerd tegen de brontekst.">nagelezen</button>' : '<button class="b kandidaat" data-uitleg="nagelezen" data-tip="Automatisch ingelezen; het team moet deze passage nog controleren tegen de brontekst.">nog niet nagelezen</button>'}
         ${bronNaam(p.source)}, ${esc(p.locator)}${p.titel ? `: <i>${esc(p.titel)}</i>` : ""} ${p.id ? `<span class="b id">${esc(p.id)}</span>` : ""}</li>`).join("")}</ul></details>`;
   }
 
@@ -740,7 +746,7 @@
     const v = b.varianten[bes.variant];
     const lab = eigenLabel(b, v);
     return `<h4>${esc(kortTitel(b.titel))}</h4>
-      <p class="kmeta">${esc(VORM[v.vorm].titel)}${lab ? `, ${esc(lab)}` : ""}. Beantwoordt ${b.v.map(vBadge).join(" ")} <span class="b id" title="Vaste naam in bouwstenen.yaml">${bid}</span></p>
+      <p class="kmeta">${esc(VORM[v.vorm].titel)}${lab ? `, ${esc(lab)}` : ""}. Beantwoordt ${b.v.map(vBadge).join(" ")} <span class="b id" tabindex="0" data-tip="Vaste naam in bouwstenen.yaml">${bid}</span></p>
       <button class="ghost kopieer" data-kopieer="${bid}">Kopieer deze tekst</button>
       ${voor}
       <section><b>Waarom</b>${metBegrippen(bes.waarom)}</section>
@@ -1137,9 +1143,6 @@
     const afgeleid = Object.entries(D.afgeleid).map(([k, a]) =>
       `<dt>${esc(a.uitleg)}</dt><dd>Ja als: ${a.of.map((c) => esc(regelTekst(c))).join("; <i>of</i> ")}.</dd>`).join("");
     return `<h2 id="uitleg-kop">Wat betekent wat?</h2>
-      <h3 id="u-top">Hoe werkt deze tool?</h3>
-      <p>Je beantwoordt alleen de vragen die bij jouw inkoop iets uitmaken. Elk antwoord zet <b>bouwstenen</b> aan of uit: onderdelen die een aanbesteding over soevereiniteit kan bevatten, zoals datalocatie of een exitplan. Per bouwsteen beslist een <b>beslistabel</b> of hij erin komt, en in welke <b>variant</b>. Het resultaat is een lijst met teksten per aanbestedingsstuk, elk met waarom, op basis van welke antwoorden, en uit welke bronnen. Er zit geen taalmodel in: dezelfde antwoorden geven altijd hetzelfde advies. <button class="link" data-view="hoe">Bekijk de diagrammen</button></p>
-      <p class="small">Snel naar de <a href="#u-begrippen">begrippenlijst</a>, <a href="#u-rechtspraak">rechtspraak</a>, <a href="#u-seal">SEAL</a>, <a href="#u-v">V1 tot V5</a> of <a href="#u-open">open punten</a>.</p>
       <h3 id="u-seal">SEAL-niveau</h3>
       <p>Sovereignty Effective Assurance Level, uit het ${bronNaam(D.seal.bron.source)}. Het bepaalt hoe zwaar de eisen zijn. Ligt het niveau nog niet vast, dan stellen we het na de vragen voor, via de zes stelknoppen van de SVB (${bronNaam(D.seal_afleiding.bron.source)}). Jij legt het vast; wijk je af, dan noteer je waarom.</p>
       <dl>${Object.entries(D.seal.niveaus).map(([s, n]) => `<dt>${s}</dt><dd><b>${esc(n.titel)}</b>: ${esc(n.uitleg)}${n.ook ? `<br><span class="muted small">Vergelijkbaar: ${esc(n.ook)}</span>` : ""}</dd>`).join("")}</dl>
@@ -1174,24 +1177,64 @@
       <p><a href="https://uitspraken.rechtspraak.nl/resultaat?zoekterm=${encodeURIComponent("aanbesteding soevereiniteit cloud")}" target="_blank" rel="noopener">Zoek actuele uitspraken over soevereiniteit en cloud op rechtspraak.nl</a></p>`;
   }
 
-  // De hulp als eigen pagina, met een inhoudsopgave uit de tussenkoppen.
-  function renderHulp() {
-    $("#uitleg-inhoud").innerHTML = "";
-    const blad = $("#v-hulp");
-    blad.innerHTML = `<div class="hulpblad"><nav class="inhoud" aria-label="Inhoud"><b>Inhoud</b><ol></ol></nav><article class="hulptekst">${uitlegHTML().replace('<h2 id="uitleg-kop">', "<h2>")}</article></div>`;
-    $(".inhoud ol", blad).innerHTML = [...blad.querySelectorAll(".hulptekst h3[id]")].map((h) => `<li><a href="#${h.id}">${esc(h.textContent)}</a></li>`).join("");
+  // De uitleg: één pagina (#v-hoe). Bovenaan hoe het werkt, daaronder wat de woorden betekenen. Links een
+  // inhoudsopgave uit de koppen: per h2 een groep, per h3 een regel. Eén keer opgebouwd, want het zoeken past de tekst aan.
+  function renderUitleg() {
+    $("#uitleg-tekst").innerHTML = uitlegHTML();
+    const blad = $("#v-hoe .hulptekst");
+    const groepen = [];
+    for (const h of blad.querySelectorAll("h2[id], h3[id]")) {
+      if (h.tagName === "H2") groepen.push({ h, items: [] });
+      else groepen.at(-1).items.push(h);
+    }
+    const link = (h, cls = "") => `<a href="#${h.id}" data-toc="${h.id}" class="${cls}">${esc(h.textContent)}</a>`;
+    $("#hoe-inhoud").innerHTML = `<b>Inhoud</b>${groepen.map((g) =>
+      `<p class="inhoud-groep">${link(g.h)}</p><ol>${g.items.map((h) => `<li>${link(h)}</li>`).join("")}</ol>`).join("")}`;
   }
 
+  // Bovenaan de uitleg: terug naar waar je was, op dezelfde plek.
+  const TERUG = { start: "de uitgangspunten", processen: "de processen", vragen: "de vragen", advies: "je advies", archief: "het archief", omgeving: "het overzicht" };
+  function renderTerug() {
+    const t = state.terug;
+    $("#hoe-terug").innerHTML = t && TERUG[t.view]
+      ? `<button type="button" class="ghost terug" data-terug data-tip="Of druk op Escape">${ic("terug")}<span>Terug naar ${TERUG[t.view]}</span></button>` : "";
+  }
+
+  // Waar ben je in de uitleg? Markeer dat onderdeel in de inhoudsopgave, en in de zijbalk Begrippen of Bronnen.
+  function volgUitleg() {
+    if (state.view !== "hoe") return;
+    const koppen = [...document.querySelectorAll("#v-hoe .hulptekst h2[id], #v-hoe .hulptekst h3[id]")];
+    const grens = ($("#wizard").offsetHeight || 0) + 140; // onder de vaste wizardbalk en zoekbalk
+    let hier = koppen[0];
+    for (const h of koppen) if (h.getBoundingClientRect().top < grens) hier = h;
+    document.querySelectorAll("#hoe-inhoud a").forEach((a) => {
+      const aan = a.dataset.toc === hier.id;
+      a.classList.toggle("hier", aan);
+      if (aan) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+    });
+    const voor = (id) => { const k = document.getElementById(id); return k && k.getBoundingClientRect().top < grens; };
+    const naar = voor("u-begrippen") && !voor("u-herkomst") ? "u-begrippen" : voor("bronnen-kop") && !voor("uitleg-kop") ? "bronnen-kop" : "hoe-kop";
+    document.querySelectorAll(".zb-onder button[data-view]").forEach((b) => {
+      const aan = (b.dataset.naar || "hoe-kop") === naar;
+      b.classList.toggle("on", aan);
+      if (aan) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+  }
+  let volgGepland = false;
+  document.addEventListener("scroll", () => {
+    if (volgGepland) return;
+    volgGepland = true;
+    requestAnimationFrame(() => { volgGepland = false; volgUitleg(); });
+  }, { passive: true });
+
+  // Een link of badge met data-uitleg: naar dat onderdeel van de uitleg, kort gemarkeerd.
   function openUitleg(sleutel) {
-    // Sta je op de hulppagina, dan spring je daar naar het onderdeel in plaats van een venster te openen.
-    if (state.view === "hulp") { const hier = document.getElementById(`u-${sleutel}`); if (hier) hier.scrollIntoView(); return; }
-    const dlg = $("#uitleg");
-    $("#uitleg-inhoud").innerHTML = uitlegHTML();
-    if (!dlg.open) dlg.showModal();
-    const doel = $(`#u-${CSS.escape(sleutel)}`) || $("#u-top");
+    if (state.view !== "hoe") ga("hoe");
+    const doel = document.getElementById(`u-${sleutel}`) || $("#hoe-kop");
     doel.scrollIntoView({ block: "start" });
     doel.classList.add("markeer");
     setTimeout(() => doel.classList.remove("markeer"), 1600);
+    volgUitleg();
   }
 
   // ---------------------------------------------------------------- kopiëren
@@ -1315,27 +1358,41 @@
   // ---------------------------------------------------------------- gebeurtenissen
   // Begrippen: wijzen, focussen of klikken toont de uitleg; weg met Escape, buiten klikken of weggaan.
   document.addEventListener("click", (ev) => {
-    const bg = ev.target.closest("[data-begrip],[data-tip]:not([data-uitleg]):not([data-sel]):not([data-actie]):not(summary)");
+    const bg = ev.target.closest("[data-begrip],[data-tip]:not(button):not(summary):not(a)");
     if (bg) { ev.preventDefault(); ev.stopPropagation(); return state.begripEl === bg && !$("#begrip-pop").hidden ? verbergBegrip() : toonBegrip(bg); }
     if (!ev.target.closest("#begrip-pop")) verbergBegrip();
   }, true);
   const TIP = "[data-begrip],[data-tip]";
-  document.addEventListener("mouseover", (ev) => { const bg = ev.target.closest(TIP); if (bg && bg !== state.begripEl) toonBegrip(bg); });
-  document.addEventListener("mouseout", (ev) => { const bg = ev.target.closest(TIP); if (bg && !ev.relatedTarget?.closest?.(`#begrip-pop,${TIP}`)) verbergBegrip(); });
+  // Weg met een korte vertraging, zodat je de muis naar "Meer uitleg" in het venstertje kunt bewegen.
+  let wegTimer = null;
+  document.addEventListener("mouseover", (ev) => {
+    if (ev.target.closest("#begrip-pop")) { clearTimeout(wegTimer); return; }
+    const bg = ev.target.closest(TIP);
+    if (bg) clearTimeout(wegTimer);
+    if (bg && bg !== state.begripEl) toonBegrip(bg);
+  });
+  document.addEventListener("mouseout", (ev) => {
+    if (!ev.target.closest(`#begrip-pop,${TIP}`) || ev.relatedTarget?.closest?.(`#begrip-pop,${TIP}`)) return;
+    clearTimeout(wegTimer);
+    wegTimer = setTimeout(verbergBegrip, 300);
+  });
   document.addEventListener("focusin", (ev) => { const bg = ev.target.closest(TIP); if (bg) toonBegrip(bg); else if (!ev.target.closest("#begrip-pop")) verbergBegrip(); });
   document.addEventListener("keydown", (ev) => {
     if (ev.key === "Escape" && !$("#begrip-pop").hidden) { verbergBegrip(); ev.stopPropagation(); }
+    // Escape op de uitlegpagina: terug naar waar je was (als je ergens vandaan kwam).
+    else if (ev.key === "Escape" && state.view === "hoe" && state.terug && !$("#anderen").open && ev.target.id !== "hoe-zoek") { ev.preventDefault(); $("#hoe-terug .terug").click(); }
     else if ((ev.key === "Enter" || ev.key === " ") && ev.target.dataset && "begrip" in ev.target.dataset) { ev.preventDefault(); ev.stopPropagation(); toonBegrip(ev.target); }
   }, true);
 
   document.addEventListener("click", (ev) => {
-    const el = ev.target.closest("[data-view],[data-seal],[data-casus],[data-antw],[data-actie],[data-ga],[data-uitleg],[data-kopieer],[data-tab],[data-sel],[data-anderen],[data-sealkeuze],[data-toetserbij],[data-toetsweg],[data-pseal],[data-thuis],[data-zijbalk],[data-archief],[data-kies],[data-docweg]");
+    const el = ev.target.closest("[data-view],[data-terug],[data-seal],[data-casus],[data-antw],[data-actie],[data-ga],[data-uitleg],[data-kopieer],[data-tab],[data-sel],[data-anderen],[data-sealkeuze],[data-toetserbij],[data-toetsweg],[data-pseal],[data-thuis],[data-zijbalk],[data-archief],[data-kies],[data-docweg]");
     if (!el) return;
     const ds = el.dataset;
     if ("zijbalk" in ds) { el.setAttribute("aria-expanded", String(document.body.classList.toggle("zijbalk-open"))); return; }
     // Het merk linksboven brengt je naar het begin: het overzicht van je organisatie, of anders het uitgangspunt.
     if ("thuis" in ds) return window.Omgeving ? window.Omgeving.thuis() : ga("start");
     if ("uitleg" in ds) { ev.preventDefault(); openUitleg(ds.uitleg); return; }
+    if ("terug" in ds) { const t = state.terug; ga(t.view); window.scrollTo({ top: t.y }); return; }
     if ("anderen" in ds) return openAnderen(ds.anderen);
     if ("archief" in ds) { state.archiefOpen = ds.archief || null; return ga("archief"); }
     // Een aanbesteding uit het archief kiezen: terug naar de uitgangspunten, waar je de keuze ziet staan.
@@ -1349,7 +1406,6 @@
     }
     if ("docweg" in ds) { if (magNiet()) return; state.documenten.splice(Number(ds.docweg), 1); bewaar(); renderStart(); return renderWizard(); }
     if ("view" in ds) {
-      if ($("#uitleg").open) $("#uitleg").close();
       // "Je aanbesteding": terug naar het onderdeel van de wizard waar je was.
       ga("verder" in ds ? state.laatste : ds.view);
       if (ds.naar && state.view === ds.view) document.getElementById(ds.naar).scrollIntoView();
@@ -1372,7 +1428,7 @@
     if ("antw" in ds) return state.huidig && beantwoord(state.huidig, ds.antw === "onb" ? ONBEKEND : opties(state.huidig)[+ds.antw][0]);
     if ("tab" in ds) return kiesTab(ds.tab);
     if ("sel" in ds) return kiesArtikel(ds.sel);
-    if ("ga" in ds) { $("#uitleg").close(); state.huidig = ds.ga; state.effect = null; state.wijziging = null; return ga("vragen"); }
+    if ("ga" in ds) { state.huidig = ds.ga; state.effect = null; state.wijziging = null; return ga("vragen"); }
     if ("kopieer" in ds) {
       const res = E.advies(stroom().antw);
       return kopieer(vulIn(D.bouwstenen[ds.kopieer].varianten[res[ds.kopieer].variant].tekst), "Tekst gekopieerd");
@@ -1405,7 +1461,7 @@
   document.addEventListener("drop", (ev) => { const z = ev.target.closest?.("#dropzone"); if (z) { ev.preventDefault(); voegDocumentenToe([...ev.dataTransfer.files]); } });
 
   document.addEventListener("keydown", (ev) => {
-    if (state.view !== "vragen" || !state.huidig || ev.metaKey || ev.ctrlKey || ev.altKey || $("#uitleg").open || $("#anderen").open) return;
+    if (state.view !== "vragen" || !state.huidig || ev.metaKey || ev.ctrlKey || ev.altKey || $("#anderen").open) return;
     if (/^[1-9]$/.test(ev.key) && +ev.key <= opties(state.huidig).length) beantwoord(state.huidig, opties(state.huidig)[+ev.key - 1][0]);
     else if (ev.key === "?") beantwoord(state.huidig, ONBEKEND);
     else if (ev.key === "Enter" && state.huidig in state.antwoorden && ev.target.tagName !== "BUTTON") volgende();
@@ -1460,7 +1516,7 @@
       <table class="bronnen"><thead><tr><th>Bron</th><th>Hoe</th><th>Passages</th><th>In bouwstenen</th></tr></thead><tbody>
       ${rijen.map(([id, r]) => `<tr class="${r.rol.includes("niet") ? "niet" : ""}">
         <td>${bronNaam(id)}</td>
-        <td>${r.rol.map((x) => `<span class="b rol-${x}" title="${esc(ROL[x][1])}">${esc(ROL[x][0])}</span>`).join(" ")}
+        <td>${r.rol.map((x) => `<span class="b rol-${x}" tabindex="0" data-tip="${esc(ROL[x][1])}">${esc(ROL[x][0])}</span>`).join(" ")}
           <div class="small">${esc(r.hoe)}${r.via.length ? ` <span class="muted">Via: ${r.via.map(bronNaam).join(", ")}.</span>` : ""}</div>
           ${r.afwijking ? `<div class="small afwijking"><b>Afwijking:</b> ${esc(r.afwijking)}</div>` : ""}</td>
         <td class="num">${r.passages ? `${r.soevereiniteit} <span class="muted">van ${r.passages}</span>` : "–"}</td>
@@ -1516,7 +1572,7 @@
     blad.querySelectorAll("table.bronnen tbody tr").forEach((tr) => { tr.hidden = actief && !tr.textContent.toLowerCase().includes(t); });
     zoek.treffers = []; zoek.i = -1;
     if (!actief) { $("#hoe-treffers").textContent = ""; return; }
-    const loper = document.createTreeWalker(blad, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentElement.closest(".zoekbalk, [hidden]") || !n.nodeValue.toLowerCase().includes(t) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+    const loper = document.createTreeWalker(blad, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentElement.closest(".zoekbalk, .inhoud, #hoe-terug, [hidden]") || !n.nodeValue.toLowerCase().includes(t) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
     const knopen = [];
     while (loper.nextNode()) knopen.push(loper.currentNode);
     for (const knoop of knopen) {
@@ -1558,8 +1614,13 @@
     },
   };
 
+  // De wizardbalk staat vast bovenaan; wat eronder vast staat (zoekbalk, kantlijn, inhoudsopgave) begint onder de balk.
+  // Zijn hoogte hangt af van de schermbreedte, dus meten we hem in plaats van een vast getal.
+  const meetKop = () => document.documentElement.style.setProperty("--kop", `${$("#wizard").offsetHeight || 0}px`);
+  if (window.ResizeObserver) new ResizeObserver(meetKop).observe($("#wizard"));
   renderBronnen();
   renderKeten();
+  renderUitleg();
   herstel();
   ga("start");
 })();

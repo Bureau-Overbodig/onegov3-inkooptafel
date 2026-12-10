@@ -20,7 +20,7 @@
 <aside class="zijbalk" id="zijbalk">
   <div class="zb-kop">
     <button class="merk" data-thuis aria-label="Eisenwijzer: naar het begin"><span class="merkteken" aria-hidden="true">E</span><span><b>Eisenwijzer</b><small>Soevereiniteit in je aanbesteding</small></span></button>
-    <span class="demo-label" id="zb-demo" title="Demo-omgeving: geen echte inlog, verzonnen gebruikers" hidden>Demo</span>
+    <span class="demo-label" id="zb-demo" tabindex="0" data-tip="Demo-omgeving: geen echte inlog, verzonnen gebruikers" hidden>Demo</span>
     <button class="zb-menu" data-zijbalk aria-label="Menu" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </div>
   <div class="zb-inhoud">
@@ -37,9 +37,10 @@
     </nav>
     <nav class="zb-onder" aria-label="Uitleg">
       <p class="zb-groep">Uitleg</p>
+      <!-- Alle drie naar dezelfde uitlegpagina, elk naar een eigen onderdeel. -->
       <button data-view="hoe"><svg class="ic" aria-hidden="true"><use href="#i-hoe"/></svg><span>Zo werkt het</span></button>
+      <button data-view="hoe" data-naar="u-begrippen"><svg class="ic" aria-hidden="true"><use href="#i-begrippen"/></svg><span>Begrippen</span></button>
       <button data-view="hoe" data-naar="bronnen-kop"><svg class="ic" aria-hidden="true"><use href="#i-bronnen"/></svg><span>Bronnen</span></button>
-      <button data-view="hulp"><svg class="ic" aria-hidden="true"><use href="#i-begrippen"/></svg><span>Begrippen en hulp</span></button>
     </nav>
     <div id="zb-gebruiker"></div>
   </div>
@@ -72,34 +73,46 @@
 
   <section class="view" id="v-omgeving" aria-label="Omgeving van je organisatie" aria-live="polite"></section>
 
-  <section class="view" id="v-hulp" aria-label="Begrippen en hulp"></section>
-
+  <!-- De uitleg: één pagina met links een inhoudsopgave (app.js: renderUitleg) en rechts een zoekvak en de tekst.
+       Bovenaan: hoe het werkt, met de plaatjes. Daaronder wat de woorden en labels betekenen (uitlegHTML). -->
   <section class="view" id="v-hoe" aria-labelledby="hoe-kop">
-    <h2 id="hoe-kop">Hoe werkt het?</h2>
+   <div class="hulpblad">
+    <nav class="inhoud" id="hoe-inhoud" aria-label="Inhoud van de uitleg"></nav>
+    <div class="hulptekst">
+    <h2 id="hoe-kop">Zo werkt het</h2>
+    <!-- Blijft bovenaan staan bij het scrollen: de weg terug en het zoekvak zijn altijd binnen bereik. -->
     <form class="zoekbalk" id="hoe-zoekbalk" role="search">
+      <span id="hoe-terug"></span>
       <label class="verborgen" for="hoe-zoek">Zoek op deze pagina</label>
       <input type="search" id="hoe-zoek" placeholder="Zoek op deze pagina: een bron, een regel, een begrip" autocomplete="off">
       <button class="ghost" type="submit">Volgende</button>
       <span class="muted small" id="hoe-treffers" aria-live="polite"></span>
     </form>
-    <p class="lead">Drie plaatjes: hoe we van de bronnen bij de vragen kwamen, hoe jouw antwoorden tot het advies leiden, en één beslissing helemaal uitgewerkt. Daaronder hoe de classificatietoets (kritikaliteit en BIV) doorwerkt in het SEAL-niveau en het advies, en per bron wat ermee is gedaan. De aantallen komen rechtstreeks uit het model.</p>
+    <p>Je beantwoordt alleen de vragen die bij jouw inkoop iets uitmaken. Elk antwoord zet <b>bouwstenen</b> aan of uit: onderdelen die een aanbesteding over soevereiniteit kan bevatten, zoals datalocatie of een exitplan. Per bouwsteen beslist een <b>beslistabel</b> of hij erin komt, en in welke <b>variant</b>. Het resultaat is een lijst met teksten per aanbestedingsstuk, elk met waarom, op basis van welke antwoorden, en uit welke bronnen. Er zit geen taalmodel in: dezelfde antwoorden geven altijd hetzelfde advies.</p>
+    <p class="lead">Drie plaatjes: hoe we van de bronnen bij de vragen kwamen, hoe jouw antwoorden tot het advies leiden, en één beslissing helemaal uitgewerkt. Daaronder hoe de classificatietoets (kritikaliteit en BIV) doorwerkt in het SEAL-niveau en het advies, en per bron wat ermee is gedaan. Onderaan staat wat de woorden en labels betekenen, zoals SEAL, V1 tot V5 en de begrippen. De aantallen komen rechtstreeks uit het model.</p>
+    <h3 id="hoe-vragen">Hoe we aan de vragen kwamen</h3>
     <figure class="diagram">
       <img src="diagrammen/vragen.svg" alt="Van bronnen naar vragen: bronpassages, de toets of ze soevereiniteit raken, bundeling in bouwstenen, en per bouwsteen de vragen die nodig zijn om te kiezen.">
-      <figcaption><b>1. Hoe we aan de vragen kwamen.</b> We begonnen bij wat in de aanbesteding kan staan, niet bij een vragenlijst. Alle passages uit de bronnen kregen een label: raakt het soevereiniteit of niet. Wat het raakt, is gebundeld in bouwstenen; dezelfde eis uit vier bronnen wordt één bouwsteen. Per bouwsteen is de vraag: wat moet je weten om te kiezen of hij erin komt, en in welke variant? Die beslispunten zijn de vragen. Twee toetsen bewaken het: geen passage valt buiten de bouwstenen, en geen vraag is overbodig.</figcaption>
+      <figcaption>We begonnen bij wat in de aanbesteding kan staan, niet bij een vragenlijst. Alle passages uit de bronnen kregen een label: raakt het soevereiniteit of niet. Wat het raakt, is gebundeld in bouwstenen; dezelfde eis uit vier bronnen wordt één bouwsteen. Per bouwsteen is de vraag: wat moet je weten om te kiezen of hij erin komt, en in welke variant? Die beslispunten zijn de vragen. Twee toetsen bewaken het: geen passage valt buiten de bouwstenen, en geen vraag is overbodig.</figcaption>
     </figure>
+    <h3 id="hoe-advies">Hoe antwoorden tot advies leiden</h3>
     <figure class="diagram">
       <img src="diagrammen/advies.svg" alt="Van antwoorden naar advies: een voorstel per vraag, jouw antwoord, per bouwsteen een beslistabel, en drie uitkomsten: opnemen, open of niet nodig.">
-      <figcaption><b>2. Hoe antwoorden tot advies leiden.</b> Een document mag een antwoord voorstellen; jij beslist. Na elk antwoord rekent elke bouwsteen zijn beslistabel door, samen met het SEAL-niveau. Klopt een regel, dan komt de bouwsteen erin, in die variant. Ontbreekt een antwoord, dan blijft hij open en volgt de vraag die hem beslist. Klopt geen regel, dan is hij niet nodig, met de reden erbij. Zijn er geen open bouwstenen meer, dan is het advies compleet.</figcaption>
+      <figcaption>Een document mag een antwoord voorstellen; jij beslist. Na elk antwoord rekent elke bouwsteen zijn beslistabel door, samen met het SEAL-niveau. Klopt een regel, dan komt de bouwsteen erin, in die variant. Ontbreekt een antwoord, dan blijft hij open en volgt de vraag die hem beslist. Klopt geen regel, dan is hij niet nodig, met de reden erbij. Zijn er geen open bouwstenen meer, dan is het advies compleet.</figcaption>
     </figure>
+    <h3 id="hoe-voorbeeld">Eén beslissing uitgewerkt</h3>
     <figure class="diagram">
       <img src="diagrammen/voorbeeld.svg" alt="Uitgewerkt voorbeeld: de beslistabel voor het exitplan bij de BAG-casus. De eerste twee regels kloppen niet, de derde wel; het advies neemt een exitplan op in de overeenkomst.">
-      <figcaption><b>3. Eén beslissing uitgewerkt.</b> Het exitplan bij de BAG-casus. De regels worden van boven naar beneden bekeken. De zware variant (een getest exitplan) geldt alleen bij een hoog risico of als er weinig alternatieven zijn. Bij de BAG-casus is geen van beide het geval, dus wordt het een gewoon exitplan in de overeenkomst. Precies deze tabel staat in het advies bij elke tekst, onder "Wanneer komt dit erin?".</figcaption>
+      <figcaption>Het exitplan bij de BAG-casus. De regels worden van boven naar beneden bekeken. De zware variant (een getest exitplan) geldt alleen bij een hoog risico of als er weinig alternatieven zijn. Bij de BAG-casus is geen van beide het geval, dus wordt het een gewoon exitplan in de overeenkomst. Precies deze tabel staat in het advies bij elke tekst, onder "Wanneer komt dit erin?".</figcaption>
     </figure>
-    <h3 id="keten-kop">4. Van classificatietoets naar SEAL-niveau en advies</h3>
+    <h3 id="keten-kop">Van classificatietoets naar SEAL-niveau en advies</h3>
     <div id="keten"></div>
-    <h3 id="bronnen-kop">5. Alle bronnen, en wat ermee is gedaan</h3>
+    <h3 id="bronnen-kop">Alle bronnen, en wat ermee is gedaan</h3>
     <div id="bronnenlijst"></div>
+    <div id="uitleg-tekst"></div>
     <p><button class="primary" data-view="start" data-verder>Naar je aanbesteding</button></p>
+    </div>
+   </div>
   </section>
 </main>
 </div>
@@ -107,10 +120,6 @@
 <dialog id="anderen" aria-labelledby="anderen-kop">
   <form method="dialog"><button class="sluit" aria-label="Sluiten">×</button></form>
   <div id="anderen-inhoud"></div>
-</dialog>
-<dialog id="uitleg" aria-labelledby="uitleg-kop">
-  <form method="dialog"><button class="sluit" aria-label="Sluiten">×</button></form>
-  <div id="uitleg-inhoud"></div>
 </dialog>
 
 <div id="toast" role="status" aria-live="polite"></div>
