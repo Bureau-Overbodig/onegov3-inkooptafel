@@ -18,7 +18,7 @@ eisen:
 - {id: CADA-L1-LOCATIE, source: cada, locator: "bijlage II, 1.1 (b) en (c)", kandidaat: true, basis: voorstel,
    titel: "Infrastructuur en klantgegevens, inclusief metadata en telemetrie, in de EU",
    tekst: "Infrastructuur en klantgegevens, inclusief metadata en telemetrie, blijven in de Unie, vóór, tijdens en na het gebruik, tenzij de overheid uitdrukkelijk anders vraagt."}
-- {id: CADA-SUPPORT, source: cada, locator: "bijlage II, 1.1 (d); 2.1 (h)", kandidaat: true, basis: voorstel,
+- {id: CADA-SUPPORT, source: cada, locator: "bijlage II, 1.1 (d); 2.1 (h)", verified: true, basis: voorstel,
    titel: "Support buiten de EU traceerbaar; vanaf niveau 2 alleen binnen de EU",
    tekst: "Uitbestede support buiten de Unie is traceerbaar en beheerst; vanaf niveau 2 vindt support uitsluitend binnen de Unie plaats."}
 - {id: CADA-ONDERAANNEMERS, source: cada, locator: "bijlage II, 1.1 (f)", kandidaat: true, basis: voorstel,
@@ -36,13 +36,13 @@ eisen:
 - {id: CADA-AI, source: cada, locator: "bijlage II, 2.1 (f)", kandidaat: true, basis: voorstel,
    titel: "Gegevens niet gebruikt om AI van een derde land te trainen",
    tekst: "Gegevens uit het gebruik van de dienst worden niet gebruikt om AI-systemen van een derde land te trainen of bij te stellen, en gaan niet buiten de Unie."}
-- {id: CADA-DERDELANDCONTROLE, source: cada, locator: "bijlage II, 2.1 (g) i-iv", kandidaat: true, basis: voorstel,
+- {id: CADA-DERDELANDCONTROLE, source: cada, locator: "bijlage II, 2.1 (g) i-iv", verified: true, basis: voorstel,
    titel: "Maatregelen tegen zeggenschap van een derde land: toegang, continuïteit, sancties",
    tekst: "Bij zeggenschap van buiten de EU: maatregelen zodat dat land geen toegang tot klantgegevens krijgt, de dienst niet kan verstoren en de aanbieder geen buitenlandse sancties of embargo's kan laten toepassen."}
 - {id: CADA-SBOM, source: cada, locator: "bijlage II, 2.1 (i) i", kandidaat: true, basis: voorstel,
    titel: "Volledige en actuele SBOM en lijst van afhankelijkheden",
    tekst: "Een volledige, actuele softwarestuklijst (SBOM) en een lijst van afhankelijkheden, beschikbaar voor de auditor."}
-- {id: CADA-OP-AFSTAND, source: cada, locator: "bijlage II, 2.1 (i) ii en (j)", kandidaat: true, basis: voorstel,
+- {id: CADA-OP-AFSTAND, source: cada, locator: "bijlage II, 2.1 (i) ii en (j)", verified: true, basis: voorstel,
    titel: "Functies op afstand blokkeren; broncode-audit en migratieplan bij software van buiten de EU",
    tekst: "Functies waarmee een apparaat, systeem of software op afstand gemanipuleerd of verstoord kan worden (ook via updates) zijn geblokkeerd; beveiligingscomponenten van buiten de EU krijgen een broncode-audit en een migratieplan voor als de leverancier wegvalt of een derde land beperkingen oplegt."}
 - {id: CADA-SCHEIDING, source: cada, locator: "bijlage II, 2.1 (k)", kandidaat: true, basis: voorstel,
