@@ -30,8 +30,8 @@
       <p class="zb-groep" id="zb-sessietitel">Je aanbesteding</p>
       <div class="steps">
         <button data-view="start" class="on"><svg class="ic" aria-hidden="true"><use href="#i-start"/></svg><span>Uitgangspunt</span></button>
-        <button data-view="vragen"><svg class="ic" aria-hidden="true"><use href="#i-vragen"/></svg><span>Vragen</span></button>
         <div id="zb-processen"></div>
+        <button data-view="vragen"><svg class="ic" aria-hidden="true"><use href="#i-vragen"/></svg><span>Vragen</span></button>
         <button data-view="advies" disabled><svg class="ic" aria-hidden="true"><use href="#i-advies"/></svg><span>Advies</span></button>
       </div>
       <div id="zb-sessie"></div>
@@ -86,6 +86,7 @@
 
   <section class="view smal" id="v-vragen" aria-label="Vragen">
     <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <p class="bewaard" id="bewaard" role="status" aria-live="polite"></p>
     <article class="qcard" id="qcard" aria-live="polite"></article>
     <div class="onder" id="onder"></div>
   </section>

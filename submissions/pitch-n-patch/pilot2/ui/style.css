@@ -323,6 +323,7 @@ dialog dd { margin: 0; }
   .actie { display: block; }
   .actie .atekst { display: block; margin: 4px 0; }
   .popvak { display: none; }
+  details.meer, .rolknoppen, .bewaard { display: none !important; }
 }
 
 /* ---------------------------------------------------------------- omgeving per organisatie (alleen onder de server) */
@@ -526,3 +527,66 @@ details.pop > summary span:empty { display: none; }
 .popvak label { display: grid; gap: 4px; font-size: 13.5px; color: var(--muted); }
 .popvak input { font: inherit; font-size: 15px; color: var(--ink); padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; }
 @media (max-width: 960px) { .kader { position: static; float: none; justify-items: start; margin: 0 0 14px; } #v-advies .kantlijn { top: auto; } }
+
+/* ---------- ronde 2: klikbare opties, wegwijzer, bewaard, wachten, afwijken, per proces ---------- */
+/* Klikbare opties in plaats van keuzelijsten. Het rondje zelf is verborgen; het knopje is de keuze. */
+.tveld { display: grid; gap: 6px; margin: 12px 0; font-size: 15px; }
+.tveld > span:first-child { color: var(--ink); }
+.opties { display: flex; flex-wrap: wrap; gap: 6px; }
+.opties label.optie, .omg-toets .opties label.optie { display: inline-flex !important; margin: 0 !important; grid-template-columns: none; position: relative; cursor: pointer; font-size: 14px !important; }
+.opties .optie input { position: absolute !important; opacity: 0; width: 1px !important; height: 1px !important; padding: 0 !important; border: 0 !important; margin: 0; }
+.opties .optie span { display: inline-block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); color: var(--ink); line-height: 1.35; }
+.opties .optie:hover span { border-color: var(--accent); }
+.opties .optie input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+.opties .optie input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tvelden { grid-template-columns: 1fr; gap: 0; }
+.tvelden .tveld { margin: 8px 0; font-size: 14px; }
+.tvelden .tveld > span:first-child { color: var(--muted); }
+.rolknoppen { display: inline-flex; flex-wrap: wrap; gap: 6px; vertical-align: middle; margin-left: 4px; }
+.optieknop { padding: 4px 11px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); font-size: 13.5px; cursor: pointer; }
+.optieknop:hover { border-color: var(--accent); color: var(--accent); }
+.optieknop.voorkeur { border-color: #c6d4e6; background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+
+/* Processen: de wegwijzer in drie stappen. */
+.wegwijzer { border-left: 3px solid var(--accent); }
+.wegwijzer p { margin: 8px 0 0; }
+.wegwijzer-stappen { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 0 6px; padding: 0; font-size: 14px; color: var(--muted); }
+.wegwijzer-stappen li { display: flex; align-items: center; gap: 8px; }
+.wegwijzer-stappen .n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--hover); font-size: 12px; font-weight: 700; }
+.wegwijzer-stappen li.nu { color: var(--ink); font-weight: 700; }
+.wegwijzer-stappen li.nu .n { background: var(--accent); color: #fff; }
+.wegwijzer-stappen li.klaar .n { background: var(--ok-soft); color: var(--ok); }
+.omg-stapteller { margin-left: 10px; }
+
+/* "Je antwoord is bewaard" onder de voortgangsbalk. */
+.bewaard { min-height: 1.4em; margin: -20px 0 14px; font-size: 13.5px; color: var(--muted); }
+.bewaard:empty { visibility: hidden; }
+.bewaard.klaar::before { content: "✓ "; color: var(--ok); font-weight: 700; }
+.bewaard.bezig { color: var(--faint); }
+.bewaard.fout { color: var(--gevaar); }
+
+/* Het SEAL-voorstel wacht op een collega. */
+.wachtkaart { background: var(--open-soft); border: 1px solid #ecd9b0; border-radius: 10px; padding: 4px 18px 10px; margin: 0 0 16px; }
+.wachtkaart ul { margin: 4px 0 10px; padding-left: 20px; }
+.wachtkaart li { margin: 6px 0; }
+
+/* Afwijken van het voorstel: één verantwoording, verplicht. */
+.afwijking-stap { margin: 18px 0 8px; padding: 12px 16px; border: 1px solid #ecd9b0; border-left: 3px solid var(--open); border-radius: 0 8px 8px 0; background: var(--open-soft); }
+.afwijking-stap p { margin: 0 0 8px; }
+.afwijking-stap label.reden { display: grid; gap: 6px; }
+.afwijking-stap textarea { font: inherit; padding: 9px 11px; border: 1px solid var(--line); border-radius: 6px; resize: vertical; background: var(--paper); }
+.nav .primary:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Advies: uitklappen om meer te lezen. */
+details.meer { margin: -4px 0 10px 2.4em; font-size: 15px; }
+details.meer > summary { color: var(--accent); font-size: 14px; }
+details.meer p { margin: 6px 0; }
+details.rij > summary { padding: 2px 0; }
+details.rij[open] > summary { margin-bottom: 4px; }
+
+/* Per proces: waarom dit niveau. */
+details.inzicht > summary { line-height: 1.5; }
+.inzicht-tabel th, .inzicht-tabel td { text-align: left; vertical-align: top; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--line); }
+.inzicht-tabel tr.kop th { padding-top: 14px; font-size: 12.5px; color: var(--faint); border-bottom: 0; }
+.inzicht-tabel tr.verschil { background: var(--open-soft); }
+.kc-mini { display: inline-block; margin-top: 2px; padding: 0 8px; border-radius: 99px; background: var(--accent); color: #fff; font-size: 12.5px; font-weight: 700; }

@@ -328,13 +328,17 @@ P.ga("advies");                                  // toch niet: terug naar het ad
 const terug = [P.state.seal, P.state.sealHerzien];
 P.herzieSeal();
 P.state.sealKeuze = "SEAL-4";
+const zonderReden = [P.legSealVast(), P.state.seal];       // afwijken kan niet zonder verantwoording
+P.state.sealReden = "Het bestuur koos SEAL-4 voor alle basisregistraties.";
 P.legSealVast();
-return { eerst, tijdens, terug, na: [P.state.seal, P.state.sealBron, P.state.sealHerzien] };
+const na = [P.state.seal, P.state.sealBron, P.state.sealHerzien, P.state.sealReden];
+return { eerst, tijdens, terug, zonderReden, na };
 """,
         gouden_antwoorden("bag-purmerend"),
     )
     assert r["eerst"] == r["tijdens"] == r["terug"][0] == "SEAL-3" and r["terug"][1] is False
-    assert r["na"] == ["SEAL-4", "afwijkend", False]
+    assert r["zonderReden"] == [False, "SEAL-3"]
+    assert r["na"] == ["SEAL-4", "afwijkend", False, "Het bestuur koos SEAL-4 voor alle basisregistraties."]
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="node niet beschikbaar")
@@ -346,7 +350,7 @@ def test_geen_seal_voorstel_zolang_een_toegewezen_vraag_een_stelknop_raakt():
         + "const html = P.sealStapHTML(); const gelukt = P.legSealVast(); return { html, gelukt, seal: P.state.seal };"
     )
     wacht = pagina(scenario, {**antw, "ligt_bij": {"gerubriceerd": "CISO"}})
-    assert "Nog geen voorstel: wacht op CISO" in wacht["html"] and "Voorgesteld:" not in wacht["html"]
+    assert "Het voorstel wacht op CISO" in wacht["html"] and "Voorgesteld:" not in wacht["html"]
     assert wacht["gelukt"] is False and wacht["seal"] is None
     # Zonder toewijzing is hetzelfde open antwoord een gewone waarschuwing, en vastleggen kan.
     zelf = pagina(scenario, antw)
@@ -443,3 +447,26 @@ def test_elementen_die_app_js_bij_het_laden_gebruikt_staan_voor_de_scripts():
     breekt het laden af en blijft het startscherm leeg (geen SEAL-niveaus, geen voorbeelden)."""
     html = (HERE / "ui" / "index.html").read_text(encoding="utf-8")
     assert html.index('id="begrip-pop"') < html.index('<script src="app.js">')
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node niet beschikbaar")
+def test_het_advies_laat_zien_waarom_processen_op_hetzelfde_niveau_uitkomen():
+    """Twee processen met een andere toets kunnen op hetzelfde SEAL-niveau uitkomen. Het advies laat per proces de
+    toets, de stelknoppen en de reden zien, en zegt of de reden dezelfde is."""
+    scenario = """
+P.laad({ toets: [{ naam: "Adresbeheer", proceskritikaliteit: "kern", b: 4, i: 2, v: "openbaar" },
+                 { naam: "Belastingen", proceskritikaliteit: "kern", b: 3, i: 4, v: "vertrouwelijk", V5: "ja" }] });
+const antw = invoer;
+for (let i = 0; i < 60; i++) { P.renderVraag(); const q = P.state.huidig; if (!q) break;
+  P.beantwoord(q, q in antw ? antw[q] : "onbekend"); }
+P.state.sealReden = "Eén niveau voor de hele registratie.";
+P.legSealVast();
+const html = P.procesInzichtHTML({ antw: { ...P.state.antwoorden, seal: P.state.seal } });
+return { per: P.state.sealPerProces, html };
+"""
+    r = pagina(scenario, gouden_antwoorden("bag-purmerend"))
+    assert set(r["per"]) == {"Adresbeheer", "Belastingen"}
+    assert "Waarom elk proces op zijn niveau uitkomt" in r["html"]
+    assert "De zes stelknoppen van de SVB" in r["html"] and 'class="verschil"' in r["html"]
+    if len(set(r["per"].values())) == 1:
+        assert "komen allebei op" in r["html"]
