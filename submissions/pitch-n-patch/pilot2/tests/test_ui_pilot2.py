@@ -436,3 +436,10 @@ return [[2, 2, 2, 1, 1, 1], [2, 1, 1, 1, 1, 1], [1, 3, 1, 1, 1, 1]].map((s) => P
     assert r[0].startswith("Samenloop: 3 stelknoppen staan op stand 2")
     assert "Samenloop begint pas bij 3" in r[1]
     assert "Eén stelknop op 3 is genoeg voor profiel B" in r[2]
+
+
+def test_elementen_die_app_js_bij_het_laden_gebruikt_staan_voor_de_scripts():
+    """app.js roept bij het laden ga("start") aan, en dat verbergt #begrip-pop. Staat dat element na de scripts, dan
+    breekt het laden af en blijft het startscherm leeg (geen SEAL-niveaus, geen voorbeelden)."""
+    html = (HERE / "ui" / "index.html").read_text(encoding="utf-8")
+    assert html.index('id="begrip-pop"') < html.index('<script src="app.js">')
