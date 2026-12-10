@@ -1,5 +1,7 @@
 # OneGov #3 | Van beleid naar inkooptafel
 
+> **Inzending van team Pitch-n-Patch (challenge 2):** zie [`submissions/pitch-n-patch/`](submissions/pitch-n-patch/README.md). De tool heet Eisenwijzer: open [`submissions/pitch-n-patch/pilot2/ui/index.html`](submissions/pitch-n-patch/pilot2/ui/index.html).
+
 > *From a classification model to requirements that go straight into the tender.*
 
 This repository hosts the challenge brief, supporting documents, machine-readable starter data and optional tooling for challenge 2 of **OneGov #3**, part of the OneGov Hackathon Series hosted by [GovTechNL](https://govtechnl.nl), with challenge owners **DACC** (Digitale Autonomie Competentiecentrum) and **VNG Realisatie**.
