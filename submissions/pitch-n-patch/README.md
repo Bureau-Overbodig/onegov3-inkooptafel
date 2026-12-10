@@ -19,7 +19,7 @@ Werk in uitvoering tijdens OneGov #3 (9-10 december 2026).
 | [`docs/uitwerking.md`](docs/uitwerking.md) | Onze lezing van de opdracht: wat gevraagd is, de inkoper centraal, herleidbaarheid, proportionaliteit, het datamodel per eis, de scope voor 2 dagen |
 | [`pilot/`](pilot/) | Eerste pilot op de BAG-casus: scope-feiten → passende, herleidbare eisen, open vragen, proportionaliteit, kwaliteitscheck. Met [lessen](pilot/README.md#wat-we-ervan-leren-dit-is-het-eigenlijke-resultaat) |
 | [`pilot2/`](pilot2/) | Tweede pilot, opnieuw opgezet vanuit het doel: alleen met de antwoorden op een handvol vragen een volledig en juist advies over soevereiniteit in de aanbesteding. Bouwstenen met beslistabellen, het doel als tests |
-| [`presentatie/`](presentatie/index.html) | Korte presentatie (10 dia's) vóór de demo: het probleem, het doel, hoe de tool werkt (met de diagrammen uit pilot 2) en hoe je hem gebruikt. Open `presentatie/index.html` in een browser; pijltjes om te bladeren, F voor volledig scherm |
+| [`presentatie/`](presentatie/index.html) | Korte presentatie (10 dia's) vóór de demo: het probleem, het doel, hoe de tool werkt (met de diagrammen uit pilot 2) en hoe je hem gebruikt. Open `presentatie/index.html` in een browser; pijltjes om te bladeren, F voor volledig scherm. De pitch van 3 minuten staat als tekst in [`presentatie/pitchdeck.md`](presentatie/pitchdeck.md), met de spreektekst per dia |
 | [`bronnen/`](bronnen/) | Samenvattingen van de bronnen, een [kruistabel](bronnen/kruistabel.md) van 25 thema's over alle bronnen heen, de [dimensies](bronnen/dimensies.md) (wat koop je, hoe zwaar weegt het), een [manifest](bronnen/manifest.yaml) en een [`fetch.py`](bronnen/fetch.py) die de documenten zelf ophaalt |
 
 ## Afspraken
