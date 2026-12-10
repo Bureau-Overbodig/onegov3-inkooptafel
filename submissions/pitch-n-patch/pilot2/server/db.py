@@ -48,7 +48,8 @@ ERBIJ = {
     "antwoord": {"voorstel": "TEXT"},
 }
 
-STAND = ("seal", "sealPerProces", "sealBron", "sealReden", "sealVoorstel", "casus", "acties")
+# documenten: de namen van de documentatie bij de aanbesteding (naam, grootte, soort); de inhoud wordt niet bewaard.
+STAND = ("seal", "sealPerProces", "sealBron", "sealReden", "sealVoorstel", "casus", "documenten", "acties")
 
 
 def nu() -> str:
@@ -332,11 +333,11 @@ def verwijder_sessie(con, org: str, gebruiker: str, s: dict) -> None:
 
 
 def begin_opnieuw(con, org: str, gebruiker: str, s: dict) -> None:
-    """Wis de antwoorden, de toewijzingen en het SEAL-niveau. De naam, het voorbeeld en de processen met hun
-    toets blijven; het logboek ook."""
+    """Wis de antwoorden, de toewijzingen en het SEAL-niveau. De naam, de bestaande aanbesteding uit het archief,
+    de documentatie en de processen met hun toets blijven; het logboek ook."""
     con.execute("DELETE FROM antwoord WHERE sessie = ?", (s["id"],))
     con.execute("DELETE FROM toewijzing WHERE sessie = ?", (s["id"],))
-    stand = {"casus": s["stand"]["casus"]} if s["stand"].get("casus") else {}
+    stand = {k: s["stand"][k] for k in ("casus", "documenten") if s["stand"].get(k)}
     con.execute(
         "UPDATE sessie SET stand = ?, bijgewerkt = ? WHERE id = ? AND org = ?", (json.dumps(stand), nu(), s["id"], org)
     )
@@ -384,7 +385,7 @@ def bewaar(
     if stand is not None:
         nieuw = {**huidig["stand"], **{k: stand[k] for k in STAND if k in stand}}
         for k in STAND:
-            if k != "acties" and nieuw.get(k) != huidig["stand"].get(k):
+            if k not in ("acties", "documenten") and nieuw.get(k) != huidig["stand"].get(k):
                 log(
                     con,
                     org,
@@ -395,6 +396,16 @@ def bewaar(
                     oud=huidig["stand"].get(k),
                     nieuw=nieuw.get(k),
                 )
+        if (nieuw.get("documenten") or []) != (huidig["stand"].get("documenten") or []):
+            log(
+                con,
+                org,
+                gebruiker,
+                "documentatie bijgewerkt",
+                sessie=sid,
+                oud=", ".join(d["naam"] for d in huidig["stand"].get("documenten") or []) or None,
+                nieuw=", ".join(d["naam"] for d in nieuw.get("documenten") or []) or None,
+            )
         if nieuw.get("acties") != huidig["stand"].get("acties"):
             log(con, org, gebruiker, "actiepunten bijgewerkt", sessie=sid)
         con.execute("UPDATE sessie SET stand = ? WHERE id = ? AND org = ?", (json.dumps(nieuw), sid, org))

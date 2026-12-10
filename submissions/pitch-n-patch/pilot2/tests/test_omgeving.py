@@ -84,7 +84,7 @@ def test_verwijderen_en_opnieuw_beginnen_kan_alleen_de_verantwoordelijke(con):
     geweigerd(403, lambda: app.sessie_weg(con, priya, {"id": sid}))
     geweigerd(404, lambda: app.sessie_weg(con, als(con, "utrecht-inkoop"), {"id": sid}))
 
-    # Opnieuw beginnen wist antwoorden, toewijzingen en SEAL; naam, voorbeeld en processen blijven.
+    # Opnieuw beginnen wist antwoorden, toewijzingen en SEAL; naam, de bestaande aanbesteding en processen blijven.
     voor = app.sessies_lijst(con, sanne)[0]["voortgang"]
     na = app.sessie_opnieuw(con, sanne, {"id": sid})
     assert [x["antwoorden"] for x in na] == [0] and 0 == na[0]["voortgang"] < voor < 100
@@ -481,6 +481,23 @@ def test_bevestigd_voorstel_staat_bij_het_antwoord(con):
     s = app.bewaar(con, ik, {"id": sid, "antwoorden": {"dienstmodel": "licentie"}})
     assert s["antwoorden"]["dienstmodel"]["voorstel"] is None
     geweigerd(400, lambda: app.bewaar(con, ik, {"id": sid, "antwoorden": {"ai": True}, "bevestigd": {"ai": 7}}))
+
+
+def test_documentatie_bij_een_sessie_bewaart_alleen_de_naam(con):
+    """Uitgangspunten, stap 1: de namen van de documentatie horen bij de sessie. De inhoud komt niet naar de server."""
+    sanne = als(con, "purmerend-inkoop")
+    sid = app.nieuwe_sessie(con, sanne, {"titel": "SaaS BAG"})["id"]
+    doc = {"naam": "Inkoopstrategie.pdf", "grootte": 240_000, "soort": "application/pdf", "inhoud": "geheim"}
+    s = app.bewaar(con, sanne, {"id": sid, "stand": {"documenten": [doc], "casus": "bag-purmerend"}})
+    assert s["stand"]["documenten"] == [{"naam": "Inkoopstrategie.pdf", "grootte": 240_000, "soort": "application/pdf"}]
+    log = db.logboek(con, "purmerend", sid)
+    assert ("documentatie bijgewerkt", "Inkoopstrategie.pdf") in {(r["actie"], r["nieuw"]) for r in log}
+    for fout in ("geen lijst", [{"grootte": 1}], [{"naam": "x", "grootte": -1}], [{"naam": "x", "grootte": "veel"}]):
+        geweigerd(400, lambda fout=fout: app.bewaar(con, sanne, {"id": sid, "stand": {"documenten": fout}}))
+    geweigerd(403, lambda: app.bewaar(con, als(con, "purmerend-privacy"), {"id": sid, "stand": {"documenten": []}}))
+    # Opnieuw beginnen wist de antwoorden, niet wat je bij de uitgangspunten meegaf.
+    app.sessie_opnieuw(con, sanne, {"id": sid})
+    assert set(app.sessie_voor_pagina(con, sanne, sid)["stand"]) == {"casus", "documenten"}
 
 
 # ---------------------------------------------------------------- persona-review: toegewezen vragen

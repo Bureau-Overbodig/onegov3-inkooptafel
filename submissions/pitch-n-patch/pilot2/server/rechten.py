@@ -1,7 +1,8 @@
 """Wie mag wat binnen een sessie. De organisatie is hier al afgedwongen (db.py vraagt altijd op organisatie).
 
 - Iedereen in de organisatie mag een sessie inzien.
-- De verantwoordelijke mag alles: antwoorden, de stand (SEAL, voorbeeld, actiepunten), toewijzen, processen kiezen.
+- De verantwoordelijke mag alles: antwoorden, de stand (SEAL, archief, documentatie, actiepunten), toewijzen,
+  processen kiezen.
 - Een ander mag alleen een vraag beantwoorden die aan zijn rol is toegewezen, en alleen een toets invullen die aan
   zijn rol is toegewezen.
 """

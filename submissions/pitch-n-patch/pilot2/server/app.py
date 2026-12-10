@@ -112,7 +112,7 @@ def nieuwe_sessie(con, ik: dict, body: dict) -> dict:
         raise Probleem("Geef de sessie een naam, bijvoorbeeld de naam van de aanbesteding.")
     casus = body.get("casus") or None
     if casus and not (PILOT / "casussen" / f"{casus}.yaml").is_file():
-        raise Probleem("Dit voorbeeld bestaat niet.")
+        raise Probleem("Deze aanbesteding staat niet in het archief.")
     return {"id": db.maak_sessie(con, ik["org"], ik["id"], titel, casus)}
 
 
@@ -200,6 +200,19 @@ def gebruiker_bewaar(con, ik: dict, body: dict) -> dict:
     return organisatie(con, _opnieuw_ik(con, ik))
 
 
+def _documenten(lijst) -> list[dict]:
+    """De documentatie bij een aanbesteding: alleen naam, grootte en soort. De inhoud komt niet naar de server."""
+    if not isinstance(lijst, list) or len(lijst) > 50 or not all(isinstance(d, dict) for d in lijst):
+        raise Probleem("Onleesbare lijst met documenten.")
+    uit = []
+    for d in lijst:
+        naam, grootte = str(d.get("naam", "")).strip()[:200], d.get("grootte", 0)
+        if not naam or not isinstance(grootte, int) or isinstance(grootte, bool) or grootte < 0:
+            raise Probleem("Onleesbare lijst met documenten.")
+        uit.append({"naam": naam, "grootte": grootte, "soort": str(d.get("soort", ""))[:100]})
+    return uit
+
+
 def bewaar(con, ik: dict, body: dict) -> dict:
     s = _sessie(con, ik, body.get("id"))
     antwoorden = body.get("antwoorden") or {}
@@ -227,7 +240,9 @@ def bewaar(con, ik: dict, body: dict) -> dict:
     if fouten:
         raise Probleem("; ".join(fouten))
     if stand and stand.get("casus") and not (PILOT / "casussen" / f"{stand['casus']}.yaml").is_file():
-        raise Probleem("Dit voorbeeld bestaat niet.")
+        raise Probleem("Deze aanbesteding staat niet in het archief.")
+    if stand and "documenten" in stand:
+        stand["documenten"] = _documenten(stand["documenten"])
     db.bewaar(con, ik["org"], ik["id"], s["id"], antwoorden, wissen, stand, bevestigd)
     return sessie_voor_pagina(con, ik, s["id"])
 
