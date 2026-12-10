@@ -49,40 +49,64 @@ def toets_definitie() -> dict:
     }
 
 
+BIV_DELEN = {"B": "beschikbaarheid", "I": "integriteit", "V": "vertrouwelijkheid"}
+KRITIKALITEIT = ("kritiek", "kern", "ondersteunend")
+V_NIVEAUS = ("openbaar", "vertrouwelijk", "geheim")
+
+
 def profiel(naam: str, antwoorden: dict, standaard_biv: dict | None = None) -> dict:
     """Het toetsprofiel van één proces. Onbekende vragen of keuzes geven een ValueError (uit toets.py).
 
-    Met antwoorden["biv_bron"] == "gemma" komt de BIV niet uit de BIV-vragen maar uit de standaardwaarde van GEMMA
-    (standaard_biv, omgerekend met gemma-biv.yaml); alleen de kritikaliteit komt dan uit de toets.
+    Met antwoorden["biv_bron"] == "gemma" komt de BIV uit de standaardwaarde van GEMMA (standaard_biv, omgerekend met
+    gemma-biv.yaml). Wat GEMMA niet geeft, blijft een vraag van de toets: de kritikaliteit altijd, en de
+    vertrouwelijkheid als de standaardwaarde daar niets over zegt (V1 wordt "onbekend"). pr["uit_gemma"] zegt welke
+    van B, I en V uit GEMMA komen.
     """
     gemma = antwoorden.get("biv_bron") == "gemma"
     if antwoorden.get("biv_bron") not in (None, "toets", "gemma"):
         raise ValueError("biv_bron: kies toets of gemma")
     if gemma and not standaard_biv:
         raise ValueError("voor dit proces heeft GEMMA geen standaard-BIV")
-    delen = (
-        ("proceskritikaliteit",)
-        if gemma
-        else ("proceskritikaliteit", "beschikbaarheid", "integriteit", "vertrouwelijkheid")
-    )
+    om = uit_gemma(standaard_biv) if gemma else {}
+    uit = [k for k in "BIV" if om.get(k) not in (None, "onbekend")]
+    delen = ("proceskritikaliteit", *(deel for k, deel in BIV_DELEN.items() if k not in uit))
     assessment = {
         "object": naam,
         "level": "proces",
         **{k: antwoorden[k] for k in delen if antwoorden.get(k)},
     }
-    if antwoorden.get("basisregistratie") not in (None, "ja", "nee", "weet-ik-niet"):
-        raise ValueError("basisregistratie: kies ja, nee of weet-ik-niet")
+    for veld in ("basisregistratie", "formeel_kritiek"):
+        if antwoorden.get(veld) not in (None, "ja", "nee", "weet-ik-niet"):
+            raise ValueError(f"{veld}: kies ja, nee of weet-ik-niet")
     fouten = catalog.validate("assessment", {"assessment": assessment})
     if fouten:
         raise ValueError("; ".join(fouten))
     pr = T.profile({"assessment": assessment})
     if gemma:
-        om = uit_gemma(standaard_biv)
-        for k in "BIV":
-            pr[k] = om.get(k) if k != "V" else om.get(k, "onbekend")
-            pr[f"{k}_bepaald_door"] = [f"GEMMA {k}{standaard_biv[k]}"] if standaard_biv.get(k) else []
+        for k in uit:
+            pr[k] = om[k]
+            pr[f"{k}_bepaald_door"] = [f"GEMMA {k}{standaard_biv[k]}"]
         pr["biv_bron"] = "gemma"
+        pr["uit_gemma"] = uit
     return pr
+
+
+def uit_gemma_delen(pr: dict) -> list[str]:
+    """Welke van B, I en V uit GEMMA komen. Een profiel van vóór "uit_gemma" nam ze alle drie over."""
+    return pr.get("uit_gemma", list("BIV")) if pr.get("biv_bron") == "gemma" else []
+
+
+def open_delen(pr: dict | None) -> list[str]:
+    """Wat van K, B, I en V nog niet is bepaald: daarvoor moet de toets nog gedaan worden."""
+    if not pr:
+        return ["K", "B", "I", "V"]
+    bepaald = {
+        "K": pr["proceskritikaliteit"] in KRITIKALITEIT,
+        "B": bool(pr.get("B")),
+        "I": bool(pr.get("I")),
+        "V": pr.get("V") in V_NIVEAUS,
+    }
+    return [k for k, ok in bepaald.items() if not ok]
 
 
 def uitslag(proces: dict) -> dict:
@@ -92,18 +116,18 @@ def uitslag(proces: dict) -> dict:
     b3 = (antwoorden.get("beschikbaarheid") or {}).get("B3")
     v = antwoorden.get("vertrouwelijkheid") or {}
     kritikaliteit = pr["proceskritikaliteit"]
-    gemma = pr.get("biv_bron") == "gemma"
+    gemma = uit_gemma_delen(pr)
     return {
         "naam": proces["naam"],
         # "beoordeling-nodig": kern of ondersteunend is een oordeel dat nog ontbreekt; dan geen voorstel.
-        "proceskritikaliteit": kritikaliteit if kritikaliteit in ("kritiek", "kern", "ondersteunend") else "onbekend",
+        "proceskritikaliteit": kritikaliteit if kritikaliteit in KRITIKALITEIT else "onbekend",
         "b": pr["B"],
         "i": pr.get("I"),
-        # Met de BIV uit GEMMA zijn de losse vragen (B3, V3, V5) niet beantwoord: daar komt dan geen voorstel uit.
-        "b3": keuzes["B3"][b3] if b3 and not gemma else None,
-        "v": pr["V"] if pr["V"] in ("openbaar", "vertrouwelijk", "geheim") else "onbekend",
-        "V3": None if gemma else v.get("V3"),
-        "V5": None if gemma else v.get("V5"),
+        # Wat uit GEMMA komt, is niet per vraag beantwoord (B3, V3, V5): daar komt dan geen voorstel uit.
+        "b3": keuzes["B3"][b3] if b3 and "B" not in gemma else None,
+        "v": pr["V"] if pr["V"] in V_NIVEAUS else "onbekend",
+        "V3": None if "V" in gemma else v.get("V3"),
+        "V5": None if "V" in gemma else v.get("V5"),
         "basisregistratie": antwoorden.get("basisregistratie"),
     }
 

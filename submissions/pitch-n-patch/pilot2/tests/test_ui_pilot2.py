@@ -261,7 +261,7 @@ return { zonder, gelijk, bevestigd, staat: P.state.bevestigd };
     assert "bevestigd" not in r["zonder"]
     assert "door jou bevestigd" not in r["gelijk"] and "Gelijk aan het voorstel uit" in r["gelijk"]
     assert "door jou bevestigd" in r["bevestigd"]
-    assert r["staat"] == {"dienstmodel": "de bestaande aanbesteding"}
+    assert r["staat"] == {"dienstmodel": "de eerdere aanbesteding"}
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="node niet beschikbaar")
@@ -330,13 +330,17 @@ P.ga("advies");                                  // toch niet: terug naar het ad
 const terug = [P.state.seal, P.state.sealHerzien];
 P.herzieSeal();
 P.state.sealKeuze = "SEAL-4";
+const zonderReden = [P.legSealVast(), P.state.seal];       // afwijken kan niet zonder verantwoording
+P.state.sealReden = "Het bestuur koos SEAL-4 voor alle basisregistraties.";
 P.legSealVast();
-return { eerst, tijdens, terug, na: [P.state.seal, P.state.sealBron, P.state.sealHerzien] };
+const na = [P.state.seal, P.state.sealBron, P.state.sealHerzien, P.state.sealReden];
+return { eerst, tijdens, terug, zonderReden, na };
 """,
         gouden_antwoorden("bag-purmerend"),
     )
     assert r["eerst"] == r["tijdens"] == r["terug"][0] == "SEAL-3" and r["terug"][1] is False
-    assert r["na"] == ["SEAL-4", "afwijkend", False]
+    assert r["zonderReden"] == [False, "SEAL-3"]
+    assert r["na"] == ["SEAL-4", "afwijkend", False, "Het bestuur koos SEAL-4 voor alle basisregistraties."]
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="node niet beschikbaar")
@@ -348,7 +352,7 @@ def test_geen_seal_voorstel_zolang_een_toegewezen_vraag_een_stelknop_raakt():
         + "const html = P.sealStapHTML(); const gelukt = P.legSealVast(); return { html, gelukt, seal: P.state.seal };"
     )
     wacht = pagina(scenario, {**antw, "ligt_bij": {"gerubriceerd": "CISO"}})
-    assert "Nog geen voorstel: wacht op CISO" in wacht["html"] and "Voorgesteld:" not in wacht["html"]
+    assert "Het voorstel wacht op CISO" in wacht["html"] and "Voorgesteld:" not in wacht["html"]
     assert wacht["gelukt"] is False and wacht["seal"] is None
     # Zonder toewijzing is hetzelfde open antwoord een gewone waarschuwing, en vastleggen kan.
     zelf = pagina(scenario, antw)
@@ -377,9 +381,10 @@ return { begin, stap2, bezig, klaar: P.voortgang(), basis: P.uitgangspunten(), d
     assert [d["tekst"] for d in r["begin"]][0] == "Stap 1 van 2" and r["begin"][0]["deel"] == 0
     assert (r["stap2"][0]["tekst"], r["stap2"][0]["deel"]) == ("Stap 2 van 2", 0.5)
     assert not any(d["klaar"] for d in r["begin"]) and len(r["begin"]) == 4
+    assert r["begin"][2]["tekst"] == "", "bij Vragen staat vooraf geen regel onder de titel"
     # Bij de vragen zijn de eerdere onderdelen klaar, met in één regel wat je meegaf.
     uitgangspunten, processen, vragen, advies = r["bezig"]
-    assert uitgangspunten == {"klaar": True, "deel": 1, "tekst": "bestaande aanbesteding · 1 document"}
+    assert uitgangspunten == {"klaar": True, "deel": 1, "tekst": "eerdere aanbesteding · 1 document"}
     assert (processen["klaar"], processen["tekst"]) == (True, "1 proces")
     assert not vragen["klaar"] and 0 < vragen["deel"] < 1 and vragen["tekst"].startswith("Vraag 2 van ")
     assert not advies["klaar"] and advies["deel"] == 0
@@ -391,15 +396,43 @@ return { begin, stap2, bezig, klaar: P.voortgang(), basis: P.uitgangspunten(), d
 
 
 def test_eerst_overnemen_uit_gemma_dan_pas_zelf_toetsen():
-    """In de toets per proces staat de keuze voor de BIV vooraan, met GEMMA als eerste; het archief heet Archief."""
+    """In de toets staat bij de BIV de keuze GEMMA vooraan, en pas bij zelf toetsen komen de BIV-vragen erbij; het
+    archief heet Archief."""
     js = (HERE / "ui" / "omgeving.js").read_text(encoding="utf-8")
     assert js.index("<b>Overnemen uit GEMMA.</b>") < js.index("<b>Zelf toetsen.</b>")
-    assert js.index('["bron", "BIV: GEMMA of zelf"]') < js.index('["k", "Kritikaliteit"]')
-    assert js.index('<fieldset data-stap="bron">') < js.index('<fieldset data-stap="k">')
+    assert js.index('stap("bron", "BIV", "altijd"') < js.index('stap("b", "Beschikbaarheid", bij("B")')
     for bestand in ("omgeving.js", "app.js", "index.html"):
         tekst = (HERE / "ui" / bestand).read_text(encoding="utf-8")
         assert ">Voorbeelden<" not in tekst and '"Voorbeelden"' not in tekst, bestand
     assert "<span>Archief</span>" in js and "<span>Archief</span>" in (HERE / "ui" / "index.html").read_text("utf-8")
+
+
+def test_processen_is_een_scherm_met_zoekveld_en_gewone_vragen():
+    """Processen is één scherm: een zoekveld met de treffers als lijst eraan vast, ernaast "Nieuw proces", en per
+    proces verwijderen. De toets stelt gewone vragen met knoppen, zonder keuzelijsten; het overzicht "Voorstellen bij
+    de vragen" bestaat niet meer (de voorstellen staan bij de vragen zelf)."""
+    js = (HERE / "ui" / "omgeving.js").read_text(encoding="utf-8")
+    scherm = js[js.index("  function processen() {") : js.index("  const ACTIE_VRAAG")]
+    assert scherm.index('class="lead"') < scherm.index("${zoekbalk()}") < scherm.index("${kaarten}")
+    balk = js[js.index("  function zoekbalk() {") : js.index("  function tekenLijst() {")]
+    assert 'role="combobox"' in balk and 'id="pzoek-lijst" role="listbox"' in balk
+    assert balk.index('id="pzoek-lijst"') < balk.index('data-omg="nieuw-open">${ic("plus")} Nieuw proces</button>')
+    kaart = js[js.index("  function procesKaart(p) {") : js.index("  function processen() {")]
+    assert 'data-omg="proces-weg"' in kaart and "Toets uitvoeren" in kaart
+    # Ingeklapt staat een proces op één regel: naam, de vier scores, de toets, toewijzen (icoon) en verwijderen.
+    rij = kaart[kaart.index('<div class="pk-rij">') : kaart.index("${toetst ? toetsFormulier(p)")]
+    volgorde = ['data-omg="proces-klap"', "${blokjes(p)}", 'data-omg="toets-open"', "${rol}", 'data-omg="proces-weg"']
+    assert [rij.index(x) for x in volgorde] == sorted(rij.index(x) for x in volgorde)
+    assert 'ic("persoon")' in kaart and "Nog open:" not in kaart
+    app = (HERE / "ui" / "app.js").read_text(encoding="utf-8")
+    assert app.index('data-seal=""') < app.index('data-seal="${s}"'), "bij het SEAL-niveau staat Nee vooraan"
+    assert "Welke rol heb je bij" in js and "Wie ben je" not in js
+    toets = js[js.index("  function toetsFormulier(p) {") : js.index("  function toonStap(")]
+    assert (
+        '"Is het proces formeel als kritiek aangewezen?", jnw' in toets and '["weet-ik-niet", "Weet ik niet"]' in toets
+    )
+    assert "<select" not in toets and "<fieldset" not in toets
+    assert "Voorstellen bij de vragen" not in js and "/api/zoek?zoek=" in js
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="node niet beschikbaar")
@@ -445,6 +478,42 @@ def test_de_afdruk_bevat_de_actiepunten_voor_publicatie():
     assert not any(x in verborgen for x in (".actiepunten", ".actie,", ".actie ", ".velden", ".afbakening"))
 
 
+def test_het_advies_houdt_zijn_maat_en_iconen_staan_in_het_midden():
+    """De kantlijn in het advies heeft een vaste hoogte en schuift zelf, zodat de pagina niet verspringt als je een
+    andere tekst kiest. Een kleine icoonknop heeft geen opvulling (anders staat het icoon uit het midden). In de kop
+    is elke letter van de K-BIV die nog niet is ingevuld geel, ook de K."""
+    css = (HERE / "ui" / "style.css").read_text(encoding="utf-8")
+    kantlijn = css[css.index("#v-advies .kantlijn {") :].split("}")[0]
+    assert "height: calc(100vh - var(--kop, 0px) - 132px)" in kantlijn and "scrollbar-gutter: stable" in kantlijn
+    assert "html { scrollbar-gutter: stable; }" in css
+    klein = css[css.index(".icoon.klein {") :].split("}")[0]
+    assert "padding: 0" in klein and "min-height: 0" in klein
+    assert css.index("button.klein {") < css.index(".icoon.klein {")
+    app = (HERE / "ui" / "app.js").read_text(encoding="utf-8")
+    assert '<span class="kc ${x ? "" : "leeg let"}"' in app
+    # De namen op het scherm.
+    assert "Eerdere aanbesteding</h3>" in app and "Aanvullende documentatie</h3>" in app
+    js = (HERE / "ui" / "omgeving.js").read_text(encoding="utf-8")
+    for oud in ("estaande aanbesteding", "Toets nog doen", "wat ertoe doet"):
+        assert oud not in app and oud not in js, oud
+
+
+def test_toewijzen_met_een_klik_en_een_plek_per_scherm():
+    """Een vraag wijs je toe met één klik op een rol (geen keuzelijst). De toets bij een proces wijs je toe via het
+    icoon op de regel. Voor terug en vooruit in de browser is Processen één plek: de stappen binnen dat scherm bestaan
+    niet meer. "Waarom deze tekst" staat niet onder elke tekst; het waarom staat in de kantlijn."""
+    js = (HERE / "ui" / "omgeving.js").read_text(encoding="utf-8")
+    bij = js[js.index("    bijVraag(q) {") : js.index('    // In "Je antwoorden en bronnen"')]
+    assert 'rolKnoppen("toewijzen", q, wie)' in bij and "<select" not in bij
+    kaart = js[js.index("  function procesKaart(p) {") : js.index("  function processen() {")]
+    assert "rolKnoppen" not in kaart and 'ic("persoon")' in kaart
+    plek = js[js.index("    plek: () => (") :].split("\n")[0]
+    assert "pstap" not in js and "scherm:" in plek
+    app = (HERE / "ui" / "app.js").read_text(encoding="utf-8")
+    assert "Waarom deze tekst" not in app and '<details class="rij">' in app
+    assert 'id="bewaard"' in (HERE / "ui" / "index.html").read_text(encoding="utf-8")
+
+
 @pytest.mark.skipif(not shutil.which("node"), reason="node niet beschikbaar")
 def test_ontbreekt_de_vertrouwelijkheid_dan_komt_er_een_actiepunt_voor_publicatie():
     """Zonder V uit de classificatietoets is de gevoeligheid van de gegevens niet getoetst: dat moet vóór publicatie."""
@@ -485,3 +554,33 @@ return [[2, 2, 2, 1, 1, 1], [2, 1, 1, 1, 1, 1], [1, 3, 1, 1, 1, 1]].map((s) => P
     assert r[0].startswith("Samenloop: 3 stelknoppen staan op stand 2")
     assert "Samenloop begint pas bij 3" in r[1]
     assert "Eén stelknop op 3 is genoeg voor profiel B" in r[2]
+
+
+def test_elementen_die_app_js_bij_het_laden_gebruikt_staan_voor_de_scripts():
+    """app.js roept bij het laden ga("start") aan, en dat verbergt #begrip-pop. Staat dat element na de scripts, dan
+    breekt het laden af en blijft het startscherm leeg (geen SEAL-niveaus, geen voorbeelden)."""
+    html = (HERE / "ui" / "index.html").read_text(encoding="utf-8")
+    assert html.index('id="begrip-pop"') < html.index('<script src="app.js">')
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node niet beschikbaar")
+def test_het_advies_laat_zien_waarom_processen_op_hetzelfde_niveau_uitkomen():
+    """Twee processen met een andere toets kunnen op hetzelfde SEAL-niveau uitkomen. Het advies laat per proces de
+    toets, de stelknoppen en de reden zien, en zegt of de reden dezelfde is."""
+    scenario = """
+P.laad({ toets: [{ naam: "Adresbeheer", proceskritikaliteit: "kern", b: 4, i: 2, v: "openbaar" },
+                 { naam: "Belastingen", proceskritikaliteit: "kern", b: 3, i: 4, v: "vertrouwelijk", V5: "ja" }] });
+const antw = invoer;
+for (let i = 0; i < 60; i++) { P.renderVraag(); const q = P.state.huidig; if (!q) break;
+  P.beantwoord(q, q in antw ? antw[q] : "onbekend"); }
+P.state.sealReden = "Eén niveau voor de hele registratie.";
+P.legSealVast();
+const html = P.procesInzichtHTML({ antw: { ...P.state.antwoorden, seal: P.state.seal } });
+return { per: P.state.sealPerProces, html };
+"""
+    r = pagina(scenario, gouden_antwoorden("bag-purmerend"))
+    assert set(r["per"]) == {"Adresbeheer", "Belastingen"}
+    assert "Waarom elk proces op zijn niveau uitkomt" in r["html"]
+    assert "De zes stelknoppen van de SVB" in r["html"] and 'class="verschil"' in r["html"]
+    if len(set(r["per"].values())) == 1:
+        assert "komen allebei op" in r["html"]
